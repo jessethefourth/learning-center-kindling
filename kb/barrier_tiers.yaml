@@ -1,0 +1,37 @@
+# Barrier to entry. `multiplier` scales effort in the recommender (docs/RECOMMENDER.md).
+# Typical time and cost are broad, illustrative ranges, not facts about any specific program.
+- tier: 0
+  name: Free self-study
+  examples: "Docs, free courses, practice"
+  typical_time: "hours to weeks"
+  multiplier: 1.0
+- tier: 1
+  name: Short course or micro-credential
+  examples: "Vendor badge, OSHA 10-hour, short online course"
+  typical_time: "days to weeks"
+  multiplier: 1.3
+- tier: 2
+  name: Industry certification exam
+  examples: "CompTIA Network+, Security+"
+  typical_time: "1-6 months of study"
+  multiplier: 1.8
+- tier: 3
+  name: Apprenticeship or license
+  examples: "Electrical apprenticeship leading to journeyman license"
+  typical_time: "multi-year, paid on-the-job training"
+  multiplier: 3.0
+- tier: 4
+  name: Associate or bachelor's degree
+  examples: "AAS in electrical technology, BS in computer science"
+  typical_time: "2-4 years"
+  multiplier: 4.5
+- tier: 5
+  name: Graduate degree
+  examples: "MS in cybersecurity"
+  typical_time: "1-3 years after a bachelor's"
+  multiplier: 6.0
+- tier: 6
+  name: Doctorate
+  examples: "PhD"
+  typical_time: "4-7 years after a bachelor's"
+  multiplier: 9.0

@@ -1,0 +1,95 @@
+# Kindling spec
+
+## Purpose
+A private learning center for one person. It should:
+1. Organize learning across unrelated fields as a **graph**: unlock chains inside each field, plus bridges between fields.
+2. Recommend what to learn next, weighing readiness, career pull, usefulness to society, barrier to entry, interest and balance.
+3. Run a daily loop of review (spaced repetition), next steps and news tagged to the graph.
+4. Connect learning to careers and certifications, especially IT, electrician work in Pennsylvania, and where the two overlap.
+5. Teach web development and security through its own build.
+
+## Constraints
+- Single user, local only: binds to 127.0.0.1, no login, no cloud services.
+- No paid AI calls at runtime. Claude Code writes lessons and quizzes into `kb/` ahead of time.
+- Runs on NixOS through a flake dev shell.
+- Must scale from 15 minutes to several hours a session.
+
+## Fields (initial)
+IT and networking, cybersecurity, Linux and systems, web development, AI, electrical, finance and FinTech,
+marketing and merchandising, Spanish, culinary arts and food science, history, math and science.
+World news is a feed tagged to topics, not a field.
+
+## Core concepts
+- **Topic:** a learnable unit, roughly 1–10 hours. It belongs to one field and has prerequisites.
+- **Unlock edge:** a prerequisite relation inside or across fields (A must be learned before B).
+- **Bridge:** a topic or note that connects two or more fields. Bridges get a recommendation bonus.
+- **Mastery state:** a topic is `unknown`, `learning`, `practiced`, `mastered` or `tested_out`.
+- **Career:** a destination with required topics and certifications, plus usefulness and barrier scores.
+- **Certification:** an exam or credential with verified facts (code, status, dates, sources).
+- **Barrier tier:** a 0–6 scale running from free self-study up to a doctorate (`kb/barrier_tiers.yaml`).
+
+## Screens
+1. **Today:** fits the session to a time budget the user picks (15 min, 30 min, 1 hr, 2 hr+). Shows reviews due, the next step on each active path, one wildcard bridge, and 3–5 news items tagged to the user's graph.
+2. **Graph:** an interactive map of topics, colored by field and shaded by mastery, with bridges highlighted. Click a topic for its details.
+3. **Topic page:** summary, prerequisites, what it unlocks, bridges, lesson, practice quiz, an "apply it" task, and mastery controls (mark learned, take the test-out quiz).
+4. **Placement:** the onboarding interview (interests, goals, time) plus an adaptive skill check for each field.
+5. **Recommendations:** a ranked list showing every factor's contribution and a one-line "why" for each item. Includes weight sliders.
+6. **Careers:** career cards showing a readiness % (skills gap), a certification roadmap, barrier tier, usefulness score and sources. Includes an "overlap" view for IT and electrical.
+7. **News:** the full feed, filterable by field and language (English or Spanish). Spanish items can be opened in a "reading practice" mode.
+8. **Build lessons:** lessons generated from building this app (see `LEARNING_FROM_THE_BUILD.md`).
+9. **Settings:** weekly hour budget, recommender weights, news sources on or off, data export and import (JSON backup).
+
+## Build phases
+Each phase ends with tests passing, a build lesson and a security review.
+
+### Phase 0: Dev environment
+- `flake.nix` dev shell with Python 3.12+, uv, Node.js LTS, SQLite and git, plus a Makefile with the commands listed in CLAUDE.md.
+- Repo skeleton per `ARCHITECTURE.md`, `.gitignore`, pre-commit-style lint hooks (ruff, eslint, prettier).
+- **Accept:** `nix develop` then `make test` runs (with empty tests) on a fresh clone. Both servers start on 127.0.0.1 and show a "hello".
+
+### Phase 1: Knowledge base loader and graph view
+- Pydantic models for every KB file type, plus a `make kb-check` validator. It checks that references exist, that prerequisites have no cycles, and that required fields are present.
+- The backend loads the KB at startup and exposes read-only endpoints: topics, bridges, careers, certifications.
+- A Graph screen built with a standard graph library (Cytoscape.js recommended), and a basic Topic page.
+- **Accept:** every seed topic renders. Clicking one shows its details. `kb-check` catches a broken reference in a test fixture.
+
+### Phase 2: Progress and placement
+- SQLite tables for mastery state, activity log and self-ratings.
+- Placement flow: interview questions, then an adaptive quiz per field. It starts at a medium-difficulty topic, moves down a level if a question is missed and up if it's right, and stops after about 8 questions per field. Topics flagged `baseline: aplus` start as `practiced` until checked.
+- If `kb/placement_results.yaml` exists, import it on first run instead of running the in-app placement: interview answers become settings, `suggested_mastery` becomes starting mastery. Offer a retake later.
+- Test out of any topic later with its quiz (80% or more marks it `tested_out`).
+- **Accept:** finishing placement sets mastery states that show up in the graph. Progress survives a restart.
+
+### Phase 3: Recommender and Today screen
+- Implement `RECOMMENDER.md` exactly, with unit tests for each factor.
+- The Recommendations screen shows factor breakdowns and has weight sliders that save to settings.
+- The Today screen assembles a session for the chosen time budget.
+- **Accept:** each recommendation's "why" matches its top factors. Changing the time budget changes how much the session holds.
+
+### Phase 4: Lessons, quizzes and spaced repetition
+- Render markdown lessons from `kb/lessons/`, run quizzes from `kb/quizzes/`, and turn missed or flagged items into review cards.
+- Spaced repetition uses the FSRS algorithm (check for a maintained Python package first, and ask before adding it).
+- **Accept:** a missed question shows up in Today's reviews on the scheduled day.
+
+### Phase 5: News feed
+- Fetch the RSS/Atom feeds listed in `kb/news_sources.yaml` from the backend only, with timeouts, size limits and a polite schedule (at most hourly, and on demand).
+- Tag each story to topics by keyword matching against topic `keywords` (no AI). Cache stories in SQLite and drop them after 30 days.
+- Sanitize all feed HTML. Store and render plain text plus the link only.
+- **Accept:** stories show topic tags. A malicious HTML fixture renders inert.
+
+### Phase 6: Careers and certifications
+- Career readiness % = the required topics completed, weighted by hours. Show the certification roadmap with verified facts and sources.
+- Show an overlap view listing careers that draw on both the IT and electrical fields.
+- **Accept:** every certification fact on screen shows its `verified_on` date and source link.
+
+### Phase 7: Hardening and backup
+- Full review against `SECURITY.md`: dependency audit, security headers, CSP, input validation, error handling and a file-permission check.
+- Encrypted backup export (optional) and an import round-trip test.
+- Write up the threat model with the owner, as a lesson.
+- **Accept:** the security review finds no open high or medium findings.
+
+### Phase 8 (optional, needs explicit approval): Private access from a phone
+- Only after Phase 7. Options to compare with the owner: a private overlay network (for example Tailscale or WireGuard) versus a reverse proxy with authentication. This becomes a lesson in its own right.
+
+## Out of scope for now
+Multiple users, public hosting, in-app AI tutor, payments, mobile app.

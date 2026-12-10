@@ -1,0 +1,109 @@
+# Electrical. Apply-it tasks for these topics must be low-voltage, battery or simulator only (see CLAUDE.md).
+- id: elec.safety
+  title: Electrical safety and lockout/tagout
+  field: elec
+  summary: Understand shock and arc-flash hazards, PPE and lockout/tagout procedures.
+  prereqs: []
+  difficulty: 1
+  est_hours: 4
+  utility: {everyday: 4, civic: 5, demand: 4}
+  keywords: [electrical safety, lockout, tagout, arc flash, osha]
+- id: elec.ohms_law
+  title: Ohm's law and electrical power
+  field: elec
+  summary: Relate voltage, current, resistance and power, and calculate loads.
+  prereqs: [math.algebra]
+  difficulty: 2
+  est_hours: 4
+  utility: {everyday: 3, civic: 2, demand: 4}
+  keywords: [ohm's law, voltage, current, resistance, watt]
+- id: elec.circuits
+  title: Series, parallel and combination circuits
+  field: elec
+  summary: Analyze how current and voltage divide in real circuits.
+  prereqs: [elec.ohms_law]
+  difficulty: 2
+  est_hours: 5
+  utility: {everyday: 2, civic: 1, demand: 4}
+  keywords: [series circuit, parallel circuit, circuit analysis]
+- id: elec.ac_theory
+  title: AC theory
+  field: elec
+  summary: Understand sine waves, frequency, phase, reactance and power factor.
+  prereqs: [elec.circuits, math.trigonometry]
+  difficulty: 3
+  est_hours: 8
+  utility: {everyday: 1, civic: 2, demand: 4}
+  keywords: [alternating current, power factor, phase, reactance]
+- id: elec.blueprints
+  title: Reading electrical drawings
+  field: elec
+  summary: Read symbols, schedules and one-line diagrams.
+  prereqs: [elec.circuits]
+  difficulty: 2
+  est_hours: 5
+  utility: {everyday: 1, civic: 1, demand: 4}
+  keywords: [blueprint, schematic, one-line diagram]
+- id: elec.residential_wiring
+  title: Residential wiring methods
+  field: elec
+  summary: Understand branch circuits, grounding, bonding, GFCI/AFCI and panels (concepts only).
+  prereqs: [elec.safety, elec.ac_theory]
+  difficulty: 3
+  est_hours: 10
+  utility: {everyday: 3, civic: 3, demand: 4}
+  keywords: [residential wiring, gfci, afci, grounding, panel]
+- id: elec.nec_navigation
+  title: Navigating the National Electrical Code
+  field: elec
+  summary: Find and apply NEC articles the way licensing exams require.
+  prereqs: [elec.residential_wiring]
+  difficulty: 3
+  est_hours: 10
+  utility: {everyday: 1, civic: 4, demand: 4}
+  keywords: [nec, national electrical code, nfpa 70, code]
+- id: elec.motors_controls
+  title: Motors and motor controls
+  field: elec
+  summary: Understand motor types, starters, relays and control circuits.
+  prereqs: [elec.ac_theory, elec.blueprints]
+  difficulty: 4
+  est_hours: 10
+  utility: {everyday: 0, civic: 2, demand: 4}
+  keywords: [motor, starter, relay, contactor, control circuit]
+- id: elec.plc_basics
+  title: PLC and automation basics
+  field: elec
+  summary: Read ladder logic and understand how PLCs run industrial and building equipment.
+  prereqs: [elec.motors_controls, math.logic_boolean]
+  difficulty: 4
+  est_hours: 10
+  utility: {everyday: 0, civic: 3, demand: 4}
+  keywords: [plc, ladder logic, automation, building automation]
+- id: elec.low_voltage
+  title: Low-voltage systems (PoE, security, AV, fire alarm)
+  field: elec
+  summary: Understand the systems where electrical and IT work meet.
+  prereqs: [elec.ohms_law, net.network_hardware]
+  difficulty: 3
+  est_hours: 6
+  utility: {everyday: 1, civic: 3, demand: 4}
+  keywords: [low voltage, poe, access control, fire alarm, av]
+- id: elec.solar_pv
+  title: Solar PV systems
+  field: elec
+  summary: Understand panels, inverters, sizing and interconnection.
+  prereqs: [elec.ac_theory]
+  difficulty: 3
+  est_hours: 8
+  utility: {everyday: 2, civic: 4, demand: 4}
+  keywords: [solar, photovoltaic, inverter, renewable energy]
+- id: elec.ev_charging
+  title: EV charging infrastructure
+  field: elec
+  summary: Understand charger levels, load calculations and networked chargers.
+  prereqs: [elec.residential_wiring]
+  difficulty: 3
+  est_hours: 5
+  utility: {everyday: 2, civic: 4, demand: 4}
+  keywords: [ev charger, electric vehicle, level 2, charging station]

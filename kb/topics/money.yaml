@@ -1,0 +1,164 @@
+# Finance, FinTech, marketing and merchandising.
+- id: fin.personal_finance
+  title: Personal finance foundations
+  field: fin
+  summary: Budget, use credit wisely and understand retirement accounts and insurance.
+  prereqs: []
+  difficulty: 1
+  est_hours: 5
+  utility: {everyday: 5, civic: 3, demand: 2}
+  keywords: [budget, credit score, retirement, 401k, ira]
+- id: fin.time_value_money
+  title: Time value of money and compounding
+  field: fin
+  summary: Calculate interest, present value and why time matters in money decisions.
+  prereqs: [math.algebra]
+  difficulty: 2
+  est_hours: 4
+  utility: {everyday: 5, civic: 2, demand: 3}
+  keywords: [compound interest, present value, interest rate]
+- id: fin.accounting_basics
+  title: Accounting basics
+  field: fin
+  summary: Read income statements and balance sheets, and understand double-entry bookkeeping.
+  prereqs: [fin.personal_finance]
+  difficulty: 2
+  est_hours: 6
+  utility: {everyday: 3, civic: 2, demand: 4}
+  keywords: [accounting, balance sheet, income statement, bookkeeping]
+- id: fin.banking_system
+  title: How the banking system works
+  field: fin
+  summary: Understand banks, central banks, deposits, lending and monetary policy.
+  prereqs: [fin.time_value_money]
+  difficulty: 2
+  est_hours: 5
+  utility: {everyday: 3, civic: 4, demand: 3}
+  keywords: [bank, federal reserve, central bank, monetary policy, interest rates]
+- id: fin.markets_investing
+  title: Markets and investing
+  field: fin
+  summary: Understand stocks, bonds, funds, risk and diversification.
+  prereqs: [fin.time_value_money]
+  difficulty: 2
+  est_hours: 6
+  utility: {everyday: 4, civic: 2, demand: 3}
+  keywords: [stock market, bonds, etf, index fund, investing]
+- id: fin.payments_rails
+  title: Payment systems and rails
+  field: fin
+  summary: Follow a payment through card networks, ACH, wires and real-time systems.
+  prereqs: [fin.banking_system]
+  difficulty: 3
+  est_hours: 5
+  utility: {everyday: 2, civic: 3, demand: 4}
+  keywords: [payments, ach, card network, real-time payments, fednow]
+- id: fin.fintech_landscape
+  title: The FinTech landscape
+  field: fin
+  summary: Map neobanks, payment apps, lending platforms and banking APIs.
+  prereqs: [fin.payments_rails]
+  difficulty: 3
+  est_hours: 5
+  utility: {everyday: 2, civic: 2, demand: 4}
+  keywords: [fintech, neobank, open banking, payment app]
+- id: fin.crypto_stablecoins
+  title: Crypto, blockchains and stablecoins
+  field: fin
+  summary: Understand how blockchains work, what stablecoins are, and the risks.
+  prereqs: [fin.payments_rails, sec.crypto_basics]
+  difficulty: 3
+  est_hours: 5
+  utility: {everyday: 1, civic: 2, demand: 3}
+  keywords: [crypto, blockchain, stablecoin, bitcoin]
+- id: fin.compliance
+  title: Financial compliance (KYC, AML, PCI DSS)
+  field: fin
+  summary: Understand the rules that keep financial systems honest and card data safe.
+  prereqs: [fin.payments_rails]
+  difficulty: 3
+  est_hours: 5
+  utility: {everyday: 1, civic: 4, demand: 4}
+  keywords: [kyc, aml, pci dss, compliance, regulation]
+- id: fin.fraud_risk
+  title: Fraud detection and financial risk
+  field: fin
+  summary: Understand how payment fraud happens and how institutions detect it.
+  prereqs: [fin.compliance, sec.threats_attacks]
+  difficulty: 3
+  est_hours: 5
+  utility: {everyday: 3, civic: 4, demand: 4}
+  keywords: [fraud, scam, chargeback, risk scoring]
+
+- id: mkt.fundamentals
+  title: Marketing fundamentals
+  field: mkt
+  summary: Understand audiences, positioning and the marketing mix.
+  prereqs: []
+  difficulty: 1
+  est_hours: 4
+  utility: {everyday: 2, civic: 1, demand: 3}
+  keywords: [marketing, positioning, target audience]
+- id: mkt.consumer_psychology
+  title: Consumer psychology
+  field: mkt
+  summary: Understand why people buy, and recognize manipulative tactics.
+  prereqs: [mkt.fundamentals]
+  difficulty: 2
+  est_hours: 4
+  utility: {everyday: 4, civic: 2, demand: 3}
+  keywords: [consumer behavior, persuasion, pricing psychology]
+- id: mkt.branding
+  title: Branding and messaging
+  field: mkt
+  summary: Build a consistent identity and write clear messages.
+  prereqs: [mkt.fundamentals]
+  difficulty: 2
+  est_hours: 4
+  utility: {everyday: 2, civic: 1, demand: 3}
+  keywords: [brand, messaging, copywriting]
+- id: mkt.merchandising
+  title: Merchandising and retail
+  field: mkt
+  summary: Plan product assortment, pricing, placement and inventory.
+  prereqs: [mkt.fundamentals, fin.accounting_basics]
+  difficulty: 2
+  est_hours: 5
+  utility: {everyday: 1, civic: 1, demand: 3}
+  keywords: [merchandising, retail, inventory, assortment, margin]
+- id: mkt.digital_marketing
+  title: Digital marketing channels
+  field: mkt
+  summary: Understand email, social, paid ads and content marketing.
+  prereqs: [mkt.branding]
+  difficulty: 2
+  est_hours: 5
+  utility: {everyday: 1, civic: 1, demand: 4}
+  keywords: [digital marketing, social media, email marketing, ads]
+- id: mkt.seo
+  title: Search engine optimization
+  field: mkt
+  summary: Make web pages findable and useful in search.
+  prereqs: [mkt.digital_marketing, web.html_css]
+  difficulty: 3
+  est_hours: 5
+  utility: {everyday: 1, civic: 1, demand: 4}
+  keywords: [seo, search engine, keywords]
+- id: mkt.analytics
+  title: Marketing analytics
+  field: mkt
+  summary: Measure campaigns, run A/B tests and respect privacy.
+  prereqs: [mkt.digital_marketing, math.statistics]
+  difficulty: 3
+  est_hours: 5
+  utility: {everyday: 1, civic: 1, demand: 4}
+  keywords: [analytics, a/b test, conversion rate]
+- id: mkt.ecommerce
+  title: E-commerce
+  field: mkt
+  summary: Understand online storefronts, checkout, fulfillment and payments.
+  prereqs: [mkt.merchandising, fin.payments_rails]
+  difficulty: 3
+  est_hours: 5
+  utility: {everyday: 1, civic: 1, demand: 4}
+  keywords: [ecommerce, online store, checkout, fulfillment]

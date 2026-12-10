@@ -1,0 +1,43 @@
+# Security baseline and threat model
+
+The goal is to keep the attack surface as small as possible and make every security choice something the owner can learn from.
+
+## What we're protecting
+- The owner's learning history and settings (low sensitivity, but personal).
+- The owner's machine: the app must never become a way in.
+
+## Who or what could attack (threat model, v0)
+| Threat | Path | Main defense |
+| --- | --- | --- |
+| Another device on the network | Open port | Bind only to 127.0.0.1; no firewall holes |
+| A malicious web page in the owner's browser | Cross-site requests to localhost (CSRF, DNS rebinding) | Host header allowlist, strict CORS, no cookies needed, same-origin only |
+| A hostile or compromised news feed | Script injection through feed HTML | Server-side fetch, store plain text only, sanitize, strict CSP |
+| Feed server abuse | Huge or slow responses, redirects to internal addresses | Timeouts, response size cap, refuse private/loopback IPs, HTTPS only |
+| A compromised dependency | Supply chain | Few dependencies, lockfiles, `make audit`, review before adding |
+| Bad KB file content | Malformed YAML or markdown with script | `yaml.safe_load` only, Pydantic validation, sanitized rendering |
+| Leaked secrets | Committed to git | No secrets needed at all; `.gitignore` covers `.env` and `data/` |
+
+## Baseline (must hold at all times)
+1. **Network:** Uvicorn and Vite bind to `127.0.0.1` only. Add a test that fails if the configured host isn't loopback.
+2. **Host check:** reject requests whose `Host` isn't `127.0.0.1:<port>` or `localhost:<port>` (TrustedHostMiddleware). This defends against DNS rebinding.
+3. **CORS:** off in production builds (same origin). In development, allow only the Vite origin.
+4. **Headers:** `Content-Security-Policy` (default-src 'self'; no inline scripts; img-src 'self' data:), `X-Content-Type-Options: nosniff`, `Referrer-Policy: no-referrer`, `X-Frame-Options: DENY`.
+5. **Input:** every API input goes through a Pydantic model. Reject unknown fields. Limit string lengths.
+6. **Database:** use the ORM or parameterized queries only. The SQLite file has mode 600 and lives in `data/`.
+7. **Rendering:** never `dangerouslySetInnerHTML` unless it's server-sanitized markdown, and document every use.
+8. **Outbound fetches (news only):** HTTPS only, 10s timeout, 2 MB cap, at most 3 redirects, and refuse private, loopback and link-local destinations after DNS resolution.
+9. **Errors:** never return stack traces to the browser. Log locally.
+10. **Dependencies:** pinned through lockfiles. `make audit` runs `pip-audit` (or `uv` equivalent) and `npm audit --omit=dev`.
+11. **Least privilege:** the app runs as the owner's normal user, never root. No systemd service until it's explained and approved.
+
+## Review checklist (used by /security-review)
+- [ ] Listening ports: `ss -tlnp` shows only 127.0.0.1 for app ports
+- [ ] Headers present on every response (test)
+- [ ] New endpoints validate input and have tests for bad input
+- [ ] New dependencies are justified and audited
+- [ ] No secrets or data files in git (`git ls-files | grep -E '\.env|data/'` is empty)
+- [ ] Any new HTML rendering path is sanitized
+- [ ] Threat model table updated if the attack surface changed
+
+## Accepted risks
+(Record any finding you choose not to fix here, with the date, reason and when to revisit.)

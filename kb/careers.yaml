@@ -1,0 +1,95 @@
+# Careers. Readiness % = required topic hours completed / total required hours.
+# `demand` (0-5) is a first estimate. Refine it with BLS Occupational Outlook Handbook data
+# (https://www.bls.gov/ooh/) and add the source. Pay figures must never be added without a dated source.
+
+- id: career.it_network_security_path
+  title: IT support → network technician → security analyst
+  fields: [it, net, sec, linux]
+  barrier_tier: 2
+  stages:
+    - {title: Help desk / desktop support, certs: [cert.comptia_aplus]}
+    - {title: Network technician / NOC technician, certs: [cert.comptia_network_plus]}
+    - {title: Junior security analyst / systems administrator, certs: [cert.comptia_security_plus, cert.comptia_linux_plus]}
+    - {title: Security analyst, certs: [cert.comptia_cysa_plus]}
+  required_topics: [it.troubleshooting, net.subnetting, net.routing_switching, net.network_services,
+                    net.troubleshooting_tools, linux.permissions, linux.ssh_hardening, sec.fundamentals,
+                    sec.threats_attacks, sec.iam, sec.network_defense, sec.vuln_mgmt, sec.incident_response]
+  utility: {civic: 5, demand: 5}
+  status: unverified
+
+- id: career.electrician_pa
+  title: Electrician in Pennsylvania (apprentice → journeyman → master)
+  fields: [elec, math]
+  barrier_tier: 3
+  stages:
+    - {title: Pre-apprenticeship / helper, certs: [cert.osha_10_construction]}
+    - {title: Registered apprenticeship (union or merit shop programs), certs: []}
+    - {title: Journeyman (municipal license where required), certs: []}
+    - {title: Master electrician / electrical contractor (municipal), certs: []}
+  required_topics: [elec.safety, elec.ohms_law, elec.circuits, elec.ac_theory, elec.blueprints,
+                    elec.residential_wiring, elec.nec_navigation, elec.motors_controls, math.trigonometry]
+  licensing: >-
+    Pennsylvania issues no statewide electrician license. Each municipality sets its own license types,
+    experience requirements, exams and renewals (e.g. Philadelphia, Pittsburgh, Allentown), and licenses don't
+    transfer between cities. Look up the specific municipality before planning the license stage.
+  utility: {civic: 5, demand: 4}
+  sources:
+    - https://www.housecallpro.com/licensing/electrical/pennsylvania/
+    - https://www.pittsburghpa.gov/Business-Development/Permits-Licenses-and-Inspections/Licenses/Trade-Licenses/Electrical-Trade-License
+  verified_on: 2026-12-10
+
+# ---- Overlap careers: draw on both IT and electrical ----
+- id: career.overlap_low_voltage
+  title: Low-voltage / structured cabling technician
+  fields: [elec, net]
+  overlap: true
+  barrier_tier: 2
+  certs: [cert.bicsi_installer, cert.osha_10_construction, cert.comptia_network_plus]
+  required_topics: [elec.safety, elec.ohms_law, elec.low_voltage, net.network_hardware, net.structured_cabling]
+  utility: {civic: 3, demand: 4}
+  status: unverified
+- id: career.overlap_data_center
+  title: Data center technician (critical facilities)
+  fields: [elec, net, it]
+  overlap: true
+  barrier_tier: 2
+  certs: [cert.comptia_aplus, cert.comptia_network_plus]
+  required_topics: [it.hardware, net.network_hardware, net.structured_cabling, elec.safety, elec.ac_theory]
+  utility: {civic: 4, demand: 4}
+  status: unverified
+- id: career.overlap_building_automation
+  title: Building automation / controls technician
+  fields: [elec, net, sec]
+  overlap: true
+  barrier_tier: 2
+  certs: []
+  required_topics: [elec.motors_controls, elec.plc_basics, net.routing_switching, sec.network_defense]
+  utility: {civic: 4, demand: 4}
+  status: unverified
+- id: career.overlap_ot_security
+  title: OT / ICS security analyst
+  fields: [sec, elec]
+  overlap: true
+  barrier_tier: 2
+  certs: [cert.comptia_security_plus, cert.ics_security]
+  required_topics: [sec.network_defense, sec.ot_ics, elec.plc_basics, sec.incident_response]
+  utility: {civic: 5, demand: 4}
+  status: unverified
+- id: career.overlap_solar_ev
+  title: Solar and EV charging installer / technician
+  fields: [elec, fin]
+  overlap: true
+  barrier_tier: 3
+  certs: [cert.nabcep_pv_associate, cert.evitp]
+  required_topics: [elec.safety, elec.ac_theory, elec.solar_pv, elec.ev_charging]
+  utility: {civic: 5, demand: 4}
+  status: unverified
+- id: career.overlap_fintech_security
+  title: FinTech / payments security analyst
+  fields: [sec, fin]
+  overlap: true
+  barrier_tier: 2
+  certs: [cert.comptia_security_plus]
+  required_topics: [sec.appsec_owasp, sec.iam, fin.payments_rails, fin.compliance, fin.fraud_risk]
+  utility: {civic: 4, demand: 4}
+  status: unverified

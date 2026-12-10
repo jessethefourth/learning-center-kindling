@@ -1,0 +1,415 @@
+# IT, networking, Linux, cybersecurity, web development, AI.
+# utility values are first estimates (0-5); refine `demand` with BLS data and cite it in utility_note.
+
+# ---------- IT fundamentals (A+ baseline) ----------
+- id: it.hardware
+  title: PC hardware and components
+  field: it
+  summary: Identify, install and troubleshoot PC components and peripherals.
+  prereqs: []
+  difficulty: 1
+  est_hours: 4
+  baseline: aplus
+  utility: {everyday: 3, civic: 1, demand: 3}
+  keywords: [motherboard, cpu, ram, ssd, peripheral]
+- id: it.os_basics
+  title: Operating system fundamentals
+  field: it
+  summary: Install, configure and support Windows, macOS and Linux at a help-desk level.
+  prereqs: [it.hardware]
+  difficulty: 1
+  est_hours: 4
+  baseline: aplus
+  utility: {everyday: 3, civic: 1, demand: 3}
+  keywords: [windows, macos, operating system, drivers]
+- id: it.troubleshooting
+  title: Troubleshooting methodology
+  field: it
+  summary: Apply a structured troubleshooting process to hardware, software and network problems.
+  prereqs: [it.os_basics]
+  difficulty: 2
+  est_hours: 3
+  baseline: aplus
+  utility: {everyday: 4, civic: 2, demand: 3}
+  keywords: [troubleshooting, root cause, help desk]
+
+# ---------- Networking ----------
+- id: net.osi_tcpip
+  title: OSI and TCP/IP models
+  field: net
+  summary: Explain how data moves through network layers and map protocols to layers.
+  prereqs: [it.os_basics]
+  difficulty: 2
+  est_hours: 4
+  baseline: aplus
+  utility: {everyday: 1, civic: 1, demand: 4}
+  keywords: [osi, tcp/ip, protocol, layer]
+- id: net.ports_protocols
+  title: Ports and common protocols
+  field: net
+  summary: Know what common protocols do and which ports they use, and why that matters for security.
+  prereqs: [net.osi_tcpip]
+  difficulty: 2
+  est_hours: 3
+  baseline: aplus
+  utility: {everyday: 1, civic: 2, demand: 4}
+  keywords: [port, http, dns, ssh, smtp, protocol]
+- id: net.subnetting
+  title: IP addressing, subnetting and CIDR
+  field: net
+  summary: Plan and calculate IPv4 subnets and read IPv6 addresses.
+  prereqs: [net.osi_tcpip]
+  difficulty: 3
+  est_hours: 8
+  utility: {everyday: 0, civic: 1, demand: 4}
+  keywords: [subnet, cidr, ipv4, ipv6, netmask]
+- id: net.network_hardware
+  title: Switches, routers, access points and cabling
+  field: net
+  summary: Choose and connect network devices and media, including PoE.
+  prereqs: [net.osi_tcpip]
+  difficulty: 2
+  est_hours: 5
+  utility: {everyday: 2, civic: 1, demand: 4}
+  keywords: [switch, router, access point, poe, ethernet, fiber]
+- id: net.routing_switching
+  title: Routing and switching
+  field: net
+  summary: Configure VLANs, static and dynamic routing, and NAT.
+  prereqs: [net.subnetting, net.network_hardware]
+  difficulty: 4
+  est_hours: 10
+  utility: {everyday: 0, civic: 1, demand: 4}
+  keywords: [vlan, ospf, bgp, nat, routing, switching]
+- id: net.network_services
+  title: Network services (DNS, DHCP, NTP)
+  field: net
+  summary: Explain and configure the services every network depends on.
+  prereqs: [net.ports_protocols, net.subnetting]
+  difficulty: 3
+  est_hours: 5
+  utility: {everyday: 1, civic: 2, demand: 4}
+  keywords: [dns, dhcp, ntp, name resolution]
+- id: net.wireless
+  title: Wireless networking
+  field: net
+  summary: Plan, secure and troubleshoot Wi-Fi networks.
+  prereqs: [net.network_hardware]
+  difficulty: 3
+  est_hours: 4
+  utility: {everyday: 3, civic: 1, demand: 3}
+  keywords: [wi-fi, wireless, wpa3, 802.11]
+- id: net.troubleshooting_tools
+  title: Network troubleshooting tools
+  field: net
+  summary: Use ping, traceroute, packet captures and cable testers to find faults.
+  prereqs: [net.network_services, it.troubleshooting]
+  difficulty: 3
+  est_hours: 6
+  utility: {everyday: 1, civic: 1, demand: 4}
+  keywords: [wireshark, traceroute, packet capture, cable tester]
+- id: net.structured_cabling
+  title: Structured cabling and low-voltage installs
+  field: net
+  summary: Plan and terminate copper and fiber runs to standard, and certify them.
+  prereqs: [net.network_hardware, elec.safety]
+  difficulty: 3
+  est_hours: 8
+  utility: {everyday: 1, civic: 2, demand: 4}
+  keywords: [structured cabling, cat6, fiber, termination, bicsi, low voltage]
+
+# ---------- Linux and systems ----------
+- id: linux.cli_basics
+  title: Linux command line basics
+  field: linux
+  summary: Navigate, inspect and manage files and processes from the shell.
+  prereqs: [it.os_basics]
+  difficulty: 2
+  est_hours: 6
+  utility: {everyday: 2, civic: 1, demand: 4}
+  keywords: [linux, bash, shell, terminal]
+- id: linux.permissions
+  title: Users, groups and permissions
+  field: linux
+  summary: Control who can read, write and run what, and apply least privilege.
+  prereqs: [linux.cli_basics]
+  difficulty: 2
+  est_hours: 4
+  utility: {everyday: 1, civic: 2, demand: 4}
+  keywords: [chmod, chown, sudo, permissions, least privilege]
+- id: linux.nix_basics
+  title: Nix and NixOS fundamentals
+  field: linux
+  summary: Understand declarative configuration, flakes and dev shells on your own machine.
+  prereqs: [linux.cli_basics]
+  difficulty: 3
+  est_hours: 6
+  utility: {everyday: 2, civic: 1, demand: 2}
+  keywords: [nixos, nix, flake, declarative]
+- id: linux.systemd_services
+  title: Services and logs with systemd
+  field: linux
+  summary: Start, stop and inspect services and read logs with journalctl.
+  prereqs: [linux.permissions]
+  difficulty: 3
+  est_hours: 4
+  utility: {everyday: 1, civic: 1, demand: 4}
+  keywords: [systemd, journalctl, service, daemon]
+- id: linux.shell_scripting
+  title: Shell scripting and automation
+  field: linux
+  summary: Automate repetitive admin tasks with bash scripts.
+  prereqs: [linux.cli_basics]
+  difficulty: 3
+  est_hours: 8
+  utility: {everyday: 2, civic: 1, demand: 4}
+  keywords: [bash script, automation, cron]
+- id: linux.ssh_hardening
+  title: SSH and host hardening
+  field: linux
+  summary: Use keys instead of passwords, disable what you don't need and configure a host firewall.
+  prereqs: [linux.systemd_services, net.ports_protocols]
+  difficulty: 3
+  est_hours: 5
+  utility: {everyday: 1, civic: 3, demand: 4}
+  keywords: [ssh, hardening, firewall, nftables, fail2ban]
+
+# ---------- Cybersecurity ----------
+- id: sec.fundamentals
+  title: Security fundamentals (CIA, AAA, zero trust)
+  field: sec
+  summary: Explain confidentiality, integrity, availability and core security controls.
+  prereqs: [it.os_basics]
+  difficulty: 2
+  est_hours: 4
+  utility: {everyday: 3, civic: 4, demand: 5}
+  keywords: [cia triad, zero trust, security control, authentication]
+- id: sec.threats_attacks
+  title: Threats, attacks and social engineering
+  field: sec
+  summary: Recognize malware, phishing and common attack techniques.
+  prereqs: [sec.fundamentals]
+  difficulty: 2
+  est_hours: 6
+  utility: {everyday: 5, civic: 5, demand: 5}
+  keywords: [phishing, malware, ransomware, social engineering, breach]
+- id: sec.crypto_basics
+  title: Cryptography basics
+  field: sec
+  summary: Understand hashing, encryption, keys, certificates and TLS at a practical level.
+  prereqs: [sec.fundamentals, math.logic_boolean]
+  difficulty: 3
+  est_hours: 6
+  utility: {everyday: 2, civic: 3, demand: 4}
+  keywords: [encryption, hashing, tls, certificate, pki]
+- id: sec.iam
+  title: Identity and access management
+  field: sec
+  summary: Design accounts, MFA, roles and least-privilege access.
+  prereqs: [sec.fundamentals]
+  difficulty: 3
+  est_hours: 4
+  utility: {everyday: 3, civic: 3, demand: 5}
+  keywords: [mfa, identity, access control, sso, least privilege]
+- id: sec.network_defense
+  title: Network defense (firewalls, segmentation, IDS)
+  field: sec
+  summary: Reduce exposure with firewalls, segmentation and monitoring.
+  prereqs: [sec.fundamentals, net.routing_switching]
+  difficulty: 4
+  est_hours: 8
+  utility: {everyday: 1, civic: 4, demand: 5}
+  keywords: [firewall, segmentation, ids, ips, network security]
+- id: sec.attack_surface
+  title: Attack surface reduction
+  field: sec
+  summary: Find and close unnecessary ports, services, accounts and dependencies.
+  prereqs: [sec.network_defense, linux.ssh_hardening]
+  difficulty: 3
+  est_hours: 5
+  utility: {everyday: 2, civic: 4, demand: 5}
+  keywords: [attack surface, hardening, exposure, open ports]
+- id: sec.vuln_mgmt
+  title: Vulnerability management
+  field: sec
+  summary: Scan, prioritize and patch vulnerabilities, and read CVEs.
+  prereqs: [sec.threats_attacks]
+  difficulty: 3
+  est_hours: 6
+  utility: {everyday: 1, civic: 4, demand: 5}
+  keywords: [cve, vulnerability, patch, scanner, cvss]
+- id: sec.incident_response
+  title: Incident response
+  field: sec
+  summary: Follow the incident response lifecycle and preserve evidence.
+  prereqs: [sec.threats_attacks]
+  difficulty: 3
+  est_hours: 5
+  utility: {everyday: 1, civic: 4, demand: 5}
+  keywords: [incident response, forensics, containment]
+- id: sec.appsec_owasp
+  title: Application security (OWASP Top 10)
+  field: sec
+  summary: Recognize and prevent injection, XSS, broken access control and other web flaws.
+  prereqs: [sec.fundamentals, web.http_apis]
+  difficulty: 3
+  est_hours: 8
+  utility: {everyday: 1, civic: 4, demand: 5}
+  keywords: [owasp, xss, sql injection, csrf, appsec]
+- id: sec.ot_ics
+  title: OT and industrial control system security
+  field: sec
+  summary: Understand how securing PLCs, building systems and SCADA differs from office IT.
+  prereqs: [sec.network_defense, elec.plc_basics]
+  difficulty: 4
+  est_hours: 8
+  utility: {everyday: 0, civic: 5, demand: 4}
+  keywords: [ot security, ics, scada, plc, critical infrastructure]
+
+# ---------- Web development ----------
+- id: web.git
+  title: Git and version control
+  field: web
+  summary: Track changes, branch and recover from mistakes.
+  prereqs: [linux.cli_basics]
+  difficulty: 2
+  est_hours: 4
+  utility: {everyday: 1, civic: 1, demand: 4}
+  keywords: [git, github, version control]
+- id: web.html_css
+  title: HTML and CSS
+  field: web
+  summary: Structure and style accessible web pages.
+  prereqs: []
+  difficulty: 1
+  est_hours: 8
+  utility: {everyday: 2, civic: 1, demand: 3}
+  keywords: [html, css, accessibility]
+- id: web.javascript
+  title: JavaScript fundamentals
+  field: web
+  summary: Write basic programs and make pages interactive.
+  prereqs: [web.html_css]
+  difficulty: 2
+  est_hours: 12
+  utility: {everyday: 1, civic: 1, demand: 4}
+  keywords: [javascript, dom, programming]
+- id: web.typescript
+  title: TypeScript
+  field: web
+  summary: Add types to JavaScript to catch mistakes early.
+  prereqs: [web.javascript]
+  difficulty: 3
+  est_hours: 6
+  utility: {everyday: 0, civic: 1, demand: 4}
+  keywords: [typescript, types]
+- id: web.react
+  title: React components and state
+  field: web
+  summary: Build user interfaces from components, props and state.
+  prereqs: [web.typescript]
+  difficulty: 3
+  est_hours: 10
+  utility: {everyday: 0, civic: 1, demand: 4}
+  keywords: [react, component, frontend]
+- id: web.python_basics
+  title: Python fundamentals
+  field: web
+  summary: Write Python scripts with variables, functions, files and packages.
+  prereqs: []
+  difficulty: 2
+  est_hours: 12
+  utility: {everyday: 2, civic: 1, demand: 5}
+  keywords: [python, scripting, programming]
+- id: web.http_apis
+  title: HTTP and REST APIs
+  field: web
+  summary: Understand requests, responses, methods, status codes and JSON APIs.
+  prereqs: [net.ports_protocols]
+  difficulty: 2
+  est_hours: 4
+  utility: {everyday: 1, civic: 1, demand: 4}
+  keywords: [http, rest, api, json]
+- id: web.fastapi
+  title: Building APIs with FastAPI
+  field: web
+  summary: Build a typed, validated back end in Python.
+  prereqs: [web.python_basics, web.http_apis]
+  difficulty: 3
+  est_hours: 8
+  utility: {everyday: 0, civic: 1, demand: 4}
+  keywords: [fastapi, backend, pydantic]
+- id: web.databases_sql
+  title: Databases and SQL
+  field: web
+  summary: Design tables, write queries and use migrations.
+  prereqs: [web.python_basics]
+  difficulty: 3
+  est_hours: 8
+  utility: {everyday: 1, civic: 1, demand: 5}
+  keywords: [sql, sqlite, database, query]
+- id: web.testing
+  title: Automated testing
+  field: web
+  summary: Write unit and integration tests so changes don't break things.
+  prereqs: [web.python_basics]
+  difficulty: 3
+  est_hours: 5
+  utility: {everyday: 0, civic: 1, demand: 4}
+  keywords: [pytest, testing, unit test]
+- id: web.deployment
+  title: Deployment and hosting basics
+  field: web
+  summary: Understand environments, reverse proxies, TLS and what changes when an app goes online.
+  prereqs: [web.fastapi, web.react, sec.crypto_basics]
+  difficulty: 4
+  est_hours: 6
+  utility: {everyday: 0, civic: 1, demand: 4}
+  keywords: [deployment, reverse proxy, hosting, tls]
+
+# ---------- AI ----------
+- id: ai.ml_basics
+  title: How machine learning works
+  field: ai
+  summary: Explain training, models, data and evaluation without heavy math.
+  prereqs: [math.statistics]
+  difficulty: 2
+  est_hours: 5
+  utility: {everyday: 3, civic: 3, demand: 4}
+  keywords: [machine learning, model, training data]
+- id: ai.llm_basics
+  title: Large language models
+  field: ai
+  summary: Understand tokens, context, strengths and failure modes of LLMs.
+  prereqs: [ai.ml_basics]
+  difficulty: 2
+  est_hours: 4
+  utility: {everyday: 4, civic: 3, demand: 4}
+  keywords: [llm, chatbot, generative ai, large language model]
+- id: ai.prompting_agents
+  title: Prompting and AI-assisted work
+  field: ai
+  summary: Get reliable results from AI tools, including coding agents like Claude Code.
+  prereqs: [ai.llm_basics]
+  difficulty: 2
+  est_hours: 4
+  utility: {everyday: 4, civic: 2, demand: 4}
+  keywords: [prompt, ai agent, claude code, automation]
+- id: ai.ai_security
+  title: AI security and risk
+  field: ai
+  summary: Recognize prompt injection, data leakage and model misuse.
+  prereqs: [ai.llm_basics, sec.threats_attacks]
+  difficulty: 3
+  est_hours: 4
+  utility: {everyday: 2, civic: 4, demand: 4}
+  keywords: [prompt injection, ai security, model risk]
+- id: ai.ethics_policy
+  title: AI ethics and policy
+  field: ai
+  summary: Weigh bias, privacy, labor and regulatory questions around AI.
+  prereqs: [ai.llm_basics]
+  difficulty: 2
+  est_hours: 3
+  utility: {everyday: 3, civic: 4, demand: 2}
+  keywords: [ai policy, bias, ai regulation, ethics]

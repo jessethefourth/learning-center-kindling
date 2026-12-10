@@ -1,0 +1,88 @@
+# Bridges: places where two or more fields meet. They get a recommendation bonus.
+# Grow this list with /find-bridges.
+- id: bridge.poe_power
+  title: PoE power budgets
+  connects: [elec.ohms_law, net.network_hardware]
+  why: Sizing Power over Ethernet is just watts, volts and amps applied to network gear.
+  topic: elec.low_voltage
+- id: bridge.induction_cooking
+  title: How induction cooktops work
+  connects: [math.electromagnetism, cul.heat_transfer]
+  why: Induction heats the pan itself with a changing magnetic field, so physics changes how you cook.
+- id: bridge.binary_everywhere
+  title: Binary shows up everywhere
+  connects: [math.logic_boolean, net.subnetting, elec.plc_basics]
+  why: Subnet masks and PLC ladder logic both run on the same Boolean logic.
+- id: bridge.smart_buildings
+  title: Smart buildings and building automation
+  connects: [elec.plc_basics, net.routing_switching, sec.network_defense]
+  why: Lighting, HVAC and access control now run on IP networks that need both trades.
+  topic: sec.ot_ics
+- id: bridge.ot_security
+  title: Securing the physical world
+  connects: [elec.motors_controls, sec.ot_ics]
+  why: In OT, a cyberattack can move real equipment, so electrical knowledge changes the threat model.
+- id: bridge.payment_security
+  title: Payment security
+  connects: [sec.appsec_owasp, fin.compliance]
+  why: PCI DSS is a security framework written for the payments industry.
+- id: bridge.fraud_and_phishing
+  title: Fraud meets phishing
+  connects: [sec.threats_attacks, fin.fraud_risk]
+  why: Most payment fraud starts as social engineering.
+- id: bridge.crypto_math
+  title: Cryptography behind digital money
+  connects: [sec.crypto_basics, fin.crypto_stablecoins]
+  why: Blockchains are built from hashing and public-key cryptography.
+- id: bridge.money_history_fintech
+  title: From coins to code
+  connects: [hist.history_of_money, fin.fintech_landscape]
+  why: Every new payment technology repeats old questions about trust, settlement and who issues money.
+- id: bridge.columbian_kitchen
+  title: The Columbian Exchange in your kitchen
+  connects: [hist.columbian_exchange, cul.world_cuisines, es.core_vocab]
+  why: Tomatoes, potatoes, chocolate and chiles came from the Americas, and their story runs through Spanish.
+- id: bridge.electrification_story
+  title: The war of the currents
+  connects: [hist.electrification, elec.ac_theory]
+  why: The history explains why the grid runs on AC, and the theory explains why AC won.
+- id: bridge.jobsite_spanish
+  title: Spanish on the job site
+  connects: [es.trade_vocab, elec.safety]
+  why: Clear safety communication with every crew member prevents injuries.
+- id: bridge.help_desk_spanish
+  title: Bilingual IT support
+  connects: [es.it_support_vocab, it.troubleshooting]
+  why: Being able to support users in two languages makes you more useful on any help desk.
+- id: bridge.spanish_news
+  title: Learn Spanish from the news
+  connects: [es.news_reading, fin.banking_system]
+  why: Reading finance and tech news in Spanish builds vocabulary in fields you already care about.
+- id: bridge.stats_three_ways
+  title: Statistics powers three fields
+  connects: [math.statistics, ai.ml_basics, mkt.analytics, fin.markets_investing]
+  why: The same ideas explain model accuracy, A/B tests and investment risk.
+- id: bridge.food_business
+  title: The business of food
+  connects: [cul.food_costing, mkt.merchandising]
+  why: "Menu engineering is merchandising: placement, pricing and margins on a plate."
+- id: bridge.ai_marketing
+  title: AI in marketing
+  connects: [ai.prompting_agents, mkt.digital_marketing]
+  why: AI tools now draft copy, segment audiences and test variations, and you need judgment to use them well.
+- id: bridge.secure_web
+  title: Building it securely
+  connects: [web.fastapi, sec.appsec_owasp, sec.attack_surface]
+  why: This app is the case study. Every feature you build has a security side.
+- id: bridge.nix_hardening
+  title: Your own machine as a lab
+  connects: [linux.nix_basics, sec.attack_surface]
+  why: NixOS configuration is declarative hardening, so your daily driver becomes a security lab.
+- id: bridge.solar_finance
+  title: Is solar worth it?
+  connects: [elec.solar_pv, fin.time_value_money]
+  why: Solar payback is a time-value-of-money calculation on top of an electrical design.
+- id: bridge.kitchen_chemistry
+  title: The kitchen as a chemistry lab
+  connects: [math.chemistry_basics, cul.browning_chemistry, cul.baking_science]
+  why: Browning and baking are chemical reactions you can taste.

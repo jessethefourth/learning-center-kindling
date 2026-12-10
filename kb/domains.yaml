@@ -1,0 +1,14 @@
+# Fields of study. `color` is a hint for the graph view.
+- {id: it,   title: "IT fundamentals",           color: slate}
+- {id: net,  title: "Networking",                color: blue}
+- {id: linux, title: "Linux and systems",        color: gray}
+- {id: sec,  title: "Cybersecurity",             color: red}
+- {id: web,  title: "Web development",           color: indigo}
+- {id: ai,   title: "Artificial intelligence",   color: violet}
+- {id: elec, title: "Electrical",                color: amber}
+- {id: fin,  title: "Finance and FinTech",       color: green}
+- {id: mkt,  title: "Marketing and merchandising", color: pink}
+- {id: es,   title: "Spanish",                   color: orange}
+- {id: cul,  title: "Culinary arts and food science", color: yellow}
+- {id: hist, title: "History",                   color: brown}
+- {id: math, title: "Math and science",          color: teal}

@@ -1,0 +1,96 @@
+# Certifications and credentials.
+# Rule: factual fields (codes, dates, status) need `sources` and `verified_on`; otherwise status: unverified.
+# Re-check with /refresh-certs. CompTIA certifications generally need renewal; verify details before relying on them.
+
+- id: cert.comptia_aplus
+  title: CompTIA A+
+  issuer: CompTIA
+  barrier_tier: 2
+  owner_status: earned
+  status: active
+  notes: "Owner's baseline. Topics tagged 'baseline: aplus' start as practiced."
+  sources: [https://www.comptia.org/]
+  verified_on: 2026-12-10
+
+- id: cert.comptia_network_plus
+  title: CompTIA Network+
+  issuer: CompTIA
+  barrier_tier: 2
+  status: active
+  current_exam: {code: N10-009, version: V9, launched: 2024-06-20}
+  domains: [Networking concepts, Network implementation, Network operations, Network security, Network troubleshooting]
+  topics: [net.osi_tcpip, net.ports_protocols, net.subnetting, net.network_hardware, net.routing_switching,
+           net.network_services, net.wireless, net.troubleshooting_tools, sec.network_defense]
+  sources:
+    - https://www.comptia.org/en-us/certifications/network/
+    - https://www.comptia.org/en-us/blog/what-is-on-the-comptia-network-exam/
+  verified_on: 2026-12-10
+
+- id: cert.comptia_security_plus
+  title: CompTIA Security+
+  issuer: CompTIA
+  barrier_tier: 2
+  status: active
+  current_exams:
+    - {code: SY0-801, version: V8, launched: 2026-11-17}
+    - {code: SY0-701, version: V7, launched: 2023-11-07, retires_english: 2027-06-11}
+  notes: >-
+    Both exam versions lead to the same Security+ certification. If you study with V7 materials,
+    you must test before the English V7 retirement date. Otherwise prepare for V8.
+  topics: [sec.fundamentals, sec.threats_attacks, sec.crypto_basics, sec.iam, sec.network_defense,
+           sec.attack_surface, sec.vuln_mgmt, sec.incident_response, sec.appsec_owasp]
+  sources:
+    - https://www.comptia.org/en/certifications/security/v8/
+    - https://comptia.org/en-us/certifications/security
+    - https://www.infosectrain.com/blog/comptia-security-sy0-801-vs-sy0-701-key-differences-exam-advice
+  verified_on: 2026-12-10
+
+# ---- To verify with /refresh-certs before showing exam details ----
+- id: cert.comptia_linux_plus
+  title: CompTIA Linux+
+  issuer: CompTIA
+  barrier_tier: 2
+  status: unverified
+  topics: [linux.cli_basics, linux.permissions, linux.systemd_services, linux.shell_scripting, linux.ssh_hardening]
+- id: cert.comptia_cysa_plus
+  title: CompTIA CySA+
+  issuer: CompTIA
+  barrier_tier: 2
+  status: unverified
+  topics: [sec.vuln_mgmt, sec.incident_response, sec.network_defense]
+- id: cert.cisco_ccna
+  title: Cisco CCNA
+  issuer: Cisco
+  barrier_tier: 2
+  status: unverified
+  topics: [net.routing_switching, net.network_services, net.wireless]
+- id: cert.bicsi_installer
+  title: BICSI Installer credentials
+  issuer: BICSI
+  barrier_tier: 2
+  status: unverified
+  topics: [net.structured_cabling, elec.low_voltage]
+- id: cert.osha_10_construction
+  title: OSHA 10-Hour Construction
+  issuer: OSHA Outreach Training Program
+  barrier_tier: 1
+  status: unverified
+  topics: [elec.safety]
+- id: cert.nabcep_pv_associate
+  title: NABCEP PV Associate
+  issuer: NABCEP
+  barrier_tier: 2
+  status: unverified
+  topics: [elec.solar_pv]
+- id: cert.evitp
+  title: EV infrastructure training (EVITP)
+  issuer: EVITP
+  barrier_tier: 2
+  status: unverified
+  topics: [elec.ev_charging]
+- id: cert.ics_security
+  title: Industrial control system security credential (e.g. GICSP or ISA/IEC 62443)
+  issuer: various
+  barrier_tier: 2
+  status: unverified
+  topics: [sec.ot_ics]

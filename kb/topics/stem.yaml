@@ -1,0 +1,82 @@
+# Math and science: the shared foundation many other fields build on.
+- id: math.algebra
+  title: Practical algebra
+  field: math
+  summary: Rearrange formulas and solve for unknowns, the math behind Ohm's law and interest.
+  prereqs: []
+  difficulty: 1
+  est_hours: 6
+  utility: {everyday: 4, civic: 2, demand: 3}
+  keywords: [algebra, equation, formula]
+- id: math.trigonometry
+  title: Trigonometry for technicians
+  field: math
+  summary: Use sine, cosine and right triangles for AC circuits, conduit bends and angles.
+  prereqs: [math.algebra]
+  difficulty: 2
+  est_hours: 5
+  utility: {everyday: 1, civic: 1, demand: 3}
+  keywords: [trigonometry, sine, cosine, conduit bending]
+- id: math.logic_boolean
+  title: Logic, Boolean algebra and binary
+  field: math
+  summary: Work with binary, hex and logic gates, the shared language of subnetting, PLCs and code.
+  prereqs: []
+  difficulty: 2
+  est_hours: 4
+  utility: {everyday: 1, civic: 1, demand: 3}
+  keywords: [binary, hexadecimal, boolean, logic gate]
+- id: math.probability
+  title: Probability
+  field: math
+  summary: Reason about chance, risk and expected value.
+  prereqs: [math.algebra]
+  difficulty: 2
+  est_hours: 5
+  utility: {everyday: 4, civic: 3, demand: 3}
+  keywords: [probability, risk, expected value]
+- id: math.statistics
+  title: Statistics
+  field: math
+  summary: Summarize data, spot misleading numbers and understand sampling.
+  prereqs: [math.probability]
+  difficulty: 2
+  est_hours: 6
+  utility: {everyday: 5, civic: 4, demand: 4}
+  keywords: [statistics, data, average, survey]
+- id: math.linear_algebra
+  title: Linear algebra intuition
+  field: math
+  summary: Understand vectors and matrices well enough to see how AI models represent data.
+  prereqs: [math.algebra]
+  difficulty: 3
+  est_hours: 6
+  utility: {everyday: 0, civic: 1, demand: 3}
+  keywords: [vector, matrix, embedding]
+- id: math.chemistry_basics
+  title: Chemistry basics
+  field: math
+  summary: Understand atoms, reactions, acids and bases in everyday terms.
+  prereqs: []
+  difficulty: 2
+  est_hours: 5
+  utility: {everyday: 3, civic: 2, demand: 2}
+  keywords: [chemistry, chemical reaction, acid, base]
+- id: math.physics_energy
+  title: Energy, work and power
+  field: math
+  summary: Understand energy conversion, efficiency and units like joules and kilowatt-hours.
+  prereqs: [math.algebra]
+  difficulty: 2
+  est_hours: 4
+  utility: {everyday: 4, civic: 3, demand: 2}
+  keywords: [energy, kilowatt-hour, efficiency, power]
+- id: math.electromagnetism
+  title: Electromagnetism
+  field: math
+  summary: Understand magnetic fields and induction, the basis of motors, transformers and induction cooktops.
+  prereqs: [math.physics_energy, elec.ohms_law]
+  difficulty: 3
+  est_hours: 5
+  utility: {everyday: 1, civic: 2, demand: 3}
+  keywords: [electromagnetism, induction, magnetic field, transformer]

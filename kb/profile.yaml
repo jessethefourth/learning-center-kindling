@@ -1,0 +1,29 @@
+# The owner's starting point. The app reads this on first run; afterwards, settings live in the database.
+# kb/placement_results.yaml (2026-12-10) is newer: its interview values override the ones below where they differ.
+name: owner
+location_state: PA
+os: NixOS
+weekly_hours: 8            # baseline; the Today screen scales up when more time is available
+credentials:
+  - id: cert.comptia_aplus
+    status: earned
+knowledge_baseline:
+  - aplus                  # topics tagged `baseline: aplus` start as practiced
+coding_experience: minimal
+career_goals:
+  - id: career.it_network_security_path
+    priority: 1.0
+    horizon: near          # next 1-2 years
+  - id: career.electrician_pa
+    priority: 0.7
+    horizon: five_year
+  - id: career.overlap_low_voltage
+    priority: 0.6
+    horizon: medium
+interests:                 # placement interview refines these
+  high: [fin, sec, net, web, ai, elec]
+  medium: [es, mkt, cul, hist, math]
+preferences:
+  learn_from_the_build: true
+  in_app_ai_tutor: false
+  hosting: local_only

@@ -1,0 +1,72 @@
+# Architecture
+
+These are industry-standard choices, picked so the owner can learn tools that are widely used in real jobs.
+
+## Stack
+| Layer | Choice | Why |
+| --- | --- | --- |
+| Dev environment | Nix flake `devShell` | Reproducible on NixOS, and one command sets everything up |
+| Backend language | Python 3.12+ | Readable; also used in IT automation, security, AI and finance |
+| Dependency manager | uv | Fast, with a lockfile, and now standard for Python |
+| Web API | FastAPI | Typed, automatic API docs, very common |
+| Data models | Pydantic v2 (KB files), SQLModel or SQLAlchemy 2 (database) | Validation built in |
+| Database | SQLite (one file) | No server, so zero network attack surface |
+| Migrations | Alembic | The standard for schema changes |
+| Backend tests and lint | pytest, ruff | Standard |
+| Frontend language | TypeScript | JavaScript with types: catches mistakes and is the industry default |
+| Frontend framework | React + Vite | The most common choice, with a fast dev server |
+| Routing and data | React Router, TanStack Query | Standard ways to handle pages and API calls |
+| Styling | Tailwind CSS | Common, and keeps styles next to markup |
+| Graph view | Cytoscape.js | A mature library for graph visualization |
+| Frontend tests and lint | Vitest, ESLint, Prettier | Standard |
+| Feeds | feedparser + httpx (backend) | Feeds are never fetched in the browser |
+| Markdown | A server-side renderer with sanitization (e.g. markdown-it-py + nh3) | Safe rendering |
+
+### NixOS notes
+- Python wheels with compiled code (like pydantic-core) may need `stdenv.cc.cc.lib` on `LD_LIBRARY_PATH` in the dev shell, or `programs.nix-ld` enabled system-wide. Prefer the dev shell approach so nothing system-wide changes, and explain whichever one is used.
+- Use Nix's Python for uv (`UV_PYTHON_DOWNLOADS=never`, `UV_PYTHON` pointing at the shell's Python).
+
+## Folder layout
+```
+kindling/
+  CLAUDE.md  README.md  KICKOFF_PROMPT.md  flake.nix  flake.lock  Makefile
+  docs/                 design docs (this folder)
+  kb/                   knowledge base (source of truth for content)
+    topics/  lessons/  lessons/build/  quizzes/
+    profile.yaml  domains.yaml  barrier_tiers.yaml  bridges.yaml
+    careers.yaml  certifications.yaml  news_sources.yaml
+  backend/
+    pyproject.toml  uv.lock
+    app/
+      main.py          FastAPI app, security middleware
+      kb/              loaders + Pydantic models + validator
+      db/              models, session, migrations (alembic/)
+      api/             routers: topics, progress, placement, recommend, today, news, careers, settings
+      services/        recommender.py, srs.py, news.py, placement.py
+    tests/
+  frontend/
+    package.json  package-lock.json  vite.config.ts
+    src/  pages/  components/  api/  styles/
+    tests/
+  data/                 SQLite database and backups (gitignored)
+```
+
+## Data flow
+1. At startup the backend loads and validates `kb/`, then builds an in-memory graph (adjacency lists and topological order).
+2. User progress lives in SQLite. The KB never stores progress.
+3. The frontend calls the backend over `http://127.0.0.1:8000/api/...`. In development, Vite proxies `/api` so the browser sees a single origin.
+4. News is fetched by the backend and stored as plain text, with links and topic tags.
+
+## Database tables (starting point)
+- `mastery(topic_id PK, state, confidence 0–1, updated_at)`
+- `activity(id, topic_id, kind[lesson|quiz|review|apply|placement], minutes, score, rating 1–5, created_at)`
+- `review_card(id, topic_id, prompt_ref, fsrs_state JSON, due_at)`
+- `settings(key PK, value JSON)`: weights, weekly hours, enabled feeds
+- `news_item(id, source_id, url UNIQUE, title, summary_text, lang, published_at, fetched_at)`
+- `news_tag(news_id, topic_id)`
+
+## API (read-mostly, all under /api)
+`GET /topics`, `GET /topics/{id}`, `GET /bridges`, `GET /careers`, `GET /certifications`,
+`GET/PUT /progress/{topic_id}`, `POST /activity`, `GET /placement/next`, `POST /placement/answer`,
+`GET /recommendations?limit=`, `GET /today?minutes=`, `GET /news?field=&lang=`, `POST /news/refresh`,
+`GET/PUT /settings`, `GET /export`, `POST /import`.

@@ -1,0 +1,219 @@
+# Spanish, culinary arts and food science, history.
+- id: es.pronunciation
+  title: Spanish pronunciation and sounds
+  field: es
+  summary: Pronounce Spanish vowels and consonants clearly and read aloud.
+  prereqs: []
+  difficulty: 1
+  est_hours: 3
+  utility: {everyday: 3, civic: 3, demand: 3}
+  keywords: [spanish pronunciation, español]
+- id: es.core_vocab
+  title: Core vocabulary (first 500 words)
+  field: es
+  summary: Learn the most frequent Spanish words through spaced repetition.
+  prereqs: [es.pronunciation]
+  difficulty: 1
+  est_hours: 10
+  utility: {everyday: 4, civic: 3, demand: 3}
+  keywords: [spanish vocabulary, vocabulario]
+- id: es.present_tense
+  title: Present tense and basic sentences
+  field: es
+  summary: Form present-tense verbs and build everyday sentences.
+  prereqs: [es.core_vocab]
+  difficulty: 2
+  est_hours: 8
+  utility: {everyday: 4, civic: 3, demand: 3}
+  keywords: [presente, spanish verbs, conjugation]
+- id: es.past_tenses
+  title: Past tenses (preterite vs. imperfect)
+  field: es
+  summary: Tell stories about the past and choose the right past tense.
+  prereqs: [es.present_tense]
+  difficulty: 3
+  est_hours: 10
+  utility: {everyday: 3, civic: 2, demand: 3}
+  keywords: [pretérito, imperfecto, past tense]
+- id: es.subjunctive
+  title: The subjunctive mood
+  field: es
+  summary: Express wishes, doubts and recommendations naturally.
+  prereqs: [es.past_tenses]
+  difficulty: 4
+  est_hours: 10
+  utility: {everyday: 2, civic: 2, demand: 2}
+  keywords: [subjuntivo, subjunctive]
+- id: es.trade_vocab
+  title: Job-site Spanish (electrical and construction)
+  field: es
+  summary: Use tools, materials and safety vocabulary on a job site.
+  prereqs: [es.present_tense, elec.safety]
+  difficulty: 2
+  est_hours: 5
+  utility: {everyday: 2, civic: 4, demand: 4}
+  keywords: [construction spanish, trade vocabulary, seguridad]
+- id: es.it_support_vocab
+  title: Spanish for IT support
+  field: es
+  summary: Walk a Spanish-speaking user through common tech problems.
+  prereqs: [es.present_tense, it.troubleshooting]
+  difficulty: 2
+  est_hours: 5
+  utility: {everyday: 2, civic: 3, demand: 4}
+  keywords: [soporte técnico, it spanish, computadora]
+- id: es.news_reading
+  title: Reading the news in Spanish
+  field: es
+  summary: Read short news articles using context and a growing vocabulary.
+  prereqs: [es.past_tenses]
+  difficulty: 3
+  est_hours: 8
+  utility: {everyday: 3, civic: 3, demand: 2}
+  keywords: [noticias, spanish reading, periódico]
+- id: es.conversation
+  title: Conversation practice
+  field: es
+  summary: Hold everyday conversations with confidence.
+  prereqs: [es.past_tenses]
+  difficulty: 3
+  est_hours: 15
+  utility: {everyday: 4, civic: 3, demand: 3}
+  keywords: [conversación, speaking practice]
+
+- id: cul.food_safety
+  title: Food safety
+  field: cul
+  summary: Prevent foodborne illness with temperatures, storage and cross-contamination control.
+  prereqs: []
+  difficulty: 1
+  est_hours: 3
+  utility: {everyday: 5, civic: 5, demand: 3}
+  keywords: [food safety, foodborne illness, servsafe]
+- id: cul.knife_skills
+  title: Knife skills and kitchen tools
+  field: cul
+  summary: Cut safely and consistently with the basic cuts.
+  prereqs: []
+  difficulty: 1
+  est_hours: 4
+  utility: {everyday: 4, civic: 1, demand: 2}
+  keywords: [knife skills, julienne, dice]
+- id: cul.heat_transfer
+  title: Heat and cooking methods
+  field: cul
+  summary: Understand conduction, convection and radiation, and when to braise, roast or sear.
+  prereqs: [cul.food_safety]
+  difficulty: 2
+  est_hours: 4
+  utility: {everyday: 4, civic: 1, demand: 2}
+  keywords: [cooking methods, heat transfer, braise, sear, roast]
+- id: cul.browning_chemistry
+  title: Browning chemistry (Maillard and caramelization)
+  field: cul
+  summary: Control flavor through the chemistry of browning.
+  prereqs: [cul.heat_transfer, math.chemistry_basics]
+  difficulty: 2
+  est_hours: 3
+  utility: {everyday: 3, civic: 1, demand: 1}
+  keywords: [maillard reaction, caramelization, browning]
+- id: cul.emulsions_sauces
+  title: Emulsions and sauces
+  field: cul
+  summary: Build stable sauces and know why they break.
+  prereqs: [cul.heat_transfer]
+  difficulty: 3
+  est_hours: 4
+  utility: {everyday: 3, civic: 1, demand: 1}
+  keywords: [emulsion, mayonnaise, hollandaise, mother sauces]
+- id: cul.baking_science
+  title: Baking science
+  field: cul
+  summary: Understand gluten, leavening and why baking needs precise ratios.
+  prereqs: [cul.heat_transfer, math.chemistry_basics]
+  difficulty: 3
+  est_hours: 5
+  utility: {everyday: 3, civic: 1, demand: 2}
+  keywords: [baking, gluten, yeast, leavening]
+- id: cul.food_costing
+  title: Food costing and menu pricing
+  field: cul
+  summary: Cost a recipe and price a menu item for profit.
+  prereqs: [cul.knife_skills, fin.accounting_basics]
+  difficulty: 2
+  est_hours: 4
+  utility: {everyday: 3, civic: 1, demand: 3}
+  keywords: [food cost, menu pricing, restaurant margin]
+- id: cul.world_cuisines
+  title: World cuisines and gastronomy
+  field: cul
+  summary: Explore how geography, trade and culture shape what people eat.
+  prereqs: [cul.heat_transfer]
+  difficulty: 2
+  est_hours: 6
+  utility: {everyday: 3, civic: 2, demand: 1}
+  keywords: [gastronomy, cuisine, food culture]
+
+- id: hist.columbian_exchange
+  title: The Columbian Exchange
+  field: hist
+  summary: Trace how crops, animals and diseases crossed the Atlantic after 1492 and reshaped the world.
+  prereqs: []
+  difficulty: 2
+  est_hours: 4
+  utility: {everyday: 2, civic: 3, demand: 1}
+  keywords: [columbian exchange, colonial history, potatoes, tomatoes]
+- id: hist.spanish_empire_latam
+  title: The Spanish empire and modern Latin America
+  field: hist
+  summary: Understand how Spanish colonization and independence movements shaped Latin America today.
+  prereqs: [hist.columbian_exchange]
+  difficulty: 3
+  est_hours: 6
+  utility: {everyday: 2, civic: 3, demand: 1}
+  keywords: [latin america, spanish empire, independence]
+- id: hist.history_of_money
+  title: History of money and banking
+  field: hist
+  summary: Follow money from barter to coins, paper, central banks and digital payments.
+  prereqs: []
+  difficulty: 2
+  est_hours: 4
+  utility: {everyday: 3, civic: 3, demand: 1}
+  keywords: [history of money, gold standard, bretton woods, banking history]
+- id: hist.industrial_revolution
+  title: The Industrial Revolution
+  field: hist
+  summary: Understand how mechanization changed work, cities and economies.
+  prereqs: []
+  difficulty: 2
+  est_hours: 4
+  utility: {everyday: 2, civic: 3, demand: 1}
+  keywords: [industrial revolution, steam engine, factory]
+- id: hist.electrification
+  title: Electrification and the war of the currents
+  field: hist
+  summary: Learn how AC won, how grids spread and how rural America got power.
+  prereqs: [hist.industrial_revolution]
+  difficulty: 2
+  est_hours: 3
+  utility: {everyday: 2, civic: 3, demand: 1}
+  keywords: [edison, tesla, westinghouse, power grid, electrification]
+- id: hist.history_of_computing
+  title: History of computing and the internet
+  field: hist
+  summary: Follow computing from mechanical calculators to ARPANET to the modern web.
+  prereqs: []
+  difficulty: 2
+  est_hours: 4
+  utility: {everyday: 2, civic: 2, demand: 1}
+  keywords: [history of computing, arpanet, internet history]
+- id: hist.cold_war_tech
+  title: The Cold War and technology
+  field: hist
+  summary: See how geopolitics drove space, computing, cryptography and networking.
+  prereqs: [hist.history_of_computing]
+  difficulty: 3
+  est_hours: 4
+  utility: {everyday: 1, civic: 3, demand: 1}
+  keywords: [cold war, space race, cryptography history]
