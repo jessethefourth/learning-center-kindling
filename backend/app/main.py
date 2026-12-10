@@ -5,20 +5,28 @@ scripts from a third-party CDN, which the security baseline forbids. The machine
 description is still available at /api/openapi.json.
 """
 
+from pathlib import Path
+
 from fastapi import FastAPI
 from starlette.middleware.trustedhost import TrustedHostMiddleware
 
-from app.config import ALLOWED_HOSTS
+from app.api.kb import router as kb_router
+from app.config import ALLOWED_HOSTS, KB_DIR
+from app.kb.store import build_store
 from app.security import SecurityHeadersMiddleware
 
 
-def create_app() -> FastAPI:
+def create_app(kb_dir: Path = KB_DIR) -> FastAPI:
     app = FastAPI(
         title="Kindling",
         docs_url=None,
         redoc_url=None,
         openapi_url="/api/openapi.json",
     )
+
+    # Load and validate the knowledge base once, at startup. A broken KB stops the server
+    # with the list of problems (the same list `make kb-check` prints).
+    app.state.kb = build_store(kb_dir)
 
     # Middleware added last runs first. Order of a request: security headers -> host check -> route.
     app.add_middleware(TrustedHostMiddleware, allowed_hosts=ALLOWED_HOSTS)
@@ -28,6 +36,7 @@ def create_app() -> FastAPI:
     def health() -> dict[str, str]:
         return {"status": "ok"}
 
+    app.include_router(kb_router)
     return app
 
 
