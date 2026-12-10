@@ -88,3 +88,16 @@
   utility: {everyday: 3, civic: 1, demand: 1}
   utility_note: "Estimate."
   keywords: [food writing, food memoir, culinary essay]
+
+- id: lit.russian_novels
+  title: Crime and Punishment
+  field: lit
+  summary: A story of poverty and the balance between decisions and consequences.
+  prereqs: [lit.history_of_novel]
+  difficulty: 2  
+  est_hours: 36
+  utility: {everyday: 3, civic: 1, demand: 1}
+  utility_note: "Estimate."
+  keywords: [dostoevsky, dark humor, classics]
+ 
+    
