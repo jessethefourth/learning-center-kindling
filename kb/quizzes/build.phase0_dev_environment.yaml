@@ -1,0 +1,68 @@
+topic: build.phase0_dev_environment
+questions:
+  - id: q1
+    kind: multiple_choice
+    difficulty: 2
+    placement: false
+    prompt: "A server binds to 127.0.0.1:8000. Who can connect to it?"
+    choices:
+      - "Any device on the internet"
+      - "Any device on the same Wi-Fi network"
+      - "Only programs running on the same computer"
+      - "Nobody until a firewall rule allows it"
+    answer: "Only programs running on the same computer"
+    explanation: >-
+      127.0.0.1 is the loopback address. Traffic to it never leaves the machine. Binding to 0.0.0.0
+      would attach the server to every network interface, so other devices could reach it.
+  - id: q2
+    kind: multiple_choice
+    difficulty: 2
+    placement: false
+    prompt: "What is the main job of a lockfile such as uv.lock or package-lock.json?"
+    choices:
+      - "Encrypt the project's source code"
+      - "Record the exact version and hash of every dependency so installs are repeatable"
+      - "Stop other users from editing the project"
+      - "List which ports the app may open"
+    answer: "Record the exact version and hash of every dependency so installs are repeatable"
+    explanation: >-
+      Without a lockfile, installing "fastapi" could fetch a different version next month. The lockfile
+      pins exact versions and hashes, so a tampered or changed package is noticed. That is a supply-chain defense.
+  - id: q3
+    kind: multiple_choice
+    difficulty: 3
+    placement: false
+    prompt: "Why does the backend reject requests whose Host header is not 127.0.0.1 or localhost?"
+    choices:
+      - "To block DNS rebinding, where a malicious site points its domain at 127.0.0.1"
+      - "To make the server faster"
+      - "Because HTTP requires it"
+      - "To stop the server from using IPv6"
+    answer: "To block DNS rebinding, where a malicious site points its domain at 127.0.0.1"
+    explanation: >-
+      A web page you visit can make your browser send requests. If its domain resolves to 127.0.0.1, the
+      browser will talk to your local server but still send "Host: attacker-domain". Checking the Host
+      header stops that.
+  - id: q4
+    kind: short_answer
+    difficulty: 2
+    placement: false
+    prompt: "Why is FastAPI's built-in docs page (Swagger UI) turned off in Kindling?"
+    answer: "It loads scripts from a third-party CDN, which breaks the no-third-party-scripts rule and the CSP."
+    explanation: >-
+      Any script loaded from another site can run with full access to the page. Our Content-Security-Policy
+      only allows scripts from our own server, so the page would either break or need a weaker policy.
+  - id: q5
+    kind: multiple_choice
+    difficulty: 3
+    placement: false
+    prompt: "In the line `LISTEN 0 2048 127.0.0.1:8000 0.0.0.0:*`, which part shows the server is local-only?"
+    choices:
+      - "LISTEN"
+      - "2048"
+      - "127.0.0.1:8000 (the local address)"
+      - "0.0.0.0:* (the peer address)"
+    answer: "127.0.0.1:8000 (the local address)"
+    explanation: >-
+      The fourth column is the local address the socket is bound to. The last column is the remote (peer)
+      side, and 0.0.0.0:* there just means "no specific peer yet". Exposure depends on the local address.
