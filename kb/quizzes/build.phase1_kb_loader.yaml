@@ -1,0 +1,76 @@
+topic: build.phase1_kb_loader
+questions:
+  - id: q1
+    kind: multiple_choice
+    difficulty: 3
+    placement: false
+    prompt: "Why does Kindling load YAML with yaml.SafeLoader instead of the full loader?"
+    choices:
+      - "It is faster"
+      - "The full loader can build arbitrary Python objects from tags, which can run code"
+      - "SafeLoader supports more YAML features"
+      - "The full loader cannot read lists"
+    answer: "The full loader can build arbitrary Python objects from tags, which can run code"
+    explanation: >-
+      Tags like !!python/object/apply:os.system tell the full loader to call a function while reading
+      the file. That's an injection attack via deserialization. SafeLoader only builds plain data.
+  - id: q2
+    kind: multiple_choice
+    difficulty: 2
+    placement: false
+    prompt: "A topic has `prereq: [net.osi_tcpip]` (missing the s). What does extra=\"forbid\" do?"
+    choices:
+      - "Silently ignores it, so the topic has no prerequisites"
+      - "Reports 'prereq' as an extra field that isn't allowed"
+      - "Renames it to prereqs automatically"
+      - "Deletes the topic"
+    answer: "Reports 'prereq' as an extra field that isn't allowed"
+    explanation: >-
+      Without extra="forbid", the misspelled field would be ignored and the topic would quietly lose its
+      prerequisite. Forbidding unknown fields turns typos into visible errors.
+  - id: q3
+    kind: short_answer
+    difficulty: 2
+    placement: false
+    prompt: "Why does the KB validator collect all errors in a list instead of stopping at the first one?"
+    answer: "So one run of make kb-check shows every problem at once, instead of fix-one-rerun-repeat."
+    explanation: >-
+      Stopping at the first error means fixing problems one at a time with a rerun in between. Collecting
+      them shows the full picture, the way a good inspection report lists every defect.
+  - id: q4
+    kind: multiple_choice
+    difficulty: 3
+    placement: false
+    prompt: "The topic-id pattern ^[a-z]{2,10}\\.[a-z0-9_]{1,60}$ is an example of which defense?"
+    choices:
+      - "Deny-listing known bad strings"
+      - "Allow-list input validation"
+      - "Output encoding"
+      - "Rate limiting"
+    answer: "Allow-list input validation"
+    explanation: >-
+      The pattern describes exactly what a valid id looks like and rejects everything else. That's
+      stronger than trying to list every dangerous input (a deny-list), which always misses something.
+  - id: q5
+    kind: multiple_choice
+    difficulty: 2
+    placement: false
+    prompt: "In YAML, what is `keywords: [wi-fi, 802.11]` read as?"
+    choices:
+      - "Two strings"
+      - "A string and a number"
+      - "An error"
+      - "Two numbers"
+    answer: "A string and a number"
+    explanation: >-
+      YAML guesses types for unquoted values: 802.11 looks like a decimal number, so it becomes one. Quote
+      it ("802.11") to keep it as text. Kindling's strict models caught exactly this bug.
+  - id: q6
+    kind: short_answer
+    difficulty: 2
+    placement: false
+    prompt: "Why does the knowledge base live in files, while your progress will live in a database?"
+    answer: "The KB is reviewed content that git should track; progress changes constantly and is personal data."
+    explanation: >-
+      Files are easy to read, review, diff and version with git, which suits content. A database handles
+      frequent small updates and queries, which suits progress, and keeps personal data out of git.
