@@ -1,0 +1,36 @@
+# Secrets: Kindling needs none, but never let one slip in.
+.env
+.env.*
+
+# Owner's data: SQLite database and backups stay local.
+data/*
+!data/.gitkeep
+*.sqlite
+*.sqlite3
+*.db
+
+# Original starter kit zip (kept locally as an archive)
+archive/
+
+# Python
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+
+# Node / frontend
+node_modules/
+frontend/dist/
+.vite/
+coverage/
+
+# Nix build output
+result
+result-*
+
+# Editors and OS
+.DS_Store
+*.swp
+.idea/
+.vscode/
