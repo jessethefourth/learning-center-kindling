@@ -1,0 +1,4 @@
+- id: bridge.poe
+  title: PoE
+  connects: [elec.ohms_law, net.osi]
+  why: Watts on a wire.

@@ -38,7 +38,7 @@ format:
 	cd frontend && npm run format
 
 kb-check:
-	@echo "kb-check: not implemented yet (arrives in Phase 1, step 1.2)"
+	cd backend && uv run python -m app.kb.check
 
 audit:
 	cd backend && uv export --frozen --format requirements-txt --no-emit-project > ../data/.audit-requirements.txt \

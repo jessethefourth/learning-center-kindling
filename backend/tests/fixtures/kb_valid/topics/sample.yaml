@@ -1,0 +1,27 @@
+- id: net.osi
+  title: OSI model
+  field: net
+  summary: Layers.
+  prereqs: []
+  difficulty: 2
+  est_hours: 4
+  utility: {everyday: 1, civic: 1, demand: 4}
+  keywords: [osi]
+- id: net.subnetting
+  title: Subnetting
+  field: net
+  summary: Subnets.
+  prereqs: [net.osi]
+  difficulty: 3
+  est_hours: 6
+  utility: {everyday: 1, civic: 2, demand: 4}
+  keywords: [subnet]
+- id: elec.ohms_law
+  title: Ohm's law
+  field: elec
+  summary: V = I x R.
+  prereqs: []
+  difficulty: 1
+  est_hours: 2
+  utility: {everyday: 3, civic: 3, demand: 3}
+  keywords: [ohm]
