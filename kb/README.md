@@ -63,3 +63,14 @@ How to use it:
 1. On first run (Phase 2) import `suggested_mastery` as the initial mastery states, and `interview` as settings.
 2. Feed `field_interest` into the recommender's `interest` factor, and `career_priority` (÷5) into career priorities.
 3. Until the app exists, use it to tailor plans: lessons pitched at the owner's level, gaps first in high-interest fields.
+
+## kb/placement_overrides.yaml
+Corrections applied on top of `placement_results.yaml` at import time (that file is read-only).
+```yaml
+version: 1
+applies_to_assessed_on: 2026-12-10   # must match placement_results.yaml `assessed_on`
+overrides:
+  web.react: {state: learning, reason: prereq_missed}   # state: tested_out | practiced | learning | unknown
+```
+`reason` is `inferred_from_other_field` or `prereq_missed`. If a retake changes `assessed_on`, `kb-check`
+flags the mismatch so the overrides get reviewed instead of silently applied to new results.

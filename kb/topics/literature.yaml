@@ -1,0 +1,90 @@
+# Literature. Added 2026-12-10 after the owner approved the `lit` field.
+# utility values are first estimates (0-5), not sourced data.
+
+- id: lit.close_reading
+  title: Close reading
+  field: lit
+  summary: Read a passage slowly and explain how its word choice, voice and structure create meaning.
+  prereqs: []
+  difficulty: 1
+  est_hours: 3
+  utility: {everyday: 4, civic: 3, demand: 2}
+  utility_note: "Estimate. Careful reading carries over to contracts, news, exam questions and security reports."
+  keywords: [close reading, literary analysis, theme, narrator]
+
+- id: lit.poetry_basics
+  title: Reading poetry
+  field: lit
+  summary: Recognize meter, imagery and common forms, and explain what a poem's form adds to its meaning.
+  prereqs: [lit.close_reading]
+  difficulty: 2
+  est_hours: 4
+  utility: {everyday: 2, civic: 2, demand: 1}
+  utility_note: "Estimate."
+  keywords: [poetry, poem, sonnet, meter]
+
+- id: lit.history_of_novel
+  title: The history of the novel
+  field: lit
+  summary: Trace how the novel developed from Cervantes to the modern novel and name its major turning points.
+  prereqs: [lit.close_reading]
+  difficulty: 2
+  est_hours: 6
+  utility: {everyday: 2, civic: 2, demand: 1}
+  utility_note: "Estimate."
+  keywords: [novel, novelist, fiction, literary history]
+
+- id: lit.spanish_golden_age
+  title: Cervantes and the Spanish Golden Age
+  field: lit
+  summary: Read selections from Don Quixote and other Golden Age works and place them in their historical setting.
+  prereqs: [lit.history_of_novel]
+  difficulty: 3
+  est_hours: 6
+  utility: {everyday: 2, civic: 2, demand: 1}
+  utility_note: "Estimate. Also deepens cultural context for travel in Spain."
+  keywords: [cervantes, don quixote, quijote, siglo de oro, golden age]
+
+- id: lit.industrial_novel
+  title: Novels of the Industrial Revolution
+  field: lit
+  summary: Read how writers such as Dickens and Gaskell portrayed factory work, cities and class.
+  prereqs: [lit.history_of_novel]
+  difficulty: 2
+  est_hours: 5
+  utility: {everyday: 2, civic: 3, demand: 1}
+  utility_note: "Estimate."
+  keywords: [dickens, gaskell, victorian novel, industrial novel]
+
+- id: lit.spanish_reading
+  title: Reading Spanish literature in Spanish
+  field: lit
+  summary: Read graded readers and short works by writers such as Lorca and Machado in the original Spanish.
+  prereqs: [es.past_tenses, lit.poetry_basics]
+  difficulty: 3
+  est_hours: 8
+  utility: {everyday: 3, civic: 2, demand: 2}
+  utility_note: "Estimate. Doubles as Spanish reading practice."
+  keywords: [lorca, machado, literatura española, lectura graduada]
+
+- id: lit.tech_fiction
+  title: Dystopian and cyberpunk fiction
+  field: lit
+  summary: Read works such as 1984 and Neuromancer and discuss how they shaped ideas about surveillance and computers.
+  prereqs: [lit.close_reading]
+  difficulty: 2
+  est_hours: 5
+  utility: {everyday: 2, civic: 3, demand: 1}
+  utility_note: "Estimate. Useful vocabulary for discussing surveillance and privacy policy."
+  keywords: [cyberpunk, dystopia, orwell, gibson, neuromancer]
+
+- id: lit.food_writing
+  title: Food writing and memoir
+  field: lit
+  summary: Read food essays and kitchen memoirs and see how writers turn cooking into story.
+  prereqs: [lit.close_reading]
+  difficulty: 1
+  est_hours: 3
+  utility: {everyday: 3, civic: 1, demand: 1}
+  utility_note: "Estimate."
+  keywords: [food writing, food memoir, culinary essay]

@@ -86,3 +86,23 @@
   title: The kitchen as a chemistry lab
   connects: [math.chemistry_basics, cul.browning_chemistry, cul.baking_science]
   why: Browning and baking are chemical reactions you can taste.
+- id: bridge.quixote_spain
+  title: Don Quixote's Spain
+  connects: [lit.spanish_golden_age, es.past_tenses, hist.spanish_empire_latam]
+  why: Don Quixote is told in the past tenses and written at the height of the Spanish empire, so reading it practices grammar and history at once.
+- id: bridge.factory_towns
+  title: Factory towns on the page
+  connects: [lit.industrial_novel, hist.industrial_revolution]
+  why: Industrial novels show what the history books summarize, from the point of view of the workers who lived it.
+- id: bridge.fiction_named_cyberspace
+  title: The fiction that named cyberspace
+  connects: [lit.tech_fiction, sec.threats_attacks, ai.ethics_policy]
+  why: William Gibson coined "cyberspace" in fiction, and dystopian novels still frame today's debates about surveillance and AI.
+- id: bridge.food_writing
+  title: Writing about food
+  connects: [lit.food_writing, cul.world_cuisines]
+  why: Food writing explains a cuisine's history and meaning, not just its recipes.
+- id: bridge.literary_spain
+  title: Literary Spain for travelers
+  connects: [lit.spanish_reading, es.conversation]
+  why: Lorca's Granada and Machado's Soria are places you can visit, and knowing their poems gives you something to talk about when you're there.

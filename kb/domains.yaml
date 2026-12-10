@@ -12,3 +12,4 @@
 - {id: cul,  title: "Culinary arts and food science", color: yellow}
 - {id: hist, title: "History",                   color: brown}
 - {id: math, title: "Math and science",          color: teal}
+- {id: lit,  title: "Literature",                color: purple}

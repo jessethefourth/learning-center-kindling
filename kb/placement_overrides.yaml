@@ -1,0 +1,26 @@
+# Corrections applied on top of kb/placement_results.yaml when it's imported (Phase 2).
+# placement_results.yaml is read-only (a retake replaces it), so corrections live here instead.
+# Each entry: topic id -> the state to import instead, with the reason.
+version: 1
+applies_to_assessed_on: 2026-12-10
+overrides:
+  # CLAUDE.md correction: these were inferred from questions in other fields; no answer supports them.
+  elec.ac_theory:        {state: unknown, reason: inferred_from_other_field}
+  elec.blueprints:       {state: unknown, reason: inferred_from_other_field}
+  elec.circuits:         {state: unknown, reason: inferred_from_other_field}
+  elec.motors_controls:  {state: unknown, reason: inferred_from_other_field}
+  elec.plc_basics:       {state: unknown, reason: inferred_from_other_field}
+  math.chemistry_basics: {state: unknown, reason: inferred_from_other_field}
+  math.probability:      {state: unknown, reason: inferred_from_other_field}
+  math.statistics:       {state: unknown, reason: inferred_from_other_field}
+  math.trigonometry:     {state: unknown, reason: inferred_from_other_field}
+  net.routing_switching: {state: unknown, reason: inferred_from_other_field}
+  # Owner decision (2026-12-10): passed, but a same-field prerequisite was missed, so treat as a likely guess.
+  web.typescript:          {state: learning, reason: prereq_missed}   # web.javascript missed
+  web.react:               {state: learning, reason: prereq_missed}   # web.typescript downgraded
+  net.ports_protocols:     {state: learning, reason: prereq_missed}   # net.osi_tcpip missed
+  net.network_hardware:    {state: learning, reason: prereq_missed}   # net.osi_tcpip missed
+  ai.llm_basics:           {state: learning, reason: prereq_missed}   # ai.ml_basics missed
+  mkt.consumer_psychology: {state: learning, reason: prereq_missed}   # mkt.fundamentals missed
+# Deliberately kept as tested_out (the missed prerequisite is in a different field, not a real gap):
+#   sec.crypto_basics (math.logic_boolean), cul.food_costing (fin.accounting_basics), es.trade_vocab (elec.safety)
