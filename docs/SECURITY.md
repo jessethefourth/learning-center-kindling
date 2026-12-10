@@ -56,4 +56,4 @@ The goal is to keep the attack surface as small as possible and make every secur
 | Phase | Date | Last reviewed commit | Result |
 | --- | --- | --- | --- |
 | 0 | 2026-12-10 | b9e401d | 0 high, 0 medium, 4 low (1 fixed: dev deps added to `make audit`; 3 accepted) |
-| 1 | 2026-12-10 | see git log ("fix: phase 1 security review") | 0 high, 0 medium, 4 low (2 fixed: 422 no longer echoes input, KB symlinks refused; 2 accepted) |
+| 1 | 2026-12-10 | cd663c0 | 0 high, 0 medium, 4 low (2 fixed: 422 no longer echoes input, KB symlinks refused; 2 accepted) |
