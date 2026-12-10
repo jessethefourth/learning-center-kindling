@@ -45,6 +45,8 @@ audit:
 		&& uv run pip-audit --disable-pip -r ../data/.audit-requirements.txt; \
 		status=$$?; rm -f ../data/.audit-requirements.txt; exit $$status
 	cd frontend && npm audit --omit=dev
+	@echo "-- dev tools too: Vite is a dev dependency but it runs a network listener"
+	cd frontend && npm audit
 
 hooks:
 	git config core.hooksPath .githooks
