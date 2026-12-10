@@ -14,7 +14,8 @@ The goal is to keep the attack surface as small as possible and make every secur
 | A hostile or compromised news feed | Script injection through feed HTML | Server-side fetch, store plain text only, sanitize, strict CSP |
 | Feed server abuse | Huge or slow responses, redirects to internal addresses | Timeouts, response size cap, refuse private/loopback IPs, HTTPS only |
 | A compromised dependency | Supply chain | Few dependencies, lockfiles, `make audit`, review before adding |
-| Bad KB file content | Malformed YAML or markdown with script | `yaml.safe_load` only, Pydantic validation, sanitized rendering |
+| Bad KB file content | Malformed YAML or markdown with script; YAML object tags; alias bombs; symlinks out of `kb/` | Safe loader only (plus duplicate-key check), aliases and symlinks refused, 1 MB file cap, strict Pydantic models, cross-file validation, server refuses to start on a broken KB |
+| Crafted API input | Odd topic ids in URLs (`<script>`, `../`) | Allow-list pattern + length cap on path params (422), validation errors don't echo input, read-only GET endpoints (405 for anything else) |
 | Leaked secrets | Committed to git | No secrets needed at all; `.gitignore` covers `.env` and `data/` |
 | Dev server (Vite) as a listener | Malicious page or rebinding reaching port 5173; reading files outside `frontend/` | Loopback bind, Vite host check (403 for foreign hosts), Vite `fs` restriction (403 outside `frontend/`), dev deps included in `make audit` |
 
@@ -48,8 +49,11 @@ The goal is to keep the attack surface as small as possible and make every secur
 | 2026-12-10 | Vite dev server sends no CSP/security headers and needs inline scripts for hot reload | Development only; loopback bind and Vite host check limit who can load it. The backend's strict CSP applies to everything it serves | Phase 7, when the backend serves the built frontend with the strict CSP |
 | 2026-12-10 | TrustedHostMiddleware compares hostname only, not port | DNS rebinding depends on the hostname; port mismatch adds no exposure on loopback | Phase 8 (if remote access is ever approved) |
 | 2026-12-10 | `make api` always runs Uvicorn with auto-reload | Convenient in development; the file watcher only sees the repo | Phase 7, add a non-reload run mode |
+| 2026-12-10 | Cytoscape tries to inject a `<style>` tag (`position: relative`); the strict CSP blocks it and logs a console warning | Tested under the backend's exact CSP: the graph works, because the container already sets `relative`. Allowing inline styles would weaken XSS protection for one cosmetic rule | Phase 7 CSP review |
+| 2026-12-10 | `/api/openapi.json` describes every endpoint | Local-only, no secrets in it, and it helps learning | Phase 8 |
 
 ## Review log
 | Phase | Date | Last reviewed commit | Result |
 | --- | --- | --- | --- |
 | 0 | 2026-12-10 | b9e401d | 0 high, 0 medium, 4 low (1 fixed: dev deps added to `make audit`; 3 accepted) |
+| 1 | 2026-12-10 | see git log ("fix: phase 1 security review") | 0 high, 0 medium, 4 low (2 fixed: 422 no longer echoes input, KB symlinks refused; 2 accepted) |

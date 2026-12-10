@@ -77,7 +77,6 @@ export default function TopicGraph({ elements, layout, onSelect }: Props) {
           : { name: 'breadthfirst', directed: true, spacingFactor: 0.9 },
       minZoom: 0.15,
       maxZoom: 3,
-      wheelSensitivity: 0.3,
     });
     cy.on('tap', 'node', (event) => onSelectRef.current(event.target.id()));
     return () => cy.destroy();
@@ -86,7 +85,7 @@ export default function TopicGraph({ elements, layout, onSelect }: Props) {
   return (
     <div
       ref={containerRef}
-      className="h-full w-full"
+      className="relative h-full w-full"
       role="img"
       aria-label="Map of topics and how they connect"
     />

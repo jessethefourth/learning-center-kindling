@@ -81,3 +81,10 @@ def test_server_refuses_to_start_on_broken_kb():
     broken = Path(__file__).parent / "fixtures" / "kb_broken_ref"
     with pytest.raises(KBLoadError):
         create_app(broken)
+
+
+def test_validation_errors_do_not_echo_input():
+    response = client.get("/api/topics/%3Cscript%3Ealert(1)")
+    assert response.status_code == 422
+    assert response.json()["detail"] == "Invalid request"
+    assert "<script>" not in response.text

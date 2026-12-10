@@ -4,7 +4,7 @@ Safety rules for reading YAML (docs/SECURITY.md, "Bad KB file content"):
 - Only `yaml.SafeLoader` is used. The full loader can build arbitrary Python objects from tags
   like `!!python/object`, which means a malicious file could run code. SafeLoader only builds
   plain data: text, numbers, lists and mappings.
-- Files over MAX_FILE_BYTES are refused.
+- Files over MAX_FILE_BYTES are refused, and so are symbolic links (they could point outside kb/).
 - YAML "aliases" (`*name` references) are refused. The KB never needs them, and nested aliases
   can blow up into billions of items in memory (the "billion laughs" attack).
 - Duplicate keys in a mapping are errors. Plain YAML silently keeps the last one, which hides typos.
@@ -77,6 +77,9 @@ def parse_yaml_text(text: str) -> Any:
 
 
 def _read_text(path: Path) -> str:
+    # A symlink could point outside kb/ (e.g. at a private file). KB files must be real files.
+    if path.is_symlink():
+        raise ValueError("symbolic links are not allowed in the knowledge base")
     size = path.stat().st_size
     if size > MAX_FILE_BYTES:
         raise ValueError(f"file is {size} bytes; the limit is {MAX_FILE_BYTES}")

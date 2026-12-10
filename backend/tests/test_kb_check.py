@@ -179,3 +179,13 @@ def test_oversized_file_is_refused(kb_copy: Path):
     with pytest.raises(KBLoadError) as exc:
         load_kb(kb_copy)
     assert any("limit" in e for e in exc.value.errors)
+
+
+def test_symlinks_are_refused(kb_copy: Path, tmp_path: Path):
+    outside = tmp_path / "private.yaml"
+    outside.write_text("[]\n")
+    (kb_copy / "news_sources.yaml").unlink()
+    (kb_copy / "news_sources.yaml").symlink_to(outside)
+    with pytest.raises(KBLoadError) as exc:
+        load_kb(kb_copy)
+    assert any("symbolic links" in e for e in exc.value.errors)
