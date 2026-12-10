@@ -1,20 +1,33 @@
-import { useEffect, useState } from 'react';
-import { describeHealth, fetchHealth, type Health } from './api/health';
+import { NavLink, Route, Routes } from 'react-router';
+import BackendStatus from './components/BackendStatus';
+import GraphPage from './pages/GraphPage';
+import NotFoundPage from './pages/NotFoundPage';
+import TopicPage from './pages/TopicPage';
+
+const navClass = ({ isActive }: { isActive: boolean }) =>
+  `rounded px-3 py-1 text-sm ${isActive ? 'bg-neutral-900 text-white dark:bg-white dark:text-neutral-900' : 'hover:bg-neutral-200 dark:hover:bg-neutral-800'}`;
 
 export default function App() {
-  const [health, setHealth] = useState<Health | null>(null);
-  const [error, setError] = useState<string | null>(null);
-
-  useEffect(() => {
-    fetchHealth()
-      .then(setHealth)
-      .catch((e: unknown) => setError(e instanceof Error ? e.message : String(e)));
-  }, []);
-
   return (
-    <main>
-      <h1>Hello from Kindling</h1>
-      <p>{describeHealth(health, error)}</p>
-    </main>
+    <div className="flex min-h-screen flex-col bg-neutral-50 text-neutral-900 dark:bg-neutral-950 dark:text-neutral-100">
+      <header className="flex items-center gap-4 border-b border-neutral-200 px-4 py-2 dark:border-neutral-800">
+        <span className="font-semibold">🔥 Kindling</span>
+        <nav className="flex gap-1">
+          <NavLink to="/" end className={navClass}>
+            Graph
+          </NavLink>
+        </nav>
+      </header>
+      <main className="flex-1">
+        <Routes>
+          <Route path="/" element={<GraphPage />} />
+          <Route path="/topics/:id" element={<TopicPage />} />
+          <Route path="*" element={<NotFoundPage />} />
+        </Routes>
+      </main>
+      <footer className="border-t border-neutral-200 px-4 py-1 dark:border-neutral-800">
+        <BackendStatus />
+      </footer>
+    </div>
   );
 }
