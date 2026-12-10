@@ -104,7 +104,7 @@ t.prereqs
 
 **A real catch:** on its first run, kb-check found `keywords: [..., 802.11]` in the Wi-Fi topic. YAML
 reads an unquoted `802.11` as the *number* 802.11, not the text "802.11" (the same trap turns the
-country code `NO` into "false" in older YAML). Strict models catch this class of bug the first time.
+country code `NO` into "false" in YAML 1.1, the version PyYAML follows). Strict models catch this class of bug the first time.
 
 ## Try it
 Add something you want to read to the graph.
