@@ -1,0 +1,46 @@
+topic: build.phase6_careers
+questions:
+  - id: q1
+    kind: multiple_choice
+    difficulty: 2
+    placement: false
+    prompt: "Why is career readiness calculated each time instead of stored?"
+    choices:
+      - "Storing it is impossible in SQLite"
+      - "It's derived from mastery and hours, so computing it keeps it correct whenever those change"
+      - "To make the page slower"
+      - "Because it's a secret"
+    answer: "It's derived from mastery and hours, so computing it keeps it correct whenever those change"
+    explanation: "A stored copy can go stale; a derived value is always in step with its inputs."
+  - id: q2
+    kind: multiple_choice
+    difficulty: 2
+    placement: false
+    prompt: "Why weight readiness by hours?"
+    choices:
+      - "Hours are easier to count"
+      - "A 10-hour topic is more of the remaining work than a 2-hour one"
+      - "Topics have no other data"
+      - "It makes the bar move faster"
+    answer: "A 10-hour topic is more of the remaining work than a 2-hour one"
+    explanation: "Counting topics would treat subnetting (8 h) and ports (3 h) as equal progress."
+  - id: q3
+    kind: multiple_choice
+    difficulty: 1
+    placement: false
+    prompt: "What is provenance?"
+    choices: ["A type of encryption", "Where a fact came from and when it was checked", "A CSS framework", "An exam code"]
+    answer: "Where a fact came from and when it was checked"
+    explanation: "Kindling's rule: a certification fact needs sources and verified_on, or it isn't shown."
+  - id: q4
+    kind: multiple_choice
+    difficulty: 3
+    placement: false
+    prompt: "Why does the server, not the page, leave out unverified certification facts?"
+    choices:
+      - "The page can't hide things"
+      - "If the facts never reach the browser, no page bug can show them by mistake"
+      - "It's faster"
+      - "Browsers block exam codes"
+    answer: "If the facts never reach the browser, no page bug can show them by mistake"
+    explanation: "Least data: send only what may be shown. A test checks every certification in the API response."

@@ -87,6 +87,8 @@ Phase 5: `GET /news?field=&lang=&topic=&limit=`, `GET /news/sources`, `POST /new
 Migration `0003` adds `news_item` and `news_tag` (cascade delete). Fetching: `app/services/fetch.py` (the
 app's only outbound access); parsing/tagging: `news.py`; refresh job: `news_refresh.py`; hourly loop in
 `main.py`'s lifespan (`KINDLING_NEWS_AUTO=0` turns it off; tests do).
+Phase 6: `GET /careers/progress` (readiness by hours including prerequisite chains, next topics, roadmap; certification
+facts only when verified). Logic in `app/services/careers.py`.
 Scoring lives in `app/services/recommender.py` and `app/services/today.py` (pure functions); `app/services/hooks.py`
 is where later phases plug reviews and news into Today.
 Every write must be `Content-Type: application/json` from the app's own origin (see SECURITY.md).
