@@ -1,0 +1,74 @@
+import stat
+
+from alembic.autogenerate import compare_metadata
+from alembic.migration import MigrationContext
+from sqlalchemy import inspect
+
+from app.db.models import Base, Mastery
+from app.db.session import init_db, transaction
+
+
+def _mode(path):
+    return stat.S_IMODE(path.stat().st_mode)
+
+
+def test_new_database_is_owner_only(tmp_path):
+    db = tmp_path / "data" / "k.sqlite"
+    init_db(db)
+    assert _mode(db) == 0o600
+    assert _mode(db.parent) == 0o700
+
+
+def test_loose_permissions_are_tightened(tmp_path):
+    db = tmp_path / "data" / "k.sqlite"
+    init_db(db)
+    db.chmod(0o644)
+    db.parent.chmod(0o755)
+    init_db(db)
+    assert _mode(db) == 0o600
+    assert _mode(db.parent) == 0o700
+
+
+def test_symlinked_database_is_refused(tmp_path):
+    real = tmp_path / "elsewhere.sqlite"
+    real.touch()
+    (tmp_path / "data").mkdir()
+    (tmp_path / "data" / "k.sqlite").symlink_to(real)
+    try:
+        init_db(tmp_path / "data" / "k.sqlite")
+    except RuntimeError:
+        return
+    raise AssertionError("a symlinked database should be refused")
+
+
+def test_migrations_create_the_tables(tmp_path):
+    factory = init_db(tmp_path / "k.sqlite")
+    names = set(inspect(factory.kw["bind"]).get_table_names())
+    assert {"mastery", "activity", "settings", "alembic_version"} <= names
+
+
+def test_migrations_match_the_models(tmp_path):
+    # If someone edits app/db/models.py without writing a migration, this fails.
+    factory = init_db(tmp_path / "k.sqlite")
+    with factory.kw["bind"].connect() as conn:
+        diff = compare_metadata(MigrationContext.configure(conn), Base.metadata)
+    assert diff == []
+
+
+def test_database_rejects_an_invalid_state(tmp_path):
+    factory = init_db(tmp_path / "k.sqlite")
+    try:
+        with transaction(factory) as s:
+            s.add(Mastery(topic_id="net.x", state="genius", confidence=0.5, source="manual"))
+    except Exception as exc:  # sqlite3.IntegrityError wrapped by SQLAlchemy
+        assert "CHECK constraint failed" in str(exc)
+        return
+    raise AssertionError("the CHECK constraint should have refused 'genius'")
+
+
+def test_progress_survives_reopening(tmp_path):
+    db = tmp_path / "k.sqlite"
+    with transaction(init_db(db)) as s:
+        s.add(Mastery(topic_id="net.x", state="learning", confidence=0.2, source="manual"))
+    with init_db(db)() as s:
+        assert s.get(Mastery, "net.x").state == "learning"

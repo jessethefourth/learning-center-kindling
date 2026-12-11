@@ -13,12 +13,13 @@ from fastapi.responses import JSONResponse
 from starlette.middleware.trustedhost import TrustedHostMiddleware
 
 from app.api.kb import router as kb_router
-from app.config import ALLOWED_HOSTS, KB_DIR
+from app.config import ALLOWED_HOSTS, DB_PATH, KB_DIR
+from app.db.session import init_db
 from app.kb.store import build_store
 from app.security import SecurityHeadersMiddleware
 
 
-def create_app(kb_dir: Path = KB_DIR) -> FastAPI:
+def create_app(kb_dir: Path = KB_DIR, db_path: Path = DB_PATH) -> FastAPI:
     app = FastAPI(
         title="Kindling",
         docs_url=None,
@@ -29,6 +30,9 @@ def create_app(kb_dir: Path = KB_DIR) -> FastAPI:
     # Load and validate the knowledge base once, at startup. A broken KB stops the server
     # with the list of problems (the same list `make kb-check` prints).
     app.state.kb = build_store(kb_dir)
+
+    # Open the progress database (owner-only file permissions) and apply any pending migrations.
+    app.state.db = init_db(db_path)
 
     # Middleware added last runs first. Order of a request: security headers -> host check -> route.
     app.add_middleware(TrustedHostMiddleware, allowed_hosts=ALLOWED_HOSTS)

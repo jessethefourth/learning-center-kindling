@@ -1,0 +1,93 @@
+"""Database tables for the owner's progress (docs/ARCHITECTURE.md, "Database tables").
+
+The knowledge base (kb/) is the source of truth for *content*. The database stores only what
+changes as the owner learns: mastery states, an activity log and settings.
+
+Each class below is one table. SQLAlchemy turns Python code like `session.get(Mastery, "net.x")`
+into SQL with the values sent separately ("parameterized"), so text from a request can never be
+run as SQL. That is what stops SQL injection.
+
+The CheckConstraints repeat the API's validation inside the database itself ("defense in depth"):
+even a bug in the Python code can't store a mastery state that doesn't exist.
+
+Changing a table here also needs a migration in backend/migrations/versions/ (see the lesson).
+"""
+
+from datetime import UTC, datetime
+from typing import Any, Literal, get_args
+
+from sqlalchemy import JSON, CheckConstraint, DateTime, Float, Integer, String, Text
+from sqlalchemy.orm import DeclarativeBase, Mapped, mapped_column
+
+MasteryState = Literal["unknown", "learning", "practiced", "mastered", "tested_out"]
+# Why a topic has its state: so the owner can always see "from placement" vs "you set this".
+MasterySource = Literal["aplus_baseline", "placement", "override", "manual"]
+ActivityKind = Literal["lesson", "quiz", "review", "apply", "placement", "manual", "session"]
+
+MASTERY_STATES: tuple[str, ...] = get_args(MasteryState)
+MASTERY_SOURCES: tuple[str, ...] = get_args(MasterySource)
+ACTIVITY_KINDS: tuple[str, ...] = get_args(ActivityKind)
+
+
+def utcnow() -> datetime:
+    """The current time in UTC, without a timezone attached (SQLite has no timezone type).
+
+    Every timestamp in the database is UTC, so they all compare correctly.
+    """
+    return datetime.now(UTC).replace(tzinfo=None)
+
+
+def _in(column: str, values: tuple[str, ...]) -> str:
+    quoted = ", ".join(f"'{v}'" for v in values)  # fixed values from this file, not user input
+    return f"{column} IN ({quoted})"
+
+
+class Base(DeclarativeBase):
+    pass
+
+
+class Mastery(Base):
+    """One row per topic the owner has a state for. No row means `unknown`."""
+
+    __tablename__ = "mastery"
+    __table_args__ = (
+        CheckConstraint(_in("state", MASTERY_STATES), name="ck_mastery_state"),
+        CheckConstraint(_in("source", MASTERY_SOURCES), name="ck_mastery_source"),
+        CheckConstraint("confidence >= 0 AND confidence <= 1", name="ck_mastery_confidence"),
+    )
+
+    topic_id: Mapped[str] = mapped_column(String(72), primary_key=True)
+    state: Mapped[str] = mapped_column(String(16))
+    confidence: Mapped[float] = mapped_column(Float)
+    source: Mapped[str] = mapped_column(String(16))
+    updated_at: Mapped[datetime] = mapped_column(DateTime, default=utcnow)
+
+
+class Activity(Base):
+    """The learning log: what was done, when, for how long, and how it felt (rating 1-5)."""
+
+    __tablename__ = "activity"
+    __table_args__ = (
+        CheckConstraint(_in("kind", ACTIVITY_KINDS), name="ck_activity_kind"),
+        CheckConstraint("minutes IS NULL OR (minutes >= 0 AND minutes <= 1440)", name="ck_minutes"),
+        CheckConstraint("score IS NULL OR (score >= 0 AND score <= 1)", name="ck_score"),
+        CheckConstraint("rating IS NULL OR (rating >= 1 AND rating <= 5)", name="ck_rating"),
+    )
+
+    id: Mapped[int] = mapped_column(Integer, primary_key=True, autoincrement=True)
+    topic_id: Mapped[str] = mapped_column(String(72), index=True)
+    kind: Mapped[str] = mapped_column(String(16))
+    minutes: Mapped[int | None] = mapped_column(Integer)
+    score: Mapped[float | None] = mapped_column(Float)
+    rating: Mapped[int | None] = mapped_column(Integer)
+    note: Mapped[str | None] = mapped_column(Text)
+    created_at: Mapped[datetime] = mapped_column(DateTime, default=utcnow, index=True)
+
+
+class Setting(Base):
+    """Key/value settings. The value is stored as JSON, so it can be a number, list or mapping."""
+
+    __tablename__ = "settings"
+
+    key: Mapped[str] = mapped_column(String(64), primary_key=True)
+    value: Mapped[Any] = mapped_column(JSON)

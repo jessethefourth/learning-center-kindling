@@ -4,6 +4,7 @@ The host is deliberately hard-coded to loopback (127.0.0.1): only programs on th
 reach the server. A test fails if anyone changes it (see tests/test_security_baseline.py).
 """
 
+import os
 from pathlib import Path
 
 HOST = "127.0.0.1"
@@ -17,3 +18,7 @@ ALLOWED_HOSTS = ["127.0.0.1", "localhost"]
 REPO_ROOT = Path(__file__).resolve().parents[2]
 KB_DIR = REPO_ROOT / "kb"
 DATA_DIR = REPO_ROOT / "data"
+
+# The owner's progress database. Tests point KINDLING_DB_PATH at a temporary file so they never
+# touch real progress (see tests/conftest.py).
+DB_PATH = Path(os.environ.get("KINDLING_DB_PATH", DATA_DIR / "kindling.sqlite"))

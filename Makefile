@@ -1,7 +1,7 @@
 # Kindling commands. Run them inside the dev shell: `nix develop`, then `make <target>`.
 # `make help` lists them.
 
-.PHONY: help install api web test lint format kb-check audit hooks
+.PHONY: help install api web test lint format kb-check audit hooks db-reset
 
 help:
 	@echo "make install   install backend + frontend dependencies from the lockfiles"
@@ -13,6 +13,7 @@ help:
 	@echo "make kb-check  validate the knowledge base"
 	@echo "make audit     check dependencies for known vulnerabilities"
 	@echo "make hooks     enable the git pre-commit hook (runs make lint)"
+	@echo "make db-reset  back up the progress database, then delete it (next start re-imports placement)"
 
 # --frozen / ci: install exactly what the lockfiles say, and fail if they're out of date.
 install: hooks
@@ -50,3 +51,13 @@ audit:
 
 hooks:
 	git config core.hooksPath .githooks
+
+# umask 077: anything created here is owner-only (mode 600), like the database itself.
+# `.backup` copies safely even while the app has the database open.
+db-reset:
+	@umask 077; db=data/kindling.sqlite; \
+	if [ ! -f $$db ]; then echo "no database at $$db, nothing to reset"; exit 0; fi; \
+	mkdir -p data/backups && ts=$$(date +%Y%m%d-%H%M%S) && \
+	sqlite3 $$db ".backup data/backups/kindling-$$ts.sqlite" && \
+	rm -f $$db $$db-wal $$db-shm && \
+	echo "backed up to data/backups/kindling-$$ts.sqlite and removed $$db (stop and restart make api)"
