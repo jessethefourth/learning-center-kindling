@@ -58,6 +58,9 @@ Each phase ends with tests passing, a build lesson and a security review.
 - Placement flow: interview questions, then an adaptive quiz per field. It starts at a medium-difficulty topic, moves down a level if a question is missed and up if it's right, and stops after about 8 questions per field. Topics flagged `baseline: aplus` start as `practiced` until checked.
 - If `kb/placement_results.yaml` exists, import it on first run instead of running the in-app placement: interview answers become settings, `suggested_mastery` becomes starting mastery. Offer a retake later.
 - Test out of any topic later with its quiz (80% or more marks it `tested_out`).
+- **Owner decision (2026-12-10):** the in-app adaptive placement quiz and quiz test-out move to Phase 4,
+  when topic quizzes exist. In Phase 2 a retake means running `docs/placement-assessment.html` again,
+  replacing `kb/placement_results.yaml`, and re-importing from the Progress page (topics set by hand are kept).
 - **Accept:** finishing placement sets mastery states that show up in the graph. Progress survives a restart.
 
 ### Phase 3: Recommender and Today screen

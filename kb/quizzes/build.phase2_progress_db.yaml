@@ -1,0 +1,72 @@
+topic: build.phase2_progress_db
+questions:
+  - id: q1
+    kind: multiple_choice
+    difficulty: 2
+    placement: false
+    prompt: "Why does the placement import run inside a single transaction?"
+    choices:
+      - "Transactions make SQLite faster"
+      - "So a failure halfway rolls everything back instead of leaving half-written progress"
+      - "SQLite can only write one row per transaction"
+      - "To encrypt the data"
+    answer: "So a failure halfway rolls everything back instead of leaving half-written progress"
+    explanation: >-
+      A transaction is all or nothing, like a plate that goes out complete or not at all. If writing
+      topic 50 of 82 fails, the first 49 are undone too.
+  - id: q2
+    kind: multiple_choice
+    difficulty: 2
+    placement: false
+    prompt: "How does the database know which migrations it has already had?"
+    choices:
+      - "It re-runs all of them every start"
+      - "It records the current revision in a small alembic_version table"
+      - "It checks the file dates in migrations/versions"
+      - "Git tells it"
+    answer: "It records the current revision in a small alembic_version table"
+    explanation: >-
+      Each migration has a revision number and points to the one before it. Alembic stores the latest
+      applied revision, so on startup it only runs the ones that come after.
+  - id: q3
+    kind: multiple_choice
+    difficulty: 3
+    placement: false
+    prompt: "A malicious page has a hidden form that POSTs to http://127.0.0.1:8000/api/activity. What happens?"
+    choices:
+      - "It works, because the server is on the same machine"
+      - "The backend refuses it (415) because a form can't send Content-Type application/json"
+      - "The browser blocks all requests to 127.0.0.1"
+      - "It works unless the owner is logged in"
+    answer: "The backend refuses it (415) because a form can't send Content-Type application/json"
+    explanation: >-
+      Forms can only send form encodings or text/plain. Sending JSON cross-site needs a CORS preflight,
+      which Kindling never grants, so a forged write either never leaves the browser or is refused.
+  - id: q4
+    kind: multiple_choice
+    difficulty: 1
+    placement: false
+    prompt: "What does file mode 600 on data/kindling.sqlite mean?"
+    choices:
+      - "Everyone can read it, only the owner can write"
+      - "Only the owner can read and write it; nobody else can do anything"
+      - "It is executable"
+      - "It is 600 bytes"
+    answer: "Only the owner can read and write it; nobody else can do anything"
+    explanation: >-
+      6 = read (4) + write (2) for the owner; 0 for group; 0 for others. That's least privilege for a
+      file holding personal data.
+  - id: q5
+    kind: multiple_choice
+    difficulty: 3
+    placement: false
+    prompt: "Which pair of defenses stops a topic id like x'; DROP TABLE mastery;-- from doing harm?"
+    choices:
+      - "The CSP header and HTTPS"
+      - "Parameterized queries (values sent separately from SQL) and the strict topic id pattern"
+      - "File mode 600 and the WAL journal"
+      - "React escaping and Tailwind"
+    answer: "Parameterized queries (values sent separately from SQL) and the strict topic id pattern"
+    explanation: >-
+      The pattern refuses the id before it gets near the database, and even if something slipped
+      through, SQLAlchemy sends values as data, never as part of the SQL command.

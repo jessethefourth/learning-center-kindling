@@ -9,6 +9,7 @@ from sqlalchemy import create_engine
 
 from app.config import DB_PATH
 from app.db.models import Base
+from app.db.session import prepare_db_file
 
 target_metadata = Base.metadata
 
@@ -24,6 +25,7 @@ connection = context.config.attributes.get("connection")
 if connection is not None:
     _run(connection)
 else:
+    prepare_db_file(DB_PATH)  # same owner-only permissions as when the app creates it
     with create_engine(f"sqlite:///{DB_PATH}").connect() as conn:
         _run(conn)
         conn.commit()

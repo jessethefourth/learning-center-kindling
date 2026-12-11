@@ -70,6 +70,8 @@ What it says (summary for planning):
 - Lint and format: `make lint`
 - Validate the knowledge base: `make kb-check`
 - Audit dependencies: `make audit`
+- Back up and delete the progress database (next start re-imports placement): `make db-reset`
+- New database migration after changing `backend/app/db/models.py`: `cd backend && uv run alembic revision --autogenerate -m "..."`, then review the file
 
 ## Definition of done (every task)
 - [ ] It works when run locally, and tests cover the new logic

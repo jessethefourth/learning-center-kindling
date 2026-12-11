@@ -10,12 +10,14 @@ The goal is to keep the attack surface as small as possible and make every secur
 | Threat | Path | Main defense |
 | --- | --- | --- |
 | Another device on the network | Open port | Bind only to 127.0.0.1; no firewall holes |
-| A malicious web page in the owner's browser | Cross-site requests to localhost (CSRF, DNS rebinding) | Host header allowlist, strict CORS, no cookies needed, same-origin only |
+| A malicious web page in the owner's browser | Cross-site requests to localhost (CSRF, DNS rebinding) | Host header allowlist, no CORS headers, no cookies needed. Writes (POST/PUT/PATCH/DELETE) must be `application/json` (else 415) and any `Origin` must be the app's own (else 403): `WriteProtectionMiddleware` |
 | A hostile or compromised news feed | Script injection through feed HTML | Server-side fetch, store plain text only, sanitize, strict CSP |
 | Feed server abuse | Huge or slow responses, redirects to internal addresses | Timeouts, response size cap, refuse private/loopback IPs, HTTPS only |
 | A compromised dependency | Supply chain | Few dependencies, lockfiles, `make audit`, review before adding |
 | Bad KB file content | Malformed YAML or markdown with script; YAML object tags; alias bombs; symlinks out of `kb/` | Safe loader only (plus duplicate-key check), aliases and symlinks refused, 1 MB file cap, strict Pydantic models, cross-file validation, server refuses to start on a broken KB |
-| Crafted API input | Odd topic ids in URLs (`<script>`, `../`) | Allow-list pattern + length cap on path params (422), validation errors don't echo input, read-only GET endpoints (405 for anything else) |
+| Crafted API input | Odd topic ids in URLs (`<script>`, `../`, SQL fragments); oversized or unexpected body fields | Allow-list pattern + length cap on ids (422) and existence check against the KB (404); strict request models (`extra="forbid"`, ranges, 500-char note cap); validation errors don't echo input; KB routes are read-only (405) |
+| Progress database | Another local user reading it; SQL injection; impossible values | `data/` 700 and file 600 from creation (tightened at startup, symlinks refused); ORM-only parameterized queries; CHECK constraints in the schema; never committed (`.gitignore`) |
+| Stored text shown back (activity notes) | Script in a note | Stored as plain text and rendered by React as text (no `dangerouslySetInnerHTML`); tested with a `<script>` note in a real browser |
 | Leaked secrets | Committed to git | No secrets needed at all; `.gitignore` covers `.env` and `data/` |
 | Dev server (Vite) as a listener | Malicious page or rebinding reaching port 5173; reading files outside `frontend/` | Loopback bind, Vite host check (403 for foreign hosts), Vite `fs` restriction (403 outside `frontend/`), dev deps included in `make audit` |
 

@@ -37,10 +37,12 @@ kindling/
     careers.yaml  certifications.yaml  news_sources.yaml
   backend/
     pyproject.toml  uv.lock
+    alembic.ini         settings for running Alembic by hand
+    migrations/         Alembic migrations (versions/0001_..., applied at startup)
     app/
       main.py          FastAPI app, security middleware
       kb/              loaders + Pydantic models + validator
-      db/              models, session, migrations (alembic/)
+      db/              models.py (tables), session.py (open, permissions, migrate on startup)
       api/             routers: topics, progress, placement, recommend, today, news, careers, settings
       services/        recommender.py, srs.py, news.py, placement.py
     tests/
@@ -57,15 +59,26 @@ kindling/
 3. The frontend calls the backend over `http://127.0.0.1:8000/api/...`. In development, Vite proxies `/api` so the browser sees a single origin.
 4. News is fetched by the backend and stored as plain text, with links and topic tags.
 
-## Database tables (starting point)
-- `mastery(topic_id PK, state, confidence 0–1, updated_at)`
-- `activity(id, topic_id, kind[lesson|quiz|review|apply|placement], minutes, score, rating 1–5, created_at)`
+## Database tables
+Built so far (Phase 2, migration `0001`). Each table has CHECK constraints that repeat the API's rules:
+- `mastery(topic_id PK, state, confidence 0–1, source[aplus_baseline|placement|override|manual], updated_at)`.
+  No row = `unknown`. A placement re-import replaces only rows whose source isn't `manual`.
+- `activity(id, topic_id, kind[lesson|quiz|review|apply|placement|manual|session], minutes, score 0–1, rating 1–5, note, created_at)`
+- `settings(key PK, value JSON)`: from `kb/profile.yaml`, then the placement interview on top, plus `placement_imported_on`.
+
+Planned for later phases:
 - `review_card(id, topic_id, prompt_ref, fsrs_state JSON, due_at)`
 - `settings(key PK, value JSON)`: weights, weekly hours, enabled feeds
 - `news_item(id, source_id, url UNIQUE, title, summary_text, lang, published_at, fetched_at)`
 - `news_tag(news_id, topic_id)`
 
 ## API (read-mostly, all under /api)
+Built so far: `GET /domains`, `GET /topics`, `GET /topics/{id}`, `GET /bridges`, `GET /careers`,
+`GET /certifications`, `GET /progress`, `GET/PUT /progress/{topic_id}`, `POST /activity`, `GET /settings`,
+`GET /placement/status`, `POST /placement/import` (body `{"confirm": true}`).
+Every write must be `Content-Type: application/json` from the app's own origin (see SECURITY.md).
+
+Full plan:
 `GET /topics`, `GET /topics/{id}`, `GET /bridges`, `GET /careers`, `GET /certifications`,
 `GET/PUT /progress/{topic_id}`, `POST /activity`, `GET /placement/next`, `POST /placement/answer`,
 `GET /recommendations?limit=`, `GET /today?minutes=`, `GET /news?field=&lang=`, `POST /news/refresh`,
