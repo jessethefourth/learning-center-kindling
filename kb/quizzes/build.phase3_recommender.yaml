@@ -1,0 +1,71 @@
+topic: build.phase3_recommender
+questions:
+  - id: q1
+    kind: multiple_choice
+    difficulty: 2
+    placement: false
+    prompt: "Why is every recommender factor normalized to 0-1 before it's weighted?"
+    choices:
+      - "So the database is smaller"
+      - "So a factor measured in big units (hours) doesn't drown out one measured in small units (stars)"
+      - "Because Python can't add numbers above 1"
+      - "To make the scores random"
+    answer: "So a factor measured in big units (hours) doesn't drown out one measured in small units (stars)"
+    explanation: >-
+      Weights only mean something if every factor is on the same scale. Normalizing puts them all on
+      0-1, so a weight of 0.25 really is a quarter of the say.
+  - id: q2
+    kind: multiple_choice
+    difficulty: 2
+    placement: false
+    prompt: "Which topic is a candidate for recommendation?"
+    choices:
+      - "Any topic you haven't mastered"
+      - "A topic you haven't learned whose prerequisites are all practiced, mastered or tested out"
+      - "A topic with the highest difficulty"
+      - "Any topic in your favorite field"
+    answer: "A topic you haven't learned whose prerequisites are all practiced, mastered or tested out"
+    explanation: >-
+      Readiness comes before scoring, like breakers upstream that must be on before a circuit gets power.
+  - id: q3
+    kind: multiple_choice
+    difficulty: 3
+    placement: false
+    prompt: "Why does the server compute recommendation scores instead of the browser?"
+    choices:
+      - "Browsers can't do math"
+      - "So the browser only sends bounded inputs (weights) and can't hand the server a made-up result"
+      - "It's faster"
+      - "Because of the CSP header"
+    answer: "So the browser only sends bounded inputs (weights) and can't hand the server a made-up result"
+    explanation: >-
+      Anything computed in the browser can be changed by whoever controls the browser. Keeping the logic on
+      the server and validating every input is "don't trust client data".
+  - id: q4
+    kind: multiple_choice
+    difficulty: 3
+    placement: false
+    prompt: "OSI and TCP/IP first ranked 18th. What was wrong?"
+    choices:
+      - "The weights were too low"
+      - "The career listed subnetting as required but not its prerequisite, so OSI got no career pull"
+      - "The freshness factor was broken"
+      - "OSI was marked mastered"
+    answer: "The career listed subnetting as required but not its prerequisite, so OSI got no career pull"
+    explanation: >-
+      A career's required hours now include the prerequisite chains of its required topics. Printing the
+      factor breakdown found the cause before anyone touched the weights.
+  - id: q5
+    kind: multiple_choice
+    difficulty: 2
+    placement: false
+    prompt: "On a 2-hour Today plan, why are the apply-it minutes set aside first?"
+    choices:
+      - "Apply-it tasks are the most important"
+      - "The spec guarantees one on long sessions, and otherwise earlier slots could use up the time"
+      - "To make the plan shorter"
+      - "Because news needs those minutes"
+    answer: "The spec guarantees one on long sessions, and otherwise earlier slots could use up the time"
+    explanation: >-
+      A test caught this: reviews, continue and the bridge left too little time for the promised task.
+      Reserving first and filling the rest after keeps the promise.
