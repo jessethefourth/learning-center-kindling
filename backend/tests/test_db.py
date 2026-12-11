@@ -88,3 +88,33 @@ def test_app_imports_placement_once_on_first_start(tmp_path):
     app2 = create_app(db_path=db)
     with app2.state.db() as s:
         assert s.get(Mastery, "web.react").state == "practiced"
+
+
+def test_migration_0002_allows_quiz_source_and_keeps_rows(tmp_path):
+    """Upgrade an existing 0001 database: rows survive the table rebuild, and 'quiz' is allowed."""
+    from alembic import command
+    from alembic.config import Config
+
+    from app.db.session import MIGRATIONS_DIR
+
+    db = tmp_path / "k.sqlite"
+    factory = init_db(db)
+    engine = factory.kw["bind"]
+    cfg = Config()
+    cfg.set_main_option("script_location", str(MIGRATIONS_DIR))
+    with engine.begin() as conn:
+        cfg.attributes["connection"] = conn
+        command.downgrade(cfg, "0001")
+    with transaction(factory) as s:
+        s.add(Mastery(topic_id="net.x", state="learning", confidence=0.2, source="placement"))
+    factory = init_db(db)  # upgrades back to the latest
+    with transaction(factory) as s:
+        assert s.get(Mastery, "net.x").state == "learning"
+        s.add(Mastery(topic_id="net.y", state="tested_out", confidence=0.8, source="quiz"))
+    try:
+        with transaction(factory) as s:
+            s.add(Mastery(topic_id="net.z", state="learning", confidence=0.2, source="hacker"))
+    except Exception as exc:
+        assert "CHECK constraint failed" in str(exc)
+    else:
+        raise AssertionError("unknown source should still be refused")

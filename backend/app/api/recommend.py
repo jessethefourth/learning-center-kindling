@@ -159,7 +159,7 @@ def today(request: Request, minutes: Annotated[int, Query(ge=15, le=480)] = 30) 
     store = _store(request)
     with request.app.state.db() as session:
         inp = load_inputs(store, session)
-        reviews = hooks.due_reviews(session, inp.now)
+        reviews = hooks.due_reviews(store, session, inp.now)
         news = hooks.today_news(session, inp)
     plan = plan_today(minutes, score_all(inp), reviews, news)
     return TodayOut(

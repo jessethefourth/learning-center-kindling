@@ -16,12 +16,21 @@ Changing a table here also needs a migration in backend/migrations/versions/ (se
 from datetime import UTC, datetime
 from typing import Any, Literal, get_args
 
-from sqlalchemy import JSON, CheckConstraint, DateTime, Float, Integer, String, Text
+from sqlalchemy import (
+    JSON,
+    CheckConstraint,
+    DateTime,
+    Float,
+    Integer,
+    String,
+    Text,
+    UniqueConstraint,
+)
 from sqlalchemy.orm import DeclarativeBase, Mapped, mapped_column
 
 MasteryState = Literal["unknown", "learning", "practiced", "mastered", "tested_out"]
 # Why a topic has its state: so the owner can always see "from placement" vs "you set this".
-MasterySource = Literal["aplus_baseline", "placement", "override", "manual"]
+MasterySource = Literal["aplus_baseline", "placement", "override", "manual", "quiz"]
 ActivityKind = Literal["lesson", "quiz", "review", "apply", "placement", "manual", "session"]
 
 MASTERY_STATES: tuple[str, ...] = get_args(MasteryState)
@@ -91,3 +100,20 @@ class Setting(Base):
 
     key: Mapped[str] = mapped_column(String(64), primary_key=True)
     value: Mapped[Any] = mapped_column(JSON)
+
+
+class ReviewCard(Base):
+    """A quiz question to see again later. FSRS decides when (`due_at`) from how each review went.
+
+    One card per question: missing it again doesn't make a duplicate, it reschedules the card.
+    """
+
+    __tablename__ = "review_card"
+    __table_args__ = (UniqueConstraint("topic_id", "question_id", name="uq_card_question"),)
+
+    id: Mapped[int] = mapped_column(Integer, primary_key=True, autoincrement=True)
+    topic_id: Mapped[str] = mapped_column(String(72))  # a topic or build-lesson id
+    question_id: Mapped[str] = mapped_column(String(40))
+    fsrs_state: Mapped[Any] = mapped_column(JSON)  # the scheduler's memory of this card
+    due_at: Mapped[datetime] = mapped_column(DateTime, index=True)
+    created_at: Mapped[datetime] = mapped_column(DateTime, default=utcnow)

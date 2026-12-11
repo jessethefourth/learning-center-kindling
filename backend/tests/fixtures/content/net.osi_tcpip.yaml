@@ -1,0 +1,7 @@
+topic: net.osi_tcpip
+questions:
+  - {id: q1, kind: multiple_choice, difficulty: 2, placement: true, prompt: "Layer 3?", choices: [Network, Transport], answer: Network, explanation: "IP lives at layer 3."}
+  - {id: q2, kind: short_answer, difficulty: 2, placement: true, prompt: "Layer 4 for TCP?", answer: "Transport", explanation: "TCP is a transport protocol."}
+  - {id: q3, kind: order, difficulty: 3, prompt: "Order layers 1-3", choices: [Physical, Data link, Network], answer: [Physical, Data link, Network], explanation: "Bottom up."}
+  - {id: q4, kind: multiple_choice, difficulty: 2, prompt: "Layer 2 unit?", choices: [Frame, Packet], answer: Frame, explanation: "Frames."}
+  - {id: q5, kind: multiple_choice, difficulty: 2, prompt: "Layer 1?", choices: [Physical, Session], answer: Physical, explanation: "Physical."}

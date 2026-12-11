@@ -1,0 +1,4 @@
+topic: net.subnetting
+questions:
+  - {id: q1, kind: short_answer, difficulty: 3, placement: true, prompt: "Usable hosts in a /26?", answer: "62", explanation: "2^6 - 2."}
+  - {id: q2, kind: multiple_choice, difficulty: 3, placement: true, prompt: "Mask of /24?", choices: [255.255.255.0, 255.255.0.0], answer: 255.255.255.0, explanation: "24 ones."}

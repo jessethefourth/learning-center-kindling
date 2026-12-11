@@ -172,6 +172,23 @@ def validate_kb(kb: KnowledgeBase) -> list[str]:
             if q.kind == "order" and not isinstance(q.answer, list):
                 err(f"{path}: {q.id}: an order question's answer must be a list")
 
+    for label, ids in [
+        ("quiz for", [q.topic for q in kb.quizzes.values()]),
+        ("lesson for topic", [m.topic for m in kb.topic_lessons.values()]),
+    ]:
+        for dup in _dupes(ids):
+            err(f"more than one {label} '{dup}' (one file per topic)")
+    for path, quiz in kb.quizzes.items():
+        for q in quiz.questions:
+            if q.kind == "short_answer" and not isinstance(q.answer, str):
+                err(f"{path}: {q.id}: a short_answer question's answer must be text")
+            if (
+                q.kind == "order"
+                and isinstance(q.answer, list)
+                and sorted(q.answer) != sorted(q.choices)
+            ):
+                err(f"{path}: {q.id}: an order question's answer must use exactly its choices")
+
     # ---- lessons ----
     for path, meta in kb.topic_lessons.items():
         if meta.topic not in topics:
