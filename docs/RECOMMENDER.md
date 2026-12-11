@@ -6,12 +6,12 @@ is `practiced`, `mastered` or `tested_out`. A topic with one prerequisite still 
 a separate "almost unlocked" list, so the owner can see what's coming.
 
 ## Score
-Each factor is normalized to 0–1. The final score is a weighted sum, using weights from settings
+Each factor is normalized to 0–1. Factors with raw values (career_pull, value_per_effort, leverage) are divided by the largest value among the current candidates, so the best candidate scores 1.0. The final score is a weighted sum, using weights from settings
 (defaults below) that the user can change with sliders.
 
 | Factor | Default weight | How it's computed |
 | --- | --- | --- |
-| `career_pull` | 0.25 | Highest, over the active career goals, of (share of that career's required hours this topic covers) × (career priority, 0–1) |
+| `career_pull` | 0.25 | Highest, over the active career goals, of (share of that career's required hours this topic covers) × (career priority, 0–1). A career's required hours include the prerequisite chains of its `required_topics` (clarified 2026-12-10: you can't reach `net.subnetting` without `net.osi_tcpip`) |
 | `value_per_effort` | 0.20 | `utility / effort`, scaled to 0–1 across candidates (see below) |
 | `bridge_bonus` | 0.15 | 1.0 if the topic is in a bridge whose other fields include one where the user has mastered 2 or more topics; 0.5 for a bridge into an untouched field; otherwise 0 |
 | `interest` | 0.15 | Average self-rating and completion rate in this topic's field (from activity), mixed with the placement interview answer. New users start from the interview only |

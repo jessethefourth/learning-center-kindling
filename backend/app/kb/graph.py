@@ -99,3 +99,23 @@ def downstream(graph: TopicGraph, topic: str) -> set[str]:
             seen.add(nxt)
             stack.extend(graph.unlocks.get(nxt, ()))
     return seen
+
+
+def upstream(graph: TopicGraph, topic: str) -> set[str]:
+    """Every topic `topic` needs first, directly or indirectly (its prerequisite chain)."""
+    seen: set[str] = set()
+    stack = list(graph.prereqs.get(topic, ()))
+    while stack:
+        nxt = stack.pop()
+        if nxt not in seen:
+            seen.add(nxt)
+            stack.extend(graph.prereqs.get(nxt, ()))
+    return seen
+
+
+def with_prerequisites(graph: TopicGraph, topics: list[str]) -> set[str]:
+    """The topics plus everything they need first: what it really takes to learn them all."""
+    out = set(topics)
+    for t in topics:
+        out |= upstream(graph, t)
+    return out

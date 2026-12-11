@@ -15,6 +15,7 @@ from starlette.middleware.trustedhost import TrustedHostMiddleware
 
 from app.api.kb import router as kb_router
 from app.api.progress import router as progress_router
+from app.api.recommend import router as recommend_router
 from app.config import ALLOWED_HOSTS, ALLOWED_ORIGINS, DB_PATH, KB_DIR
 from app.db.session import init_db, transaction
 from app.kb.store import build_store
@@ -69,6 +70,7 @@ def create_app(kb_dir: Path = KB_DIR, db_path: Path = DB_PATH) -> FastAPI:
 
     app.include_router(kb_router)
     app.include_router(progress_router)
+    app.include_router(recommend_router)
     return app
 
 
