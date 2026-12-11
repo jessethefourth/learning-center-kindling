@@ -5,6 +5,7 @@ scripts from a third-party CDN, which the security baseline forbids. The machine
 description is still available at /api/openapi.json.
 """
 
+import logging
 from pathlib import Path
 
 from fastapi import FastAPI, Request
@@ -14,9 +15,12 @@ from starlette.middleware.trustedhost import TrustedHostMiddleware
 
 from app.api.kb import router as kb_router
 from app.config import ALLOWED_HOSTS, DB_PATH, KB_DIR
-from app.db.session import init_db
+from app.db.session import init_db, transaction
 from app.kb.store import build_store
 from app.security import SecurityHeadersMiddleware
+from app.services.placement import import_placement, imported_on
+
+logger = logging.getLogger("kindling")
 
 
 def create_app(kb_dir: Path = KB_DIR, db_path: Path = DB_PATH) -> FastAPI:
@@ -33,6 +37,7 @@ def create_app(kb_dir: Path = KB_DIR, db_path: Path = DB_PATH) -> FastAPI:
 
     # Open the progress database (owner-only file permissions) and apply any pending migrations.
     app.state.db = init_db(db_path)
+    _first_run_import(app)
 
     # Middleware added last runs first. Order of a request: security headers -> host check -> route.
     app.add_middleware(TrustedHostMiddleware, allowed_hosts=ALLOWED_HOSTS)
@@ -54,6 +59,26 @@ def create_app(kb_dir: Path = KB_DIR, db_path: Path = DB_PATH) -> FastAPI:
 
     app.include_router(kb_router)
     return app
+
+
+def _first_run_import(app: FastAPI) -> None:
+    """On the very first start, use kb/placement_results.yaml as the starting mastery.
+
+    Later starts leave progress alone. A retake is imported only when the owner asks
+    (POST /api/placement/import).
+    """
+    kb = app.state.kb.kb
+    if kb.placement_results is None:
+        return
+    with transaction(app.state.db) as session:
+        if imported_on(session) is not None:
+            return
+        count = import_placement(
+            session, kb.topics, kb.profile, kb.placement_results, kb.placement_overrides
+        )
+    logger.info(
+        "imported placement results from %s: %d topics", kb.placement_results.assessed_on, count
+    )
 
 
 app = create_app()

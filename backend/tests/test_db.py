@@ -72,3 +72,19 @@ def test_progress_survives_reopening(tmp_path):
         s.add(Mastery(topic_id="net.x", state="learning", confidence=0.2, source="manual"))
     with init_db(db)() as s:
         assert s.get(Mastery, "net.x").state == "learning"
+
+
+def test_app_imports_placement_once_on_first_start(tmp_path):
+    from app.main import create_app
+
+    db = tmp_path / "k.sqlite"
+    app = create_app(db_path=db)
+    with app.state.db() as s:
+        assert s.get(Mastery, "web.react").state == "learning"
+        assert s.get(Mastery, "sec.crypto_basics").state == "tested_out"
+    with transaction(app.state.db) as s:
+        s.get(Mastery, "web.react").state = "practiced"
+    # A restart must not re-import over the owner's progress.
+    app2 = create_app(db_path=db)
+    with app2.state.db() as s:
+        assert s.get(Mastery, "web.react").state == "practiced"
