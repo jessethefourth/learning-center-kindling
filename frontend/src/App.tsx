@@ -2,6 +2,7 @@ import { NavLink, Route, Routes } from 'react-router';
 import BackendStatus from './components/BackendStatus';
 import GraphPage from './pages/GraphPage';
 import NotFoundPage from './pages/NotFoundPage';
+import ProgressPage from './pages/ProgressPage';
 import TopicPage from './pages/TopicPage';
 
 const navClass = ({ isActive }: { isActive: boolean }) =>
@@ -16,12 +17,16 @@ export default function App() {
           <NavLink to="/" end className={navClass}>
             Graph
           </NavLink>
+          <NavLink to="/progress" className={navClass}>
+            Progress
+          </NavLink>
         </nav>
       </header>
       <main className="flex-1">
         <Routes>
           <Route path="/" element={<GraphPage />} />
           <Route path="/topics/:id" element={<TopicPage />} />
+          <Route path="/progress" element={<ProgressPage />} />
           <Route path="*" element={<NotFoundPage />} />
         </Routes>
       </main>

@@ -48,3 +48,39 @@ export type TopicDetail = {
   careers: Ref[];
   certifications: Ref[];
 };
+
+// ---------- progress (backend/app/api/progress.py) ----------
+
+export type MasteryState = 'unknown' | 'learning' | 'practiced' | 'mastered' | 'tested_out';
+export type ManualState = Exclude<MasteryState, 'tested_out'>;
+export type MasterySource = 'aplus_baseline' | 'placement' | 'override' | 'manual';
+
+export type Mastery = {
+  state: MasteryState;
+  confidence: number;
+  source: MasterySource | null; // null = no record yet
+  updated_at: string | null;
+};
+
+/** Topic id -> mastery. Topics missing from the map are `unknown`. */
+export type ProgressMap = Record<string, Mastery>;
+
+export type Activity = {
+  id: number;
+  topic_id: string;
+  kind: string;
+  minutes: number | null;
+  rating: number | null;
+  note: string | null;
+  created_at: string;
+};
+
+export type TopicProgress = { topic_id: string; mastery: Mastery; activity: Activity[] };
+
+export type ActivityIn = { topic_id: string; minutes: number; rating?: number; note?: string };
+
+export type PlacementStatus = {
+  imported_on: string | null;
+  results_assessed_on: string | null;
+  newer_available: boolean;
+};

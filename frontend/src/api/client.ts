@@ -15,3 +15,20 @@ export async function getJson<T>(path: string): Promise<T> {
   }
   return (await response.json()) as T;
 }
+
+/**
+ * Send a change (PUT/POST) to the backend as JSON. The backend refuses writes that aren't JSON
+ * (that's part of its defense against other websites forging requests), so this always sets
+ * Content-Type: application/json.
+ */
+export async function sendJson<T>(method: 'POST' | 'PUT', path: string, body: unknown): Promise<T> {
+  const response = await fetch(`/api${path}`, {
+    method,
+    headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+    body: JSON.stringify(body),
+  });
+  if (!response.ok) {
+    throw new ApiError(response.status, `Request failed (${response.status})`);
+  }
+  return (await response.json()) as T;
+}

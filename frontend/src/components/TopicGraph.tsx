@@ -14,6 +14,7 @@ const STYLE: cytoscape.StylesheetJson = [
     selector: 'node',
     style: {
       'background-color': 'data(color)',
+      'border-color': 'data(color)',
       label: 'data(label)',
       width: 'data(size)',
       height: 'data(size)',
@@ -25,9 +26,39 @@ const STYLE: cytoscape.StylesheetJson = [
       'text-max-width': '90px',
     },
   },
+  // Mastery: how filled-in a dot is shows how far along you are (legend on the graph page).
   {
+    selector: 'node.mastery-unknown',
+    style: {
+      'background-opacity': 0.12,
+      'border-width': 1,
+      'border-style': 'dashed',
+      'border-opacity': 0.7,
+    },
+  },
+  {
+    selector: 'node.mastery-learning',
+    style: { 'background-opacity': 0.12, 'border-width': 3 },
+  },
+  {
+    // A "pie" slice covering half the dot = half filled.
+    selector: 'node.mastery-practiced',
+    style: {
+      'background-opacity': 0.12,
+      'border-width': 2,
+      'pie-size': '100%',
+      'pie-1-background-color': 'data(color)',
+      'pie-1-background-size': 50,
+    },
+  },
+  {
+    selector: 'node.mastery-mastered, node.mastery-tested_out',
+    style: { 'background-opacity': 1, 'border-width': 0 },
+  },
+  {
+    // Bridges use the outline (outside the border), so they don't hide the mastery ring.
     selector: 'node.bridge-topic',
-    style: { 'border-width': 3, 'border-color': '#facc15' },
+    style: { 'outline-width': 2, 'outline-color': '#facc15', 'outline-offset': 2 },
   },
   {
     selector: 'node:selected',

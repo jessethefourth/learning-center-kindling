@@ -1,6 +1,8 @@
 import { useMemo, useState } from 'react';
 import { useNavigate } from 'react-router';
 import { useBridges, useDomains, useTopics } from '../api/kb';
+import { useProgress } from '../api/progress';
+import MasteryLegend from '../components/MasteryLegend';
 import TopicGraph, { type GraphLayout } from '../components/TopicGraph';
 import { fieldColor, toGraphElements } from '../lib/graphElements';
 
@@ -9,6 +11,8 @@ export default function GraphPage() {
   const domains = useDomains();
   const topics = useTopics();
   const bridges = useBridges();
+  // Progress is optional for drawing: if it fails, the graph still shows (everything unknown).
+  const progress = useProgress();
   const [hidden, setHidden] = useState<Set<string>>(new Set());
   const [layout, setLayout] = useState<GraphLayout>('cose');
 
@@ -19,9 +23,9 @@ export default function GraphPage() {
   const elements = useMemo(
     () =>
       topics.data && bridges.data && domains.data
-        ? toGraphElements(topics.data, bridges.data, domains.data, visible)
+        ? toGraphElements(topics.data, bridges.data, domains.data, visible, progress.data)
         : [],
-    [topics.data, bridges.data, domains.data, visible],
+    [topics.data, bridges.data, domains.data, visible, progress.data],
   );
 
   if (domains.error || topics.error || bridges.error) {
@@ -92,9 +96,14 @@ export default function GraphPage() {
           <li>
             <span className="text-yellow-500">- - -</span> yellow dashes: bridge between fields
           </li>
-          <li>Yellow ring: topic is part of a bridge</li>
+          <li>Yellow outline: topic is part of a bridge</li>
           <li>Bigger dot: more hours</li>
         </ul>
+        <h2 className="mt-4 mb-1 text-sm font-semibold">Your progress</h2>
+        <MasteryLegend />
+        {progress.error && (
+          <p className="mt-1 text-xs text-red-600">Couldn&apos;t load your progress.</p>
+        )}
         <p className="mt-4 text-xs text-neutral-500">
           Showing {shownCount} of {topics.data.length} topics. Click a dot to open it.
         </p>

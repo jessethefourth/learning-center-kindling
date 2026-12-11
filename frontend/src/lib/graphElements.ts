@@ -1,5 +1,6 @@
 import type { ElementDefinition } from 'cytoscape';
-import type { Bridge, Domain, TopicSummary } from '../api/types';
+import type { Bridge, Domain, ProgressMap, TopicSummary } from '../api/types';
+import { stateOf } from './mastery';
 
 /** Color names from kb/domains.yaml mapped to concrete colors that read on light and dark. */
 export const FIELD_COLORS: Record<string, string> = {
@@ -28,12 +29,14 @@ export function fieldColor(domain: Domain | undefined): string {
  * Turn KB data into Cytoscape "elements": one node per topic, a solid edge from each prerequisite
  * to the topic that needs it, and a dashed edge between topics joined by a bridge.
  * Only topics in `visibleFields` are included, and edges are dropped if either end is hidden.
+ * Each node gets a `mastery-<state>` class so the graph can show progress (see TopicGraph).
  */
 export function toGraphElements(
   topics: TopicSummary[],
   bridges: Bridge[],
   domains: Domain[],
   visibleFields: Set<string>,
+  progress?: ProgressMap,
 ): ElementDefinition[] {
   const domainById = new Map(domains.map((d) => [d.id, d]));
   const shown = new Set(topics.filter((t) => visibleFields.has(t.field)).map((t) => t.id));
@@ -49,7 +52,9 @@ export function toGraphElements(
         color: fieldColor(domainById.get(t.field)),
         size: 14 + t.est_hours * 2,
       },
-      classes: t.is_bridge ? 'bridge-topic' : '',
+      classes: [`mastery-${stateOf(progress, t.id)}`, t.is_bridge ? 'bridge-topic' : '']
+        .filter(Boolean)
+        .join(' '),
     }));
 
   const prereqEdges: ElementDefinition[] = topics.flatMap((t) =>

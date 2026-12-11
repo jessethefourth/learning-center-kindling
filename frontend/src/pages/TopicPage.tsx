@@ -2,6 +2,7 @@ import { Link, useParams } from 'react-router';
 import { ApiError } from '../api/client';
 import { useDomains, useTopic, useTopics } from '../api/kb';
 import type { TopicRef } from '../api/types';
+import ProgressPanel from '../components/ProgressPanel';
 import { fieldColor } from '../lib/graphElements';
 
 function TopicLinks({ items, empty }: { items: TopicRef[]; empty: string }) {
@@ -93,6 +94,9 @@ export default function TopicPage() {
         everyday life {topic.utility.everyday} · helping others {topic.utility.civic} · job demand{' '}
         {topic.utility.demand}
       </p>
+      <Section title="Your progress">
+        <ProgressPanel topicId={topic.id} color={fieldColor(domain)} />
+      </Section>
       {topic.baseline === 'aplus' && (
         <p className="mt-2 text-sm text-green-700 dark:text-green-400">
           Covered by your CompTIA A+.
@@ -157,8 +161,8 @@ export default function TopicPage() {
           </ul>
         )}
       </Section>
-      <Section title="Lesson, quiz and progress">
-        <p className="text-sm text-neutral-500">Coming in Phases 2 and 4.</p>
+      <Section title="Lesson and quiz">
+        <p className="text-sm text-neutral-500">Coming in Phase 4.</p>
       </Section>
     </article>
   );

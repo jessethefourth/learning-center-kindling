@@ -66,7 +66,7 @@ describe('toGraphElements', () => {
   it('colors nodes by field and marks bridge topics', () => {
     const osi = nodes(toGraphElements(topics, bridges, domains, all))[0];
     expect(osi.data.color).toBe('#2563eb');
-    expect(osi.classes).toBe('bridge-topic');
+    expect(osi.classes).toContain('bridge-topic');
   });
 
   it('hides fields and drops edges that would point at hidden topics', () => {
@@ -84,5 +84,18 @@ describe('fieldColor', () => {
   it('falls back for an unknown color name', () => {
     expect(fieldColor({ id: 'x', title: 'X', color: 'plaid' })).toBe(FALLBACK_COLOR);
     expect(fieldColor(undefined)).toBe(FALLBACK_COLOR);
+  });
+});
+
+describe('mastery on the graph', () => {
+  it('gives each node a mastery class, unknown by default', () => {
+    const progress = {
+      'net.osi': { state: 'learning', confidence: 0.2, source: 'placement', updated_at: null },
+    } as const;
+    const els = toGraphElements(topics, bridges, domains, all, progress);
+    const byId = new Map(nodes(els).map((n) => [n.data.id, n.classes]));
+    expect(byId.get('net.osi')).toContain('mastery-learning');
+    expect(byId.get('net.subnetting')).toContain('mastery-unknown');
+    expect(byId.get('net.osi')).toContain('bridge-topic');
   });
 });
