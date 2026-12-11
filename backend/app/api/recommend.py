@@ -78,6 +78,7 @@ class RecommendationOut(BaseModel):
     state: str
     score: float
     why: str
+    has_lesson: bool
     factors: dict[str, FactorOut]
 
 
@@ -114,6 +115,7 @@ def recommendations(
                 state=r.state,
                 score=r.score,
                 why=r.why,
+                has_lesson=r.topic_id in store.topic_lessons,
                 factors={
                     f: FactorOut(
                         value=r.factors[f], weight=weights[f], contribution=r.contributions[f]
@@ -145,6 +147,7 @@ class TodayItemOut(BaseModel):
     topic_id: str | None
     title: str
     why: str
+    has_lesson: bool = False
     ref: str | int | None
 
 
@@ -165,7 +168,10 @@ def today(request: Request, minutes: Annotated[int, Query(ge=15, le=480)] = 30) 
     return TodayOut(
         minutes=plan.minutes,
         planned=plan.planned,
-        items=[TodayItemOut(**vars(i)) for i in plan.items],
+        items=[
+            TodayItemOut(**vars(i), has_lesson=i.topic_id in store.topic_lessons)
+            for i in plan.items
+        ],
     )
 
 

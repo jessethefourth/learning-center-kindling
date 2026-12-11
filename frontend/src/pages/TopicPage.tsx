@@ -101,6 +101,33 @@ export default function TopicPage() {
         everyday life {topic.utility.everyday} · helping others {topic.utility.civic} · job demand{' '}
         {topic.utility.demand}
       </p>
+      <p
+        className={`mt-3 inline-block rounded px-2 py-0.5 text-sm ${
+          hasLesson
+            ? 'bg-green-600/10 text-green-800 dark:text-green-300'
+            : 'bg-neutral-200 text-neutral-600 dark:bg-neutral-800 dark:text-neutral-400'
+        }`}
+      >
+        {hasLesson
+          ? `Lesson ready${lesson.data ? ` · about ${lesson.data.est_minutes} min` : ''}${hasQuiz ? ' · quiz' : ''}`
+          : 'No lesson written for this topic yet'}
+      </p>
+      <Section title="Lesson">
+        {hasLesson && lesson.data ? (
+          <LessonBody lesson={lesson.data} />
+        ) : (
+          <p className="text-sm text-neutral-500">
+            {hasLesson ? 'Loading…' : 'No lesson written for this topic yet.'}
+          </p>
+        )}
+      </Section>
+      <Section title="Quiz">
+        {hasQuiz ? (
+          <QuizRunner key={id} quizId={id} allowTestOut />
+        ) : (
+          <p className="text-sm text-neutral-500">No quiz for this topic yet.</p>
+        )}
+      </Section>
       <Section title="Your progress">
         <ProgressPanel topicId={topic.id} color={fieldColor(domain)} />
       </Section>
@@ -166,22 +193,6 @@ export default function TopicPage() {
               <li key={c.id}>{c.title}</li>
             ))}
           </ul>
-        )}
-      </Section>
-      <Section title="Lesson">
-        {hasLesson && lesson.data ? (
-          <LessonBody lesson={lesson.data} />
-        ) : (
-          <p className="text-sm text-neutral-500">
-            {hasLesson ? 'Loading…' : 'No lesson written for this topic yet.'}
-          </p>
-        )}
-      </Section>
-      <Section title="Quiz">
-        {hasQuiz ? (
-          <QuizRunner key={id} quizId={id} allowTestOut />
-        ) : (
-          <p className="text-sm text-neutral-500">No quiz for this topic yet.</p>
         )}
       </Section>
     </article>

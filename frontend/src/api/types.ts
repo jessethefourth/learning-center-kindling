@@ -105,6 +105,7 @@ export type Recommendation = {
   state: MasteryState;
   score: number;
   why: string;
+  has_lesson: boolean;
   factors: Record<FactorName, Factor>;
 };
 
@@ -129,6 +130,7 @@ export type TodayItem = {
   title: string;
   why: string;
   ref: string | number | null;
+  has_lesson: boolean;
 };
 
 export type TodayPlan = { minutes: number; planned: number; items: TodayItem[] };

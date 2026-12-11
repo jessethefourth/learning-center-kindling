@@ -2,6 +2,7 @@ import { Link } from 'react-router';
 import { useDomains } from '../api/kb';
 import { useRecommendations } from '../api/recommend';
 import { MasteryDot } from '../components/MasteryLegend';
+import LessonBadge from '../components/LessonBadge';
 import WeightSliders, { FACTOR_COLORS } from '../components/WeightSliders';
 import { FACTOR_INFO, FACTOR_ORDER } from '../lib/factors';
 import { fieldColor } from '../lib/graphElements';
@@ -45,6 +46,7 @@ export default function RecommendationsPage() {
                     <span className="text-xs text-neutral-500">
                       {domainOf(r.field)?.title ?? r.field}
                     </span>
+                    <LessonBadge ready={r.has_lesson} />
                     <span className="ml-auto text-sm tabular-nums">{r.score.toFixed(2)}</span>
                   </div>
                   <p className="mt-1 text-sm">{r.why}</p>

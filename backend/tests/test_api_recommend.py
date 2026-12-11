@@ -73,3 +73,12 @@ def test_today_fits_the_budget(client):
 @pytest.mark.parametrize("minutes", [0, 14, 481, "abc"])
 def test_today_refuses_odd_budgets(client, minutes):
     assert client.get(f"/api/today?minutes={minutes}").status_code == 422
+
+
+def test_recommendations_and_today_say_whether_a_lesson_exists(client):
+    items = client.get("/api/recommendations?limit=100").json()["items"]
+    by_id = {i["topic_id"]: i["has_lesson"] for i in items}
+    assert by_id["net.osi_tcpip"] is True
+    assert any(v is False for v in by_id.values())
+    plan = client.get("/api/today?minutes=60").json()["items"]
+    assert all("has_lesson" in i for i in plan)

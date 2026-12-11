@@ -5,6 +5,7 @@ import { useToday } from '../api/recommend';
 import type { TodayItem } from '../api/types';
 import { BUDGETS, minutesByKind } from '../lib/factors';
 import { fieldColor } from '../lib/graphElements';
+import LessonBadge from '../components/LessonBadge';
 
 const KIND_LABEL: Record<TodayItem['kind'], string> = {
   review: 'Review',
@@ -91,6 +92,11 @@ export default function TodayPage() {
                       />
                     )}
                     {KIND_LABEL[item.kind]} · {item.minutes} min
+                    {item.topic_id && item.kind !== 'review' && (
+                      <span className="ml-auto normal-case">
+                        <LessonBadge ready={item.has_lesson} />
+                      </span>
+                    )}
                   </div>
                   <p className="mt-1 font-medium">
                     {item.kind === 'review' ? (
