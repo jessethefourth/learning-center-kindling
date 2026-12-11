@@ -66,11 +66,13 @@ What it says (summary for planning):
 - Enter the dev environment: `nix develop`
 - Run the backend: `make api`. It listens on 127.0.0.1:8000 only.
 - Run the frontend: `make web`. It listens on 127.0.0.1:5173 only.
+- Everyday use (production mode, one port, strict CSP, no reload): `make serve`, then open http://127.0.0.1:8000
 - Run all tests: `make test`
 - Lint and format: `make lint`
 - Validate the knowledge base: `make kb-check`
 - Audit dependencies: `make audit`
 - Back up and delete the progress database (next start re-imports placement): `make db-reset`
+- Back up progress to `data/backups/`: `make backup` (or `make backup-encrypted`); restore: `make restore FILE=...`
 - New database migration after changing `backend/app/db/models.py`: `cd backend && uv run alembic revision --autogenerate -m "..."`, then review the file
 
 ## Definition of done (every task)

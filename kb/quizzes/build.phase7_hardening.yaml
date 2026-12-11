@@ -1,0 +1,54 @@
+topic: build.phase7_hardening
+questions:
+  - id: q1
+    kind: order
+    difficulty: 2
+    placement: false
+    prompt: "Put the four threat-model questions in order."
+    choices: ["What are we building?", "What can go wrong?", "What are we doing about it?", "Did we do a good enough job?"]
+    answer: ["What are we building?", "What can go wrong?", "What are we doing about it?", "Did we do a good enough job?"]
+    explanation: "Describe the system, list threats, map defenses, then check them (tests, reviews, accepted risks)."
+  - id: q2
+    kind: multiple_choice
+    difficulty: 3
+    placement: false
+    prompt: "Why stretch a backup passphrase with scrypt?"
+    choices:
+      - "To make it shorter"
+      - "It's deliberately slow and memory-hungry, so each password guess costs an attacker real resources"
+      - "Fernet requires a password"
+      - "To compress the backup"
+    answer: "It's deliberately slow and memory-hungry, so each password guess costs an attacker real resources"
+    explanation: "A key-derivation function turns a human passphrase into a key, while making brute-force guessing expensive. The salt stops precomputed tables."
+  - id: q3
+    kind: multiple_choice
+    difficulty: 3
+    placement: false
+    prompt: "What does Fernet's authentication tag protect against?"
+    choices: ["Lost passphrases", "Undetected changes to the encrypted file", "Large files", "Slow disks"]
+    answer: "Undetected changes to the encrypted file"
+    explanation: "Change a single character and decryption fails, so a tampered backup is refused instead of restored."
+  - id: q4
+    kind: multiple_choice
+    difficulty: 3
+    placement: false
+    prompt: "Why did make serve pass every unit test but fail when run for real?"
+    choices:
+      - "The tests were skipped"
+      - "The serve setting was read when the config was imported, before --serve set it; tests built the app directly"
+      - "The browser blocked it"
+      - "The database was missing"
+    answer: "The serve setting was read when the config was imported, before --serve set it; tests built the app directly"
+    explanation: "Order of operations at startup. Running the real command is the only test of the real startup path."
+  - id: q5
+    kind: multiple_choice
+    difficulty: 2
+    placement: false
+    prompt: "What makes an accepted risk different from an ignored bug?"
+    choices:
+      - "Nothing"
+      - "It's written down with a reason and a date to revisit, as a deliberate decision"
+      - "It only affects other people"
+      - "It has been fixed"
+    answer: "It's written down with a reason and a date to revisit, as a deliberate decision"
+    explanation: "docs/SECURITY.md lists each one with why it's acceptable and when to look again."

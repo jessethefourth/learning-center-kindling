@@ -89,6 +89,10 @@ app's only outbound access); parsing/tagging: `news.py`; refresh job: `news_refr
 `main.py`'s lifespan (`KINDLING_NEWS_AUTO=0` turns it off; tests do).
 Phase 6: `GET /careers/progress` (readiness by hours including prerequisite chains, next topics, roadmap; certification
 facts only when verified). Logic in `app/services/careers.py`.
+Phase 7: `POST /export` (`{"passphrase"?}`), `POST /import` (`{"backup", "passphrase"?, "confirm": true}`);
+`app/services/backup.py`, CLI `app/backup_cli.py`. `make serve` = `npm run build` + `python -m app --serve`
+(no reload; backend serves `frontend/dist` with an `index.html` fallback). Request bodies capped by
+`BodySizeLimitMiddleware` (`app/security.py`).
 Scoring lives in `app/services/recommender.py` and `app/services/today.py` (pure functions); `app/services/hooks.py`
 is where later phases plug reviews and news into Today.
 Every write must be `Content-Type: application/json` from the app's own origin (see SECURITY.md).

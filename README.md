@@ -1,4 +1,22 @@
-# Kindling starter kit
+# Kindling
+
+A private learning center on your own machine: a topic graph with bridges between fields, a daily
+Today plan, lessons and quizzes with spaced-repetition reviews, news tagged to your topics, and career
+paths with verified certification facts. It also teaches how it was built (see **Build lessons**).
+
+## Using it
+```sh
+cd ~/Projects/kindling
+nix develop          # the dev environment
+make serve           # build and run; open http://127.0.0.1:8000
+```
+- Development instead: `make api` and `make web` in two terminals, then open http://127.0.0.1:5173.
+- Back up: `make backup` or `make backup-encrypted` (files land in `data/backups/`). Restore: `make restore FILE=...`.
+- Checks: `make test`, `make lint`, `make kb-check`, `make audit`.
+
+---
+
+# Kindling starter kit (how this project began)
 
 Everything Claude Code needs to build Kindling: a private learning center with a topic graph,
 bridges between unrelated fields, career and certification paths, a daily review screen and news.
