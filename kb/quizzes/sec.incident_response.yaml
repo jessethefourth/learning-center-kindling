@@ -1,0 +1,55 @@
+topic: sec.incident_response
+questions:
+  - id: q1
+    kind: order
+    difficulty: 3
+    placement: true
+    prompt: "Put these incident response steps in order."
+    choices: ["Preparation", "Detection and analysis", "Containment", "Eradication", "Recovery", "Lessons learned"]
+    answer: ["Preparation", "Detection and analysis", "Containment", "Eradication", "Recovery", "Lessons learned"]
+    explanation: "Prepare before anything happens, then detect and analyze, contain, eradicate, recover, and learn."
+  - id: q2
+    kind: multiple_choice
+    difficulty: 3
+    placement: true
+    prompt: "A server is compromised. Why shouldn't you simply power it off first?"
+    choices:
+      - "It voids the warranty"
+      - "Memory is the most volatile evidence and would be lost"
+      - "The attacker would be alerted"
+      - "Backups need it running"
+    answer: "Memory is the most volatile evidence and would be lost"
+    explanation: "Order of volatility (RFC 3227): capture memory and live state before anything that destroys them. Isolate it from the network instead."
+  - id: q3
+    kind: multiple_choice
+    difficulty: 3
+    placement: true
+    prompt: "What proves a disk image hasn't changed since it was collected?"
+    choices: ["A matching hash (e.g. SHA-256) taken at collection and later", "The file's modified date", "Antivirus scan results", "The image's file size"]
+    answer: "A matching hash (e.g. SHA-256) taken at collection and later"
+    explanation: "Any change to the data changes the hash; dates and sizes are easy to alter."
+  - id: q4
+    kind: multiple_choice
+    difficulty: 2
+    prompt: "What is a chain of custody?"
+    choices:
+      - "A list of every attacker IP"
+      - "A record of who handled the evidence, when, and what they did"
+      - "The order in which servers are restored"
+      - "A type of backup rotation"
+    answer: "A record of who handled the evidence, when, and what they did"
+    explanation: "Without it, evidence can be challenged as possibly tampered with."
+  - id: q5
+    kind: multiple_choice
+    difficulty: 2
+    prompt: "Which activity belongs in the Preparation phase?"
+    choices: ["Restoring files from backup", "Disabling the attacker's account", "Testing offline backups and keeping a contact list", "Writing the post-incident report"]
+    answer: "Testing offline backups and keeping a contact list"
+    explanation: "Preparation happens before an incident; the others are recovery, containment and lessons learned."
+  - id: q6
+    kind: multiple_choice
+    difficulty: 3
+    prompt: "Ransomware is spreading from one workstation. What is the best first containment step?"
+    choices: ["Reinstall the operating system", "Disconnect it from the network while leaving it powered on", "Pay the ransom", "Delete the encrypted files"]
+    answer: "Disconnect it from the network while leaving it powered on"
+    explanation: "Isolation stops the spread and keeps volatile evidence; eradication and recovery come later."

@@ -205,27 +205,42 @@ def test_today_includes_due_reviews(app, client):
 # ---------- placement walk ----------
 
 
-def test_placement_walk_goes_harder_after_two_right(client):
+def test_placement_walk_goes_harder_after_two_right(app, client):
+    store = app.state.kb
     assert client.get("/api/placement/fields").json().get("net", 0) >= 2
     w = client.post("/api/placement/walk/start", json={"fields": ["net"]}).json()
-    assert w["active"] and w["question"]
-    answers = {"net.osi_tcpip": ALL_RIGHT, "net.subnetting": {"q1": "62", "q2": "255.255.255.0"}}
+    assert store.topics[w["topic_id"]].difficulty == 3  # closest to 3 goes first
     seen = []
     while not w["done"]:
-        q = w["question"]
-        seen.append(w["topic_id"])
-        given = answers.get(w["topic_id"], {}).get(q["id"], "wrong")
-        r = client.post(
-            "/api/placement/walk/answer", json={"question_id": q["id"], "answer": given}
-        )
+        topic, qid = w["topic_id"], w["question"]["id"]
+        if not seen or seen[-1] != topic:
+            seen.append(topic)
+        right = next(q.answer for q in store.quizzes[topic].questions if q.id == qid)
+        r = client.post("/api/placement/walk/answer", json={"question_id": qid, "answer": right})
         assert r.status_code == 200, r.text
+        assert r.json()["correct"]
         w = r.json()["next"]
-    assert seen[0] == "net.subnetting"  # difficulty closest to 3 goes first
-    assert w["results"]["net.subnetting"] == "tested_out"
-    assert w["results"]["net.osi_tcpip"] == "practiced"  # upstream of a tested-out topic
+    for a, b in zip(seen, seen[1:], strict=False):
+        assert b in store.graph.unlocks[a]  # all right -> a harder topic it unlocks
+    assert all(w["results"][t] == "tested_out" for t in seen)
+    upstream = set(store.graph.prereqs[seen[0]])
+    assert upstream and all(w["results"][u] in ("practiced", "tested_out") for u in upstream)
     assert client.post("/api/placement/walk/finish", json={"confirm": True}).json()["saved"] >= 2
-    assert client.get("/api/progress/net.subnetting").json()["mastery"]["state"] == "tested_out"
+    assert client.get(f"/api/progress/{seen[0]}").json()["mastery"]["state"] == "tested_out"
     assert client.get("/api/placement/walk").json()["active"] is False
+
+
+def test_placement_walk_goes_easier_after_two_wrong(app, client):
+    store = app.state.kb
+    w = client.post("/api/placement/walk/start", json={"fields": ["net"]}).json()
+    first = w["topic_id"]
+    for _ in range(2):
+        r = client.post(
+            "/api/placement/walk/answer", json={"question_id": w["question"]["id"], "answer": "zzz"}
+        ).json()
+        w = r["next"]
+    if not w["done"]:
+        assert w["topic_id"] in store.graph.prereqs[first]  # moved to an easier prerequisite
 
 
 def test_placement_walk_rejects_out_of_turn_answers(client):

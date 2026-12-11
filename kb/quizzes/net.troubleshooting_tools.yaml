@@ -1,0 +1,55 @@
+topic: net.troubleshooting_tools
+questions:
+  - id: q1
+    kind: multiple_choice
+    difficulty: 3
+    placement: true
+    prompt: "How does traceroute discover each router along a path?"
+    choices:
+      - "It asks DNS for the route"
+      - "It sends probes with rising TTL values; each router that drops one replies with ICMP Time Exceeded"
+      - "It reads the switch's MAC table"
+      - "It downloads the ISP's BGP table"
+    answer: "It sends probes with rising TTL values; each router that drops one replies with ICMP Time Exceeded"
+    explanation: "TTL 1 reaches hop 1, TTL 2 reaches hop 2, and so on; each expiry reveals that hop."
+  - id: q2
+    kind: multiple_choice
+    difficulty: 3
+    placement: true
+    prompt: "You can ping 1.1.1.1 but not example.com. Which tool confirms the cause?"
+    choices: ["traceroute", "dig", "a cable tester", "ss"]
+    answer: "dig"
+    explanation: "The IP path works, so test name resolution directly with dig (or nslookup)."
+  - id: q3
+    kind: multiple_choice
+    difficulty: 2
+    placement: true
+    prompt: "Which command shows the programs listening for TCP connections on this Linux machine?"
+    choices: ["ping -l", "ss -tlnp", "dig -x", "ip route"]
+    answer: "ss -tlnp"
+    explanation: "-t TCP, -l listening, -n numeric, -p show the process."
+  - id: q4
+    kind: multiple_choice
+    difficulty: 3
+    prompt: "A server doesn't answer ping. What can you conclude?"
+    choices:
+      - "It's definitely down"
+      - "Nothing for sure: it or a firewall may block ICMP"
+      - "Its DNS is broken"
+      - "The cable is bad"
+    answer: "Nothing for sure: it or a firewall may block ICMP"
+    explanation: "Many hosts drop ICMP echo. Test the actual service (for example curl -v) before deciding."
+  - id: q5
+    kind: order
+    difficulty: 3
+    prompt: "Order these checks for 'websites won't load', bottom-up."
+    choices: ["Check the link and IP address", "Ping the gateway", "Ping an internet IP", "Test DNS with dig"]
+    answer: ["Check the link and IP address", "Ping the gateway", "Ping an internet IP", "Test DNS with dig"]
+    explanation: "Each step rules out a layer before moving up, halving the problem each time."
+  - id: q6
+    kind: multiple_choice
+    difficulty: 2
+    prompt: "Which ICMP message does ping send?"
+    choices: ["Echo Request", "Time Exceeded", "Destination Unreachable", "Redirect"]
+    answer: "Echo Request"
+    explanation: "ping sends Echo Request and expects Echo Reply (RFC 792)."

@@ -1,4 +1,8 @@
-"""A copy of the real KB plus fixture lessons and quizzes, for content tests."""
+"""A copy of the real KB with fixture lessons and quizzes swapped in, for content tests.
+
+The fixtures replace any real content for the same topic, so these tests don't change when
+the real lessons are edited.
+"""
 
 import shutil
 from pathlib import Path
@@ -13,6 +17,5 @@ def make_content_kb(tmp_path: Path) -> Path:
     shutil.copytree(KB_DIR, kb)
     for f in FIXTURES.iterdir():
         dest = kb / ("lessons" if f.suffix == ".md" else "quizzes") / f.name
-        if not dest.exists():  # real content wins once it's written
-            shutil.copy(f, dest)
+        shutil.copy(f, dest)
     return kb

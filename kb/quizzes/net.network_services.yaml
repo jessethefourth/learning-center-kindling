@@ -1,0 +1,57 @@
+topic: net.network_services
+questions:
+  - id: q1
+    kind: order
+    difficulty: 2
+    placement: true
+    prompt: "Put the four DHCP messages in order."
+    choices: ["Discover", "Offer", "Request", "Acknowledge"]
+    answer: ["Discover", "Offer", "Request", "Acknowledge"]
+    explanation: "DORA: the client discovers, the server offers, the client requests, the server acknowledges (RFC 2131)."
+  - id: q2
+    kind: multiple_choice
+    difficulty: 3
+    placement: true
+    prompt: "Pinging 1.1.1.1 works, but pinging example.com fails. Which service is the likely problem?"
+    choices: ["DHCP", "DNS", "NTP", "SNMP"]
+    answer: "DNS"
+    explanation: "The network path works (the IP ping succeeds), so turning the name into an address is what's failing."
+  - id: q3
+    kind: multiple_choice
+    difficulty: 2
+    placement: true
+    prompt: "Which DNS record lists a domain's mail servers?"
+    choices: ["A", "CNAME", "MX", "PTR"]
+    answer: "MX"
+    explanation: "MX = mail exchanger. A maps to IPv4, CNAME is an alias, PTR is a reverse lookup."
+  - id: q4
+    kind: multiple_choice
+    difficulty: 3
+    prompt: "Which of these does a DHCP lease NOT normally provide?"
+    choices: ["Default gateway", "DNS servers", "Subnet mask", "The user's password"]
+    answer: "The user's password"
+    explanation: "DHCP carries network settings (address, mask, gateway, DNS), never credentials."
+  - id: q5
+    kind: multiple_choice
+    difficulty: 3
+    prompt: "Why can a badly wrong system clock break HTTPS?"
+    choices:
+      - "HTTPS uses NTP to encrypt"
+      - "Certificates are only valid between two dates"
+      - "Browsers block old computers"
+      - "DNS records expire"
+    answer: "Certificates are only valid between two dates"
+    explanation: "If the clock is outside a certificate's validity window, the browser can't trust it."
+  - id: q6
+    kind: short_answer
+    difficulty: 2
+    prompt: "Which UDP port does NTP use?"
+    answer: "123"
+    explanation: "NTP is UDP 123 (RFC 5905, IANA)."
+  - id: q7
+    kind: multiple_choice
+    difficulty: 2
+    prompt: "Which record type does a reverse lookup (address to name) use?"
+    choices: ["PTR", "AAAA", "TXT", "NS"]
+    answer: "PTR"
+    explanation: "PTR records map an address back to a name; `dig -x` queries them."

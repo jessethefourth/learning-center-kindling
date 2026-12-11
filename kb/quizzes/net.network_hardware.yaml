@@ -1,0 +1,46 @@
+topic: net.network_hardware
+questions:
+  - id: q1
+    kind: multiple_choice
+    difficulty: 2
+    placement: true
+    prompt: "What does a switch use to decide which port to send a frame out of?"
+    choices: ["IP address", "MAC address", "Port number", "Host name"]
+    answer: "MAC address"
+    explanation: "Switches work at layer 2 and keep a table of which MAC address is on which port."
+  - id: q2
+    kind: multiple_choice
+    difficulty: 2
+    placement: true
+    prompt: "Two buildings are 300 m apart. What should connect them?"
+    choices: ["Cat5e copper", "Cat6 copper", "Fiber", "A longer crossover cable"]
+    answer: "Fiber"
+    explanation: "Twisted-pair Ethernet channels are limited to about 100 m; fiber goes far farther and ignores electrical interference."
+  - id: q3
+    kind: multiple_choice
+    difficulty: 2
+    placement: true
+    prompt: "A switch receives a frame for a MAC address it hasn't learned yet. What does it do?"
+    choices: ["Drops it", "Floods it out every port except the one it came in on", "Sends it to the router", "Asks DNS"]
+    answer: "Floods it out every port except the one it came in on"
+    explanation: "Flooding finds the device; the reply teaches the switch where that MAC lives."
+  - id: q4
+    kind: short_answer
+    difficulty: 3
+    prompt: "A switch has a 370 W PoE budget. How many 25 W cameras can it power at most (whole number)?"
+    answer: "14"
+    explanation: "370 / 25 = 14.8, so 14, and in practice leave some headroom."
+  - id: q5
+    kind: multiple_choice
+    difficulty: 2
+    prompt: "In PoE, which device supplies the power?"
+    choices: ["PD (powered device)", "PSE (power sourcing equipment)", "The access point", "The router's DHCP server"]
+    answer: "PSE (power sourcing equipment)"
+    explanation: "The PSE (usually a switch) supplies power; the PD (camera, AP, phone) receives it."
+  - id: q6
+    kind: multiple_choice
+    difficulty: 2
+    prompt: "Which device moves packets between different IP networks?"
+    choices: ["Hub", "Switch", "Router", "Patch panel"]
+    answer: "Router"
+    explanation: "Routing between networks is layer 3; that's the router's job."

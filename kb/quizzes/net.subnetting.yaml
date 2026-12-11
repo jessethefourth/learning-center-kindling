@@ -1,0 +1,52 @@
+topic: net.subnetting
+questions:
+  - id: q1
+    kind: short_answer
+    difficulty: 3
+    placement: true
+    prompt: "How many usable hosts are in a /26?"
+    answer: "62"
+    explanation: "A /26 leaves 6 host bits: 2^6 = 64 addresses, minus network and broadcast = 62."
+  - id: q2
+    kind: multiple_choice
+    difficulty: 3
+    placement: true
+    prompt: "What is the network address of 192.168.10.77/27?"
+    choices: ["192.168.10.0", "192.168.10.64", "192.168.10.77", "192.168.10.96"]
+    answer: "192.168.10.64"
+    explanation: "A /27 has block size 32 (256 - 224). 77 falls in the block that starts at 64."
+  - id: q3
+    kind: multiple_choice
+    difficulty: 2
+    placement: true
+    prompt: "A laptop shows the address 169.254.33.10. What does that most likely mean?"
+    choices: ["It's on the internet directly", "It couldn't get an address from DHCP", "It's a loopback address", "It's a public address"]
+    answer: "It couldn't get an address from DHCP"
+    explanation: "169.254.0.0/16 is link-local (APIPA, RFC 3927): the machine gave itself an address because DHCP didn't answer."
+  - id: q4
+    kind: multiple_choice
+    difficulty: 3
+    prompt: "You need at least 50 hosts in one subnet. What's the smallest prefix that fits?"
+    choices: ["/25", "/26", "/27", "/28"]
+    answer: "/26"
+    explanation: "/27 gives 30 usable (too few); /26 gives 62."
+  - id: q5
+    kind: short_answer
+    difficulty: 2
+    prompt: "What is the subnet mask for a /24, in dotted decimal?"
+    answer: "255.255.255.0"
+    explanation: "24 ones: three bytes of 255, then a byte of 0."
+  - id: q6
+    kind: multiple_choice
+    difficulty: 3
+    prompt: "Which of these is a private (RFC 1918) address?"
+    choices: ["172.20.5.9", "172.32.5.9", "8.8.8.8", "100.200.1.1"]
+    answer: "172.20.5.9"
+    explanation: "172.16.0.0/12 runs from 172.16.0.0 to 172.31.255.255; 172.32.x.x is outside it."
+  - id: q7
+    kind: multiple_choice
+    difficulty: 3
+    prompt: "What's the broadcast address of 10.1.1.200/29?"
+    choices: ["10.1.1.255", "10.1.1.207", "10.1.1.203", "10.1.1.201"]
+    answer: "10.1.1.207"
+    explanation: "Block size 8: 200 is a block start (25 x 8), so the block is .200-.207 and .207 is the broadcast."

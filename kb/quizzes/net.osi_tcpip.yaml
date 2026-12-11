@@ -1,0 +1,51 @@
+topic: net.osi_tcpip
+questions:
+  - id: q1
+    kind: multiple_choice
+    difficulty: 2
+    placement: true
+    prompt: "At which OSI layer do routers forward traffic by IP address?"
+    choices: ["Layer 2 (Data link)", "Layer 3 (Network)", "Layer 4 (Transport)", "Layer 7 (Application)"]
+    answer: "Layer 3 (Network)"
+    explanation: "Routers read IP addresses, which live at layer 3. Switches use MAC addresses at layer 2."
+  - id: q2
+    kind: order
+    difficulty: 2
+    placement: true
+    prompt: "Put the bottom four OSI layers in order, from layer 1 up."
+    choices: ["Physical", "Data link", "Network", "Transport"]
+    answer: ["Physical", "Data link", "Network", "Transport"]
+    explanation: "Please Do Not Throw...: Physical, Data link, Network, Transport."
+  - id: q3
+    kind: multiple_choice
+    difficulty: 2
+    placement: true
+    prompt: "What is the unit of data at OSI layer 2?"
+    choices: ["Bit", "Frame", "Packet", "Segment"]
+    answer: "Frame"
+    explanation: "Layer 2 (Ethernet, Wi-Fi) sends frames; layer 3 sends packets; layer 4 TCP sends segments."
+  - id: q4
+    kind: multiple_choice
+    difficulty: 2
+    prompt: "What is the order of TCP's three-way handshake?"
+    choices: ["SYN, SYN-ACK, ACK", "ACK, SYN, FIN", "SYN, ACK, SYN-ACK", "HELLO, ACK, DONE"]
+    answer: "SYN, SYN-ACK, ACK"
+    explanation: "The client says SYN, the server answers SYN-ACK, and the client confirms with ACK (RFC 9293)."
+  - id: q5
+    kind: multiple_choice
+    difficulty: 2
+    prompt: "Which layer-4 protocol suits a live voice call best, and why?"
+    choices:
+      - "TCP, because it resends lost data"
+      - "UDP, because late audio is useless and resending would add delay"
+      - "ICMP, because it's faster"
+      - "ARP, because it finds the other caller"
+    answer: "UDP, because late audio is useless and resending would add delay"
+    explanation: "Real-time traffic prefers UDP: a resent sound arriving a second late only makes things worse."
+  - id: q6
+    kind: multiple_choice
+    difficulty: 3
+    prompt: "In the 4-layer TCP/IP model, which layer matches OSI layers 5, 6 and 7?"
+    choices: ["Link", "Internet", "Transport", "Application"]
+    answer: "Application"
+    explanation: "RFC 1122's Application layer covers what OSI splits into Session, Presentation and Application."

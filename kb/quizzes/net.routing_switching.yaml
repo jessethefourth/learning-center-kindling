@@ -1,0 +1,50 @@
+topic: net.routing_switching
+questions:
+  - id: q1
+    kind: multiple_choice
+    difficulty: 3
+    placement: true
+    prompt: "A route table has 10.0.0.0/8 and 10.1.2.0/24. Which route carries traffic to 10.1.2.9?"
+    choices: ["10.0.0.0/8, because it's listed first", "10.1.2.0/24, because the longest prefix wins", "Both, alternately", "The default route"]
+    answer: "10.1.2.0/24, because the longest prefix wins"
+    explanation: "Routers pick the most specific matching route: the one with the longest prefix."
+  - id: q2
+    kind: multiple_choice
+    difficulty: 3
+    placement: true
+    prompt: "What is a switch port called that carries several tagged VLANs to another switch?"
+    choices: ["Access port", "Trunk port", "Mirror port", "Console port"]
+    answer: "Trunk port"
+    explanation: "Trunks carry many VLANs using 802.1Q tags; access ports belong to a single VLAN."
+  - id: q3
+    kind: multiple_choice
+    difficulty: 4
+    placement: true
+    prompt: "Which routing protocol connects different organizations across the internet?"
+    choices: ["RIP", "OSPF", "BGP", "ARP"]
+    answer: "BGP"
+    explanation: "BGP (RFC 4271) is the path-vector protocol between autonomous systems; OSPF is used inside one."
+  - id: q4
+    kind: short_answer
+    difficulty: 3
+    prompt: "Write the default route in CIDR notation."
+    answer: "0.0.0.0/0"
+    explanation: "A /0 matches every address, so it's the route used when nothing more specific matches."
+  - id: q5
+    kind: multiple_choice
+    difficulty: 3
+    prompt: "How do many devices at home share one public IP address?"
+    choices: ["VLAN tagging", "PAT (NAT overload) tracks each connection by port", "DHCP gives them all the same address", "DNS round-robin"]
+    answer: "PAT (NAT overload) tracks each connection by port"
+    explanation: "The router rewrites private source addresses to its public one and uses port numbers to tell connections apart."
+  - id: q6
+    kind: multiple_choice
+    difficulty: 3
+    prompt: "Why put security cameras on their own VLAN?"
+    choices:
+      - "Cameras need more bandwidth"
+      - "So traffic between cameras and other devices must pass through a router where rules can block it"
+      - "VLANs encrypt the video"
+      - "To give them public addresses"
+    answer: "So traffic between cameras and other devices must pass through a router where rules can block it"
+    explanation: "Segmentation limits what a hacked camera could reach."

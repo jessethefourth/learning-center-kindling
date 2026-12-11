@@ -1,0 +1,44 @@
+topic: math.logic_boolean
+questions:
+  - id: q1
+    kind: short_answer
+    difficulty: 1
+    placement: true
+    prompt: "What is binary 11000000 in decimal?"
+    answer: "192"
+    explanation: "128 + 64 = 192."
+  - id: q2
+    kind: multiple_choice
+    difficulty: 2
+    placement: true
+    prompt: "What is hex FF in decimal?"
+    choices: ["15", "255", "256", "1515"]
+    answer: "255"
+    explanation: "F = 15, so FF = 15 x 16 + 15 = 255: one byte with every bit on."
+  - id: q3
+    kind: short_answer
+    difficulty: 2
+    placement: true
+    prompt: "Write 168 as 8 binary digits."
+    answer: "10101000"
+    explanation: "128 + 32 + 8 = 168, so the 128, 32 and 8 bits are on."
+  - id: q4
+    kind: multiple_choice
+    difficulty: 2
+    prompt: "Two switches wired in series to one lamp behave like which logic gate?"
+    choices: ["AND", "OR", "NOT", "XOR"]
+    answer: "AND"
+    explanation: "The lamp lights only when both switches are closed: both inputs must be 1."
+  - id: q5
+    kind: short_answer
+    difficulty: 3
+    prompt: "What is 77 AND 192, in decimal? (Work it out in binary.)"
+    answer: "64"
+    explanation: "01001101 AND 11000000 = 01000000 = 64. This is how a network address is found."
+  - id: q6
+    kind: multiple_choice
+    difficulty: 2
+    prompt: "How many bits does one hex digit stand for?"
+    choices: ["2", "4", "8", "16"]
+    answer: "4"
+    explanation: "Four bits have 16 combinations (0-15), exactly the digits 0-9 and A-F."
