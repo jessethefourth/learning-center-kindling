@@ -73,8 +73,10 @@ def test_certifications_keep_sources_and_dates():
 
 
 def test_endpoints_are_read_only():
-    assert client.post("/api/topics").status_code == 405
-    assert client.delete("/api/topics/net.subnetting").status_code == 405
+    # Send JSON so the request gets past the write guard and reaches the router, which has no
+    # write route here. (Without JSON the guard refuses it first, with 415.)
+    assert client.post("/api/topics", json={}).status_code == 405
+    assert client.request("DELETE", "/api/topics/net.subnetting", json={}).status_code == 405
 
 
 def test_server_refuses_to_start_on_broken_kb():

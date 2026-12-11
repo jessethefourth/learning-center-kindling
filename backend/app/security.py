@@ -73,3 +73,55 @@ class SecurityHeadersMiddleware:
                 }
             )
             await send({"type": "http.response.body", "body": body})
+
+
+# ---------- Cross-site request forgery (CSRF) defense for routes that change data ----------
+
+SAFE_METHODS = {"GET", "HEAD", "OPTIONS"}
+
+
+class WriteProtectionMiddleware:
+    """Refuse a write (POST, PUT, PATCH, DELETE) that could have come from another website.
+
+    The attack: while Kindling runs, the owner visits a malicious page. That page can make the
+    browser send a request to http://127.0.0.1:8000/api/... (a "cross-site request forgery").
+    Two checks stop it, and a request must pass both:
+    1. Content-Type must be application/json. A plain HTML form can only send form encodings.
+       A script that wants to send JSON to another site must first ask permission (a CORS
+       "preflight"), and Kindling never grants it, so the browser never sends the request.
+    2. If the browser says where the request came from (the Origin header), it must be this app
+       itself (the backend, or the Vite dev server in development).
+    """
+
+    def __init__(self, app: ASGIApp, allowed_origins: set[str]) -> None:
+        self.app = app
+        self.allowed_origins = allowed_origins
+
+    async def __call__(self, scope: Scope, receive: Receive, send: Send) -> None:
+        if scope["type"] != "http" or scope["method"] in SAFE_METHODS:
+            await self.app(scope, receive, send)
+            return
+        headers = {k.decode("latin-1").lower(): v.decode("latin-1") for k, v in scope["headers"]}
+        content_type = headers.get("content-type", "").split(";", 1)[0].strip().lower()
+        origin = headers.get("origin")
+        if content_type != "application/json":
+            await _refuse(send, 415, "Writes must send JSON (Content-Type: application/json)")
+        elif origin is not None and origin not in self.allowed_origins:
+            await _refuse(send, 403, "Request came from another site")
+        else:
+            await self.app(scope, receive, send)
+
+
+async def _refuse(send: Send, status: int, detail: str) -> None:
+    body = json.dumps({"detail": detail}).encode()
+    await send(
+        {
+            "type": "http.response.start",
+            "status": status,
+            "headers": [
+                (b"content-type", b"application/json"),
+                (b"content-length", str(len(body)).encode()),
+            ],
+        }
+    )
+    await send({"type": "http.response.body", "body": body})

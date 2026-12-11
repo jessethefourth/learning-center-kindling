@@ -14,6 +14,10 @@ PORT = 8000
 # malicious website tricks the browser into talking to a server on localhost under another name.
 ALLOWED_HOSTS = ["127.0.0.1", "localhost"]
 
+# Pages allowed to send writes (POST/PUT) to the API: the backend itself and the Vite dev server.
+DEV_PORT = 5173
+ALLOWED_ORIGINS = {f"http://{h}:{p}" for h in ALLOWED_HOSTS for p in (PORT, DEV_PORT)}
+
 # Repository root: backend/app/config.py -> up three levels.
 REPO_ROOT = Path(__file__).resolve().parents[2]
 KB_DIR = REPO_ROOT / "kb"

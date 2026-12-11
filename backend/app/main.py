@@ -14,13 +14,21 @@ from fastapi.responses import JSONResponse
 from starlette.middleware.trustedhost import TrustedHostMiddleware
 
 from app.api.kb import router as kb_router
-from app.config import ALLOWED_HOSTS, DB_PATH, KB_DIR
+from app.api.progress import router as progress_router
+from app.config import ALLOWED_HOSTS, ALLOWED_ORIGINS, DB_PATH, KB_DIR
 from app.db.session import init_db, transaction
 from app.kb.store import build_store
-from app.security import SecurityHeadersMiddleware
+from app.security import SecurityHeadersMiddleware, WriteProtectionMiddleware
 from app.services.placement import import_placement, imported_on
 
 logger = logging.getLogger("kindling")
+# Uvicorn sets up only its own loggers. Give the app's logger a handler so INFO lines (like the
+# placement import) show up in the terminal next to uvicorn's.
+if not logger.handlers:
+    _handler = logging.StreamHandler()
+    _handler.setFormatter(logging.Formatter("%(levelname)s:     kindling: %(message)s"))
+    logger.addHandler(_handler)
+    logger.setLevel(logging.INFO)
 
 
 def create_app(kb_dir: Path = KB_DIR, db_path: Path = DB_PATH) -> FastAPI:
@@ -39,7 +47,9 @@ def create_app(kb_dir: Path = KB_DIR, db_path: Path = DB_PATH) -> FastAPI:
     app.state.db = init_db(db_path)
     _first_run_import(app)
 
-    # Middleware added last runs first. Order of a request: security headers -> host check -> route.
+    # Middleware added last runs first.
+    # Order of a request: security headers -> host check -> write protection -> route.
+    app.add_middleware(WriteProtectionMiddleware, allowed_origins=ALLOWED_ORIGINS)
     app.add_middleware(TrustedHostMiddleware, allowed_hosts=ALLOWED_HOSTS)
     app.add_middleware(SecurityHeadersMiddleware)
 
@@ -58,6 +68,7 @@ def create_app(kb_dir: Path = KB_DIR, db_path: Path = DB_PATH) -> FastAPI:
         return {"status": "ok"}
 
     app.include_router(kb_router)
+    app.include_router(progress_router)
     return app
 
 
