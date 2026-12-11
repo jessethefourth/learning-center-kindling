@@ -1,0 +1,54 @@
+topic: build.phase5_news
+questions:
+  - id: q1
+    kind: multiple_choice
+    difficulty: 3
+    placement: false
+    prompt: "What is SSRF?"
+    choices:
+      - "A way to speed up feed downloads"
+      - "Tricking a server into making requests to places it shouldn't, such as internal addresses"
+      - "A feed format like RSS"
+      - "A database migration"
+    answer: "Tricking a server into making requests to places it shouldn't, such as internal addresses"
+    explanation: "Server-side request forgery turns the server into a proxy into your own network. Kindling refuses non-public addresses."
+  - id: q2
+    kind: multiple_choice
+    difficulty: 3
+    placement: false
+    prompt: "Why does the fetcher check the address again after connecting?"
+    choices:
+      - "To measure speed"
+      - "DNS can answer differently a moment later (DNS rebinding), so only the connected address is proof"
+      - "To log the visit"
+      - "Because HTTPS requires it"
+    answer: "DNS can answer differently a moment later (DNS rebinding), so only the connected address is proof"
+    explanation: "The first check uses one lookup; the connection may use another. Checking the socket's real peer closes that gap."
+  - id: q3
+    kind: multiple_choice
+    difficulty: 2
+    placement: false
+    prompt: "Why count bytes while reading instead of trusting Content-Length?"
+    choices:
+      - "Content-Length is always missing"
+      - "A server can lie or leave it out; counting what arrives enforces the 2 MB cap for real"
+      - "Counting is faster"
+      - "To compress the feed"
+    answer: "A server can lie or leave it out; counting what arrives enforces the 2 MB cap for real"
+    explanation: "Never trust a size claim from the other side; measure it."
+  - id: q4
+    kind: multiple_choice
+    difficulty: 2
+    placement: false
+    prompt: "A feed summary contains <img src=x onerror=alert(1)>Big news. What does Kindling store?"
+    choices: ["The HTML as-is", "Plain text: Big news", "Nothing at all", "An encrypted copy"]
+    answer: "Plain text: Big news"
+    explanation: "Every tag is stripped (empty allow-list), entities are decoded, and only text is kept and shown."
+  - id: q5
+    kind: multiple_choice
+    difficulty: 1
+    placement: false
+    prompt: "Why is manual refresh limited to once every 5 minutes?"
+    choices: ["To save disk space", "To be polite to the feed sites and not hammer them", "Because SQLite is slow", "Browsers require it"]
+    answer: "To be polite to the feed sites and not hammer them"
+    explanation: "Hourly automatic refresh plus a 5-minute manual limit keeps Kindling a good neighbor (429 otherwise)."

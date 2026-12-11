@@ -279,3 +279,23 @@ def test_today_news_mixes_tagged_and_spanish(client):
     whys = [i["why"] for i in news]
     assert "Tagged to topics you're studying" in whys
     assert whys.count("Spanish reading practice") <= max(1, 5 // 3)
+
+
+def test_xml_entity_bomb_is_not_expanded():
+    ents = '<!ENTITY a0 "lol">' + "".join(
+        f'<!ENTITY a{i} "{f"&a{i - 1};" * 10}">' for i in range(1, 10)
+    )
+    bomb = (
+        f'<?xml version="1.0"?><!DOCTYPE rss [{ents}]><rss version="2.0"><channel><item>'
+        "<title>&a9;</title><link>https://x.example/a</link></item></channel></rss>"
+    ).encode()
+    assert all(len(s.title) < 1000 for s in parse_feed(bomb))  # not a billion "lol"s
+
+
+def test_external_entities_are_not_resolved():
+    xxe = (
+        b'<?xml version="1.0"?><!DOCTYPE rss [<!ENTITY x SYSTEM "file:///etc/passwd">]>'
+        b'<rss version="2.0"><channel><item><title>T &x;</title><link>https://x.example/b</link>'
+        b"</item></channel></rss>"
+    )
+    assert all("root:" not in s.title for s in parse_feed(xxe))

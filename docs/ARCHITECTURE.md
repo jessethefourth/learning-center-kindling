@@ -83,6 +83,10 @@ Phase 4: `GET /content`, `GET /lessons/topic/{id}`, `GET /lessons/build/{id}`, `
 Migration `0002` adds `review_card(id, topic_id, question_id, fsrs_state JSON, due_at, created_at)` and the
 `quiz` mastery source. Rendering: `app/services/content.py`; grading: `quizzes.py`; FSRS: `srs.py`;
 placement walk: `placement_walk.py`.
+Phase 5: `GET /news?field=&lang=&topic=&limit=`, `GET /news/sources`, `POST /news/refresh` (429 within 5 min).
+Migration `0003` adds `news_item` and `news_tag` (cascade delete). Fetching: `app/services/fetch.py` (the
+app's only outbound access); parsing/tagging: `news.py`; refresh job: `news_refresh.py`; hourly loop in
+`main.py`'s lifespan (`KINDLING_NEWS_AUTO=0` turns it off; tests do).
 Scoring lives in `app/services/recommender.py` and `app/services/today.py` (pure functions); `app/services/hooks.py`
 is where later phases plug reviews and news into Today.
 Every write must be `Content-Type: application/json` from the app's own origin (see SECURITY.md).
