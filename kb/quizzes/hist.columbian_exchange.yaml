@@ -1,0 +1,50 @@
+topic: hist.columbian_exchange
+questions:
+  - id: q1
+    kind: multiple_choice
+    difficulty: 2
+    placement: true
+    prompt: "Which of these crops came FROM the Americas to Europe after 1492?"
+    choices: ["Wheat", "Potatoes", "Sugarcane", "Coffee"]
+    answer: "Potatoes"
+    explanation: "Potatoes came from the Andes. Wheat, sugarcane and coffee went the other way."
+  - id: q2
+    kind: multiple_choice
+    difficulty: 2
+    placement: true
+    prompt: "Why did diseases like smallpox kill so many people in the Americas?"
+    choices: ["The climate was colder", "The populations had no prior exposure or immunity", "There were no doctors", "The diseases were new everywhere"]
+    answer: "The populations had no prior exposure or immunity"
+    explanation: "Afro-Eurasian populations had lived with these diseases for centuries; the Americas had not."
+  - id: q3
+    kind: multiple_choice
+    difficulty: 2
+    prompt: "Which ingredient in a Spanish tortilla de patatas came from the Americas?"
+    choices: ["Eggs", "Olive oil", "Potatoes", "Salt"]
+    answer: "Potatoes"
+    explanation: "The potato was domesticated in the Andes."
+  - id: q4
+    kind: multiple_choice
+    difficulty: 2
+    prompt: "Which animal was brought TO the Americas?"
+    choices: ["Horse", "Turkey", "Llama", "Guinea pig"]
+    answer: "Horse"
+    explanation: "Horses (along with cattle, pigs and sheep) came from Europe; turkeys, llamas and guinea pigs are American."
+  - id: q5
+    kind: multiple_choice
+    difficulty: 3
+    prompt: "How was sugar linked to the transatlantic slave trade?"
+    choices:
+      - "Sugar was used to pay for ships"
+      - "Sugar plantations needed huge amounts of labor, met by enslaving Africans"
+      - "It wasn't linked"
+      - "Enslaved people brought sugarcane from Africa"
+    answer: "Sugar plantations needed huge amounts of labor, met by enslaving Africans"
+    explanation: "Plantation crops, sugar above all, drove the forced transport of millions of Africans."
+  - id: q6
+    kind: multiple_choice
+    difficulty: 1
+    prompt: "Who named the Columbian Exchange?"
+    choices: ["Christopher Columbus", "Alfred W. Crosby", "Adam Smith", "Queen Isabella"]
+    answer: "Alfred W. Crosby"
+    explanation: "Crosby's 1972 book 'The Columbian Exchange' gave the process its name."

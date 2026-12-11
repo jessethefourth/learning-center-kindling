@@ -1,0 +1,55 @@
+topic: elec.safety
+questions:
+  - id: q1
+    kind: multiple_choice
+    difficulty: 1
+    placement: true
+    prompt: "In an electric shock, what actually causes the harm to the body?"
+    choices: ["Voltage alone", "Current flowing through the body", "The wire's color", "Magnetism"]
+    answer: "Current flowing through the body"
+    explanation: "Voltage pushes current; current through the body (and its path) causes injury."
+  - id: q2
+    kind: multiple_choice
+    difficulty: 2
+    placement: true
+    prompt: "In lockout/tagout, why does each worker apply their own personal lock?"
+    choices:
+      - "Locks are cheap"
+      - "So equipment can't be re-energized while any one of them is still working on it"
+      - "To identify the equipment owner"
+      - "OSHA requires colorful locks"
+    answer: "So equipment can't be re-energized while any one of them is still working on it"
+    explanation: "Only the person who applied a lock removes it, so everyone stays protected."
+  - id: q3
+    kind: multiple_choice
+    difficulty: 2
+    placement: true
+    prompt: "What is live-dead-live testing?"
+    choices:
+      - "Testing three different circuits"
+      - "Proving the meter on a known live source, testing the circuit, then proving the meter again"
+      - "Turning power on and off three times"
+      - "Testing with three meters"
+    answer: "Proving the meter on a known live source, testing the circuit, then proving the meter again"
+    explanation: "It proves the circuit is dead and that the meter was working when it said so."
+  - id: q4
+    kind: multiple_choice
+    difficulty: 2
+    prompt: "Which OSHA standard covers lockout/tagout?"
+    choices: ["29 CFR 1910.147", "29 CFR 1926.501", "NFPA 72", "PCI DSS"]
+    answer: "29 CFR 1910.147"
+    explanation: "1910.147 is the control of hazardous energy; 1910.333 covers electrical safe work practices."
+  - id: q5
+    kind: multiple_choice
+    difficulty: 2
+    prompt: "Which of these is stored energy that LOTO must release or block?"
+    choices: ["A charged capacitor", "The building's Wi-Fi", "The equipment's paint", "The operator's manual"]
+    answer: "A charged capacitor"
+    explanation: "Capacitors, springs, pressure and gravity can all still move or shock after the power is off."
+  - id: q6
+    kind: multiple_choice
+    difficulty: 2
+    prompt: "Why does wet skin make a shock more dangerous?"
+    choices: ["Water adds voltage", "It lowers the body's resistance, so more current flows", "It doesn't", "Water blocks current"]
+    answer: "It lowers the body's resistance, so more current flows"
+    explanation: "Ohm's law: same voltage, lower resistance, more current."

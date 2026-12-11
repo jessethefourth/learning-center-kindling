@@ -1,0 +1,50 @@
+topic: hist.history_of_money
+questions:
+  - id: q1
+    kind: multiple_choice
+    difficulty: 2
+    placement: true
+    prompt: "Which is NOT one of the three classic functions of money?"
+    choices: ["Medium of exchange", "Unit of account", "Store of value", "Source of interest"]
+    answer: "Source of interest"
+    explanation: "Money is a medium of exchange, a unit of account and a store of value."
+  - id: q2
+    kind: multiple_choice
+    difficulty: 2
+    placement: true
+    prompt: "What happened to the US dollar's link to gold in 1971?"
+    choices: ["It was created", "The US ended convertibility of dollars into gold", "Gold was banned", "The dollar was pegged to the pound"]
+    answer: "The US ended convertibility of dollars into gold"
+    explanation: "That ended the Bretton Woods gold link; the dollar became fully fiat."
+  - id: q3
+    kind: multiple_choice
+    difficulty: 2
+    prompt: "Where are the first stamped coins usually placed?"
+    choices: ["Lydia, around the 600s BCE", "Rome, 100 CE", "China, 1500 CE", "England, 1694"]
+    answer: "Lydia, around the 600s BCE"
+    explanation: "Lydian electrum coins carried a stamp guaranteeing weight and purity."
+  - id: q4
+    kind: multiple_choice
+    difficulty: 3
+    prompt: "How did goldsmiths' receipts lead to fractional-reserve banking?"
+    choices:
+      - "Goldsmiths melted the gold"
+      - "Receipts circulated as money, and goldsmiths lent more than the gold they held"
+      - "Receipts were illegal"
+      - "Governments required it"
+    answer: "Receipts circulated as money, and goldsmiths lent more than the gold they held"
+    explanation: "Holding only a fraction of deposits in reserve is the core idea of modern banking."
+  - id: q5
+    kind: multiple_choice
+    difficulty: 1
+    prompt: "What is fiat money?"
+    choices: ["Money backed by gold", "Money valued by law and trust, not a commodity", "Cryptocurrency only", "Foreign currency"]
+    answer: "Money valued by law and trust, not a commodity"
+    explanation: "Today's major currencies are fiat."
+  - id: q6
+    kind: multiple_choice
+    difficulty: 2
+    prompt: "When was the US Federal Reserve founded?"
+    choices: ["1694", "1913", "1944", "1971"]
+    answer: "1913"
+    explanation: "1694 is the Bank of England; 1944 is Bretton Woods; 1971 is the end of gold convertibility."

@@ -1,0 +1,51 @@
+topic: fin.compliance
+questions:
+  - id: q1
+    kind: multiple_choice
+    difficulty: 3
+    placement: true
+    prompt: "A customer deposits $9,500, $9,800 and $9,700 in cash on three days in a row. What does this pattern suggest?"
+    choices: ["Normal saving", "Structuring to avoid a Currency Transaction Report", "A PCI DSS violation", "Identity theft"]
+    answer: "Structuring to avoid a Currency Transaction Report"
+    explanation: "Splitting cash into amounts just under $10,000 to dodge a CTR is structuring, a federal crime in itself."
+  - id: q2
+    kind: multiple_choice
+    difficulty: 3
+    placement: true
+    prompt: "Under PCI DSS, can a merchant store customers' CVV codes if they're encrypted?"
+    choices: ["Yes, if encrypted", "Yes, for up to 90 days", "No, never after authorization", "Only with the customer's consent"]
+    answer: "No, never after authorization"
+    explanation: "Sensitive authentication data (CVV, full stripe data, PINs) must not be stored after authorization, even encrypted."
+  - id: q3
+    kind: multiple_choice
+    difficulty: 2
+    placement: true
+    prompt: "What does KYC stand for?"
+    choices: ["Keep Your Cards", "Know Your Customer", "Key Yield Control", "Known Yearly Credit"]
+    answer: "Know Your Customer"
+    explanation: "KYC is verifying who a customer is and understanding their normal activity."
+  - id: q4
+    kind: order
+    difficulty: 2
+    prompt: "Put the three classic stages of money laundering in order."
+    choices: ["Placement", "Layering", "Integration"]
+    answer: ["Placement", "Layering", "Integration"]
+    explanation: "Get the money in, hide its trail, then spend it as if it were clean."
+  - id: q5
+    kind: multiple_choice
+    difficulty: 3
+    prompt: "How does tokenization help with PCI DSS?"
+    choices:
+      - "It makes card numbers longer"
+      - "It replaces card numbers with meaningless tokens, so fewer systems hold card data and fall in scope"
+      - "It removes the need for encryption anywhere"
+      - "It's required for KYC"
+    answer: "It replaces card numbers with meaningless tokens, so fewer systems hold card data and fall in scope"
+    explanation: "Less card data in fewer places means a smaller attack surface and a smaller compliance scope."
+  - id: q6
+    kind: multiple_choice
+    difficulty: 2
+    prompt: "Which US agency administers the Bank Secrecy Act?"
+    choices: ["FinCEN", "The SEC", "The PCI Security Standards Council", "The FDA"]
+    answer: "FinCEN"
+    explanation: "FinCEN, part of the Treasury, administers the BSA and receives CTRs and SARs."

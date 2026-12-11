@@ -1,0 +1,45 @@
+topic: elec.ohms_law
+questions:
+  - id: q1
+    kind: short_answer
+    difficulty: 2
+    placement: true
+    prompt: "A 1,500 W heater runs on 120 V. How many amps does it draw? (number only)"
+    answer: "12.5"
+    explanation: "I = P / V = 1500 / 120 = 12.5 A."
+  - id: q2
+    kind: multiple_choice
+    difficulty: 2
+    placement: true
+    prompt: "Which formula is Ohm's law?"
+    choices: ["V = I x R", "P = V / I", "R = V x I", "I = R / V"]
+    answer: "V = I x R"
+    explanation: "Voltage equals current times resistance; rearrange for I or R."
+  - id: q3
+    kind: short_answer
+    difficulty: 2
+    placement: true
+    prompt: "A 9 V battery is connected across a 1,000 ohm resistor. What's the current in milliamps? (number only)"
+    answer: "9"
+    explanation: "I = 9 / 1000 = 0.009 A = 9 mA."
+  - id: q4
+    kind: multiple_choice
+    difficulty: 2
+    prompt: "Two 100 ohm resistors are wired in series. What is the total resistance?"
+    choices: ["50 ohms", "100 ohms", "200 ohms", "10,000 ohms"]
+    answer: "200 ohms"
+    explanation: "Series resistances add."
+  - id: q5
+    kind: multiple_choice
+    difficulty: 3
+    prompt: "A 1,500 W heater and a 1,000 W toaster run together on one 120 V, 15 A circuit. What happens?"
+    choices: ["Nothing, it's fine", "The breaker should trip: about 20.8 A is more than 15 A", "The voltage doubles", "The toaster runs slower"]
+    answer: "The breaker should trip: about 20.8 A is more than 15 A"
+    explanation: "12.5 A + 8.3 A is about 20.8 A, over the 15 A rating, so the breaker protects the wiring."
+  - id: q6
+    kind: multiple_choice
+    difficulty: 2
+    prompt: "A PoE+ camera uses 25 W at about 50 V. Roughly how much current does it draw?"
+    choices: ["0.05 A", "0.5 A", "5 A", "1,250 A"]
+    answer: "0.5 A"
+    explanation: "I = P / V = 25 / 50 = 0.5 A."

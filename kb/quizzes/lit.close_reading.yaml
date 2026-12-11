@@ -1,0 +1,44 @@
+topic: lit.close_reading
+questions:
+  - id: q1
+    kind: multiple_choice
+    difficulty: 1
+    placement: true
+    prompt: "In close reading, what does 'diction' mean?"
+    choices: ["Sentence length", "Word choice", "The plot", "The author's biography"]
+    answer: "Word choice"
+    explanation: "Diction is the words chosen; syntax is how sentences are built."
+  - id: q2
+    kind: order
+    difficulty: 1
+    placement: true
+    prompt: "Put the parts of a close-reading paragraph in order."
+    choices: ["Claim", "Evidence", "Analysis"]
+    answer: ["Claim", "Evidence", "Analysis"]
+    explanation: "State the point, quote the words, then explain how the words create the effect."
+  - id: q3
+    kind: multiple_choice
+    difficulty: 2
+    placement: true
+    prompt: "'It was the best of times, it was the worst of times...' Which technique is most prominent?"
+    choices: ["Rhyme", "Repetition with paired opposites", "Dialogue", "A flashback"]
+    answer: "Repetition with paired opposites"
+    explanation: "The repeated frame and opposites show an age pulled between extremes."
+  - id: q4
+    kind: multiple_choice
+    difficulty: 2
+    prompt: "'En un lugar de la Mancha, de cuyo nombre no quiero acordarme...' What does 'no quiero acordarme' suggest about the narrator?"
+    choices:
+      - "They've forgotten everything"
+      - "They choose not to tell us, a playful hint not to fully trust them"
+      - "They don't speak Spanish"
+      - "Nothing; it's filler"
+    answer: "They choose not to tell us, a playful hint not to fully trust them"
+    explanation: "'I don't want to remember' is a choice, not a memory lapse: voice and reliability in one phrase."
+  - id: q5
+    kind: multiple_choice
+    difficulty: 2
+    prompt: "Which part of a close-reading paragraph does the real work?"
+    choices: ["Summarizing the plot", "Quoting as much as possible", "Analysis: explaining how the words create the effect", "Giving your opinion of the book"]
+    answer: "Analysis: explaining how the words create the effect"
+    explanation: "Evidence alone just quotes; analysis shows how the language makes the meaning."

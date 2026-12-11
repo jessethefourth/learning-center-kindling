@@ -1,0 +1,52 @@
+topic: es.past_tenses
+questions:
+  - id: q1
+    kind: multiple_choice
+    difficulty: 3
+    placement: true
+    prompt: "De niño, (yo) ___ a la playa cada verano."
+    choices: ["fui", "iba", "he ido", "voy"]
+    answer: "iba"
+    explanation: "A repeated habit in the past ('cada verano', 'de niño') takes the imperfect."
+  - id: q2
+    kind: multiple_choice
+    difficulty: 3
+    placement: true
+    prompt: "Anoche ___ en un restaurante gallego. (nosotros, cenar)"
+    choices: ["cenábamos", "cenamos", "hemos cenado", "cenaremos"]
+    answer: "cenamos"
+    explanation: "A single completed event at a finished time ('anoche') takes the preterite."
+  - id: q3
+    kind: multiple_choice
+    difficulty: 3
+    placement: true
+    prompt: "You're in Madrid. 'Esta mañana ___ el tren.' (yo, perder) Which sounds most natural in Spain?"
+    choices: ["perdí", "perdía", "he perdido", "pierdo"]
+    answer: "he perdido"
+    explanation: "In Spain, actions within a time period that isn't over (today, this morning) use the pretérito perfecto."
+  - id: q4
+    kind: multiple_choice
+    difficulty: 3
+    prompt: "Mientras ___ (nosotros, cenar), ___ (sonar) el teléfono."
+    choices: ["cenamos / sonaba", "cenábamos / sonó", "hemos cenado / sonó", "cenábamos / sonaba"]
+    answer: "cenábamos / sonó"
+    explanation: "The imperfect sets the ongoing scene; the preterite is the event that interrupts it."
+  - id: q5
+    kind: short_answer
+    difficulty: 2
+    prompt: "Preterite of 'ir' for 'yo'?"
+    answer: "fui"
+    explanation: "Ser and ir share preterite forms: fui, fuiste, fue, fuimos, fuisteis, fueron."
+  - id: q6
+    kind: multiple_choice
+    difficulty: 2
+    prompt: "Which is the vosotros form of 'hablar' in the preterite?"
+    choices: ["hablasteis", "hablaste", "hablabais", "habéis hablado"]
+    answer: "hablasteis"
+    explanation: "hablabais is the imperfect and habéis hablado the perfecto; both vosotros forms are used in Spain."
+  - id: q7
+    kind: short_answer
+    difficulty: 2
+    prompt: "Imperfect of 'ser' for 'yo'?"
+    answer: "era"
+    explanation: "Ser is one of only three irregular imperfects: era, iba (ir), veía (ver)."

@@ -1,0 +1,51 @@
+topic: math.chemistry_basics
+questions:
+  - id: q1
+    kind: multiple_choice
+    difficulty: 2
+    placement: true
+    prompt: "What decides which element an atom is?"
+    choices: ["Number of neutrons", "Number of protons", "Number of electrons shared", "Its weight in grams"]
+    answer: "Number of protons"
+    explanation: "Proton count (atomic number) defines the element: 6 protons is always carbon."
+  - id: q2
+    kind: multiple_choice
+    difficulty: 2
+    placement: true
+    prompt: "How much more acidic is pH 4 than pH 6?"
+    choices: ["2 times", "10 times", "100 times", "The same"]
+    answer: "100 times"
+    explanation: "pH is logarithmic: each step is 10x, so two steps is 100x."
+  - id: q3
+    kind: multiple_choice
+    difficulty: 2
+    placement: true
+    prompt: "Why does a pancake batter with buttermilk rise when you add baking soda?"
+    choices:
+      - "Baking soda is yeast"
+      - "The acid in buttermilk reacts with the base in baking soda, releasing carbon dioxide"
+      - "Buttermilk contains air"
+      - "Heat alone does it"
+    answer: "The acid in buttermilk reacts with the base in baking soda, releasing carbon dioxide"
+    explanation: "Acid + base produces CO2 gas bubbles that lift the batter."
+  - id: q4
+    kind: multiple_choice
+    difficulty: 1
+    prompt: "What is the pH of pure water?"
+    choices: ["0", "7", "10", "14"]
+    answer: "7"
+    explanation: "7 is neutral; below is acidic, above is basic."
+  - id: q5
+    kind: multiple_choice
+    difficulty: 2
+    prompt: "In table salt (NaCl), what kind of bond holds sodium and chlorine together?"
+    choices: ["Covalent", "Ionic", "Metallic", "Magnetic"]
+    answer: "Ionic"
+    explanation: "Sodium transfers an electron to chlorine; the opposite charges attract."
+  - id: q6
+    kind: multiple_choice
+    difficulty: 2
+    prompt: "Why should you never mix bleach and ammonia?"
+    choices: ["It makes a mess", "They release toxic gases", "They cancel out and stop cleaning", "It's only a myth"]
+    answer: "They release toxic gases"
+    explanation: "Bleach with ammonia (or with acids) produces dangerous gases. Never mix cleaners."
