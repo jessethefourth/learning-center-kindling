@@ -9,7 +9,7 @@ from datetime import UTC, datetime
 from pathlib import Path as FsPath
 from typing import Annotated, Literal
 
-from fastapi import APIRouter, HTTPException, Query, Request
+from fastapi import APIRouter, HTTPException, Path, Query, Request
 from pydantic import BaseModel, ConfigDict, Field
 from sqlalchemy import select
 
@@ -27,6 +27,9 @@ from app.services.reviews import card_question, due_cards
 
 router = APIRouter(prefix="/api", tags=["learning"])
 
+# Database ids are positive and fit SQLite's 64-bit integers; anything else is refused (422)
+# instead of overflowing inside the database driver.
+CardId = Annotated[int, Path(ge=1, le=2**62)]
 QuestionId = Annotated[str, Field(pattern=r"^[a-z0-9_]{1,40}$")]
 AnswerIn = (
     Annotated[str, Field(max_length=500)]
@@ -300,7 +303,7 @@ class RevealIn(StrictIn):
 
 
 @router.post("/reviews/{card_id}/reveal")
-def reveal(request: Request, card_id: int, body: RevealIn) -> CardAnswer:
+def reveal(request: Request, card_id: CardId, body: RevealIn) -> CardAnswer:
     """Show a card's answer. (POST, so the answer isn't fetched by mistake before you try.)"""
     store = _store(request)
     with request.app.state.db() as session:
@@ -325,7 +328,7 @@ class GradeOut(BaseModel):
 
 
 @router.post("/reviews/{card_id}")
-def grade_card(request: Request, card_id: int, body: GradeIn) -> GradeOut:
+def grade_card(request: Request, card_id: CardId, body: GradeIn) -> GradeOut:
     now = _now()
     with transaction(request.app.state.db) as session:
         card = session.get(ReviewCard, card_id)

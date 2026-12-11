@@ -77,6 +77,12 @@ Built so far: `GET /domains`, `GET /topics`, `GET /topics/{id}`, `GET /bridges`,
 `GET /certifications`, `GET /progress`, `GET/PUT /progress/{topic_id}`, `POST /activity`, `GET /settings`,
 `GET /placement/status`, `POST /placement/import` (body `{"confirm": true}`), `GET /recommendations?limit=`,
 `GET /today?minutes=` (15–480), `PUT /settings` (allow-listed keys only: weights, weekly_hours, session_minutes, disabled_feeds).
+Phase 4: `GET /content`, `GET /lessons/topic/{id}`, `GET /lessons/build/{id}`, `GET /quizzes/{id}`,
+`POST /quizzes/{id}/submit`, `GET /reviews/due`, `POST /reviews/{id}/reveal`, `POST /reviews/{id}`,
+`GET /placement/fields`, `GET /placement/walk`, `POST /placement/walk/{start,answer,finish,cancel}`.
+Migration `0002` adds `review_card(id, topic_id, question_id, fsrs_state JSON, due_at, created_at)` and the
+`quiz` mastery source. Rendering: `app/services/content.py`; grading: `quizzes.py`; FSRS: `srs.py`;
+placement walk: `placement_walk.py`.
 Scoring lives in `app/services/recommender.py` and `app/services/today.py` (pure functions); `app/services/hooks.py`
 is where later phases plug reviews and news into Today.
 Every write must be `Content-Type: application/json` from the app's own origin (see SECURITY.md).

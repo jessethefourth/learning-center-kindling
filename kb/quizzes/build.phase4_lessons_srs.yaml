@@ -1,0 +1,54 @@
+topic: build.phase4_lessons_srs
+questions:
+  - id: q1
+    kind: multiple_choice
+    difficulty: 3
+    placement: false
+    prompt: "What do the two layers that protect lesson HTML do?"
+    choices:
+      - "Encrypt the lesson, then compress it"
+      - "Markdown turns raw HTML into plain text, then a sanitizer keeps only allow-listed tags and safe links"
+      - "Spell-check, then translate"
+      - "Cache it, then sign it"
+    answer: "Markdown turns raw HTML into plain text, then a sanitizer keeps only allow-listed tags and safe links"
+    explanation: "html: False stops raw HTML; nh3 removes anything outside the allow-list. Two locks: defense in depth."
+  - id: q2
+    kind: multiple_choice
+    difficulty: 2
+    placement: false
+    prompt: "Why does the quiz API send answers only after you submit?"
+    choices:
+      - "To save bandwidth"
+      - "Anything sent to the browser can be read, so send only what the screen needs"
+      - "Answers are too long"
+      - "The database is slow"
+    answer: "Anything sent to the browser can be read, so send only what the screen needs"
+    explanation: "Answers sent early would be visible in the browser's network tools, which would defeat a test-out."
+  - id: q3
+    kind: multiple_choice
+    difficulty: 2
+    placement: false
+    prompt: "In FSRS, what happens to a card's next due date after a 'Good' review?"
+    choices: ["It's due again in one minute", "It moves further out, because the memory has become more stable", "The card is deleted", "Nothing changes"]
+    answer: "It moves further out, because the memory has become more stable"
+    explanation: "Each successful review raises stability, so the next review can wait longer."
+  - id: q4
+    kind: multiple_choice
+    difficulty: 3
+    placement: false
+    prompt: "What enforces that dangerouslySetInnerHTML is used only in LessonBody.tsx?"
+    choices: ["The CSP header", "An ESLint rule that errors everywhere except that one file", "TypeScript", "The browser"]
+    answer: "An ESLint rule that errors everywhere except that one file"
+    explanation: "make lint (and the pre-commit hook) fails if it appears anywhere else."
+  - id: q5
+    kind: multiple_choice
+    difficulty: 2
+    placement: false
+    prompt: "What did the Phase 4 security review find?"
+    choices:
+      - "Lesson HTML allowed scripts"
+      - "A huge review-card id crashed in the database driver (500); it's now refused with 422"
+      - "Quiz answers were sent early"
+      - "The database file was world-readable"
+    answer: "A huge review-card id crashed in the database driver (500); it's now refused with 422"
+    explanation: "Bounding inputs at the edge turns a crash into a clean, expected refusal."

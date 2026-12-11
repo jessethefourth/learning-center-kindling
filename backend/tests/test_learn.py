@@ -248,3 +248,9 @@ def test_placement_walk_rejects_out_of_turn_answers(client):
     r = client.post("/api/placement/walk/answer", json={"question_id": "q9", "answer": "x"})
     assert r.status_code == 409
     assert client.post("/api/placement/walk/finish", json={"confirm": True}).status_code == 409
+
+
+@pytest.mark.parametrize("card_id", ["0", "-1", str(2**70), "abc"])
+def test_odd_card_ids_are_refused_cleanly(client, card_id):
+    assert client.post(f"/api/reviews/{card_id}", json={"grade": "good"}).status_code == 422
+    assert client.post(f"/api/reviews/{card_id}/reveal", json={}).status_code == 422
