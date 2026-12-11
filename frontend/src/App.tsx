@@ -7,6 +7,7 @@ import NewsPage from './pages/NewsPage';
 import NotFoundPage from './pages/NotFoundPage';
 import PlacementCheckPage from './pages/PlacementCheckPage';
 import ReviewsPage from './pages/ReviewsPage';
+import SettingsPage from './pages/SettingsPage';
 import ProgressPage from './pages/ProgressPage';
 import RecommendationsPage from './pages/RecommendationsPage';
 import TodayPage from './pages/TodayPage';
@@ -45,6 +46,9 @@ export default function App() {
           <NavLink to="/build" className={navClass}>
             Build lessons
           </NavLink>
+          <NavLink to="/settings" className={navClass}>
+            Settings
+          </NavLink>
         </nav>
       </header>
       <main className="flex-1">
@@ -57,6 +61,7 @@ export default function App() {
           <Route path="/reviews" element={<ReviewsPage />} />
           <Route path="/news" element={<NewsPage />} />
           <Route path="/careers" element={<CareersPage />} />
+          <Route path="/settings" element={<SettingsPage />} />
           <Route path="/build" element={<BuildLessonsPage />} />
           <Route path="/build/:id" element={<BuildLessonPage />} />
           <Route path="/placement" element={<PlacementCheckPage />} />
