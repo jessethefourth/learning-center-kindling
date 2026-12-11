@@ -47,7 +47,7 @@ export default function TopicPage() {
         <p className="text-red-600">
           {notFound ? 'No topic with that id.' : 'Couldn’t load this topic.'}
         </p>
-        <Link className="text-indigo-600 underline" to="/">
+        <Link className="text-indigo-600 underline" to="/graph">
           Back to the graph
         </Link>
       </div>
@@ -61,7 +61,7 @@ export default function TopicPage() {
 
   return (
     <article className="mx-auto max-w-3xl p-6">
-      <Link className="text-sm text-indigo-600 underline" to="/">
+      <Link className="text-sm text-indigo-600 underline" to="/graph">
         ← Graph
       </Link>
       <p className="mt-4 flex items-center gap-2 text-sm">

@@ -84,3 +84,58 @@ export type PlacementStatus = {
   results_assessed_on: string | null;
   newer_available: boolean;
 };
+
+// ---------- recommendations and today (backend/app/api/recommend.py) ----------
+
+export type FactorName =
+  | 'career_pull'
+  | 'value_per_effort'
+  | 'bridge_bonus'
+  | 'interest'
+  | 'leverage'
+  | 'balance'
+  | 'freshness';
+
+export type Factor = { value: number; weight: number; contribution: number };
+
+export type Recommendation = {
+  topic_id: string;
+  title: string;
+  field: string;
+  state: MasteryState;
+  score: number;
+  why: string;
+  factors: Record<FactorName, Factor>;
+};
+
+export type Almost = {
+  topic_id: string;
+  title: string;
+  field: string;
+  missing_id: string;
+  missing_title: string;
+};
+
+export type Recommendations = {
+  weights: Record<FactorName, number>;
+  items: Recommendation[];
+  almost: Almost[];
+};
+
+export type TodayItem = {
+  kind: 'review' | 'continue' | 'bridge' | 'news' | 'apply' | 'next';
+  minutes: number;
+  topic_id: string | null;
+  title: string;
+  why: string;
+  ref: string | number | null;
+};
+
+export type TodayPlan = { minutes: number; planned: number; items: TodayItem[] };
+
+export type Settings = Record<string, unknown> & {
+  weights?: Record<FactorName, number>;
+  weekly_hours?: number;
+  session_minutes?: number;
+  disabled_feeds?: string[];
+};

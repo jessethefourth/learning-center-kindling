@@ -112,7 +112,7 @@ export default function ProgressPage() {
       </div>
       <p className="mt-2 text-xs text-neutral-500">
         Open any topic from the{' '}
-        <Link className="underline" to="/">
+        <Link className="underline" to="/graph">
           graph
         </Link>{' '}
         to change its state or log a session.

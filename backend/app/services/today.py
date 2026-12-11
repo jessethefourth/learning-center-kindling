@@ -20,6 +20,7 @@ CONTINUE_SHARE = 0.40
 BRIDGE_SHARE = 0.20
 MINUTES_PER_REVIEW = 1
 MIN_CHUNK = 10  # don't schedule a topic for less than this
+MIN_TAIL = 5  # ...except the very end of the session, which can be a short look ahead
 APPLY_MINUTES = 20
 
 
@@ -108,7 +109,7 @@ def plan_today(
 
     # 6. the rest goes to the next recommendations, in chunks of up to 30 minutes
     for r in recs:
-        if left < MIN_CHUNK:
+        if left < MIN_TAIL:
             break
         if r.topic_id in used:
             continue

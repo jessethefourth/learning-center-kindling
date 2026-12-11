@@ -5,7 +5,7 @@ export default function NotFoundPage() {
     <div className="p-6">
       <h1 className="text-xl font-semibold">Page not found</h1>
       <Link className="text-indigo-600 underline" to="/">
-        Back to the graph
+        Back to Today
       </Link>
     </div>
   );

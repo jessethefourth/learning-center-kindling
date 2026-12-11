@@ -3,6 +3,8 @@ import BackendStatus from './components/BackendStatus';
 import GraphPage from './pages/GraphPage';
 import NotFoundPage from './pages/NotFoundPage';
 import ProgressPage from './pages/ProgressPage';
+import RecommendationsPage from './pages/RecommendationsPage';
+import TodayPage from './pages/TodayPage';
 import TopicPage from './pages/TopicPage';
 
 const navClass = ({ isActive }: { isActive: boolean }) =>
@@ -13,8 +15,14 @@ export default function App() {
     <div className="flex min-h-screen flex-col bg-neutral-50 text-neutral-900 dark:bg-neutral-950 dark:text-neutral-100">
       <header className="flex items-center gap-4 border-b border-neutral-200 px-4 py-2 dark:border-neutral-800">
         <span className="font-semibold">🔥 Kindling</span>
-        <nav className="flex gap-1">
+        <nav className="flex flex-wrap gap-1">
           <NavLink to="/" end className={navClass}>
+            Today
+          </NavLink>
+          <NavLink to="/next" className={navClass}>
+            Next
+          </NavLink>
+          <NavLink to="/graph" className={navClass}>
             Graph
           </NavLink>
           <NavLink to="/progress" className={navClass}>
@@ -24,7 +32,9 @@ export default function App() {
       </header>
       <main className="flex-1">
         <Routes>
-          <Route path="/" element={<GraphPage />} />
+          <Route path="/" element={<TodayPage />} />
+          <Route path="/next" element={<RecommendationsPage />} />
+          <Route path="/graph" element={<GraphPage />} />
           <Route path="/topics/:id" element={<TopicPage />} />
           <Route path="/progress" element={<ProgressPage />} />
           <Route path="*" element={<NotFoundPage />} />

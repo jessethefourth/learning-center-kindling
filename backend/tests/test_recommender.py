@@ -222,3 +222,9 @@ def test_real_kb_recommends_something_ready():
     )
     recs = R.score_all(inp)
     assert recs and all(not store.graph.prereqs[r.topic_id] for r in recs)  # only roots are ready
+
+
+def test_today_uses_nearly_all_the_time():
+    recs = R.score_all(make({"net.osi": "learning"}))
+    for m in (15, 30, 60, 120):  # (the toy graph runs out of ready topics beyond this)
+        assert m - plan_today(m, recs, [], []).planned < 5
