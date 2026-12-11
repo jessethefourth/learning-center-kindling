@@ -213,3 +213,13 @@ def test_cli_backup_file_is_owner_only(tmp_path, monkeypatch):
     assert len(files) == 1
     assert stat.S_IMODE(files[0].stat().st_mode) == 0o600
     assert stat.S_IMODE(files[0].parent.stat().st_mode) == 0o700
+
+
+def test_serve_switch_is_read_when_the_app_is_created(monkeypatch):
+    # Regression: `python -m app --serve` sets the variable after app.config was imported.
+    from app import config
+
+    monkeypatch.setenv("KINDLING_SERVE_FRONTEND", "1")
+    assert config.frontend_dist_from_env() == config.FRONTEND_DIST
+    monkeypatch.setenv("KINDLING_SERVE_FRONTEND", "0")
+    assert config.frontend_dist_from_env() is None

@@ -38,4 +38,8 @@ MAX_IMPORT_BYTES = 50_000_000
 # `make serve` (production mode): the backend also serves the built frontend from frontend/dist,
 # under the same strict security headers as the API, with no auto-reload.
 FRONTEND_DIST = REPO_ROOT / "frontend" / "dist"
-SERVE_FRONTEND = os.environ.get("KINDLING_SERVE_FRONTEND", "0") == "1"
+
+
+def frontend_dist_from_env() -> Path | None:
+    """Read at app creation, not at import, so `python -m app --serve` can switch it on first."""
+    return FRONTEND_DIST if os.environ.get("KINDLING_SERVE_FRONTEND", "0") == "1" else None

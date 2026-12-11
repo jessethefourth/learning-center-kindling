@@ -27,13 +27,12 @@ from app.config import (
     ALLOWED_HOSTS,
     ALLOWED_ORIGINS,
     DB_PATH,
-    FRONTEND_DIST,
     KB_DIR,
     MAX_BODY_BYTES,
     MAX_IMPORT_BYTES,
     NEWS_AUTO,
     NEWS_INTERVAL_S,
-    SERVE_FRONTEND,
+    frontend_dist_from_env,
 )
 from app.db.session import init_db, transaction
 from app.kb.store import build_store
@@ -78,7 +77,7 @@ def create_app(
     kb_dir: Path = KB_DIR,
     db_path: Path = DB_PATH,
     news_auto: bool = NEWS_AUTO,
-    frontend_dist: Path | None = FRONTEND_DIST if SERVE_FRONTEND else None,
+    frontend_dist: Path | None = None,
 ) -> FastAPI:
     app = FastAPI(
         lifespan=_lifespan,
@@ -176,4 +175,4 @@ def _first_run_import(app: FastAPI) -> None:
     )
 
 
-app = create_app()
+app = create_app(frontend_dist=frontend_dist_from_env())
