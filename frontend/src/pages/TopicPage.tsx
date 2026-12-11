@@ -3,6 +3,9 @@ import { ApiError } from '../api/client';
 import { useDomains, useTopic, useTopics } from '../api/kb';
 import type { TopicRef } from '../api/types';
 import ProgressPanel from '../components/ProgressPanel';
+import { useContentIndex, useLesson } from '../api/learn';
+import LessonBody from '../components/LessonBody';
+import QuizRunner from '../components/QuizRunner';
 import { fieldColor } from '../lib/graphElements';
 
 function TopicLinks({ items, empty }: { items: TopicRef[]; empty: string }) {
@@ -39,6 +42,10 @@ export default function TopicPage() {
   const detail = useTopic(id);
   const domains = useDomains();
   const allTopics = useTopics();
+  const content = useContentIndex();
+  const hasLesson = content.data?.topic_lessons.includes(id) ?? false;
+  const hasQuiz = content.data?.quizzes.includes(id) ?? false;
+  const lesson = useLesson('topic', id, hasLesson);
 
   if (detail.error) {
     const notFound = detail.error instanceof ApiError && [404, 422].includes(detail.error.status);
@@ -161,8 +168,21 @@ export default function TopicPage() {
           </ul>
         )}
       </Section>
-      <Section title="Lesson and quiz">
-        <p className="text-sm text-neutral-500">Coming in Phase 4.</p>
+      <Section title="Lesson">
+        {hasLesson && lesson.data ? (
+          <LessonBody lesson={lesson.data} />
+        ) : (
+          <p className="text-sm text-neutral-500">
+            {hasLesson ? 'Loading…' : 'No lesson written for this topic yet.'}
+          </p>
+        )}
+      </Section>
+      <Section title="Quiz">
+        {hasQuiz ? (
+          <QuizRunner key={id} quizId={id} allowTestOut />
+        ) : (
+          <p className="text-sm text-neutral-500">No quiz for this topic yet.</p>
+        )}
       </Section>
     </article>
   );

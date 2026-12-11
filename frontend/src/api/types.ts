@@ -139,3 +139,78 @@ export type Settings = Record<string, unknown> & {
   session_minutes?: number;
   disabled_feeds?: string[];
 };
+
+// ---------- lessons, quizzes, reviews, placement walk (backend/app/api/learn.py) ----------
+
+export type BuildLessonInfo = {
+  id: string;
+  title: string;
+  phase: number;
+  est_minutes: number;
+  teaches: string[];
+  has_quiz: boolean;
+};
+
+export type ContentIndex = {
+  topic_lessons: string[];
+  quizzes: string[];
+  build_lessons: BuildLessonInfo[];
+};
+
+export type Lesson = {
+  id: string;
+  title: string;
+  est_minutes: number;
+  sources: string[];
+  html: string; // sanitized on the server
+};
+
+export type QuestionKind = 'multiple_choice' | 'short_answer' | 'order';
+export type PublicQuestion = {
+  id: string;
+  kind: QuestionKind;
+  difficulty: number;
+  prompt: string;
+  choices: string[];
+};
+export type AnswerValue = string | string[];
+
+export type QuizData = { topic: string; questions: PublicQuestion[]; pass_mark: number };
+
+export type QuizResult = {
+  score: number;
+  correct: number;
+  total: number;
+  passed: boolean;
+  tested_out: boolean;
+  new_review_cards: number;
+  results: { id: string; correct: boolean; answer: AnswerValue; explanation: string }[];
+};
+
+export type ReviewCard = {
+  id: number;
+  topic_id: string;
+  topic_title: string;
+  due_at: string;
+  question: PublicQuestion;
+};
+
+export type CardAnswer = { answer: AnswerValue; explanation: string; correct: boolean | null };
+export type Grade = 'again' | 'hard' | 'good' | 'easy';
+
+export type Walk = {
+  active: boolean;
+  done: boolean;
+  answered: number;
+  field: string | null;
+  topic_id: string | null;
+  topic_title: string | null;
+  question: PublicQuestion | null;
+  results: Record<string, MasteryState>;
+};
+export type WalkAnswerResult = {
+  correct: boolean;
+  answer: AnswerValue;
+  explanation: string;
+  next: Walk;
+};

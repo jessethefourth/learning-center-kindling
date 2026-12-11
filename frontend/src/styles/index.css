@@ -3,3 +3,51 @@
 :root {
   color-scheme: light dark;
 }
+
+/* Lesson text (server-rendered markdown). Plain element styles, scoped to .lesson. */
+.lesson h1 {
+  @apply mt-6 mb-2 text-2xl font-bold;
+}
+.lesson h2 {
+  @apply mt-6 mb-2 text-xl font-semibold;
+}
+.lesson h3 {
+  @apply mt-4 mb-1 text-lg font-semibold;
+}
+.lesson p {
+  @apply my-3 leading-relaxed;
+}
+.lesson ul {
+  @apply my-3 list-disc pl-6;
+}
+.lesson ol {
+  @apply my-3 list-decimal pl-6;
+}
+.lesson li {
+  @apply my-1;
+}
+.lesson a {
+  @apply text-indigo-600 underline dark:text-indigo-400;
+}
+.lesson code {
+  @apply rounded bg-neutral-200 px-1 py-0.5 text-[0.9em] dark:bg-neutral-800;
+}
+.lesson pre {
+  @apply my-3 overflow-x-auto rounded bg-neutral-100 p-3 text-sm dark:bg-neutral-900;
+}
+.lesson pre code {
+  @apply bg-transparent p-0;
+}
+.lesson blockquote {
+  @apply my-3 border-l-4 border-neutral-300 pl-3 text-neutral-600 dark:border-neutral-700 dark:text-neutral-400;
+}
+.lesson table {
+  @apply my-3 w-full border-collapse text-sm;
+}
+.lesson th,
+.lesson td {
+  @apply border border-neutral-300 px-2 py-1 text-left dark:border-neutral-700;
+}
+.lesson hr {
+  @apply my-6 border-neutral-300 dark:border-neutral-700;
+}

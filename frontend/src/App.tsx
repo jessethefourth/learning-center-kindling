@@ -1,7 +1,10 @@
 import { NavLink, Route, Routes } from 'react-router';
 import BackendStatus from './components/BackendStatus';
 import GraphPage from './pages/GraphPage';
+import { BuildLessonPage, BuildLessonsPage } from './pages/BuildLessonsPage';
 import NotFoundPage from './pages/NotFoundPage';
+import PlacementCheckPage from './pages/PlacementCheckPage';
+import ReviewsPage from './pages/ReviewsPage';
 import ProgressPage from './pages/ProgressPage';
 import RecommendationsPage from './pages/RecommendationsPage';
 import TodayPage from './pages/TodayPage';
@@ -22,11 +25,17 @@ export default function App() {
           <NavLink to="/next" className={navClass}>
             Next
           </NavLink>
+          <NavLink to="/reviews" className={navClass}>
+            Reviews
+          </NavLink>
           <NavLink to="/graph" className={navClass}>
             Graph
           </NavLink>
           <NavLink to="/progress" className={navClass}>
             Progress
+          </NavLink>
+          <NavLink to="/build" className={navClass}>
+            Build lessons
           </NavLink>
         </nav>
       </header>
@@ -37,6 +46,10 @@ export default function App() {
           <Route path="/graph" element={<GraphPage />} />
           <Route path="/topics/:id" element={<TopicPage />} />
           <Route path="/progress" element={<ProgressPage />} />
+          <Route path="/reviews" element={<ReviewsPage />} />
+          <Route path="/build" element={<BuildLessonsPage />} />
+          <Route path="/build/:id" element={<BuildLessonPage />} />
+          <Route path="/placement" element={<PlacementCheckPage />} />
           <Route path="*" element={<NotFoundPage />} />
         </Routes>
       </main>

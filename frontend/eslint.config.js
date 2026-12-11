@@ -24,4 +24,10 @@ export default tseslint.config(
       ],
     },
   },
+  {
+    // The ONE allowed exception: LessonBody renders HTML that the backend built from lesson
+    // markdown with raw HTML off and then sanitized with nh3 (backend/app/services/content.py).
+    files: ['src/components/LessonBody.tsx'],
+    rules: { 'no-restricted-syntax': 'off' },
+  },
 );

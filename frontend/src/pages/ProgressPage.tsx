@@ -43,7 +43,11 @@ function PlacementBox() {
           To retake it: open <code>docs/placement-assessment.html</code>, replace{' '}
           <code>kb/placement_results.yaml</code> with the new results, review{' '}
           <code>kb/placement_overrides.yaml</code>, and restart <code>make api</code>. An import
-          button appears here.
+          button appears here. Or take the shorter{' '}
+          <Link className="underline" to="/placement">
+            in-app placement check
+          </Link>{' '}
+          for fields that have quiz questions.
         </p>
       )}
       {reimport.isSuccess && (
