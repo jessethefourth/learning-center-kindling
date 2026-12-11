@@ -2,6 +2,7 @@ import { NavLink, Route, Routes } from 'react-router';
 import BackendStatus from './components/BackendStatus';
 import GraphPage from './pages/GraphPage';
 import { BuildLessonPage, BuildLessonsPage } from './pages/BuildLessonsPage';
+import CareersPage from './pages/CareersPage';
 import NewsPage from './pages/NewsPage';
 import NotFoundPage from './pages/NotFoundPage';
 import PlacementCheckPage from './pages/PlacementCheckPage';
@@ -32,6 +33,9 @@ export default function App() {
           <NavLink to="/news" className={navClass}>
             News
           </NavLink>
+          <NavLink to="/careers" className={navClass}>
+            Careers
+          </NavLink>
           <NavLink to="/graph" className={navClass}>
             Graph
           </NavLink>
@@ -52,6 +56,7 @@ export default function App() {
           <Route path="/progress" element={<ProgressPage />} />
           <Route path="/reviews" element={<ReviewsPage />} />
           <Route path="/news" element={<NewsPage />} />
+          <Route path="/careers" element={<CareersPage />} />
           <Route path="/build" element={<BuildLessonsPage />} />
           <Route path="/build/:id" element={<BuildLessonPage />} />
           <Route path="/placement" element={<PlacementCheckPage />} />

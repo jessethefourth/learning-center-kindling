@@ -15,6 +15,7 @@ from fastapi.exceptions import RequestValidationError
 from fastapi.responses import JSONResponse
 from starlette.middleware.trustedhost import TrustedHostMiddleware
 
+from app.api.careers import router as careers_router
 from app.api.kb import router as kb_router
 from app.api.learn import router as learn_router
 from app.api.news import router as news_router
@@ -110,6 +111,7 @@ def create_app(
     app.include_router(recommend_router)
     app.include_router(learn_router)
     app.include_router(news_router)
+    app.include_router(careers_router)
     return app
 
 

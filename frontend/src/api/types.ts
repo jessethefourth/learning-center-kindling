@@ -240,3 +240,49 @@ export type NewsSource = {
 
 export type NewsSources = { last_refresh: string | null; sources: NewsSource[] };
 export type RefreshResult = { added: number; purged: number; errors: Record<string, string> };
+
+// ---------- careers (backend/app/api/careers.py) ----------
+
+export type Exam = {
+  code: string;
+  version: string;
+  launched: string;
+  retires_english: string | null;
+};
+
+export type Cert = {
+  id: string;
+  title: string;
+  issuer: string;
+  owner_status: string | null;
+  verified: boolean;
+  status: string | null;
+  exams: Exam[];
+  domains: string[];
+  notes: string | null;
+  verified_on: string | null;
+  sources: string[];
+};
+
+export type CareerProgress = {
+  id: string;
+  title: string;
+  fields: string[];
+  overlap: boolean;
+  priority: number;
+  barrier_tier: number;
+  barrier_name: string;
+  usefulness: { civic: number; demand: number };
+  readiness_percent: number;
+  hours_done: number;
+  hours_total: number;
+  topics_done: number;
+  topics_total: number;
+  next_topics: { id: string; title: string; state: MasteryState; ready: boolean }[];
+  stages: { title: string; certs: Cert[] }[];
+  certs: Cert[];
+  licensing: string | null;
+  verified: boolean;
+  verified_on: string | null;
+  sources: string[];
+};
