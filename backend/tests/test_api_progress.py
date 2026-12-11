@@ -166,3 +166,35 @@ def test_no_cors_headers_are_sent(client):
 def test_timestamps_are_labelled_utc(client):
     body = client.put("/api/progress/net.subnetting", json={"state": "learning"}).json()
     assert body["mastery"]["updated_at"].endswith("Z") or "+00:00" in body["mastery"]["updated_at"]
+
+
+def test_null_origin_is_refused(client):
+    # Sandboxed iframes and file:// pages send "Origin: null".
+    r = client.put(
+        "/api/progress/net.subnetting", json={"state": "mastered"}, headers={"Origin": "null"}
+    )
+    assert r.status_code == 403
+    assert "Content-Security-Policy" in r.headers
+
+
+@pytest.mark.parametrize("ctype", ["application/json-patch+json", "text/json", "application/jsonx"])
+def test_lookalike_content_types_are_refused(client, ctype):
+    r = client.post(
+        "/api/placement/import", content='{"confirm": true}', headers={"Content-Type": ctype}
+    )
+    assert r.status_code == 415
+
+
+def test_json_with_charset_is_accepted(client):
+    r = client.put(
+        "/api/progress/net.subnetting",
+        content='{"state": "learning"}',
+        headers={"Content-Type": "application/json; charset=utf-8"},
+    )
+    assert r.status_code == 200
+
+
+def test_malformed_json_is_a_clean_422(client):
+    r = client.post("/api/activity", content="{not json", headers=JSON)
+    assert r.status_code == 422
+    assert "{not json" not in r.text  # the bad input is not echoed back

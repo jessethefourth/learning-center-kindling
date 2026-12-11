@@ -53,9 +53,13 @@ The goal is to keep the attack surface as small as possible and make every secur
 | 2026-12-10 | `make api` always runs Uvicorn with auto-reload | Convenient in development; the file watcher only sees the repo | Phase 7, add a non-reload run mode |
 | 2026-12-10 | Cytoscape tries to inject a `<style>` tag (`position: relative`); the strict CSP blocks it and logs a console warning | Tested under the backend's exact CSP: the graph works, because the container already sets `relative`. Allowing inline styles would weaken XSS protection for one cosmetic rule | Phase 7 CSP review |
 | 2026-12-10 | `/api/openapi.json` describes every endpoint | Local-only, no secrets in it, and it helps learning | Phase 8 |
+| 2026-12-10 | Writes with no `Origin` header are allowed (if JSON) | Browsers always send `Origin` on cross-site POST/PUT, so a forging web page can't omit it; programs without it (curl, tests) are already running as the owner | Phase 8 (any remote access needs real authentication) |
+| 2026-12-10 | No request body size cap on JSON writes | Only same-origin pages and local programs get past the write guard (it refuses before reading the body); every field is length- or range-capped after parsing | Phase 7 hardening |
+| 2026-12-10 | Placement re-import trusts `kb/placement_results.yaml` | `kb/` is the owner's own reviewed content; it passes the same safe loader and validation as every KB file, and the server refuses to start on a broken KB | Revisit only if KB files ever come from outside |
 
 ## Review log
 | Phase | Date | Last reviewed commit | Result |
 | --- | --- | --- | --- |
 | 0 | 2026-12-10 | b9e401d | 0 high, 0 medium, 4 low (1 fixed: dev deps added to `make audit`; 3 accepted) |
 | 1 | 2026-12-10 | cd663c0 | 0 high, 0 medium, 4 low (2 fixed: 422 no longer echoes input, KB symlinks refused; 2 accepted) |
+| 2 | 2026-12-10 | 9aaf2d0 | 0 high, 0 medium, 4 low (1 fixed: test temp databases now deleted after the run; 3 accepted). Added tests: null/look-alike origins and content types, malformed JSON not echoed. Manual review: the bundled `/security-review` needs a git remote, which this repo does not have |
