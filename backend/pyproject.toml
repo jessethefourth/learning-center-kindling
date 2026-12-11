@@ -5,6 +5,7 @@ description = "Kindling backend: FastAPI app serving the knowledge base and prog
 requires-python = ">=3.12"
 dependencies = [
     "alembic>=1.20.1",
+    "cryptography>=51.0.1",
     "fastapi>=0.166.0",
     "feedparser>=6.0.14",
     "fsrs>=6.3.4",

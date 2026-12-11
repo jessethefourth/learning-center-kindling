@@ -30,3 +30,12 @@ DB_PATH = Path(os.environ.get("KINDLING_DB_PATH", DATA_DIR / "kindling.sqlite"))
 # Fetch news in the background (at most hourly) while the server runs. Tests turn it off.
 NEWS_AUTO = os.environ.get("KINDLING_NEWS_AUTO", "1") == "1"
 NEWS_INTERVAL_S = 60 * 60
+
+# Request body limits: 1 MB for normal writes, more for restoring a backup.
+MAX_BODY_BYTES = 1_000_000
+MAX_IMPORT_BYTES = 50_000_000
+
+# `make serve` (production mode): the backend also serves the built frontend from frontend/dist,
+# under the same strict security headers as the API, with no auto-reload.
+FRONTEND_DIST = REPO_ROOT / "frontend" / "dist"
+SERVE_FRONTEND = os.environ.get("KINDLING_SERVE_FRONTEND", "0") == "1"

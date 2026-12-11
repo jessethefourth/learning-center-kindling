@@ -1,12 +1,13 @@
 # Kindling commands. Run them inside the dev shell: `nix develop`, then `make <target>`.
 # `make help` lists them.
 
-.PHONY: help install api web test lint format kb-check audit hooks db-reset
+.PHONY: help install api web serve test lint format kb-check audit hooks db-reset backup backup-encrypted restore
 
 help:
 	@echo "make install   install backend + frontend dependencies from the lockfiles"
 	@echo "make api       run the backend on 127.0.0.1:8000"
 	@echo "make web       run the frontend on 127.0.0.1:5173"
+	@echo "make serve     production mode: build the frontend, serve everything on 127.0.0.1:8000"
 	@echo "make test      run all tests"
 	@echo "make lint      check code style and types (no changes)"
 	@echo "make format    auto-format code"
@@ -14,6 +15,8 @@ help:
 	@echo "make audit     check dependencies for known vulnerabilities"
 	@echo "make hooks     enable the git pre-commit hook (runs make lint)"
 	@echo "make db-reset  back up the progress database, then delete it (next start re-imports placement)"
+	@echo "make backup    export progress to data/backups/ (add -encrypted for a passphrase-protected file)"
+	@echo "make restore FILE=path   restore progress from a backup file (asks to confirm)"
 
 # --frozen / ci: install exactly what the lockfiles say, and fail if they're out of date.
 install: hooks
@@ -25,6 +28,11 @@ api:
 
 web:
 	cd frontend && npm run dev
+
+# One process, one port, strict security headers on every file, no auto-reload.
+serve:
+	cd frontend && npm run build
+	cd backend && uv run python -m app --serve
 
 test:
 	cd backend && uv run pytest -q
@@ -61,3 +69,13 @@ db-reset:
 	sqlite3 $$db ".backup data/backups/kindling-$$ts.sqlite" && \
 	rm -f $$db $$db-wal $$db-shm && \
 	echo "backed up to data/backups/kindling-$$ts.sqlite and removed $$db (stop and restart make api)"
+
+backup:
+	cd backend && uv run python -m app.backup_cli export
+
+backup-encrypted:
+	cd backend && uv run python -m app.backup_cli export --encrypt
+
+restore:
+	@test -n "$(FILE)" || (echo "usage: make restore FILE=data/backups/kindling-....json" && exit 1)
+	cd backend && uv run python -m app.backup_cli import "$(abspath $(FILE))"

@@ -10,11 +10,12 @@ import logging
 from contextlib import asynccontextmanager
 from pathlib import Path
 
-from fastapi import FastAPI, Request
+from fastapi import FastAPI, HTTPException, Request
 from fastapi.exceptions import RequestValidationError
-from fastapi.responses import JSONResponse
+from fastapi.responses import FileResponse, JSONResponse
 from starlette.middleware.trustedhost import TrustedHostMiddleware
 
+from app.api.backup import router as backup_router
 from app.api.careers import router as careers_router
 from app.api.kb import router as kb_router
 from app.api.learn import router as learn_router
@@ -26,13 +27,21 @@ from app.config import (
     ALLOWED_HOSTS,
     ALLOWED_ORIGINS,
     DB_PATH,
+    FRONTEND_DIST,
     KB_DIR,
+    MAX_BODY_BYTES,
+    MAX_IMPORT_BYTES,
     NEWS_AUTO,
     NEWS_INTERVAL_S,
+    SERVE_FRONTEND,
 )
 from app.db.session import init_db, transaction
 from app.kb.store import build_store
-from app.security import SecurityHeadersMiddleware, WriteProtectionMiddleware
+from app.security import (
+    BodySizeLimitMiddleware,
+    SecurityHeadersMiddleware,
+    WriteProtectionMiddleware,
+)
 from app.services.fetch import fetch
 from app.services.placement import import_placement, imported_on
 
@@ -66,7 +75,10 @@ async def _news_loop(app: FastAPI) -> None:
 
 
 def create_app(
-    kb_dir: Path = KB_DIR, db_path: Path = DB_PATH, news_auto: bool = NEWS_AUTO
+    kb_dir: Path = KB_DIR,
+    db_path: Path = DB_PATH,
+    news_auto: bool = NEWS_AUTO,
+    frontend_dist: Path | None = FRONTEND_DIST if SERVE_FRONTEND else None,
 ) -> FastAPI:
     app = FastAPI(
         lifespan=_lifespan,
@@ -86,8 +98,13 @@ def create_app(
     app.state.fetcher = fetch  # tests swap in a fake, so they never touch the internet
     _first_run_import(app)
 
-    # Middleware added last runs first.
-    # Order of a request: security headers -> host check -> write protection -> route.
+    # Middleware added last runs first. Order of a request:
+    # security headers -> host check -> write protection -> body size cap -> route.
+    app.add_middleware(
+        BodySizeLimitMiddleware,
+        default_limit=MAX_BODY_BYTES,
+        limits={"/api/import": MAX_IMPORT_BYTES},
+    )
     app.add_middleware(WriteProtectionMiddleware, allowed_origins=ALLOWED_ORIGINS)
     app.add_middleware(TrustedHostMiddleware, allowed_hosts=ALLOWED_HOSTS)
     app.add_middleware(SecurityHeadersMiddleware)
@@ -112,7 +129,31 @@ def create_app(
     app.include_router(learn_router)
     app.include_router(news_router)
     app.include_router(careers_router)
+    app.include_router(backup_router)
+    if frontend_dist is not None:
+        _serve_frontend(app, frontend_dist)
     return app
+
+
+def _serve_frontend(app: FastAPI, dist: Path) -> None:
+    """Serve the built React app. Unknown paths get index.html so page links like /careers work.
+
+    Only files inside `dist` are ever served: the resolved path must stay inside it, so a request
+    for `/../../data/kindling.sqlite` can't escape.
+    """
+    root = dist.resolve()
+    index = root / "index.html"
+    if not index.is_file():
+        raise RuntimeError(f"{index} not found: run `npm run build` in frontend/ (make serve does)")
+
+    @app.get("/{path:path}", include_in_schema=False)
+    def frontend(path: str) -> FileResponse:
+        if path == "api" or path.startswith("api/"):
+            raise HTTPException(status_code=404, detail="Not found")
+        candidate = (root / path).resolve()
+        if path and candidate.is_file() and candidate.is_relative_to(root):
+            return FileResponse(candidate)
+        return FileResponse(index)
 
 
 def _first_run_import(app: FastAPI) -> None:
