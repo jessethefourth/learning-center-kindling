@@ -48,7 +48,7 @@ def plan_today(
     minutes: int,
     recs: list[Recommendation],
     reviews_due: list[tuple[int, str, str]],  # (card id, topic id, prompt)
-    news: list[tuple[int, str]],  # (news id, title)
+    news: list[tuple[int, str, str]],  # (news id, title, why)
 ) -> TodayPlan:
     plan = TodayPlan(minutes=minutes)
     left = minutes
@@ -87,8 +87,8 @@ def plan_today(
 
     # 4. news (a minute a story)
     n_news = min(len(news), 3 if minutes < 60 else 5, max(left, 0))
-    for news_id, title in news[:n_news]:
-        plan.items.append(TodayItem("news", 1, None, title, "Tagged to your topics", news_id))
+    for news_id, title, why in news[:n_news]:
+        plan.items.append(TodayItem("news", 1, None, title, why, news_id))
         left -= 1
 
     # 5. an "apply it" task for long sessions, on the topic you're continuing

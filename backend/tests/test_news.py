@@ -270,3 +270,12 @@ def test_today_shows_news_for_active_topics(client):
     # sec.incident_response is `learning` from the placement import
     plan = client.get("/api/today?minutes=60").json()
     assert "news" in [i["kind"] for i in plan["items"]]
+
+
+def test_today_news_mixes_tagged_and_spanish(client):
+    client.post("/api/news/refresh", json={})
+    # es.past_tenses is `learning` from placement, so Spanish practice is active
+    news = [i for i in client.get("/api/today?minutes=60").json()["items"] if i["kind"] == "news"]
+    whys = [i["why"] for i in news]
+    assert "Tagged to topics you're studying" in whys
+    assert whys.count("Spanish reading practice") <= max(1, 5 // 3)

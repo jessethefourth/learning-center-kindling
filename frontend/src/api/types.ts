@@ -214,3 +214,29 @@ export type WalkAnswerResult = {
   explanation: string;
   next: Walk;
 };
+
+// ---------- news (backend/app/api/news.py) ----------
+
+export type NewsItem = {
+  id: number;
+  source_id: string;
+  source_title: string;
+  url: string;
+  title: string;
+  summary: string; // plain text: always rendered as text, never as HTML
+  lang: 'en' | 'es';
+  published_at: string | null;
+  topics: string[];
+};
+
+export type NewsSource = {
+  id: string;
+  title: string;
+  lang: string;
+  fields: string[];
+  verified: boolean;
+  enabled: boolean;
+};
+
+export type NewsSources = { last_refresh: string | null; sources: NewsSource[] };
+export type RefreshResult = { added: number; purged: number; errors: Record<string, string> };

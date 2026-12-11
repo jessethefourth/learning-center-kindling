@@ -192,7 +192,7 @@ def test_today_budget_split_and_long_sessions_get_an_apply_task():
     assert kinds.count("review") == 10  # 35% of 30, rounded down
     assert "continue" in kinds and "apply" not in kinds
     assert short.planned <= 30
-    long = plan_today(120, recs, reviews, [(1, "story")])
+    long = plan_today(120, recs, reviews, [(1, "story", "why")])
     assert "apply" in [i.kind for i in long.items]
     assert long.planned <= 120
 
