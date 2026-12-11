@@ -26,3 +26,7 @@ DATA_DIR = REPO_ROOT / "data"
 # The owner's progress database. Tests point KINDLING_DB_PATH at a temporary file so they never
 # touch real progress (see tests/conftest.py).
 DB_PATH = Path(os.environ.get("KINDLING_DB_PATH", DATA_DIR / "kindling.sqlite"))
+
+# Fetch news in the background (at most hourly) while the server runs. Tests turn it off.
+NEWS_AUTO = os.environ.get("KINDLING_NEWS_AUTO", "1") == "1"
+NEWS_INTERVAL_S = 60 * 60

@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0"><channel><title>Evil feed</title>
+<item>
+  <title>&lt;script&gt;alert('title')&lt;/script&gt;Subnet masks explained</title>
+  <link>https://news.example/subnet-masks</link>
+  <description><![CDATA[<img src=x onerror="alert(1)"><b>Bold</b> claim about <a href="javascript:alert(2)">DNS</a> &amp; DHCP. <script>steal()</script><iframe src="https://evil.example"></iframe>]]></description>
+  <pubDate>Wed, 09 Dec 2026 10:00:00 GMT</pubDate>
+</item>
+<item>
+  <title>Click me</title>
+  <link>javascript:alert(3)</link>
+  <description>bad link: must be dropped</description>
+</item>
+<item>
+  <title>Ransomware incident at a hospital</title>
+  <link>https://news.example/ransomware</link>
+  <description>Responders began containment of the ransomware outbreak.</description>
+  <pubDate>Thu, 10 Dec 2026 08:00:00 GMT</pubDate>
+</item>
+<item>
+  <title>Very old story</title>
+  <link>https://news.example/old</link>
+  <description>From long ago.</description>
+  <pubDate>Mon, 01 Jan 2024 08:00:00 GMT</pubDate>
+</item>
+</channel></rss>

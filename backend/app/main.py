@@ -5,7 +5,9 @@ scripts from a third-party CDN, which the security baseline forbids. The machine
 description is still available at /api/openapi.json.
 """
 
+import asyncio
 import logging
+from contextlib import asynccontextmanager
 from pathlib import Path
 
 from fastapi import FastAPI, Request
@@ -15,12 +17,22 @@ from starlette.middleware.trustedhost import TrustedHostMiddleware
 
 from app.api.kb import router as kb_router
 from app.api.learn import router as learn_router
+from app.api.news import router as news_router
+from app.api.news import run_refresh
 from app.api.progress import router as progress_router
 from app.api.recommend import router as recommend_router
-from app.config import ALLOWED_HOSTS, ALLOWED_ORIGINS, DB_PATH, KB_DIR
+from app.config import (
+    ALLOWED_HOSTS,
+    ALLOWED_ORIGINS,
+    DB_PATH,
+    KB_DIR,
+    NEWS_AUTO,
+    NEWS_INTERVAL_S,
+)
 from app.db.session import init_db, transaction
 from app.kb.store import build_store
 from app.security import SecurityHeadersMiddleware, WriteProtectionMiddleware
+from app.services.fetch import fetch
 from app.services.placement import import_placement, imported_on
 
 logger = logging.getLogger("kindling")
@@ -33,8 +45,30 @@ if not logger.handlers:
     logger.setLevel(logging.INFO)
 
 
-def create_app(kb_dir: Path = KB_DIR, db_path: Path = DB_PATH) -> FastAPI:
+@asynccontextmanager
+async def _lifespan(app: FastAPI):  # noqa: ANN202
+    """Runs while the server is up: refresh news shortly after start, then at most hourly."""
+    task = asyncio.create_task(_news_loop(app)) if app.state.news_auto else None
+    yield
+    if task:
+        task.cancel()
+
+
+async def _news_loop(app: FastAPI) -> None:
+    await asyncio.sleep(30)  # let the server finish starting first
+    while True:
+        try:
+            await asyncio.to_thread(run_refresh, app)
+        except Exception:
+            logger.exception("news: scheduled refresh failed")
+        await asyncio.sleep(NEWS_INTERVAL_S)
+
+
+def create_app(
+    kb_dir: Path = KB_DIR, db_path: Path = DB_PATH, news_auto: bool = NEWS_AUTO
+) -> FastAPI:
     app = FastAPI(
+        lifespan=_lifespan,
         title="Kindling",
         docs_url=None,
         redoc_url=None,
@@ -47,6 +81,8 @@ def create_app(kb_dir: Path = KB_DIR, db_path: Path = DB_PATH) -> FastAPI:
 
     # Open the progress database (owner-only file permissions) and apply any pending migrations.
     app.state.db = init_db(db_path)
+    app.state.news_auto = news_auto
+    app.state.fetcher = fetch  # tests swap in a fake, so they never touch the internet
     _first_run_import(app)
 
     # Middleware added last runs first.
@@ -73,6 +109,7 @@ def create_app(kb_dir: Path = KB_DIR, db_path: Path = DB_PATH) -> FastAPI:
     app.include_router(progress_router)
     app.include_router(recommend_router)
     app.include_router(learn_router)
+    app.include_router(news_router)
     return app
 
 

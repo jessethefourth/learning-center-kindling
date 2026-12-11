@@ -12,4 +12,5 @@ from pathlib import Path
 
 _TMP = Path(tempfile.mkdtemp(prefix="kindling-test-"))
 atexit.register(shutil.rmtree, _TMP, ignore_errors=True)  # tidy up when pytest exits
+os.environ["KINDLING_NEWS_AUTO"] = "0"  # never fetch real feeds in tests
 os.environ["KINDLING_DB_PATH"] = str(_TMP / "data" / "kindling.sqlite")

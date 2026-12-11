@@ -21,6 +21,7 @@ from sqlalchemy import (
     CheckConstraint,
     DateTime,
     Float,
+    ForeignKey,
     Integer,
     String,
     Text,
@@ -117,3 +118,29 @@ class ReviewCard(Base):
     fsrs_state: Mapped[Any] = mapped_column(JSON)  # the scheduler's memory of this card
     due_at: Mapped[datetime] = mapped_column(DateTime, index=True)
     created_at: Mapped[datetime] = mapped_column(DateTime, default=utcnow)
+
+
+class NewsItem(Base):
+    """One cached news story: plain text and a link only (never HTML). Dropped after 30 days."""
+
+    __tablename__ = "news_item"
+
+    id: Mapped[int] = mapped_column(Integer, primary_key=True, autoincrement=True)
+    source_id: Mapped[str] = mapped_column(String(40), index=True)
+    url: Mapped[str] = mapped_column(String(2000), unique=True)
+    title: Mapped[str] = mapped_column(String(300))
+    summary_text: Mapped[str] = mapped_column(Text)
+    lang: Mapped[str] = mapped_column(String(2))
+    published_at: Mapped[datetime | None] = mapped_column(DateTime, index=True)
+    fetched_at: Mapped[datetime] = mapped_column(DateTime, default=utcnow)
+
+
+class NewsTag(Base):
+    """Which topics a story mentions. Deleting a story deletes its tags (ON DELETE CASCADE)."""
+
+    __tablename__ = "news_tag"
+
+    news_id: Mapped[int] = mapped_column(
+        ForeignKey("news_item.id", ondelete="CASCADE"), primary_key=True
+    )
+    topic_id: Mapped[str] = mapped_column(String(72), primary_key=True, index=True)

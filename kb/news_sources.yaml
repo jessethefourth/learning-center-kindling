@@ -1,12 +1,14 @@
 # News feeds (fetched by the backend only; see docs/SECURITY.md).
-# verified: false means Claude Code must confirm the feed URL works and is HTTPS in Phase 5
-# before enabling it. Replace any that are dead or have moved.
-- {id: bbc_world,     title: BBC News - World,        lang: en, fields: [hist],           url: "https://feeds.bbci.co.uk/news/world/rss.xml", verified: false}
-- {id: npr_news,      title: NPR News,                lang: en, fields: [hist],           url: "https://feeds.npr.org/1001/rss.xml",           verified: false}
-- {id: krebs,         title: Krebs on Security,       lang: en, fields: [sec, fin],       url: "https://krebsonsecurity.com/feed/",            verified: false}
-- {id: hacker_news_sec, title: The Hacker News,       lang: en, fields: [sec],            url: "https://feeds.feedburner.com/TheHackersNews",  verified: false}
-- {id: ars_technica,  title: Ars Technica,            lang: en, fields: [it, ai, web],    url: "https://feeds.arstechnica.com/arstechnica/index", verified: false}
-- {id: fed_press,     title: Federal Reserve press releases, lang: en, fields: [fin],     url: "https://www.federalreserve.gov/feeds/press_all.xml", verified: false}
-- {id: bbc_mundo,     title: BBC News Mundo,          lang: es, fields: [es, hist],       url: "https://feeds.bbci.co.uk/mundo/rss.xml",       verified: false}
+# verified: false means the feed must be confirmed (works, HTTPS, parses) before it's fetched.
+# Replace any that are dead or have moved.
+# Verified 2026-12-10 (Phase 5): all seven fetched through the app's own safe fetcher over HTTPS,
+# parsed, and had stories from the previous 48 hours.
+- {id: bbc_world,     title: BBC News - World,        lang: en, fields: [hist],           url: "https://feeds.bbci.co.uk/news/world/rss.xml", verified: true}
+- {id: npr_news,      title: NPR News,                lang: en, fields: [hist],           url: "https://feeds.npr.org/1001/rss.xml",           verified: true}
+- {id: krebs,         title: Krebs on Security,       lang: en, fields: [sec, fin],       url: "https://krebsonsecurity.com/feed/",            verified: true}
+- {id: hacker_news_sec, title: The Hacker News,       lang: en, fields: [sec],            url: "https://feeds.feedburner.com/TheHackersNews",  verified: true}
+- {id: ars_technica,  title: Ars Technica,            lang: en, fields: [it, ai, web],    url: "https://feeds.arstechnica.com/arstechnica/index", verified: true}
+- {id: fed_press,     title: Federal Reserve press releases, lang: en, fields: [fin],     url: "https://www.federalreserve.gov/feeds/press_all.xml", verified: true}
+- {id: bbc_mundo,     title: BBC News Mundo,          lang: es, fields: [es, hist],       url: "https://feeds.bbci.co.uk/mundo/rss.xml",       verified: true}
 # Ideas to add after verifying: CISA advisories (sec), an electrical trade publication (elec),
 # a FinTech news site (fin), a Spanish-language tech outlet (es, it).
