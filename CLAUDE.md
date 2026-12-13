@@ -46,7 +46,7 @@ What it says (summary for planning):
 - **Gaps that matter for the goals:** networking fundamentals (OSI model, subnetting, DNS/DHCP) are the critical path for Network+. Also incident response (Security+ and CySA+), binary/hex (math.logic_boolean, which feeds subnetting), and financial compliance (KYC/AML/PCI, for FinTech security).
 - **Other gaps:** electrical basics (safety, Ohm's law), HTML/CSS and JavaScript, FastAPI, shell scripting, accounting basics, marketing fundamentals, history, Spanish past tenses.
 - **Spanish:** intermediate. The goal is to travel around Spain alone with confidence, so prioritize past tenses, conversation and travel situations, and use Spain (Castilian) usage and vocabulary.
-- **Assimil (personal goal, added 2026-12-13):** the owner studies Assimil Spanish (English-speaker edition) alongside Kindling; `kb/courses.yaml` tracks lesson numbers only. The record is `status: unverified` (Assimil's English pages were unavailable); ask the owner to confirm the lesson count from their copy, then set it to `active`. Never copy Assimil text or audio into the KB. Spanish is a personal goal: keep Network+/Security+ first in plans.
+- **Assimil (personal goal, added 2026-12-13):** the owner studies Assimil Spanish (English-speaker edition) alongside Kindling; `kb/courses.yaml` tracks lesson numbers only. The owner confirmed 100 lessons on 2026-12-13 (`status: active`). Never copy Assimil text or audio into the KB. Spanish is a personal goal: keep Network+/Security+ first in plans.
 - **New interest, not yet in the KB:** literature. Propose a `lit` field with starter topics and bridges (e.g. Spanish-language literature, the history of the novel, literature of the Industrial Revolution) and add it after the owner approves.
 
 ## How to work
@@ -93,7 +93,7 @@ What it says (summary for planning):
 - [ ] For phase-ending tasks: the build lesson is written and the security review has run
 
 ## Never
-- Bind a server to `0.0.0.0` or expose a port beyond localhost (until the SPEC's remote-access phase is explicitly approved).
+- Bind a server to `0.0.0.0` or expose a port beyond localhost (until the SPEC's remote-access phase is explicitly approved). The owner decided on 2026-12-13: no phone access (Phase 8) until the app is fully finalized.
 - Add analytics, telemetry or third-party scripts.
 - Call paid AI APIs from the app. Claude Code produces content ahead of time, as files.
 - Delete files in `kb/` without asking. They are the owner's learning record.
