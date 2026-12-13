@@ -291,6 +291,60 @@
   est_hours: 8
   utility: {everyday: 0, civic: 5, demand: 4}
   keywords: [ot security, ics, scada, plc, critical infrastructure]
+  certs: [cert.comptia_cysa_plus]
+
+- id: sec.security_architecture
+  title: Security architecture and resilience
+  field: sec
+  summary: >-
+    Compare architecture models (cloud, on-premises, hybrid, containers, IoT), design secure
+    infrastructure, protect data in every state, and plan for resilience and recovery.
+  prereqs: [sec.network_defense, net.cloud_modern]
+  difficulty: 3
+  est_hours: 10
+  utility: {everyday: 1, civic: 4, demand: 5}
+  utility_note: "Demand is an estimate: architecture is about a fifth of Security+ and core to security roles."
+  keywords: [security architecture, zero trust, data protection, resilience, disaster recovery, backups]
+  certs: [cert.comptia_security_plus]
+- id: sec.security_operations
+  title: Security operations, monitoring and threat hunting
+  field: sec
+  summary: >-
+    Monitor systems, read logs and alerts in a SIEM, spot indicators of malicious activity, use
+    threat intelligence and hunting, and automate routine SOC work.
+  prereqs: [sec.threats_attacks, sec.network_defense]
+  difficulty: 4
+  est_hours: 12
+  utility: {everyday: 1, civic: 4, demand: 5}
+  utility_note: "Demand is an estimate: SOC analyst work is the core of CySA+ and common entry-level security work."
+  keywords: [soc, siem, log analysis, threat intelligence, threat hunting, mitre att&ck, soar, edr]
+  certs: [cert.comptia_security_plus, cert.comptia_cysa_plus]
+- id: sec.governance_risk
+  title: Governance, risk and compliance
+  field: sec
+  summary: >-
+    Policies, standards and procedures; risk assessment and treatment; third-party risk; compliance,
+    audits and assessments; and security awareness programs.
+  prereqs: [sec.fundamentals]
+  difficulty: 3
+  est_hours: 8
+  utility: {everyday: 1, civic: 4, demand: 4}
+  utility_note: "Demand is an estimate: GRC appears in Security+ and in FinTech security roles."
+  keywords: [grc, governance, risk management, compliance, audit, third-party risk, security awareness]
+  certs: [cert.comptia_security_plus]
+- id: sec.reporting_communication
+  title: Security reporting and communication
+  field: sec
+  summary: >-
+    Report vulnerabilities and incidents to the right people: scan reports, risk scorecards, executive
+    summaries, metrics and KPIs, and handovers.
+  prereqs: [sec.vuln_mgmt, sec.incident_response]
+  difficulty: 3
+  est_hours: 5
+  utility: {everyday: 1, civic: 3, demand: 4}
+  utility_note: "Demand is an estimate: communication is a sixth of CySA+ and part of every analyst job."
+  keywords: [security reporting, metrics, kpi, executive summary, stakeholders, communication plan]
+  certs: [cert.comptia_cysa_plus]
 
 # ---------- Web development ----------
 - id: web.git
@@ -430,6 +484,7 @@
   est_hours: 4
   utility: {everyday: 2, civic: 4, demand: 4}
   keywords: [prompt injection, ai security, model risk]
+  certs: [cert.comptia_security_plus, cert.comptia_cysa_plus]
 - id: ai.ethics_policy
   title: AI ethics and policy
   field: ai
