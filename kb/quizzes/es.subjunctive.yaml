@@ -1,0 +1,89 @@
+topic: es.subjunctive
+questions:
+  - id: q1
+    kind: multiple_choice
+    difficulty: 2
+    placement: true
+    prompt: "Quiero que (tú) ___ conmigo al museo. (venir)"
+    choices: ["vienes", "vengas", "venir", "vengues"]
+    answer: "vengas"
+    explanation: "Two different subjects (I want, you come) joined by que take the subjunctive. Vengo → veng- → vengas."
+  - id: q2
+    kind: multiple_choice
+    difficulty: 2
+    placement: true
+    prompt: "(Yo) quiero ___ el Prado mañana. (visitar)"
+    choices: ["visitar", "que visite", "visite", "visito"]
+    answer: "visitar"
+    explanation: "Same subject (I want, I visit): use the infinitive, not que + subjunctive."
+  - id: q3
+    kind: multiple_choice
+    difficulty: 2
+    placement: true
+    prompt: "Ojalá ___ buen tiempo el sábado. (hacer)"
+    choices: ["hace", "haga", "hará", "hacer"]
+    answer: "haga"
+    explanation: "Ojalá (I hope) is always followed by the subjunctive. Hago → hag- → haga."
+  - id: q4
+    kind: multiple_choice
+    difficulty: 3
+    prompt: "Te recomiendo que ___ el menú del día. (pedir)"
+    choices: ["pidas", "pides", "pedir", "pediste"]
+    answer: "pidas"
+    explanation: "Recommending something to someone else takes the subjunctive. Pido → pid- → pidas."
+  - id: q5
+    kind: multiple_choice
+    difficulty: 3
+    placement: true
+    prompt: "No creo que el museo ___ abierto los lunes. (estar)"
+    choices: ["está", "esté", "estará", "estaba"]
+    answer: "esté"
+    explanation: "No creo que expresses doubt, which takes the subjunctive. Estar is irregular: esté."
+  - id: q6
+    kind: multiple_choice
+    difficulty: 3
+    prompt: "Creo que el museo ___ cerrado hoy. (estar)"
+    choices: ["está", "esté", "estar", "estuviera"]
+    answer: "está"
+    explanation: "Creo que asserts what you believe is true, so it takes the indicative. Only no creo que takes the subjunctive."
+  - id: q7
+    kind: multiple_choice
+    difficulty: 3
+    prompt: "Me alegra que (vosotros) ___ aquí. (estar)"
+    choices: ["estáis", "estéis", "estar", "estuvisteis"]
+    answer: "estéis"
+    explanation: "Reacting with emotion (me alegra que) to what someone else does takes the subjunctive, even when it's true."
+  - id: q8
+    kind: multiple_choice
+    difficulty: 3
+    prompt: "Es importante ___ el billete con antelación. (a general rule, no specific person)"
+    choices: ["reservar", "reserves", "reservas", "reservado"]
+    answer: "reservar"
+    explanation: "An impersonal expression with no specific subject takes the infinitive. With a person it would be 'es importante que reserves'."
+  - id: q9
+    kind: multiple_choice
+    difficulty: 3
+    prompt: "Avísame cuando ___ al hotel. (llegar)"
+    choices: ["llegas", "llegues", "llegarás", "llegar"]
+    answer: "llegues"
+    explanation: "Cuando about a future moment takes the subjunctive, never the future. Llegar adds a u to keep the hard g: llegues."
+  - id: q10
+    kind: multiple_choice
+    difficulty: 4
+    prompt: "Cuando ___ a Madrid el año pasado, hacía mucho frío. (yo, llegar)"
+    choices: ["llegué", "llegue", "llegara", "llegaré"]
+    answer: "llegué"
+    explanation: "Cuando about something that already happened takes the indicative: here the preterite llegué."
+  - id: q11
+    kind: multiple_choice
+    difficulty: 3
+    prompt: "Le dejo mi número para que me ___ si hay algún problema. (usted, llamar)"
+    choices: ["llama", "llame", "llamar", "llamará"]
+    answer: "llame"
+    explanation: "Para que (so that) with a new subject always takes the subjunctive. Usted form: llame."
+  - id: q12
+    kind: short_answer
+    difficulty: 2
+    prompt: "Present subjunctive of 'ir' for 'yo'? (accents count)"
+    answer: "vaya"
+    explanation: "Ir is one of the six irregular subjunctives: vaya, vayas, vaya, vayamos, vayáis, vayan."

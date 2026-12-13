@@ -1,0 +1,128 @@
+topic: es.travel_spain
+questions:
+  - id: q1
+    kind: multiple_choice
+    difficulty: 1
+    placement: true
+    prompt: "At a Renfe ticket office, how do you ask for a return ticket to Seville?"
+    choices:
+      - "Un billete de ida a Sevilla, por favor"
+      - "Un billete de ida y vuelta a Sevilla, por favor"
+      - "Una vuelta de billete a Sevilla, por favor"
+      - "Un boleto de regreso a Sevilla, por favor"
+    answer: "Un billete de ida y vuelta a Sevilla, por favor"
+    explanation: "'Ida' alone is one-way; 'ida y vuelta' is a return. 'Billete' is the usual word in Spain ('boleto' is Latin American)."
+  - id: q2
+    kind: multiple_choice
+    difficulty: 2
+    placement: true
+    prompt: "The departure board says 'Salida 19:40'. How would someone say that time in conversation?"
+    choices:
+      - "a las siete y cuarenta de la mañana"
+      - "a las nueve menos veinte"
+      - "a las ocho menos veinte de la tarde"
+      - "a las siete menos veinte de la tarde"
+    answer: "a las ocho menos veinte de la tarde"
+    explanation: "19:40 is 7:40 p.m., which is twenty minutes before eight: 'las ocho menos veinte'."
+  - id: q3
+    kind: multiple_choice
+    difficulty: 2
+    prompt: "You have an AVE ticket to Madrid. According to Renfe, what does the 'Combinado Cercanías' included with it let you do?"
+    choices:
+      - "Upgrade to Prémium for free"
+      - "Ride the local Cercanías train to or from the station within a time window around your trip"
+      - "Use the Madrid metro for a whole day"
+      - "Change your AVE ticket once for free"
+    answer: "Ride the local Cercanías train to or from the station within a time window around your trip"
+    explanation: "AVE and long-distance tickets include Combinado Cercanías for local commuter trains, valid from 4 hours before departure to 4 hours after arrival."
+  - id: q4
+    kind: multiple_choice
+    difficulty: 2
+    prompt: "Which phrase asks 'Do I have to change trains?'"
+    choices:
+      - "¿Tengo que cambiar el billete?"
+      - "¿Tengo que hacer transbordo?"
+      - "¿Tengo que bajar del andén?"
+      - "¿El tren lleva retraso?"
+    answer: "¿Tengo que hacer transbordo?"
+    explanation: "'Hacer transbordo' means to change trains or lines. Changing the ticket itself is 'cambiar el billete'."
+  - id: q5
+    kind: multiple_choice
+    difficulty: 2
+    placement: true
+    prompt: "Someone gives you directions: 'Siga todo recto y coja la segunda a la izquierda.' What should you do?"
+    choices:
+      - "Turn left now, then take the second right"
+      - "Go straight on, then take the second street on the left"
+      - "Go back, then take the second street on the left"
+      - "Go straight on for two streets, then turn right"
+    answer: "Go straight on, then take the second street on the left"
+    explanation: "'Siga recto' = keep going straight; 'coja la segunda a la izquierda' = take the second (street) on the left."
+  - id: q6
+    kind: multiple_choice
+    difficulty: 2
+    placement: true
+    prompt: "Your hotel room's air conditioning doesn't work. What do you tell reception?"
+    choices:
+      - "El aire acondicionado no funciona."
+      - "El aire acondicionado no está."
+      - "El aire acondicionado no anda bien de salud."
+      - "El aire acondicionado no hay."
+    answer: "El aire acondicionado no funciona."
+    explanation: "'No funciona' is the standard way to say a device isn't working. 'No hay' is for something missing (no hay toallas)."
+  - id: q7
+    kind: multiple_choice
+    difficulty: 3
+    prompt: "In Spain, the shower broke a few minutes ago. Which sentence sounds most natural?"
+    choices:
+      - "La ducha se rompía."
+      - "La ducha se ha roto."
+      - "La ducha se rompe ayer."
+      - "La ducha está rompiendo."
+    answer: "La ducha se ha roto."
+    explanation: "Something that just happened, today, takes the pretérito perfecto in Spain. 'Roto' is the irregular participle of 'romper'."
+  - id: q8
+    kind: multiple_choice
+    difficulty: 2
+    prompt: "In a Spanish bar, which is the biggest serving?"
+    choices: ["una tapa", "una media ración", "una ración", "un pintxo"]
+    answer: "una ración"
+    explanation: "A tapa is a small plate, a media ración is half a portion, and a ración is a full plate for sharing. A pintxo is a small bite, typical of the north."
+  - id: q9
+    kind: multiple_choice
+    difficulty: 2
+    prompt: "What does a menú del día usually consist of?"
+    choices:
+      - "A tasting menu of ten tapas in the evening"
+      - "A fixed-price lunch with a first course, a main course and dessert or coffee"
+      - "Breakfast included with a hotel room"
+      - "The list of the day's wines"
+    answer: "A fixed-price lunch with a first course, a main course and dessert or coffee"
+    explanation: "The menú del día is a fixed-price lunch, most often on weekdays: primero, segundo and postre or coffee, often with bread and a drink. Ask '¿Qué incluye?'"
+  - id: q10
+    kind: multiple_choice
+    difficulty: 3
+    placement: true
+    prompt: "Choose the correct form: 'Me ___ los pies después de caminar todo el día.'"
+    choices: ["duele", "duelen", "dolen", "duelo"]
+    answer: "duelen"
+    explanation: "'Doler' works like 'gustar': the thing that hurts is the subject. 'Los pies' is plural, so 'duelen'."
+  - id: q11
+    kind: multiple_choice
+    difficulty: 1
+    placement: true
+    prompt: "What is the general emergency number in Spain (and across the EU)?"
+    choices: ["911", "999", "112", "091"]
+    answer: "112"
+    explanation: "112 is free, works nationwide without a country prefix, and works even from a locked phone. 091 is the Policía Nacional's own line."
+  - id: q12
+    kind: multiple_choice
+    difficulty: 3
+    prompt: "Your phone was taken from your table this morning. How do you tell the police?"
+    choices:
+      - "He robado el móvil."
+      - "Me han robado el móvil."
+      - "Me robaba el móvil."
+      - "El móvil me ha perdido."
+    answer: "Me han robado el móvil."
+    explanation: "The third-person plural with no subject means 'someone did it'. 'He robado' would mean you stole it. It happened today, so the perfecto fits in Spain."

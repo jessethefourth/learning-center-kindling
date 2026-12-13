@@ -1,0 +1,104 @@
+topic: es.news_reading
+questions:
+  - id: q1
+    kind: multiple_choice
+    difficulty: 1
+    placement: true
+    prompt: "In a Spanish news story, what is the 'entradilla'?"
+    choices:
+      - "The headline"
+      - "The first paragraph, which gives the key facts"
+      - "The photo caption"
+      - "The reporter's byline"
+    answer: "The first paragraph, which gives the key facts"
+    explanation: "The titular is the headline; the entradilla is the lead paragraph that answers qué, quién, cuándo, dónde and often por qué."
+  - id: q2
+    kind: multiple_choice
+    difficulty: 2
+    placement: true
+    prompt: "Headline: 'El Congreso aprueba la reforma'. When did the vote most likely happen?"
+    choices:
+      - "It will happen next week"
+      - "It is happening right now, live"
+      - "It has already happened"
+      - "It happened years ago"
+    answer: "It has already happened"
+    explanation: "Spanish headlines mostly use the present tense for events that have already happened; the article body switches to the past."
+  - id: q3
+    kind: multiple_choice
+    difficulty: 3
+    placement: true
+    prompt: "Choose the standard form: 'Se ___ pisos en el centro.' (vender)"
+    choices: ["vende", "venden", "vendió", "vendemos"]
+    answer: "venden"
+    explanation: "In the pasiva refleja the verb agrees with the noun: 'pisos' is plural, so 'se venden'."
+  - id: q4
+    kind: multiple_choice
+    difficulty: 4
+    prompt: "Choose the standard form: 'Se ___ a los responsables del incendio.' (buscar)"
+    choices: ["buscan", "busca", "buscamos", "buscaron"]
+    answer: "busca"
+    explanation: "With people introduced by 'a', the se construction is impersonal and the verb stays singular: 'se busca a los responsables'."
+  - id: q5
+    kind: multiple_choice
+    difficulty: 2
+    prompt: "Headline: 'Detienen a dos jóvenes en Sevilla'. Who did the arresting?"
+    choices:
+      - "The two young people"
+      - "The newspaper"
+      - "Someone not named, understood to be the police"
+      - "The people of Seville"
+    answer: "Someone not named, understood to be the police"
+    explanation: "A third-person plural verb with no subject means 'someone did it'. It works like an English passive: 'Two young people arrested in Seville'."
+  - id: q6
+    kind: multiple_choice
+    difficulty: 2
+    placement: true
+    prompt: "Headline from Spain: 'Baja el paro en noviembre'. What does 'el paro' mean here?"
+    choices: ["a strike", "unemployment", "a stop", "a parade"]
+    answer: "unemployment"
+    explanation: "In Spain 'el paro' is unemployment (el paro baja = unemployment falls). A strike is 'la huelga'."
+  - id: q7
+    kind: multiple_choice
+    difficulty: 2
+    prompt: "A Spanish newspaper's 'sucesos' section covers…"
+    choices:
+      - "success stories and business wins"
+      - "crime and accident news"
+      - "upcoming events and concerts"
+      - "the weather forecast"
+    answer: "crime and accident news"
+    explanation: "'Sucesos' is a false friend: it is the section for crimes, accidents and similar incidents. 'Success' is 'éxito'."
+  - id: q8
+    kind: multiple_choice
+    difficulty: 2
+    prompt: "In the sentence 'La huelga será el lunes, según el sindicato', what does 'según' tell you?"
+    choices:
+      - "The source of the information"
+      - "The time of the strike"
+      - "That the strike is cancelled"
+      - "The reason for the strike"
+    answer: "The source of the information"
+    explanation: "'Según' means 'according to'. It marks attribution: who says so."
+  - id: q9
+    kind: multiple_choice
+    difficulty: 3
+    prompt: "A news story from Spain describes something that happened this morning. Which verb form is most typical?"
+    choices:
+      - "El tren salió a las 6:45 hace dos años."
+      - "El tren ha salido esta mañana a las 6:45."
+      - "El tren salía esta mañana a las 6:45."
+      - "El tren saldrá esta mañana a las 6:45."
+    answer: "El tren ha salido esta mañana a las 6:45."
+    explanation: "In Spain, events within a period that isn't over (today, this morning) usually take the pretérito perfecto: 'ha salido'."
+  - id: q10
+    kind: multiple_choice
+    difficulty: 3
+    prompt: "Which reading strategy from this topic is the best first step with a new article?"
+    choices:
+      - "Look up every unknown word before reading on"
+      - "Read the headline and entradilla and answer qué, quién, cuándo, dónde"
+      - "Translate the whole article into English in writing"
+      - "Start with the last paragraph"
+    answer: "Read the headline and entradilla and answer qué, quién, cuándo, dónde"
+    explanation: "News follows the inverted pyramid, so the headline and lead hold the core facts. Get the gist first, then go back for details and a few new words."

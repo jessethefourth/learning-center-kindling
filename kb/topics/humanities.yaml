@@ -80,6 +80,18 @@
   est_hours: 15
   utility: {everyday: 4, civic: 3, demand: 3}
   keywords: [conversación, speaking practice]
+- id: es.travel_spain
+  title: "Travelling in Spain: transport, lodging, food and problems"
+  field: es
+  summary: >-
+    Handle trains and the metro, hotels, bars and restaurants, and problems such as a lost bag or a
+    pharmacy visit, in Castilian Spanish.
+  prereqs: [es.present_tense]
+  difficulty: 2
+  est_hours: 6
+  utility: {everyday: 3, civic: 2, demand: 2}
+  utility_note: "Estimate. Personal goal: travelling around Spain alone with confidence."
+  keywords: [viajar, españa, renfe, restaurante, hotel, travel spanish]
 
 - id: cul.food_safety
   title: Food safety

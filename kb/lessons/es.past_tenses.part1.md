@@ -1,8 +1,20 @@
 ---
-id: lesson.es_past_tenses
+id: lesson.es_past_tenses.part1
 topic: es.past_tenses
+part: 1
 title: "Pasado: pretérito, imperfecto y el perfecto de España"
 est_minutes: 45
+phrases:
+  - {front: "I arrived in Madrid yesterday", back: "Llegué a Madrid ayer"}
+  - {front: "Last year I went to Barcelona", back: "El año pasado fui a Barcelona"}
+  - {front: "Last night we had dinner at a Galician restaurant", back: "Anoche cenamos en un restaurante gallego"}
+  - {front: "It was sunny and very hot", back: "Hacía sol y mucho calor"}
+  - {front: "As a child I went to the beach every summer", back: "De niño iba a la playa cada verano"}
+  - {front: "We were having dinner when the phone rang", back: "Cenábamos cuando sonó el teléfono"}
+  - {front: "Today I've visited the Prado (Spain)", back: "Hoy he visitado el Prado"}
+  - {front: "This morning I missed the train (Spain)", back: "Esta mañana he perdido el tren"}
+  - {front: "I've lost my mobile", back: "He perdido el móvil"}
+  - {front: "Have you ever been to Seville?", back: "¿Has estado alguna vez en Sevilla?"}
 sources:
   - https://www.rae.es/
   - https://cvc.cervantes.es/ensenanza/biblioteca_ele/plan_curricular/

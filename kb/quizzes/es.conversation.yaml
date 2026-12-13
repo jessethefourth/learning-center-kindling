@@ -1,0 +1,91 @@
+topic: es.conversation
+questions:
+  - id: q1
+    kind: multiple_choice
+    difficulty: 2
+    placement: true
+    prompt: "You're in Spain and a 25-year-old at your hostel asks you a question too fast. What's the most natural reply?"
+    choices: ["Perdona, no te he entendido.", "Perdone, no le he entendido.", "Perdona, no te entendía.", "Disculpe, no entiendo usted."]
+    answer: "Perdona, no te he entendido."
+    explanation: "With someone your age in Spain, tú is the norm (perdona, te). It just happened, so Spain uses the perfecto (he entendido). The usted version is correct grammar but too formal here; the last option is ungrammatical."
+  - id: q2
+    kind: multiple_choice
+    difficulty: 2
+    placement: true
+    prompt: "You're asking a group of three Spanish friends where they are from. Which question fits Spain?"
+    choices: ["¿De dónde sois?", "¿De dónde son?", "¿De dónde eres?", "¿De dónde estáis?"]
+    answer: "¿De dónde sois?"
+    explanation: "An informal group in Spain is vosotros: sois. 'Son' (ustedes) is formal in Spain or the everyday plural in Latin America; origin uses ser, not estar."
+  - id: q3
+    kind: multiple_choice
+    difficulty: 2
+    prompt: "In Spain, which person would you normally address with usted?"
+    choices: ["An elderly woman you ask for directions", "A waiter your age in a tapas bar", "Another traveller in your hostel", "A friend of a friend at a party"]
+    answer: "An elderly woman you ask for directions"
+    explanation: "Tuteo is widespread in Spain; usted is kept for older people, officials and formal situations."
+  - id: q4
+    kind: multiple_choice
+    difficulty: 1
+    prompt: "A friend says 'Nos vemos a las ocho en la plaza.' Which one-word reply means 'OK, agreed' in Spain?"
+    choices: ["Vale.", "Pues.", "O sea.", "¿En serio?"]
+    answer: "Vale."
+    explanation: "Vale is the everyday Spanish 'OK'. Pues starts an answer ('well...'), o sea means 'I mean', and ¿en serio? shows surprise."
+  - id: q5
+    kind: multiple_choice
+    difficulty: 2
+    prompt: "Someone tells you 'Soy de Bilbao, pero vivo en Sevilla.' Which reply reacts AND keeps the conversation going?"
+    choices: ["¿Ah, sí? ¿Y cuánto tiempo llevas en Sevilla?", "Vale.", "Encantado.", "Hasta luego."]
+    answer: "¿Ah, sí? ¿Y cuánto tiempo llevas en Sevilla?"
+    explanation: "A reaction (¿ah, sí?) plus a follow-up question hands the talking back to the other person."
+  - id: q6
+    kind: multiple_choice
+    difficulty: 3
+    placement: true
+    prompt: "Complete: 'No creo que el museo ___ abierto hoy.'"
+    choices: ["esté", "está", "estaba", "es"]
+    answer: "esté"
+    explanation: "A negated opinion verb (no creo que) takes the subjunctive: estar → esté. Affirmative 'creo que' would take the indicative: creo que está abierto."
+  - id: q7
+    kind: multiple_choice
+    difficulty: 2
+    prompt: "Which sentence is correct?"
+    choices: ["Estoy de acuerdo contigo.", "Soy de acuerdo contigo.", "Estoy de acuerdo con tú.", "Tengo de acuerdo contigo."]
+    answer: "Estoy de acuerdo contigo."
+    explanation: "It's always estar de acuerdo, and 'with you' is contigo."
+  - id: q8
+    kind: multiple_choice
+    difficulty: 3
+    placement: true
+    prompt: "Your friend says 'Me encanta el salmorejo.' You love it too. What do you say?"
+    choices: ["A mí también.", "Yo también.", "A mí tampoco.", "Yo tampoco."]
+    answer: "A mí también."
+    explanation: "Encantar works like gustar (the thing is the subject), so 'me too' is a mí también. Tampoco is for agreeing with a negative."
+  - id: q9
+    kind: multiple_choice
+    difficulty: 2
+    prompt: "Which question asks a local whether a visit is worth it, in the form most common in Spain?"
+    choices: ["¿Merece la pena ir a Toledo?", "¿Qué te parece ir a Toledo?", "¿Dónde se come bien en Toledo?", "¿Has estado en Toledo?"]
+    answer: "¿Merece la pena ir a Toledo?"
+    explanation: "Merecer la pena means 'to be worth it' (vale la pena is also understood). The others ask for an opinion, a place to eat, or past experience."
+  - id: q10
+    kind: multiple_choice
+    difficulty: 3
+    placement: true
+    prompt: "Choose the best pair: 'Cuando ___ a Sevilla, ___ mucho calor.' (yo, llegar / hacer)"
+    choices: ["llegué / hacía", "llegaba / hizo", "he llegado / hacía", "llegué / hizo"]
+    answer: "llegué / hacía"
+    explanation: "Arriving is a single event (preterite: llegué); the heat is the background scene (imperfect: hacía)."
+  - id: q11
+    kind: multiple_choice
+    difficulty: 3
+    prompt: "In a story, which connector means 'it turns out that' and introduces the twist?"
+    choices: ["Resulta que", "Al final", "De repente", "Primero"]
+    answer: "Resulta que"
+    explanation: "Resulta que introduces something you discovered (Resulta que el tren estaba cancelado). Al final = in the end, de repente = suddenly, primero = first."
+  - id: q12
+    kind: multiple_choice
+    difficulty: 2
+    prompt: "A friend says: 'Perdí el pasaporte, pero al final lo encontré en la mochila.' Best reaction?"
+    choices: ["¡Menos mal!", "¡Qué mala suerte!", "¿De dónde eres?", "No estoy de acuerdo."]
+    answer: "¡Menos mal!"
+    explanation: "¡Menos mal! (thank goodness) fits a happy ending. ¡Qué mala suerte! would ignore that it ended well."

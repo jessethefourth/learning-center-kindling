@@ -106,3 +106,7 @@
   title: Literary Spain for travelers
   connects: [lit.spanish_reading, es.conversation]
   why: Lorca's Granada and Machado's Soria are places you can visit, and knowing their poems gives you something to talk about when you're there.
+- id: bridge.tapas_and_menus
+  title: Ordering your way around Spain
+  connects: [es.travel_spain, cul.world_cuisines]
+  why: Knowing Spanish regional dishes and how a menú del día works turns a restaurant visit into both language and culinary practice.

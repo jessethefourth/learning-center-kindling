@@ -50,3 +50,40 @@ questions:
     prompt: "Imperfect of 'ser' for 'yo'?"
     answer: "era"
     explanation: "Ser is one of only three irregular imperfects: era, iba (ir), veía (ver)."
+  - id: q8
+    kind: multiple_choice
+    difficulty: 4
+    placement: true
+    prompt: "Cuando llegué a la estación, el tren ya ___. (salir)"
+    choices: ["salió", "salía", "había salido", "ha salido"]
+    answer: "había salido"
+    explanation: "The train left before I arrived, another past moment, so it takes the pluscuamperfecto: había + participle."
+  - id: q9
+    kind: multiple_choice
+    difficulty: 3
+    prompt: "___ las diez de la noche cuando llegamos al hotel. (ser)"
+    choices: ["Fueron", "Eran", "Han sido", "Serán"]
+    answer: "Eran"
+    explanation: "Telling the time in a past story sets the scene, so it takes the imperfect: eran las diez."
+  - id: q10
+    kind: multiple_choice
+    difficulty: 2
+    prompt: "What is the participle of 'volver'?"
+    choices: ["volvido", "vuelto", "vuelvido", "volto"]
+    answer: "vuelto"
+    explanation: "Volver has an irregular participle, vuelto (and devolver → devuelto): he vuelto, has vuelto…"
+  - id: q11
+    kind: multiple_choice
+    difficulty: 3
+    prompt: "You're in Madrid. 'Hoy ___ muchas fotos en el Retiro.' (yo, hacer)"
+    choices: ["hice", "hacía", "he hecho", "he hacido"]
+    answer: "he hecho"
+    explanation: "Today, in Spain, takes the pretérito perfecto; hacer has the irregular participle hecho."
+  - id: q12
+    kind: multiple_choice
+    difficulty: 3
+    placement: true
+    prompt: "Estábamos en la terraza y, de repente, ___ a llover. (empezar)"
+    choices: ["empezaba", "empezó", "ha empezado", "empieza"]
+    answer: "empezó"
+    explanation: "'De repente' marks a sudden event that interrupts the scene, so it takes the preterite."
