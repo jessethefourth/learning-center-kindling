@@ -105,6 +105,21 @@ Each phase ends with tests passing, a build lesson and a security review.
 - **Accept:** `kb-check` shows 25/25 Network+ objectives with a lesson and a quiz; bad part numbers and cert ids are refused (422/404, tested).
 - Phase 9 was built before Phase 8; Phase 8 still needs approval.
 
+### Phase 10: Spanish with Assimil, your own phrase cards, travel Spanish (done 2026-12-13)
+- **Outside courses** (`kb/courses.yaml`): a book or audio course studied outside Kindling, such as Assimil. Kindling
+  stores only which numbered lessons you've ticked, never the course's text or audio. Two-wave courses: one new
+  lesson a day (passive wave); from lesson `active_wave_from` an active review of an earlier lesson, trailing by
+  `active_wave_from - 1`. `/courses/:id` shows today's lesson(s), a tick grid per wave, "done through lesson N" and a
+  Show-on-Today switch. Today gets a course slot (sessions ≥ 30 min, once a day).
+- **Your phrase cards:** you type a cue and the Spanish (or add a lesson's suggested phrases in one click); FSRS
+  schedules them. `/phrases` to add, search, edit and delete; Reviews has a Phrases tab; due phrases share Today's
+  review time. An accent bar (á é í ó ú ñ ü ¿ ¡) appears under Spanish text boxes and Spanish quiz short answers.
+- **Content:** new topic `es.travel_spain`; 14 parts and 5 quizzes for past tenses, travel, conversation,
+  subjunctive and news reading, in Castilian Spanish, each part with suggested phrases.
+- **Accept:** wave math, Today slot, phrase validation (length, control characters, duplicates), backup round trip
+  (including backups from before Phase 10) all tested; the Assimil record is `status: unverified` until the owner
+  checks the lesson count against their copy.
+
 ### Phase 8 (optional, needs explicit approval): Private access from a phone
 - Only after Phase 7. Options to compare with the owner: a private overlay network (for example Tailscale or WireGuard) versus a reverse proxy with authentication. This becomes a lesson in its own right.
 

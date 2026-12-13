@@ -39,7 +39,10 @@ Build it from the two largest weighted contributions, for example:
 "Bridges electrical and networking, both fields you're active in."
 
 ## Today screen assembly (for a time budget of M minutes)
-1. Due reviews: up to 35% of M, at about 1 minute per card.
+1. Due reviews: up to 35% of M, at about 1 minute per card. Quiz cards first, then your own phrase cards in
+   whatever review time is left.
+1b. Outside course (e.g. Assimil), when M ≥ 30: today's new lesson (20 min), plus 10 min once the active wave is
+   open. Skipped once you've ticked a new lesson today, or when the course is hidden from Today.
 2. Continue: the in-progress topic with the highest score, taking the next lesson chunk (up to 40% of M).
 3. Wildcard bridge: the top-scoring bridge candidate, when M ≥ 30.
 4. News: 3–5 stories tagged to `learning` or `mastered` topics, with Spanish items included when Spanish is active.

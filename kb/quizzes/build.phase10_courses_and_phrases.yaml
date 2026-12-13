@@ -1,0 +1,63 @@
+topic: build.phase10_courses_and_phrases
+questions:
+  - id: q1
+    kind: multiple_choice
+    difficulty: 2
+    placement: true
+    prompt: "The course has active_wave_from: 50. You've done passive lessons 1 to 55. What is the highest active-wave lesson you may do?"
+    choices: ["1", "5", "6", "55"]
+    answer: "6"
+    explanation: "The active wave trails by active_wave_from - 1 = 49 lessons: 55 - 49 = 6."
+  - id: q2
+    kind: multiple_choice
+    difficulty: 2
+    placement: true
+    prompt: "Why did adding the phrase_card table need a migration instead of rebuilding the database?"
+    choices:
+      - "Migrations make the database faster"
+      - "The existing database holds your progress, and a migration adds the table without losing it"
+      - "SQLite can't create tables without Alembic"
+      - "Migrations encrypt the new table"
+    answer: "The existing database holds your progress, and a migration adds the table without losing it"
+    explanation: "A migration is a numbered change applied once to the database you already have, so mastery, activity and reviews are kept."
+  - id: q3
+    kind: multiple_choice
+    difficulty: 3
+    placement: true
+    prompt: "You save a phrase whose Spanish side is <b>hola</b>. What does the Phrases page show?"
+    choices:
+      - "hola in bold"
+      - "The characters <b>hola</b>, as plain text"
+      - "Nothing: the server deletes it"
+      - "An error page"
+    answer: "The characters <b>hola</b>, as plain text"
+    explanation: "React renders {p.back} as text and escapes it, so stored text can never become HTML or script (no stored XSS)."
+  - id: q4
+    kind: multiple_choice
+    difficulty: 3
+    placement: true
+    prompt: "Another website runs fetch('http://127.0.0.1:8000/api/phrases/1', {method: 'DELETE'}) in your browser. What happens?"
+    choices:
+      - "The phrase is deleted"
+      - "Kindling refuses it: writes must send JSON, and a cross-site JSON request needs permission Kindling never grants"
+      - "The browser asks you for a password"
+      - "Nothing, because DELETE isn't allowed by HTTP"
+    answer: "Kindling refuses it: writes must send JSON, and a cross-site JSON request needs permission Kindling never grants"
+    explanation: "Without Content-Type: application/json the server answers 415. Adding that header from another site triggers a CORS preflight, which Kindling never approves."
+  - id: q5
+    kind: short_answer
+    difficulty: 2
+    prompt: "What HTTP status code does Kindling return when you add a phrase you already have?"
+    answer: "409"
+    explanation: "409 Conflict: the request is well formed but clashes with what's already stored."
+  - id: q6
+    kind: multiple_choice
+    difficulty: 2
+    prompt: "Why does the phrase search escape % and _ before using SQL LIKE?"
+    choices:
+      - "So a search for 50% finds the text '50%' instead of treating % as 'anything'"
+      - "To stop SQL injection, which LIKE would otherwise allow"
+      - "Because SQLite can't store those characters"
+      - "To make the search case-sensitive"
+    answer: "So a search for 50% finds the text '50%' instead of treating % as 'anything'"
+    explanation: "% and _ are LIKE's wildcards. SQL injection is already prevented by parameterized queries; escaping makes the search mean what you typed."

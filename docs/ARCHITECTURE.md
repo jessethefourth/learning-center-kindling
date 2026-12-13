@@ -98,6 +98,15 @@ Phase 9: `GET /lessons/topic/{id}?part=N` (1–50, default 1) also returns `part
 `GET /certs/{cert_id}/objectives` (the exam outline with the parts and quiz-question counts per objective and a
 done mark from mastery). `KBStore.topic_lessons` maps a topic to its list of parts in order. Logic in
 `app/services/objectives.py`; validation of parts and objective references in `app/kb/validate.py`. No migration.
+Phase 10: `GET /courses`, `GET /courses/{id}`, `POST /courses/{id}/lessons` (`{lesson, wave}`),
+`DELETE /courses/{id}/lessons/{wave}/{lesson}`, `POST /courses/{id}/mark-through` (`{through}`),
+`PUT /courses/{id}/today` (`{on}`); `GET /phrases?q=&limit=&offset=`, `GET /phrases/due`, `POST /phrases`,
+`PUT/DELETE /phrases/{id}`, `POST /phrases/{id}/grade`. Lesson responses add `phrases[]` (suggested cards).
+Migration `0004` adds `course_lesson(id, course_id, lesson 1–500, wave[passive|active], done_at; unique per
+course/lesson/wave)` and `phrase_card(id, front ≤200, back ≤200, note ≤500, source ≤60, fsrs_state JSON, due_at,
+created_at)`. The setting `courses_off_today` lists courses hidden from Today. Wave math: `app/services/courses.py`
+(pure); DB reads for Today: `app/services/hooks.py`. Backups include both new tables (older backups restore with
+them empty). All writes, deletes included, must send JSON (CSRF rule in `app/security.py`).
 Scoring lives in `app/services/recommender.py` and `app/services/today.py` (pure functions); `app/services/hooks.py`
 is where later phases plug reviews and news into Today.
 Every write must be `Content-Type: application/json` from the app's own origin (see SECURITY.md).
