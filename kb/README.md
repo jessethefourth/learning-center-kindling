@@ -41,6 +41,16 @@ A long topic is split into parts: name the files `<topic-id>.part1.md`, `.part2.
 Parts must run 1..N with no gaps, and a topic can't have both a single file and parts.
 An objective tag must name a real objective of a cert that lists the topic (cert `topics:` or topic `certs:`).
 
+Optional `phrases:` (up to 30) suggests phrase cards the owner can add in one click:
+`- {front: "The bill, please", back: "La cuenta, por favor"}` (each side 1–200 characters). Write your own
+examples; never copy a course book's text.
+
+## kb/courses.yaml
+Outside courses (books or audio studied away from Kindling, e.g. Assimil). Fields: `id` (`course.<name>`), `title`,
+`publisher`, `lessons`, `active_wave_from` (optional: when a second, active wave starts), `minutes_per_lesson`,
+`active_minutes`, `main_topic` (time is logged here), `topics`, `notes`, `status` (`active`/`unverified`),
+`sources` (required), `verified_on`. Only lesson numbers are tracked, never the course's content.
+
 ## kb/quizzes/<topic-id>.yaml
 ```yaml
 topic: net.subnetting

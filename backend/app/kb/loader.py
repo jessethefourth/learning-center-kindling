@@ -26,6 +26,7 @@ from app.kb.models import (
     BuildLessonMeta,
     Career,
     Certification,
+    Course,
     Domain,
     NewsSource,
     PlacementOverrides,
@@ -122,6 +123,7 @@ class KnowledgeBase:
     bridges: list[Bridge] = field(default_factory=list)
     careers: list[Career] = field(default_factory=list)
     certifications: list[Certification] = field(default_factory=list)
+    courses: list[Course] = field(default_factory=list)
     news_sources: list[NewsSource] = field(default_factory=list)
     profile: Profile | None = None
     placement_results: PlacementResults | None = None
@@ -199,6 +201,8 @@ def load_kb(kb_dir: Path) -> KnowledgeBase:
     kb.careers = r.load_list(kb_dir / "careers.yaml", Career)
     kb.certifications = r.load_list(kb_dir / "certifications.yaml", Certification)
     kb.news_sources = r.load_list(kb_dir / "news_sources.yaml", NewsSource)
+    if (kb_dir / "courses.yaml").exists():  # optional: not every KB tracks outside courses
+        kb.courses = r.load_list(kb_dir / "courses.yaml", Course)
     kb.profile = r.load_one(kb_dir / "profile.yaml", Profile, required=False)
     kb.placement_results = r.load_one(
         kb_dir / "placement_results.yaml", PlacementResults, required=False

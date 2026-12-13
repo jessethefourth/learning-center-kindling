@@ -1,0 +1,27 @@
+# Outside courses: books or audio courses you study away from Kindling.
+# Kindling stores only which numbered lessons you've done (never the course's text or audio).
+# Facts here need `sources` and `verified_on`. Check `lessons` against your own copy: editions differ.
+
+- id: course.assimil_spanish_en
+  title: "Assimil Spanish (With Ease, for English speakers)"
+  publisher: Assimil
+  lessons: 100
+  # The method: one new lesson a day (the passive wave). From lesson 50, also redo an earlier lesson
+  # actively (cover the Spanish, translate the English back aloud and in writing), starting at
+  # lesson 1 and staying 49 lessons behind.
+  active_wave_from: 50
+  minutes_per_lesson: 20
+  active_minutes: 10
+  main_topic: es.conversation
+  topics: [es.past_tenses, es.conversation, es.travel_spain, es.subjunctive]
+  notes: >-
+    Assimil lists the English-speaker Spanish course at 100 lessons, A1-A2 up to B2, and suggests 30-40
+    minutes a day. Its own English product pages were unavailable on 2026-12-13, and editions for other
+    languages differ (a 2026 German-speaker edition has 109 lessons), so check the lesson count against
+    your copy. If you bought a download pack, it may be available again from your Assimil account.
+  status: unverified
+  sources:
+    - https://en.wikipedia.org/wiki/Assimil
+    - https://www.assimil.com/en/with-ease/1818-spanish-superpack-with-download-9782700571424.html
+    - https://www.alllanguageresources.com/assimil/
+  verified_on: 2026-12-13

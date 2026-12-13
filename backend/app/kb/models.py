@@ -164,6 +164,32 @@ class Certification(Strict):
     verified_on: date | None = None
 
 
+# ---------- courses.yaml ----------
+
+CourseId = Annotated[str, StringConstraints(pattern=r"^course\.[a-z0-9_]{1,60}$")]
+
+
+class Course(Strict):
+    """A book or audio course you study outside Kindling (e.g. Assimil). Kindling tracks only which
+    numbered lessons you've done, never the course's own text or audio."""
+
+    id: CourseId
+    title: ShortText
+    publisher: ShortText
+    lessons: Annotated[int, Field(ge=1, le=500)]
+    # Two-wave courses: the active (second) wave opens when passive lesson `active_wave_from` is
+    # done and then trails the passive wave by `active_wave_from - 1` lessons.
+    active_wave_from: Annotated[int, Field(ge=2, le=500)] | None = None
+    minutes_per_lesson: Annotated[int, Field(ge=5, le=120)] = 20
+    active_minutes: Annotated[int, Field(ge=5, le=120)] = 10
+    main_topic: TopicId  # progress minutes are logged here
+    topics: list[TopicId] = []
+    notes: LongText | None = None
+    status: Literal["active", "unverified"]
+    sources: Annotated[list[Url], Field(min_length=1)]
+    verified_on: date
+
+
 # ---------- news_sources.yaml ----------
 
 
@@ -284,6 +310,16 @@ class Quiz(Strict):
 # ---------- lessons (markdown frontmatter) ----------
 
 
+PhraseText = Annotated[str, StringConstraints(min_length=1, max_length=200, strip_whitespace=True)]
+
+
+class SuggestedPhrase(Strict):
+    """A phrase a lesson suggests for your review cards (Kindling's own example, never copied)."""
+
+    front: PhraseText  # the cue, usually English
+    back: PhraseText  # the answer, usually Spanish
+
+
 class TopicLessonMeta(Strict):
     id: ShortText
     topic: TopicId
@@ -293,6 +329,7 @@ class TopicLessonMeta(Strict):
     # A topic with a single lesson file leaves this out.
     part: Annotated[int, Field(ge=1, le=50)] | None = None
     objectives: list[ObjectiveRef] = []
+    phrases: Annotated[list[SuggestedPhrase], Field(max_length=30)] = []
     sources: list[Url] = []
 
 

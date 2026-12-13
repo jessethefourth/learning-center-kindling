@@ -193,6 +193,19 @@ def validate_kb(kb: KnowledgeBase) -> list[str]:
 
     # ---- certification objectives ----
     errors.extend(_objective_errors(kb, topics))
+
+    # ---- outside courses ----
+    for d in _dupes([c.id for c in kb.courses]):
+        err(f"courses.yaml: duplicate course id '{d}'")
+    for c in kb.courses:
+        if c.active_wave_from is not None and c.active_wave_from > c.lessons:
+            err(
+                f"courses.yaml: {c.id}: active_wave_from {c.active_wave_from} "
+                f"is past its {c.lessons} lessons"
+            )
+        for t in [c.main_topic, *c.topics]:
+            if t not in topics:
+                err(f"courses.yaml: {c.id}: unknown topic '{t}'")
     for path, meta in kb.build_lessons.items():
         for t in meta.teaches:
             if t not in topics:
