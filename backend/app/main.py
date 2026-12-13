@@ -17,10 +17,12 @@ from starlette.middleware.trustedhost import TrustedHostMiddleware
 
 from app.api.backup import router as backup_router
 from app.api.careers import router as careers_router
+from app.api.courses import router as courses_router
 from app.api.kb import router as kb_router
 from app.api.learn import router as learn_router
 from app.api.news import router as news_router
 from app.api.news import run_refresh
+from app.api.phrases import router as phrases_router
 from app.api.progress import router as progress_router
 from app.api.recommend import router as recommend_router
 from app.config import (
@@ -129,6 +131,8 @@ def create_app(
     app.include_router(news_router)
     app.include_router(careers_router)
     app.include_router(backup_router)
+    app.include_router(courses_router)
+    app.include_router(phrases_router)
     if frontend_dist is not None:
         _serve_frontend(app, frontend_dist)
     return app

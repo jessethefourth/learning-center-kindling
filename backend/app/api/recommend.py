@@ -164,7 +164,9 @@ def today(request: Request, minutes: Annotated[int, Query(ge=15, le=480)] = 30) 
         inp = load_inputs(store, session)
         reviews = hooks.due_reviews(store, session, inp.now)
         news = hooks.today_news(session, inp)
-    plan = plan_today(minutes, score_all(inp), reviews, news)
+        phrases = hooks.due_phrases(session, inp.now)
+        courses = hooks.today_courses(store, session)
+    plan = plan_today(minutes, score_all(inp), reviews, news, phrases, courses)
     return TodayOut(
         minutes=plan.minutes,
         planned=plan.planned,

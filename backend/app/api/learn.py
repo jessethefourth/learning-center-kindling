@@ -113,6 +113,11 @@ class ObjectiveLabelOut(BaseModel):
     title: str  # the official objective title
 
 
+class SuggestedPhraseOut(BaseModel):
+    front: str
+    back: str
+
+
 class LessonOut(BaseModel):
     id: str
     title: str
@@ -122,6 +127,7 @@ class LessonOut(BaseModel):
     part: int | None = None  # which part this is; None for a single-file lesson
     parts: list[LessonPartOut] = []  # every part of the topic's lesson, in order
     objectives: list[ObjectiveLabelOut] = []
+    phrases: list[SuggestedPhraseOut] = []  # the lesson's suggested phrase cards
 
 
 def _objective_labels(store: KBStore, refs: list[str]) -> list[ObjectiveLabelOut]:
@@ -155,6 +161,7 @@ def topic_lesson(request: Request, topic_id: TopicIdParam, part: PartParam = 1) 
             if m.part is not None
         ],
         objectives=_objective_labels(store, list(meta.objectives)),
+        phrases=[SuggestedPhraseOut(front=p.front, back=p.back) for p in meta.phrases],
     )
 
 

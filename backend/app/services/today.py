@@ -1,7 +1,9 @@
 """Today screen: fit a study session into M minutes (docs/RECOMMENDER.md, "Today screen assembly").
 
 Order of the session:
-1. Due reviews: up to 35% of M, about 1 minute per card.
+1. Due reviews: up to 35% of M, about 1 minute per card. Your own phrase cards share this time
+   with quiz review cards (quiz cards first).
+1b. Outside courses (e.g. today's Assimil lesson), when M >= 30 and a lesson is due today.
 2. Continue: the best-scoring topic you're already learning, up to 40% of M.
 3. Wildcard bridge: the best-scoring bridge topic, when M >= 30.
 4. News: 3-5 stories tagged to topics you're learning or have mastered.
@@ -22,16 +24,17 @@ MINUTES_PER_REVIEW = 1
 MIN_CHUNK = 10  # don't schedule a topic for less than this
 MIN_TAIL = 5  # ...except the very end of the session, which can be a short look ahead
 APPLY_MINUTES = 20
+COURSE_MIN_SESSION = 30
 
 
 @dataclass
 class TodayItem:
-    kind: str  # review | continue | bridge | news | apply | next
+    kind: str  # review | phrase | course | continue | bridge | news | apply | next
     minutes: int
     topic_id: str | None = None
     title: str = ""
     why: str = ""
-    ref: str | int | None = None  # review card id or news item id
+    ref: str | int | None = None  # review card, phrase card or news item id, or a course id
 
 
 @dataclass
@@ -49,6 +52,8 @@ def plan_today(
     recs: list[Recommendation],
     reviews_due: list[tuple[int, str, str]],  # (card id, topic id, prompt)
     news: list[tuple[int, str, str]],  # (news id, title, why)
+    phrases: list[tuple[int, str]] | None = None,  # (phrase id, front)
+    courses: list[tuple[str, int, str, str]] | None = None,  # (course id, minutes, title, topic)
 ) -> TodayPlan:
     plan = TodayPlan(minutes=minutes)
     left = minutes
@@ -61,6 +66,22 @@ def plan_today(
             TodayItem("review", MINUTES_PER_REVIEW, topic_id, prompt, "Due for review", card_id)
         )
         left -= MINUTES_PER_REVIEW
+    review_budget = int(minutes * REVIEW_SHARE) // MINUTES_PER_REVIEW - n_reviews
+    for phrase_id, front in (phrases or [])[: max(review_budget, 0)]:
+        plan.items.append(
+            TodayItem("phrase", MINUTES_PER_REVIEW, None, front, "Your phrase, due", phrase_id)
+        )
+        left -= MINUTES_PER_REVIEW
+
+    # 1b. outside courses: a lesson a day, only in sessions of 30 minutes or more
+    if minutes >= COURSE_MIN_SESSION:
+        for course_id, m, title, topic_id in courses or []:
+            if left - m < MIN_CHUNK:
+                break
+            plan.items.append(
+                TodayItem("course", m, topic_id, title, "Today's lesson in your course", course_id)
+            )
+            left -= m
 
     # Long sessions always get an "apply it" task, so set its time aside before the other slots.
     reserve = APPLY_MINUTES if minutes >= 120 else 0

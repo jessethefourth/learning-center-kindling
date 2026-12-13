@@ -31,8 +31,13 @@ from app.db.models import (
     ACTIVITY_KINDS,
     MASTERY_SOURCES,
     MASTERY_STATES,
+    PHRASE_NOTE_MAX,
+    PHRASE_SOURCE_MAX,
+    PHRASE_TEXT_MAX,
     Activity,
+    CourseLesson,
     Mastery,
+    PhraseCard,
     ReviewCard,
     Setting,
     utcnow,
@@ -85,6 +90,28 @@ class ReviewCardRow(_Strict):
     created_at: datetime
 
 
+_Phrase = Annotated[str, Field(min_length=1, max_length=PHRASE_TEXT_MAX)]
+
+
+class PhraseCardRow(_Strict):
+    id: Annotated[int, Field(ge=1, le=2**62)]
+    front: _Phrase
+    back: _Phrase
+    note: Annotated[str, Field(max_length=PHRASE_NOTE_MAX)] | None
+    source: Annotated[str, Field(max_length=PHRASE_SOURCE_MAX)] | None
+    fsrs_state: dict[str, Any]
+    due_at: datetime
+    created_at: datetime
+
+
+class CourseLessonRow(_Strict):
+    id: Annotated[int, Field(ge=1, le=2**62)]
+    course_id: Annotated[str, Field(pattern=r"^course\.[a-z0-9_]{1,60}$")]
+    lesson: Annotated[int, Field(ge=1, le=500)]
+    wave: Literal["passive", "active"]
+    done_at: datetime
+
+
 class SettingRow(_Strict):
     key: Annotated[str, Field(pattern=r"^[a-z0-9_]{1,64}$")]
     value: Any
@@ -95,6 +122,9 @@ class Tables(_Strict):
     activity: Annotated[list[ActivityRow], Field(max_length=MAX_ROWS)]
     review_card: Annotated[list[ReviewCardRow], Field(max_length=MAX_ROWS)]
     settings: Annotated[list[SettingRow], Field(max_length=1000)]
+    # Added in Phase 10: older backups don't have these, so they default to empty.
+    phrase_card: Annotated[list[PhraseCardRow], Field(max_length=MAX_ROWS)] = []
+    course_lesson: Annotated[list[CourseLessonRow], Field(max_length=MAX_ROWS)] = []
 
 
 class Backup(_Strict):
@@ -162,6 +192,29 @@ def export_data(session: Session) -> dict:
                 }
                 for c in session.scalars(select(ReviewCard).order_by(ReviewCard.id))
             ],
+            "phrase_card": [
+                {
+                    "id": c.id,
+                    "front": c.front,
+                    "back": c.back,
+                    "note": c.note,
+                    "source": c.source,
+                    "fsrs_state": c.fsrs_state,
+                    "due_at": _iso(c.due_at),
+                    "created_at": _iso(c.created_at),
+                }
+                for c in session.scalars(select(PhraseCard).order_by(PhraseCard.id))
+            ],
+            "course_lesson": [
+                {
+                    "id": c.id,
+                    "course_id": c.course_id,
+                    "lesson": c.lesson,
+                    "wave": c.wave,
+                    "done_at": _iso(c.done_at),
+                }
+                for c in session.scalars(select(CourseLesson).order_by(CourseLesson.id))
+            ],
             "settings": [
                 {"key": s.key, "value": s.value}
                 for s in session.scalars(select(Setting).order_by(Setting.key))
@@ -221,16 +274,20 @@ def decode(blob: Any, passphrase: str | None) -> Backup:
 def restore(session: Session, backup: Backup) -> dict[str, int]:
     """Replace all progress with the backup's. Call inside `transaction(...)`: all or nothing."""
     t = backup.tables
-    for model in (Mastery, Activity, ReviewCard, Setting):
+    for model in (Mastery, Activity, ReviewCard, PhraseCard, CourseLesson, Setting):
         session.execute(delete(model))
     session.add_all(Mastery(**r.model_dump()) for r in t.mastery)
     session.add_all(Activity(**r.model_dump()) for r in t.activity)
     session.add_all(ReviewCard(**r.model_dump()) for r in t.review_card)
+    session.add_all(PhraseCard(**r.model_dump()) for r in t.phrase_card)
+    session.add_all(CourseLesson(**r.model_dump()) for r in t.course_lesson)
     session.add_all(Setting(**r.model_dump()) for r in t.settings)
     session.flush()
     return {
         "mastery": len(t.mastery),
         "activity": len(t.activity),
         "review_card": len(t.review_card),
+        "phrase_card": len(t.phrase_card),
+        "course_lesson": len(t.course_lesson),
         "settings": len(t.settings),
     }

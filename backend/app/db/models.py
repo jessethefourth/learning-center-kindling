@@ -120,6 +120,57 @@ class ReviewCard(Base):
     created_at: Mapped[datetime] = mapped_column(DateTime, default=utcnow)
 
 
+CourseWave = Literal["passive", "active"]
+COURSE_WAVES: tuple[str, ...] = get_args(CourseWave)
+
+PHRASE_TEXT_MAX = 200
+PHRASE_NOTE_MAX = 500
+PHRASE_SOURCE_MAX = 60
+
+
+class CourseLesson(Base):
+    """One ticked lesson of an outside course (kb/courses.yaml), per wave. No row means not done.
+
+    Only the lesson *number* is stored: never the course's own text or audio.
+    """
+
+    __tablename__ = "course_lesson"
+    __table_args__ = (
+        UniqueConstraint("course_id", "lesson", "wave", name="uq_course_lesson"),
+        CheckConstraint(_in("wave", COURSE_WAVES), name="ck_course_wave"),
+        CheckConstraint("lesson >= 1 AND lesson <= 500", name="ck_course_lesson"),
+    )
+
+    id: Mapped[int] = mapped_column(Integer, primary_key=True, autoincrement=True)
+    course_id: Mapped[str] = mapped_column(String(72), index=True)
+    lesson: Mapped[int] = mapped_column(Integer)
+    wave: Mapped[str] = mapped_column(String(8))
+    done_at: Mapped[datetime] = mapped_column(DateTime, default=utcnow)
+
+
+class PhraseCard(Base):
+    """A phrase you typed in yourself (front: the cue, back: the answer), scheduled by FSRS.
+
+    Kept apart from `review_card`, whose rows point at quiz questions in the KB. This text comes
+    from you, so the API limits its length and the browser only ever shows it as plain text.
+    """
+
+    __tablename__ = "phrase_card"
+    __table_args__ = (
+        CheckConstraint(f"length(front) BETWEEN 1 AND {PHRASE_TEXT_MAX}", name="ck_phrase_front"),
+        CheckConstraint(f"length(back) BETWEEN 1 AND {PHRASE_TEXT_MAX}", name="ck_phrase_back"),
+    )
+
+    id: Mapped[int] = mapped_column(Integer, primary_key=True, autoincrement=True)
+    front: Mapped[str] = mapped_column(String(PHRASE_TEXT_MAX))
+    back: Mapped[str] = mapped_column(String(PHRASE_TEXT_MAX))
+    note: Mapped[str | None] = mapped_column(String(PHRASE_NOTE_MAX))
+    source: Mapped[str | None] = mapped_column(String(PHRASE_SOURCE_MAX))
+    fsrs_state: Mapped[Any] = mapped_column(JSON)
+    due_at: Mapped[datetime] = mapped_column(DateTime, index=True)
+    created_at: Mapped[datetime] = mapped_column(DateTime, default=utcnow)
+
+
 class NewsItem(Base):
     """One cached news story: plain text and a link only (never HTML). Dropped after 30 days."""
 
