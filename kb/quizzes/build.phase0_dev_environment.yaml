@@ -44,10 +44,15 @@ questions:
       browser will talk to your local server but still send "Host: attacker-domain". Checking the Host
       header stops that.
   - id: q4
-    kind: short_answer
+    kind: multiple_choice
     difficulty: 2
     placement: false
     prompt: "Why is FastAPI's built-in docs page (Swagger UI) turned off in Kindling?"
+    choices:
+      - "It loads scripts from a third-party CDN, which breaks the no-third-party-scripts rule and the CSP."
+      - "It is too slow to load on a local machine."
+      - "It only works when the server listens on 0.0.0.0."
+      - "It needs a paid FastAPI license."
     answer: "It loads scripts from a third-party CDN, which breaks the no-third-party-scripts rule and the CSP."
     explanation: >-
       Any script loaded from another site can run with full access to the page. Our Content-Security-Policy

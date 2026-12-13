@@ -29,10 +29,15 @@ questions:
       Without extra="forbid", the misspelled field would be ignored and the topic would quietly lose its
       prerequisite. Forbidding unknown fields turns typos into visible errors.
   - id: q3
-    kind: short_answer
+    kind: multiple_choice
     difficulty: 2
     placement: false
     prompt: "Why does the KB validator collect all errors in a list instead of stopping at the first one?"
+    choices:
+      - "So one run of make kb-check shows every problem at once, instead of fix-one-rerun-repeat."
+      - "Because Python can't raise an exception inside a loop."
+      - "So the server can start even when the KB has errors."
+      - "Because lists are faster than exceptions."
     answer: "So one run of make kb-check shows every problem at once, instead of fix-one-rerun-repeat."
     explanation: >-
       Stopping at the first error means fixing problems one at a time with a rerun in between. Collecting
@@ -66,10 +71,15 @@ questions:
       YAML guesses types for unquoted values: 802.11 looks like a decimal number, so it becomes one. Quote
       it ("802.11") to keep it as text. Kindling's strict models caught exactly this bug.
   - id: q6
-    kind: short_answer
+    kind: multiple_choice
     difficulty: 2
     placement: false
     prompt: "Why does the knowledge base live in files, while your progress will live in a database?"
+    choices:
+      - "The KB is reviewed content that git should track; progress changes constantly and is personal data."
+      - "Databases can't store text longer than one line."
+      - "Files are encrypted automatically and databases are not."
+      - "The browser can only read files, not databases."
     answer: "The KB is reviewed content that git should track; progress changes constantly and is personal data."
     explanation: >-
       Files are easy to read, review, diff and version with git, which suits content. A database handles
