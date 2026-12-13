@@ -23,13 +23,14 @@ export const useContentIndex = () =>
     staleTime: STATIC_MS,
   });
 
-/** A lesson, or null when the topic has none yet (404). */
-export const useLesson = (kind: 'topic' | 'build', id: string, enabled = true) =>
+/** A lesson (or one part of it), or null when the topic has none yet (404). */
+export const useLesson = (kind: 'topic' | 'build', id: string, enabled = true, part = 1) =>
   useQuery({
-    queryKey: ['lesson', kind, id],
+    queryKey: ['lesson', kind, id, part],
     queryFn: async () => {
       try {
-        return await getJson<Lesson>(`/lessons/${kind}/${enc(id)}`);
+        const query = kind === 'topic' && part > 1 ? `?part=${part}` : '';
+        return await getJson<Lesson>(`/lessons/${kind}/${enc(id)}${query}`);
       } catch (e) {
         if (e instanceof ApiError && e.status === 404) return null;
         throw e;

@@ -3,6 +3,7 @@ import Sidebar from './components/Sidebar';
 import GraphPage from './pages/GraphPage';
 import { BuildLessonPage, BuildLessonsPage } from './pages/BuildLessonsPage';
 import CareersPage from './pages/CareersPage';
+import CertObjectivesPage from './pages/CertObjectivesPage';
 import NewsPage from './pages/NewsPage';
 import NotFoundPage from './pages/NotFoundPage';
 import PlacementCheckPage from './pages/PlacementCheckPage';
@@ -30,6 +31,7 @@ export default function App() {
             <Route path="/reviews" element={<ReviewsPage />} />
             <Route path="/news" element={<NewsPage />} />
             <Route path="/careers" element={<CareersPage />} />
+            <Route path="/certs/:id" element={<CertObjectivesPage />} />
             <Route path="/settings" element={<SettingsPage />} />
             <Route path="/build" element={<BuildLessonsPage />} />
             <Route path="/build/:id" element={<BuildLessonPage />} />

@@ -193,7 +193,16 @@ function CertCard() {
           <li key={c.id}>
             <div className="flex flex-wrap justify-between gap-x-3 font-mono text-label">
               <span>
-                {c.title.toLowerCase()}
+                {c.has_objectives ? (
+                  <Link
+                    to={`/certs/${encodeURIComponent(c.id)}`}
+                    className="text-accent-text underline-offset-4 hover:underline"
+                  >
+                    {c.title.toLowerCase()}
+                  </Link>
+                ) : (
+                  c.title.toLowerCase()
+                )}
                 {!c.verified && <span className="text-muted"> · unverified</span>}
               </span>
               <span>

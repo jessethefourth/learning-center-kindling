@@ -1,7 +1,7 @@
-import { Link, useParams } from 'react-router';
+import { Link, useParams, useSearchParams } from 'react-router';
 import { ApiError } from '../api/client';
 import { useDomains, useTopic, useTopics } from '../api/kb';
-import type { TopicRef } from '../api/types';
+import type { Lesson, TopicRef } from '../api/types';
 import ProgressPanel from '../components/ProgressPanel';
 import { useContentIndex, useLesson } from '../api/learn';
 import LessonBody from '../components/LessonBody';
@@ -14,11 +14,13 @@ import {
   PageHeader,
   PageSkeleton,
   SectionTitle,
+  Segmented,
   Tag,
   TextLink,
   TopicChip,
 } from '../components/ui';
 import { fieldColor } from '../lib/graphElements';
+import { partFromSearch } from '../lib/lessons';
 
 function TopicLinks({ items, empty }: { items: TopicRef[]; empty: string }) {
   if (items.length === 0) return <p className="text-muted text-secondary">{empty}</p>;
@@ -33,6 +35,40 @@ function TopicLinks({ items, empty }: { items: TopicRef[]; empty: string }) {
   );
 }
 
+/** "Part 2 of 3 · Title", the official objectives it teaches (primary labels), and part buttons. */
+function LessonParts({ lesson, onPick }: { lesson: Lesson; onPick: (part: number) => void }) {
+  const parts = lesson.parts ?? [];
+  return (
+    <div className="mb-4 space-y-3">
+      {parts.length > 1 && (
+        <Segmented
+          label="Lesson part"
+          options={parts.map((p) => ({ value: p.part, label: `Part ${p.part}` }))}
+          value={lesson.part ?? 1}
+          onChange={onPick}
+        />
+      )}
+      {(lesson.objectives ?? []).length > 0 && (
+        <ul className="flex flex-wrap gap-x-4 gap-y-1" aria-label="Exam objectives">
+          {lesson.objectives?.map((o) => (
+            <li key={o.ref}>
+              <Tag title={o.title}>{o.label}</Tag>
+            </li>
+          ))}
+        </ul>
+      )}
+      {parts.length > 1 && (
+        <h3 className="text-body font-semibold">
+          <span className="text-muted font-mono text-label">
+            Part {lesson.part} of {parts.length} ·{' '}
+          </span>
+          {lesson.title}
+        </h3>
+      )}
+    </div>
+  );
+}
+
 function Section({ title, children }: { title: string; children: React.ReactNode }) {
   return (
     <section className="mt-8">
@@ -44,13 +80,16 @@ function Section({ title, children }: { title: string; children: React.ReactNode
 
 export default function TopicPage() {
   const { id = '' } = useParams();
+  // The part lives in the address (?part=2), so a part can be bookmarked and Back works.
+  const [search, setSearch] = useSearchParams();
+  const part = partFromSearch(search.get('part'));
   const detail = useTopic(id);
   const domains = useDomains();
   const allTopics = useTopics();
   const content = useContentIndex();
   const hasLesson = content.data?.topic_lessons.includes(id) ?? false;
   const hasQuiz = content.data?.quizzes.includes(id) ?? false;
-  const lesson = useLesson('topic', id, hasLesson);
+  const lesson = useLesson('topic', id, hasLesson, part);
 
   if (detail.error) {
     const notFound = detail.error instanceof ApiError && [404, 422].includes(detail.error.status);
@@ -86,6 +125,11 @@ export default function TopicPage() {
               className="inline-block h-3 w-3 rounded-full"
               style={{ backgroundColor: fieldColor(domain) }}
             />
+            {certifications.length > 0 && (
+              <span className="text-accent">
+                {certifications.map((c) => c.short_title).join(' · ')} ·
+              </span>
+            )}
             {domain?.title ?? topic.field} · {topic.id}
           </span>
         }
@@ -123,7 +167,13 @@ export default function TopicPage() {
       </p>
       <Section title="Lesson">
         {hasLesson && lesson.data ? (
-          <LessonBody lesson={lesson.data} />
+          <>
+            <LessonParts
+              lesson={lesson.data}
+              onPick={(p) => setSearch(p === 1 ? {} : { part: String(p) })}
+            />
+            <LessonBody lesson={lesson.data} />
+          </>
         ) : hasLesson ? (
           <PageSkeleton rows={2} />
         ) : (
@@ -197,7 +247,15 @@ export default function TopicPage() {
         ) : (
           <ul className="text-secondary list-disc space-y-1 pl-6">
             {certifications.map((c) => (
-              <li key={c.id}>{c.title}</li>
+              <li key={c.id}>
+                {c.has_objectives ? (
+                  <TextLink to={`/certs/${encodeURIComponent(c.id)}`}>
+                    {c.title}: exam objectives
+                  </TextLink>
+                ) : (
+                  c.title
+                )}
+              </li>
             ))}
           </ul>
         )}

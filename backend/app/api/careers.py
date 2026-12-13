@@ -39,6 +39,7 @@ class CertOut(BaseModel):
     issuer: str
     owner_status: str | None
     verified: bool
+    has_objectives: bool = False  # an exam outline exists at /api/certs/{id}/objectives
     # Facts below are filled only when verified (they always come with verified_on and sources).
     status: str | None = None
     exams: list[ExamOut] = []
@@ -50,7 +51,12 @@ class CertOut(BaseModel):
 
 def cert_out(c: Certification) -> CertOut:
     base = CertOut(
-        id=c.id, title=c.title, issuer=c.issuer, owner_status=c.owner_status, verified=False
+        id=c.id,
+        title=c.title,
+        issuer=c.issuer,
+        owner_status=c.owner_status,
+        verified=False,
+        has_objectives=bool(c.objectives),
     )
     if not cert_is_verified(c):
         return base
@@ -161,6 +167,7 @@ class CertReadinessOut(BaseModel):
     verified: bool
     topics_done: int
     topics_total: int
+    has_objectives: bool = False
 
 
 @router.get("/certs/readiness")
@@ -177,6 +184,7 @@ def certs_readiness(request: Request) -> list[CertReadinessOut]:
             verified=cert_is_verified(r.cert),
             topics_done=r.topics_done,
             topics_total=r.topics_total,
+            has_objectives=bool(r.cert.objectives),
         )
         for r in cert_readiness(store.kb.certifications, store.topics, mastery)
     ]

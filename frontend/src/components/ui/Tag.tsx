@@ -8,8 +8,20 @@ const TONES: Record<Tone, string> = {
 };
 
 /** A topic ID or short label in 12px mono. Plain text: not clickable. */
-export function Tag({ children, tone = 'accent' }: { children: string; tone?: Tone }) {
-  return <span className={`font-mono text-tag ${TONES[tone]}`}>{children}</span>;
+export function Tag({
+  children,
+  tone = 'accent',
+  title,
+}: {
+  children: string;
+  tone?: Tone;
+  title?: string;
+}) {
+  return (
+    <span title={title} className={`font-mono text-tag ${TONES[tone]}`}>
+      {children}
+    </span>
+  );
 }
 
 /** A clickable chip that opens a topic: 44px tall so it's easy to hit. */

@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { Link } from 'react-router';
 import type { Cert } from '../api/types';
 import { safeHref } from '../lib/news';
 import { Panel } from './ui';
@@ -44,6 +45,14 @@ export default function CertChip({ cert }: { cert: Cert }) {
                 <span className="block">Domains: {cert.domains.join(', ')}</span>
               )}
               {cert.notes && <span className="block">{cert.notes}</span>}
+              {cert.has_objectives && (
+                <Link
+                  to={`/certs/${encodeURIComponent(cert.id)}`}
+                  className="text-accent-text inline-flex min-h-11 items-center underline-offset-4 hover:underline"
+                >
+                  Exam objectives and lessons →
+                </Link>
+              )}
               <span className="text-muted block text-label">
                 Verified <span className="font-mono">{cert.verified_on}</span> ·{' '}
                 {cert.sources.map((s, i) => (

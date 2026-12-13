@@ -46,8 +46,14 @@ export type TopicDetail = {
   unlocks_total: number;
   bridges: Bridge[];
   careers: Ref[];
-  certifications: Ref[];
+  certifications: CertRef[];
 };
+
+/** A cert a topic counts toward. short_title ("Network+") is the label shown first. */
+export type CertRef = { id: string; title: string; short_title: string; has_objectives: boolean };
+
+/** One official exam objective, e.g. { label: "Network+ 1.4", title: "Explain common ..." }. */
+export type ObjectiveLabel = { ref: string; cert_id: string; label: string; title: string };
 
 // ---------- progress (backend/app/api/progress.py) ----------
 
@@ -165,6 +171,9 @@ export type Lesson = {
   est_minutes: number;
   sources: string[];
   html: string; // sanitized on the server
+  part?: number | null; // which part this is; null for a single-file lesson
+  parts?: { part: number; title: string; est_minutes: number }[];
+  objectives?: ObjectiveLabel[];
 };
 
 export type QuestionKind = 'multiple_choice' | 'short_answer' | 'order';
@@ -174,6 +183,7 @@ export type PublicQuestion = {
   difficulty: number;
   prompt: string;
   choices: string[];
+  objective?: ObjectiveLabel | null;
 };
 export type AnswerValue = string | string[];
 
@@ -258,12 +268,40 @@ export type Cert = {
   issuer: string;
   owner_status: string | null;
   verified: boolean;
+  has_objectives?: boolean;
   status: string | null;
   exams: Exam[];
   domains: string[];
   notes: string | null;
   verified_on: string | null;
   sources: string[];
+};
+
+// ---------- certification objectives (GET /api/certs/{id}/objectives) ----------
+
+export type ObjectivePart = {
+  topic_id: string;
+  topic_title: string;
+  part: number | null;
+  title: string;
+};
+export type CertObjective = {
+  id: string;
+  title: string;
+  parts: ObjectivePart[];
+  quiz_questions: number;
+  done: boolean;
+};
+export type ExamDomain = { id: string; title: string; weight: number; objectives: CertObjective[] };
+export type CertObjectives = {
+  id: string;
+  title: string;
+  short_title: string;
+  owner_status: string | null;
+  exam_code: string | null;
+  domains: ExamDomain[];
+  objectives_total: number;
+  objectives_done: number;
 };
 
 export type CertReadiness = {
@@ -273,6 +311,7 @@ export type CertReadiness = {
   verified: boolean;
   topics_done: number;
   topics_total: number;
+  has_objectives?: boolean;
 };
 
 export type CareerProgress = {

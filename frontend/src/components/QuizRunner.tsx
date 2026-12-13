@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { useQuiz, useSubmitQuiz } from '../api/learn';
 import type { AnswerValue } from '../api/types';
 import QuestionInput, { formatAnswer } from './QuestionInput';
-import { Button, Card, Checkbox, Notice, Panel, Skeleton } from './ui';
+import { Button, Card, Checkbox, Notice, Panel, Skeleton, Tag } from './ui';
 
 /**
  * Runs a quiz. In "test out" mode, 80% or more marks the topic tested out.
@@ -56,6 +56,11 @@ export default function QuizRunner({
               key={q.id}
               className={r ? (r.correct ? 'border-accent' : 'border-danger') : ''}
             >
+              {q.objective && (
+                <p className="mb-1">
+                  <Tag title={q.objective.title}>{q.objective.label}</Tag>
+                </p>
+              )}
               <p className="mb-2 font-semibold">
                 <span className="text-accent font-mono">{String(i + 1).padStart(2, '0')}</span>{' '}
                 {q.prompt}
