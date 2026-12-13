@@ -1,0 +1,59 @@
+topic: build.phase9_parts_and_objectives
+questions:
+  - id: q1
+    kind: multiple_choice
+    difficulty: 1
+    placement: true
+    prompt: "What does the API answer for /api/lessons/topic/net.subnetting?part=two ?"
+    choices: ["200 with part 1", "404 Not Found", "422: the input is invalid", "500 server error"]
+    answer: "422: the input is invalid"
+    explanation: "part is declared as an integer from 1 to 50, so FastAPI refuses 'two' before any lesson lookup runs. A 422 means the request's shape was wrong."
+  - id: q2
+    kind: multiple_choice
+    difficulty: 2
+    placement: true
+    prompt: "Where does the server get the file path for a lesson part?"
+    choices:
+      - "From the ?part= value in the URL"
+      - "From the knowledge base index built at startup"
+      - "From the browser's local storage"
+      - "From the database"
+    answer: "From the knowledge base index built at startup"
+    explanation: "The loader indexed every file inside kb/lessons/. The request only picks a number from that list, so it can never name a file such as the database (no path traversal)."
+  - id: q3
+    kind: multiple_choice
+    difficulty: 2
+    placement: true
+    prompt: "A topic has lesson files for parts 1 and 3 only. What happens?"
+    choices:
+      - "The app shows parts 1 and 3"
+      - "kb-check reports the gap and the server refuses to start"
+      - "Part 3 is renamed part 2 automatically"
+      - "Nothing until someone opens part 2"
+    answer: "kb-check reports the gap and the server refuses to start"
+    explanation: "Parts must run 1..N with no gaps. The validator catches it at load time, like a kitchen pass catching a wrong ticket before service."
+  - id: q4
+    kind: multiple_choice
+    difficulty: 3
+    placement: true
+    prompt: "A lesson tags cert.comptia_network_plus:1.4, but its topic is not listed for Network+ (neither in the cert's topics nor in the topic's certs). What does the validator do?"
+    choices:
+      - "Accepts it and adds the topic to Network+"
+      - "Reports an error, so the topic's label and its objective tags stay in agreement"
+      - "Ignores the tag"
+      - "Moves the lesson to Security+"
+    answer: "Reports an error, so the topic's label and its objective tags stay in agreement"
+    explanation: "The cert label on a topic comes from those two lists. If a lesson could tag objectives of a cert the topic isn't labelled with, the topic page and the objectives page would disagree."
+  - id: q5
+    kind: short_answer
+    difficulty: 2
+    prompt: "What is the largest part number the API accepts?"
+    answer: "50"
+    explanation: "PartParam allows 1 to 50. Bounding numbers keeps them predictable and refuses absurd values early."
+  - id: q6
+    kind: multiple_choice
+    difficulty: 3
+    prompt: "Which Security+ idea do the strict id pattern plus the existence check (404) put into practice?"
+    choices: ["Input validation (allow-listing)", "Encryption at rest", "Multifactor authentication", "Data loss prevention"]
+    answer: "Input validation (allow-listing)"
+    explanation: "First the shape is checked against an allow-list pattern, then the value is checked against what really exists. Anything else is refused."

@@ -34,8 +34,12 @@ Optional: `baseline: aplus` (covered by the owner's A+), `barrier_tier` (default
 ## kb/careers.yaml, kb/certifications.yaml
 See the comments at the top of each file. Every factual record needs `sources:` and `verified_on:`, or `status: unverified`.
 
-## kb/lessons/<topic-id>.md
-Frontmatter: `id`, `topic`, `title`, `est_minutes`, `sources` (optional). Body sections: Learn, Example, Practice, Apply it, Summary.
+## kb/lessons/<topic-id>.md (or <topic-id>.part<N>.md)
+Frontmatter: `id`, `topic`, `title`, `est_minutes`, `sources` (optional), `objectives` (optional, e.g.
+`[cert.comptia_network_plus:1.7]`). Body sections: Learn, Example, Practice, Apply it, Bridges, Summary.
+A long topic is split into parts: name the files `<topic-id>.part1.md`, `.part2.md`, ... and add `part: N`.
+Parts must run 1..N with no gaps, and a topic can't have both a single file and parts.
+An objective tag must name a real objective of a cert that lists the topic (cert `topics:` or topic `certs:`).
 
 ## kb/quizzes/<topic-id>.yaml
 ```yaml
@@ -45,6 +49,7 @@ questions:
     kind: multiple_choice        # multiple_choice | short_answer | order
     difficulty: 3
     placement: true              # usable in the placement check
+    objective: "cert.comptia_network_plus:1.7"   # optional: the exam objective it tests
     prompt: "How many usable hosts are in a /26?"
     choices: ["30", "62", "64", "126"]
     answer: "62"

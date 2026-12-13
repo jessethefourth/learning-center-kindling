@@ -97,6 +97,14 @@ Each phase ends with tests passing, a build lesson and a security review.
 - Acceptance: every text token pairing reaches 4.5:1 (tested), every control has a visible focus ring and is at least 44px, screens contain no raw colors (tested), skeletons while loading, reduced motion respected.
 - Its build lesson is listed as number 8 in the app; Phase 8 below keeps its name and still needs approval.
 
+### Phase 9: Multi-part lessons and certification objectives (done 2026-12-13)
+- A topic's lesson can be split into numbered parts (`kb/lessons/<topic>.part<N>.md`, 30–45 minutes each) so long topics fit 30-minute sessions. The topic page shows Part 1/2/3 buttons; the part is in the address (`?part=2`).
+- Certifications can carry their official exam outline (`exam_domains`, `objectives`). Lesson parts and quiz questions tag objectives (`cert.comptia_network_plus:1.4`). The cert label ("Network+") is shown first on a topic, the topic's own field second; a topic gets the label from the cert's `topics` or its own `certs`.
+- `/certs/:id` lists every objective with the parts that teach it, its quiz-question count and a done mark (all teaching topics practiced or better).
+- Content: the full CompTIA Network+ N10-009 course: 11 topics, 28 parts, 11 quizzes, all 25 objectives covered (`make kb-check` reports coverage).
+- **Accept:** `kb-check` shows 25/25 Network+ objectives with a lesson and a quiz; bad part numbers and cert ids are refused (422/404, tested).
+- Phase 9 was built before Phase 8; Phase 8 still needs approval.
+
 ### Phase 8 (optional, needs explicit approval): Private access from a phone
 - Only after Phase 7. Options to compare with the owner: a private overlay network (for example Tailscale or WireGuard) versus a reverse proxy with authentication. This becomes a lesson in its own right.
 

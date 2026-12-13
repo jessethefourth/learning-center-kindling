@@ -93,6 +93,11 @@ Phase 7: `POST /export` (`{"passphrase"?}`), `POST /import` (`{"backup", "passph
 `app/services/backup.py`, CLI `app/backup_cli.py`. `make serve` = `npm run build` + `python -m app --serve`
 (no reload; backend serves `frontend/dist` with an `index.html` fallback). Request bodies capped by
 `BodySizeLimitMiddleware` (`app/security.py`).
+Phase 9: `GET /lessons/topic/{id}?part=N` (1–50, default 1) also returns `part`, `parts[]` and `objectives[]`
+(labels like "Network+ 1.4"); `GET /quizzes/{id}` questions carry an optional `objective` label;
+`GET /certs/{cert_id}/objectives` (the exam outline with the parts and quiz-question counts per objective and a
+done mark from mastery). `KBStore.topic_lessons` maps a topic to its list of parts in order. Logic in
+`app/services/objectives.py`; validation of parts and objective references in `app/kb/validate.py`. No migration.
 Scoring lives in `app/services/recommender.py` and `app/services/today.py` (pure functions); `app/services/hooks.py`
 is where later phases plug reviews and news into Today.
 Every write must be `Content-Type: application/json` from the app's own origin (see SECURITY.md).
