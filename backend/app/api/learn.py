@@ -21,6 +21,7 @@ from app.kb.store import KBStore
 from app.services import placement_walk as walk_svc
 from app.services import srs
 from app.services.content import render_file
+from app.services.objectives import objective_label
 from app.services.placement import STARTING_CONFIDENCE
 from app.services.quizzes import grade, is_correct, public_question
 from app.services.reviews import card_question, due_cards
@@ -99,27 +100,61 @@ def content_index(request: Request) -> ContentIndex:
     )
 
 
+class LessonPartOut(BaseModel):
+    part: int
+    title: str
+    est_minutes: int
+
+
+class ObjectiveLabelOut(BaseModel):
+    ref: str  # "cert.comptia_network_plus:1.4"
+    cert_id: str
+    label: str  # "Network+ 1.4"
+    title: str  # the official objective title
+
+
 class LessonOut(BaseModel):
     id: str
     title: str
     est_minutes: int
     sources: list[str] = []
     html: str  # sanitized on the server; see app/services/content.py
+    part: int | None = None  # which part this is; None for a single-file lesson
+    parts: list[LessonPartOut] = []  # every part of the topic's lesson, in order
+    objectives: list[ObjectiveLabelOut] = []
+
+
+def _objective_labels(store: KBStore, refs: list[str]) -> list[ObjectiveLabelOut]:
+    labels = (objective_label(store, r) for r in refs)
+    return [ObjectiveLabelOut(**vars(lbl)) for lbl in labels if lbl is not None]
+
+
+# Part numbers are small positive integers; anything else is refused (422) before any lookup.
+PartParam = Annotated[int, Query(ge=1, le=50)]
 
 
 @router.get("/lessons/topic/{topic_id}")
-def topic_lesson(request: Request, topic_id: TopicIdParam) -> LessonOut:
+def topic_lesson(request: Request, topic_id: TopicIdParam, part: PartParam = 1) -> LessonOut:
     store = _store(request)
-    found = store.topic_lessons.get(topic_id)
-    if found is None:
+    parts = store.topic_lessons.get(topic_id)
+    if not parts:
         raise HTTPException(status_code=404, detail="No lesson for this topic yet")
-    path, meta = found
+    if part > len(parts):
+        raise HTTPException(status_code=404, detail="This lesson has no such part")
+    path, meta = parts[part - 1]
     return LessonOut(
         id=meta.id,
         title=meta.title,
         est_minutes=meta.est_minutes,
         sources=list(meta.sources),
         html=render_file(_repo_path(store, path)),
+        part=meta.part,
+        parts=[
+            LessonPartOut(part=m.part, title=m.title, est_minutes=m.est_minutes)
+            for _, m in parts
+            if m.part is not None
+        ],
+        objectives=_objective_labels(store, list(meta.objectives)),
     )
 
 
@@ -147,6 +182,7 @@ class PublicQuestion(BaseModel):
     difficulty: int
     prompt: str
     choices: list[str]
+    objective: ObjectiveLabelOut | None = None  # e.g. "Network+ 1.4"; not a hint to the answer
 
 
 class QuizOut(BaseModel):
@@ -158,8 +194,18 @@ class QuizOut(BaseModel):
 @router.get("/quizzes/{quiz_id}")
 def get_quiz(request: Request, quiz_id: TopicIdParam) -> QuizOut:
     quiz = _quiz(request, quiz_id)
+    store = _store(request)
     return QuizOut(
-        topic=quiz.topic, questions=[PublicQuestion(**public_question(q)) for q in quiz.questions]
+        topic=quiz.topic,
+        questions=[
+            PublicQuestion(
+                **public_question(q),
+                objective=next(iter(_objective_labels(store, [q.objective])), None)
+                if q.objective
+                else None,
+            )
+            for q in quiz.questions
+        ],
     )
 
 

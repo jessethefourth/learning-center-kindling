@@ -149,3 +149,33 @@ def test_cert_readiness_endpoint_lists_the_2027_goals(client):
     certs = {c.id: c for c in build_store(KB_DIR).kb.certifications}
     for r in rows:
         assert r["verified"] is cert_is_verified(certs[r["id"]])
+
+
+def test_cert_objectives_lists_the_official_outline(client):
+    data = client.get("/api/certs/cert.comptia_network_plus/objectives").json()
+    assert data["short_title"] == "Network+"
+    assert [d["id"] for d in data["domains"]] == ["1.0", "2.0", "3.0", "4.0", "5.0"]
+    assert sum(d["weight"] for d in data["domains"]) == 100
+    assert data["objectives_total"] == 25
+    assert 0 <= data["objectives_done"] <= 25
+
+
+@pytest.mark.parametrize(
+    ("cert_id", "status"),
+    [
+        ("cert.comptia_cysa_plus", 404),
+        ("cert.nope", 404),
+        ("not-a-cert", 422),
+        ("cert.x;drop", 422),
+    ],
+)
+def test_cert_objectives_refuses_unknown_or_odd_ids(client, cert_id, status):
+    assert client.get(f"/api/certs/{cert_id}/objectives").status_code == status
+
+
+def test_topic_detail_carries_cert_labels(client):
+    certs = client.get("/api/topics/net.cloud_modern").json()["certifications"]
+    assert {"id": "cert.comptia_network_plus", "short_title": "Network+"}.items() <= certs[
+        0
+    ].items()
+    assert certs[0]["has_objectives"] is True

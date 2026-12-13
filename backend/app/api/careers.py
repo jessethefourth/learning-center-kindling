@@ -1,8 +1,9 @@
 """Career readiness, certification roadmaps and the IT + electrical overlap view."""
 
 from datetime import date
+from typing import Annotated
 
-from fastapi import APIRouter, Request
+from fastapi import APIRouter, HTTPException, Path, Request
 from pydantic import BaseModel
 from sqlalchemy import select
 
@@ -16,8 +17,13 @@ from app.services.careers import (
     is_it_electrical_overlap,
     readiness,
 )
+from app.services.objectives import cert_label, coverage
 
 router = APIRouter(prefix="/api", tags=["careers"])
+
+CertIdParam = Annotated[
+    str, Path(pattern=r"^cert\.[a-z0-9_]{1,60}$", max_length=65, description="Certification id")
+]
 
 
 class ExamOut(BaseModel):
@@ -174,3 +180,76 @@ def certs_readiness(request: Request) -> list[CertReadinessOut]:
         )
         for r in cert_readiness(store.kb.certifications, store.topics, mastery)
     ]
+
+
+class ObjectivePartOut(BaseModel):
+    topic_id: str
+    topic_title: str
+    part: int | None
+    title: str
+
+
+class ObjectiveOut(BaseModel):
+    id: str  # "1.4"
+    title: str
+    parts: list[ObjectivePartOut]
+    quiz_questions: int
+    done: bool
+
+
+class ExamDomainOut(BaseModel):
+    id: str  # "1.0"
+    title: str
+    weight: int  # percent of the exam
+    objectives: list[ObjectiveOut]
+
+
+class CertObjectivesOut(BaseModel):
+    id: str
+    title: str
+    short_title: str
+    owner_status: str | None
+    exam_code: str | None
+    domains: list[ExamDomainOut]
+    objectives_total: int
+    objectives_done: int
+
+
+@router.get("/certs/{cert_id}/objectives")
+def cert_objectives(request: Request, cert_id: CertIdParam) -> CertObjectivesOut:
+    """The official exam outline, with the lesson parts that teach each objective."""
+    store: KBStore = request.app.state.kb
+    cert = next((c for c in store.kb.certifications if c.id == cert_id), None)
+    if cert is None or not cert.objectives:
+        raise HTTPException(status_code=404, detail="No exam outline for this certification")
+    with request.app.state.db() as session:
+        mastery = {m.topic_id: m.state for m in session.scalars(select(Mastery))}
+    domains = coverage(store, cert, mastery)
+    objectives = [o for d in domains for o in d.objectives]
+    return CertObjectivesOut(
+        id=cert.id,
+        title=cert.title,
+        short_title=cert_label(cert),
+        owner_status=cert.owner_status,
+        exam_code=cert.current_exam.code if cert.current_exam else None,
+        domains=[
+            ExamDomainOut(
+                id=d.id,
+                title=d.title,
+                weight=d.weight,
+                objectives=[
+                    ObjectiveOut(
+                        id=o.id,
+                        title=o.title,
+                        parts=[ObjectivePartOut(**vars(p)) for p in o.parts],
+                        quiz_questions=o.quiz_questions,
+                        done=o.done,
+                    )
+                    for o in d.objectives
+                ],
+            )
+            for d in domains
+        ],
+        objectives_total=len(objectives),
+        objectives_done=sum(o.done for o in objectives),
+    )

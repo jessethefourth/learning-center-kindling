@@ -48,6 +48,13 @@ class Ref(BaseModel):
     title: str
 
 
+class CertRef(BaseModel):
+    id: str
+    title: str
+    short_title: str  # the label shown first on a topic, e.g. "Network+"
+    has_objectives: bool  # true when /api/certs/{id}/objectives has an outline to show
+
+
 class TopicDetail(BaseModel):
     topic: Topic
     prereqs: list[TopicRef]
@@ -55,7 +62,7 @@ class TopicDetail(BaseModel):
     unlocks_total: int  # directly or indirectly
     bridges: list[Bridge]
     careers: list[Ref]
-    certifications: list[Ref]
+    certifications: list[CertRef]
 
 
 def _ref(store: KBStore, topic_id: str) -> TopicRef:
@@ -99,7 +106,15 @@ def get_topic(request: Request, topic_id: TopicIdParam) -> TopicDetail:
         unlocks_total=len(downstream(store.graph, topic_id)),
         bridges=store.bridges_by_topic[topic_id],
         careers=[Ref(id=c.id, title=c.title) for c in store.careers_by_topic[topic_id]],
-        certifications=[Ref(id=c.id, title=c.title) for c in store.certs_by_topic[topic_id]],
+        certifications=[
+            CertRef(
+                id=c.id,
+                title=c.title,
+                short_title=c.short_title or c.title,
+                has_objectives=bool(c.objectives),
+            )
+            for c in store.certs_by_topic[topic_id]
+        ],
     )
 
 

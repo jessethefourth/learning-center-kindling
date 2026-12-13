@@ -172,12 +172,8 @@ def validate_kb(kb: KnowledgeBase) -> list[str]:
             if q.kind == "order" and not isinstance(q.answer, list):
                 err(f"{path}: {q.id}: an order question's answer must be a list")
 
-    for label, ids in [
-        ("quiz for", [q.topic for q in kb.quizzes.values()]),
-        ("lesson for topic", [m.topic for m in kb.topic_lessons.values()]),
-    ]:
-        for dup in _dupes(ids):
-            err(f"more than one {label} '{dup}' (one file per topic)")
+    for dup in _dupes([q.topic for q in kb.quizzes.values()]):
+        err(f"more than one quiz for '{dup}' (one file per topic)")
     for path, quiz in kb.quizzes.items():
         for q in quiz.questions:
             if q.kind == "short_answer" and not isinstance(q.answer, str):
@@ -193,9 +189,101 @@ def validate_kb(kb: KnowledgeBase) -> list[str]:
     for path, meta in kb.topic_lessons.items():
         if meta.topic not in topics:
             err(f"{path}: topic '{meta.topic}' does not exist")
+    errors.extend(_lesson_part_errors(kb))
+
+    # ---- certification objectives ----
+    errors.extend(_objective_errors(kb, topics))
     for path, meta in kb.build_lessons.items():
         for t in meta.teaches:
             if t not in topics:
                 err(f"{path}: teaches unknown topic '{t}'")
 
+    return errors
+
+
+def _lesson_part_errors(kb: KnowledgeBase) -> list[str]:
+    """A topic has either one lesson file without `part`, or parts numbered 1..N with no gaps."""
+    errors: list[str] = []
+    by_topic: dict[str, list[tuple[str, int | None]]] = {}
+    for path, meta in kb.topic_lessons.items():
+        by_topic.setdefault(meta.topic, []).append((path, meta.part))
+    for topic, files in sorted(by_topic.items()):
+        parts = [p for _, p in files]
+        if None in parts:
+            if len(files) > 1:
+                paths = ", ".join(sorted(f for f, _ in files))
+                errors.append(
+                    f"topic '{topic}' has a lesson without `part` and other lesson files ({paths}):"
+                    " use one file, or number every file with `part`"
+                )
+            continue
+        for dup in _dupes([str(p) for p in parts]):
+            errors.append(f"topic '{topic}' has more than one lesson part {dup}")
+        expected = list(range(1, len(parts) + 1))
+        if sorted(set(parts)) != expected and not _dupes([str(p) for p in parts]):
+            errors.append(
+                f"topic '{topic}' lesson parts are {sorted(parts)}; they must run 1..{len(parts)}"
+                " with no gaps"
+            )
+        for path, part in files:
+            if not path.endswith(f"{topic}.part{part}.md"):
+                errors.append(f"{path}: a part {part} lesson must be named {topic}.part{part}.md")
+    return errors
+
+
+def _objective_errors(kb: KnowledgeBase, topics: dict) -> list[str]:  # noqa: C901 - one check list
+    """Cert outlines are consistent, and every objective reference points at a real objective
+    of a cert that lists the topic (so a topic's cert label and its objective tags agree)."""
+    errors: list[str] = []
+    certs = {c.id: c for c in kb.certifications}
+    objectives: dict[str, set[str]] = {}
+    for c in kb.certifications:
+        domain_ids = [d.id for d in c.exam_domains]
+        obj_ids = [o.id for o in c.objectives]
+        for dup in _dupes(domain_ids):
+            errors.append(f"{c.id}: duplicate exam domain {dup}")
+        for dup in _dupes(obj_ids):
+            errors.append(f"{c.id}: duplicate objective {dup}")
+        if c.exam_domains and sum(d.weight for d in c.exam_domains) != 100:
+            errors.append(
+                f"{c.id}: exam domain weights add up to "
+                f"{sum(d.weight for d in c.exam_domains)}, not 100"
+            )
+        for o in c.objectives:
+            if o.domain not in domain_ids:
+                errors.append(f"{c.id}: objective {o.id} is in unknown domain {o.domain}")
+            elif o.id.split(".")[0] != o.domain.split(".")[0]:
+                errors.append(f"{c.id}: objective {o.id} does not belong to domain {o.domain}")
+        objectives[c.id] = set(obj_ids)
+
+    # Topic -> certs it is labelled with, from either side (cert.topics or topic.certs).
+    labelled: dict[str, set[str]] = {t: set(topics[t].certs) for t in topics}
+    for c in kb.certifications:
+        for t in c.topics:
+            labelled.setdefault(t, set()).add(c.id)
+    for t in topics.values():
+        for cid in t.certs:
+            if cid not in certs:
+                errors.append(f"{t.id}: certs lists unknown certification '{cid}'")
+
+    def check(where: str, ref: str, topic: str | None) -> None:
+        cid, num = ref.split(":", 1)
+        if cid not in certs:
+            errors.append(f"{where}: objective '{ref}' names unknown certification '{cid}'")
+        elif num not in objectives[cid]:
+            errors.append(f"{where}: {cid} has no objective {num}")
+        elif topic is not None and cid not in labelled.get(topic, set()):
+            errors.append(
+                f"{where}: tags {ref} but topic '{topic}' is not listed for {cid}"
+                f" (add it to the cert's topics or the topic's certs)"
+            )
+
+    for path, meta in kb.topic_lessons.items():
+        for ref in meta.objectives:
+            check(path, ref, meta.topic)
+    for path, quiz in kb.quizzes.items():
+        topic = quiz.topic if quiz.topic in topics else None  # build quizzes: ref check only
+        for q in quiz.questions:
+            if q.objective:
+                check(f"{path}: {q.id}", q.objective, topic)
     return errors

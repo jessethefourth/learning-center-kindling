@@ -27,7 +27,27 @@ def run(kb_dir: Path) -> tuple[bool, list[str]]:
         f"{len(kb.careers)} careers, {len(kb.certifications)} certifications, "
         f"{len(kb.quizzes)} quizzes, {lessons} lessons"
     )
-    return True, [summary]
+    return True, [summary, *_coverage_lines(kb_dir)]
+
+
+def _coverage_lines(kb_dir: Path) -> list[str]:
+    """One line per cert with an exam outline: how many objectives have a lesson and a quiz."""
+    from app.kb.store import build_store  # local import: store builds on this module's checks
+    from app.services.objectives import cert_label, uncovered
+
+    store = build_store(kb_dir)
+    lines = []
+    for cert in store.kb.certifications:
+        if not cert.objectives:
+            continue
+        missing = uncovered(store, cert)
+        covered = len(cert.objectives) - len(missing)
+        total = len(cert.objectives)
+        line = f"{cert_label(cert)}: {covered}/{total} objectives have a lesson and a quiz"
+        if missing:
+            line += " (missing: " + ", ".join(missing) + ")"
+        lines.append(line)
+    return lines
 
 
 def main(argv: list[str]) -> int:
@@ -35,6 +55,8 @@ def main(argv: list[str]) -> int:
     ok, lines = run(kb_dir)
     if ok:
         print(f"kb-check: OK ({lines[0]})")
+        for line in lines[1:]:
+            print(f"  {line}")
         return 0
     print(f"kb-check: {len(lines)} problem(s) in {kb_dir}:")
     for line in lines:

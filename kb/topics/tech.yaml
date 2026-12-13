@@ -117,6 +117,32 @@
   est_hours: 8
   utility: {everyday: 1, civic: 2, demand: 4}
   keywords: [structured cabling, cat6, fiber, termination, bicsi, low voltage]
+- id: net.cloud_modern
+  title: Cloud and modern network architectures
+  field: net
+  summary: >-
+    Explain cloud networking (VPCs, gateways, service and deployment models) and modern designs such as
+    SDN/SD-WAN, VXLAN, zero trust, SASE and infrastructure as code.
+  prereqs: [net.routing_switching]
+  difficulty: 3
+  est_hours: 5
+  utility: {everyday: 1, civic: 1, demand: 4}
+  utility_note: "Demand is an estimate: cloud and zero trust skills appear across network and security roles."
+  keywords: [cloud, vpc, sd-wan, zero trust, sase, infrastructure as code]
+  certs: [cert.comptia_network_plus]
+- id: net.network_operations
+  title: Network operations and management
+  field: net
+  summary: >-
+    Run a network day to day: documentation and change control, monitoring with SNMP, syslog and SIEM,
+    disaster recovery planning, and secure remote management.
+  prereqs: [net.network_services]
+  difficulty: 3
+  est_hours: 6
+  utility: {everyday: 1, civic: 1, demand: 4}
+  utility_note: "Demand is an estimate: these are core NOC and network technician duties."
+  keywords: [snmp, syslog, siem, disaster recovery, change management, vpn]
+  certs: [cert.comptia_network_plus]
 
 # ---------- Linux and systems ----------
 - id: linux.cli_basics

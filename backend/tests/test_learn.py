@@ -95,7 +95,7 @@ def test_content_index_lists_build_lessons_in_phase_order(client):
 def test_quiz_questions_never_include_answers(client):
     data = client.get("/api/quizzes/net.osi_tcpip").json()
     for q in data["questions"]:
-        assert set(q) == {"id", "kind", "difficulty", "prompt", "choices"}
+        assert set(q) == {"id", "kind", "difficulty", "prompt", "choices", "objective"}
     order_q = next(q for q in data["questions"] if q["kind"] == "order")
     assert order_q["choices"] != ["Physical", "Data link", "Network"]  # not given away
 
@@ -160,7 +160,7 @@ def test_missed_question_becomes_a_due_review(app, client):
         s.commit()
     due = client.get("/api/reviews/due").json()
     assert [d["question"]["id"] for d in due] == ["q4"]
-    assert set(due[0]["question"]) == {"id", "kind", "difficulty", "prompt", "choices"}
+    assert set(due[0]["question"]) == {"id", "kind", "difficulty", "prompt", "choices", "objective"}
 
 
 def test_review_flow(app, client):
@@ -254,3 +254,32 @@ def test_placement_walk_rejects_out_of_turn_answers(client):
 def test_odd_card_ids_are_refused_cleanly(client, card_id):
     assert client.post(f"/api/reviews/{card_id}", json={"grade": "good"}).status_code == 422
     assert client.post(f"/api/reviews/{card_id}/reveal", json={}).status_code == 422
+
+
+# ---------- multi-part lessons and objective labels ----------
+
+
+def test_lesson_parts_default_to_part_one_and_list_every_part(client):
+    data = client.get("/api/lessons/topic/net.subnetting").json()
+    assert data["part"] == 1 and data["title"] == "Fixture part 1"
+    assert [p["part"] for p in data["parts"]] == [1, 2]
+    assert data["objectives"] == [
+        {
+            "ref": "cert.comptia_network_plus:1.7",
+            "cert_id": "cert.comptia_network_plus",
+            "label": "Network+ 1.7",
+            "title": "Given a scenario, use appropriate IPv4 network addressing.",
+        }
+    ]
+    second = client.get("/api/lessons/topic/net.subnetting?part=2").json()
+    assert second["part"] == 2 and "Part 2 text" in second["html"]
+
+
+def test_single_file_lesson_has_no_parts(client):
+    data = client.get("/api/lessons/topic/net.osi_tcpip").json()
+    assert data["part"] is None and data["parts"] == []
+
+
+@pytest.mark.parametrize(("part", "status"), [("3", 404), ("0", 422), ("51", 422), ("x", 422)])
+def test_bad_part_numbers_are_refused(client, part, status):
+    assert client.get(f"/api/lessons/topic/net.subnetting?part={part}").status_code == status

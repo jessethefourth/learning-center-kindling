@@ -19,6 +19,12 @@ BridgeId = Annotated[str, StringConstraints(pattern=r"^bridge\.[a-z0-9_]{1,60}$"
 CareerId = Annotated[str, StringConstraints(pattern=r"^career\.[a-z0-9_]{1,60}$")]
 CertId = Annotated[str, StringConstraints(pattern=r"^cert\.[a-z0-9_]{1,60}$")]
 BuildLessonId = Annotated[str, StringConstraints(pattern=r"^build\.[a-z0-9_]{1,60}$")]
+# A certification objective number, e.g. "1.4" (domain 1, objective 4).
+ObjectiveNum = Annotated[str, StringConstraints(pattern=r"^[0-9]{1,2}\.[0-9]{1,2}$")]
+# A reference to one objective of one cert: "cert.comptia_network_plus:1.4".
+ObjectiveRef = Annotated[
+    str, StringConstraints(pattern=r"^cert\.[a-z0-9_]{1,60}:[0-9]{1,2}\.[0-9]{1,2}$")
+]
 Url = Annotated[str, StringConstraints(pattern=r"^https://\S{4,500}$")]
 ShortText = Annotated[str, StringConstraints(min_length=1, max_length=200)]
 LongText = Annotated[str, StringConstraints(min_length=1, max_length=2000)]
@@ -125,9 +131,22 @@ class Exam(Strict):
     retires_english: date | None = None
 
 
+class CertObjective(Strict):
+    id: ObjectiveNum  # "1.4"
+    domain: ObjectiveNum  # "1.0"
+    title: ShortText
+
+
+class CertDomain(Strict):
+    id: ObjectiveNum  # "1.0"
+    title: ShortText
+    weight: Annotated[int, Field(ge=0, le=100)]  # percent of the exam
+
+
 class Certification(Strict):
     id: CertId
     title: ShortText
+    short_title: Annotated[str, StringConstraints(min_length=1, max_length=24)] | None = None
     issuer: ShortText
     barrier_tier: Annotated[int, Field(ge=0, le=6)]
     status: Literal["active", "retired", "unverified"]
@@ -135,6 +154,10 @@ class Certification(Strict):
     current_exam: Exam | None = None
     current_exams: list[Exam] = []
     domains: list[ShortText] = []
+    # Official exam outline: weighted domains and numbered objectives (lessons and quiz
+    # questions point at these with an ObjectiveRef).
+    exam_domains: list[CertDomain] = []
+    objectives: list[CertObjective] = []
     topics: list[TopicId] = []
     notes: LongText | None = None
     sources: list[Url] = []
@@ -246,6 +269,7 @@ class QuizQuestion(Strict):
     kind: Literal["multiple_choice", "short_answer", "order"]
     difficulty: Annotated[int, Field(ge=1, le=5)]
     placement: bool = False
+    objective: ObjectiveRef | None = None
     prompt: LongText
     choices: list[ShortText] = []
     answer: LongText | list[ShortText]
@@ -265,6 +289,10 @@ class TopicLessonMeta(Strict):
     topic: TopicId
     title: ShortText
     est_minutes: Annotated[int, Field(ge=1, le=600)]
+    # Long topics are split into numbered parts: kb/lessons/<topic>.part<N>.md with `part: N`.
+    # A topic with a single lesson file leaves this out.
+    part: Annotated[int, Field(ge=1, le=50)] | None = None
+    objectives: list[ObjectiveRef] = []
     sources: list[Url] = []
 
 

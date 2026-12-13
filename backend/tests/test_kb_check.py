@@ -189,3 +189,113 @@ def test_symlinks_are_refused(kb_copy: Path, tmp_path: Path):
     with pytest.raises(KBLoadError) as exc:
         load_kb(kb_copy)
     assert any("symbolic links" in e for e in exc.value.errors)
+
+
+# ---------- lesson parts and certification objectives ----------
+
+CERT_WITH_OUTLINE = """
+- id: cert.demo
+  title: Demo cert
+  short_title: Demo+
+  issuer: Demo
+  barrier_tier: 0
+  status: unverified
+  exam_domains:
+    - {id: "1.0", title: Concepts, weight: 60}
+    - {id: "2.0", title: Practice, weight: 40}
+  objectives:
+    - {id: "1.1", domain: "1.0", title: First objective}
+    - {id: "2.1", domain: "2.0", title: Second objective}
+  topics: [net.osi]
+"""
+
+
+def lesson(kb: Path, name: str, topic: str, part: int | None = None, objectives=()) -> None:
+    (kb / "lessons").mkdir(exist_ok=True)
+    lines = [f"id: lesson.{name}", f"topic: {topic}", "title: A part", "est_minutes: 30"]
+    if part is not None:
+        lines.append(f"part: {part}")
+    if objectives:
+        lines.append("objectives: [" + ", ".join(objectives) + "]")
+    (kb / "lessons" / name).write_text("---\n" + "\n".join(lines) + "\n---\n\n## Learn\nText.\n")
+
+
+@pytest.fixture
+def outline_kb(kb_copy: Path) -> Path:
+    (kb_copy / "certifications.yaml").write_text(CERT_WITH_OUTLINE)
+    return kb_copy
+
+
+def test_numbered_parts_and_objective_tags_pass(outline_kb: Path):
+    lesson(outline_kb, "net.osi.part1.md", "net.osi", 1, ["cert.demo:1.1"])
+    lesson(outline_kb, "net.osi.part2.md", "net.osi", 2, ["cert.demo:2.1"])
+    assert problems(outline_kb) == []
+
+
+def test_gap_in_parts_is_caught(outline_kb: Path):
+    lesson(outline_kb, "net.osi.part1.md", "net.osi", 1)
+    lesson(outline_kb, "net.osi.part3.md", "net.osi", 3)
+    assert any("must run 1..2" in p for p in problems(outline_kb))
+
+
+def test_mixing_single_lesson_and_parts_is_caught(outline_kb: Path):
+    lesson(outline_kb, "net.osi.md", "net.osi")
+    lesson(outline_kb, "net.osi.part1.md", "net.osi", 1)
+    assert any("without `part`" in p for p in problems(outline_kb))
+
+
+def test_part_file_name_must_match_its_number(outline_kb: Path):
+    lesson(outline_kb, "net.osi.part2.md", "net.osi", 1)
+    assert any("must be named net.osi.part1.md" in p for p in problems(outline_kb))
+
+
+@pytest.mark.parametrize(
+    ("ref", "expected"),
+    [
+        ("cert.nope:1.1", "unknown certification"),
+        ("cert.demo:9.9", "has no objective 9.9"),
+    ],
+)
+def test_bad_objective_refs_are_caught(outline_kb: Path, ref: str, expected: str):
+    lesson(outline_kb, "net.osi.md", "net.osi", objectives=[ref])
+    assert any(expected in p for p in problems(outline_kb))
+
+
+def test_objective_tag_needs_the_topic_to_carry_the_cert_label(outline_kb: Path):
+    lesson(outline_kb, "net.subnetting.md", "net.subnetting", objectives=["cert.demo:1.1"])
+    assert any("is not listed for cert.demo" in p for p in problems(outline_kb))
+
+
+def test_topic_can_label_itself_with_a_cert(outline_kb: Path):
+    topics = outline_kb / "topics" / "sample.yaml"
+    text = topics.read_text().replace(
+        "- id: net.subnetting\n", "- id: net.subnetting\n  certs: [cert.demo]\n", 1
+    )
+    topics.write_text(text)
+    lesson(outline_kb, "net.subnetting.md", "net.subnetting", objectives=["cert.demo:1.1"])
+    assert problems(outline_kb) == []
+
+
+def test_quiz_objective_is_checked(outline_kb: Path):
+    (outline_kb / "quizzes").mkdir(exist_ok=True)
+    (outline_kb / "quizzes" / "net.osi.yaml").write_text(
+        "topic: net.osi\nquestions:\n"
+        "  - {id: q1, kind: short_answer, difficulty: 1, objective: 'cert.demo:3.1',\n"
+        "     prompt: How many layers, answer: '7', explanation: Seven.}\n"
+    )
+    assert any("has no objective 3.1" in p for p in problems(outline_kb))
+
+
+def test_domain_weights_must_add_to_100(outline_kb: Path):
+    path = outline_kb / "certifications.yaml"
+    path.write_text(path.read_text().replace("weight: 40", "weight: 30"))
+    assert any("add up to 90" in p for p in problems(outline_kb))
+
+
+def test_kb_check_reports_objective_coverage(outline_kb: Path):
+    lesson(outline_kb, "net.osi.md", "net.osi", objectives=["cert.demo:1.1"])
+    ok, lines = run(outline_kb)
+    assert ok
+    assert any(
+        "Demo+: 0/2 objectives" in line and "1.1 (no quiz question)" in line for line in lines
+    )
