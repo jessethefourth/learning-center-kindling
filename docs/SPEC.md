@@ -91,6 +91,12 @@ Each phase ends with tests passing, a build lesson and a security review.
 - Write up the threat model with the owner, as a lesson.
 - **Accept:** the security review finds no open high or medium findings.
 
+### Design foundation: "Workbench" (between Phases 7 and 8, done 2026-12-12)
+- One design system for every screen: role-named tokens, IBM Plex (self-hosted), shared components, sidebar layout. Details in `docs/DESIGN.md`.
+- Today matches the approved mockup: date line, time picker, numbered queue, news tagged with topic IDs, and readiness bars for the certs marked `studying`/`planned` in `kb/certifications.yaml` (`GET /api/certs/readiness`).
+- Acceptance: every text token pairing reaches 4.5:1 (tested), every control has a visible focus ring and is at least 44px, screens contain no raw colors (tested), skeletons while loading, reduced motion respected.
+- Its build lesson is listed as number 8 in the app; Phase 8 below keeps its name and still needs approval.
+
 ### Phase 8 (optional, needs explicit approval): Private access from a phone
 - Only after Phase 7. Options to compare with the owner: a private overlay network (for example Tailscale or WireGuard) versus a reverse proxy with authentication. This becomes a lesson in its own right.
 

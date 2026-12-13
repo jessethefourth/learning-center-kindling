@@ -14,6 +14,7 @@ Read these before any substantial work:
 - `docs/ARCHITECTURE.md`: stack, folder layout, data model
 - `docs/RECOMMENDER.md`: scoring math
 - `docs/SECURITY.md`: security baseline (non-negotiable)
+- `docs/DESIGN.md`: the "Workbench" design system (tokens, type, components)
 - `docs/LEARNING_FROM_THE_BUILD.md`: how each phase becomes lessons
 - `kb/README.md`: knowledge base file formats
 
@@ -54,6 +55,13 @@ What it says (summary for planning):
 5. **Write the lesson.** At the end of each phase, write a build lesson in `kb/lessons/build/` (see `docs/LEARNING_FROM_THE_BUILD.md`).
 6. **Run the security review.** Each phase ends with the `/security-review` skill. Fix the findings or record them in `docs/SECURITY.md` under "Accepted risks", with a reason.
 7. **Commit often.** Use git with small commits and conventional messages (`feat:`, `fix:`, `docs:`, `chore:`, `test:`). Never commit secrets, `.env` files or the SQLite database.
+
+## Design rules
+- Use the tokens and shared components (`frontend/src/components/ui`). No raw hex values or one-off styles in screens. See `docs/DESIGN.md`.
+- Colors come only from the role-named tokens in `frontend/src/styles/tokens.css` (no Tailwind palette colors, no `dark:`). Spacing stays on the 4/8/12/16/24/32/40px scale.
+- New text colors need 4.5:1 contrast on every background they sit on. Add them to `frontend/tests/tokens.test.ts`.
+- Every control has the accent focus ring and is at least 44px tall. Motion is CSS transitions only and respects reduced motion. Ask before adding an animation library.
+- `make test` enforces these rules (`frontend/tests/designRules.test.ts`).
 
 ## Facts and content rules
 - The knowledge base (`kb/`) is the source of truth for content. The database stores only the owner's progress and cached news.

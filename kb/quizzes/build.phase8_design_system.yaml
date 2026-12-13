@@ -1,0 +1,66 @@
+topic: build.phase8_design_system
+questions:
+  - id: q1
+    kind: multiple_choice
+    difficulty: 2
+    placement: false
+    prompt: "Why is --accent a better token name than --green?"
+    choices:
+      - "Shorter names load faster"
+      - "It names the job, so the color can change (or a light theme can redefine it) without renaming anything"
+      - "CSS doesn't allow color names in variables"
+      - "Green is reserved by the browser"
+    answer: "It names the job, so the color can change (or a light theme can redefine it) without renaming anything"
+    explanation: "Like wire colors marking ground or neutral: the name says what it's for. The value can change; every component that uses the job keeps working."
+  - id: q2
+    kind: multiple_choice
+    difficulty: 3
+    placement: false
+    prompt: "What does --color-*: initial do in Kindling's Tailwind theme?"
+    choices:
+      - "Resets every color to black"
+      - "Removes Tailwind's built-in palette, so only the token colors exist as classes"
+      - "Turns on dark mode"
+      - "Makes colors load first"
+    answer: "Removes Tailwind's built-in palette, so only the token colors exist as classes"
+    explanation: "A class like text-red-600 simply doesn't exist any more, so a screen can't use an off-system color even by accident."
+  - id: q3
+    kind: multiple_choice
+    difficulty: 2
+    placement: false
+    prompt: "What contrast ratio does normal body text need to meet WCAG AA?"
+    choices: ["2:1", "3:1", "4.5:1", "21:1"]
+    answer: "4.5:1"
+    explanation: "3:1 is the minimum for large text and for UI parts like borders and focus rings; 21:1 is black on white, the maximum."
+  - id: q4
+    kind: multiple_choice
+    difficulty: 3
+    placement: false
+    prompt: "Why are the IBM Plex fonts installed from npm and served by Kindling instead of loaded from a public font service?"
+    choices:
+      - "npm fonts look sharper"
+      - "So the browser never contacts a third party (privacy) and the CSP can stay 'self' only"
+      - "Font services don't offer IBM Plex"
+      - "To make the app bigger"
+    answer: "So the browser never contacts a third party (privacy) and the CSP can stay 'self' only"
+    explanation: "An outside font request leaks your IP and study times and widens the CSP. Self-hosting keeps the attack surface the same."
+  - id: q5
+    kind: multiple_choice
+    difficulty: 2
+    placement: false
+    prompt: "What does a skeleton loader prevent?"
+    choices:
+      - "Slow network requests"
+      - "A blank screen and content jumping around (layout shift) when data arrives"
+      - "XSS attacks"
+      - "Database errors"
+    answer: "A blank screen and content jumping around (layout shift) when data arrives"
+    explanation: "Placeholders the same size as the real content hold the space, so the page doesn't move when the data replaces them."
+  - id: q6
+    kind: order
+    difficulty: 2
+    placement: false
+    prompt: "Put a design system's layers in order, from the bottom up."
+    choices: ["Tokens", "Components", "Rules checked by tests"]
+    answer: ["Tokens", "Components", "Rules checked by tests"]
+    explanation: "Named values first, building blocks made only from them next, then rules about how screens use them, enforced by make test."
