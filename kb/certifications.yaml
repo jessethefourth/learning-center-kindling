@@ -81,16 +81,56 @@
   current_exams:
     - {code: SY0-801, version: V8, launched: 2026-11-17}
     - {code: SY0-701, version: V7, launched: 2023-11-07, retires_english: 2027-06-11}
+  # Official outline: CompTIA Security+ SY0-801 V8 Exam Objectives, document version 2.0 (PDF dated 2026-09-18,
+  # not marked draft; linked from the V8 page). Lessons and quiz questions point here as
+  # cert.comptia_security_plus:<id>. The SY0-701 outline is different and is not loaded.
+  exam_domains:
+    - {id: "1.0", title: General Security Concepts, weight: 16}
+    - {id: "2.0", title: "Threats, Vulnerabilities, and Attacks", weight: 24}
+    - {id: "3.0", title: Security Architecture, weight: 19}
+    - {id: "4.0", title: Security Operations, weight: 27}
+    - {id: "5.0", title: Security Program Management and Oversight, weight: 14}
+  objectives:
+    - {id: "1.1", domain: "1.0", title: "Explain security concepts and controls."}
+    - {id: "1.2", domain: "1.0", title: "Given a scenario, demonstrate the impact of change management processes on security."}
+    - {id: "1.3", domain: "1.0", title: "Explain the importance of using appropriate cryptographic solutions."}
+    - {id: "2.1", domain: "2.0", title: "Explain characteristics of threats and vulnerabilities."}
+    - {id: "2.2", domain: "2.0", title: "Describe common threat actors and motivations."}
+    - {id: "2.3", domain: "2.0", title: "Describe threat vectors and sources."}
+    - {id: "2.4", domain: "2.0", title: "Explain types of vulnerabilities and attack surfaces."}
+    - {id: "2.5", domain: "2.0", title: "Given a scenario, analyze indicators of malicious activity."}
+    - {id: "2.6", domain: "2.0", title: "Summarize threats and vulnerabilities associated with artificial intelligence (AI) usage."}
+    - {id: "3.1", domain: "3.0", title: "Compare and contrast security implications of different architecture models."}
+    - {id: "3.2", domain: "3.0", title: "Given a scenario, manage the security architecture to best protect the infrastructure."}
+    - {id: "3.3", domain: "3.0", title: "Summarize concepts and strategies used to protect data."}
+    - {id: "3.4", domain: "3.0", title: "Explain the importance of resilience and recovery in security architecture."}
+    - {id: "4.1", domain: "4.0", title: "Given a scenario, apply mitigating controls, techniques, and solutions to secure the environment."}
+    - {id: "4.2", domain: "4.0", title: "Explain the security implications of proper hardware, software, and data asset management."}
+    - {id: "4.3", domain: "4.0", title: "Given a scenario, perform tasks associated with vulnerability management."}
+    - {id: "4.4", domain: "4.0", title: "Explain security alerting and monitoring concepts and tools."}
+    - {id: "4.5", domain: "4.0", title: "Given a scenario, apply concepts related to identity and access management."}
+    - {id: "4.6", domain: "4.0", title: "Given a scenario, apply automation and orchestration solutions to secure operations."}
+    - {id: "4.7", domain: "4.0", title: "Summarize concepts associated with incident response activities."}
+    - {id: "4.8", domain: "4.0", title: "Given a scenario, use data, artifacts and sources to support a security investigation."}
+    - {id: "5.1", domain: "5.0", title: "Explain the importance of governance, risk, and compliance artifacts."}
+    - {id: "5.2", domain: "5.0", title: "Explain the impact of risk management processes on the security of the organization."}
+    - {id: "5.3", domain: "5.0", title: "Explain the assessment and management processes associated with third-party risk."}
+    - {id: "5.4", domain: "5.0", title: "Summarize elements of effective security compliance."}
+    - {id: "5.5", domain: "5.0", title: "Explain concepts associated with audit and assessment activities."}
+    - {id: "5.6", domain: "5.0", title: "Given a scenario, apply security awareness concepts to improve organizational security."}
   notes: >-
     Both exam versions lead to the same Security+ certification. If you study with V7 materials,
-    you must test before the English V7 retirement date. Otherwise prepare for V8.
+    you must test before the English V7 retirement date. Otherwise prepare for V8. The V8 objectives
+    document lists up to 90 questions (multiple-choice and performance-based), 90 minutes and a passing
+    score of 750 on a 100-900 scale.
   topics: [sec.fundamentals, sec.threats_attacks, sec.crypto_basics, sec.iam, sec.network_defense,
            sec.attack_surface, sec.vuln_mgmt, sec.incident_response, sec.appsec_owasp]
   sources:
     - https://www.comptia.org/en/certifications/security/v8/
+    - https://lecbyo.files.cmp.optimizely.com/download/77f3bd3223ac11f180820e495f189928
     - https://comptia.org/en-us/certifications/security
     - https://www.infosectrain.com/blog/comptia-security-sy0-801-vs-sy0-701-key-differences-exam-advice
-  verified_on: 2026-12-10
+  verified_on: 2026-12-13
 
 - id: cert.comptia_linux_plus
   title: CompTIA Linux+
@@ -115,11 +155,37 @@
   status: active
   owner_status: planned    # 2027 goal, after Security+
   current_exam: {code: CS0-004, version: V4, launched: 2026-06-23}
+  # Official outline: CompTIA CySA+ CS0-004 V4 Exam Objectives, document version 2.0 (PDF dated 2026-05-12,
+  # not marked draft). Lessons and quiz questions point here as cert.comptia_cysa_plus:<id>.
+  exam_domains:
+    - {id: "1.0", title: Security Operations, weight: 34}
+    - {id: "2.0", title: Vulnerability Management, weight: 26}
+    - {id: "3.0", title: Incident Response and Management, weight: 24}
+    - {id: "4.0", title: Reporting and Communication, weight: 16}
+  objectives:
+    - {id: "1.1", domain: "1.0", title: "Explain concepts related to system and network architecture in security operations."}
+    - {id: "1.2", domain: "1.0", title: "Given a scenario, analyze indicators of potential malicious activity."}
+    - {id: "1.3", domain: "1.0", title: "Given a scenario, use tools to determine malicious activity."}
+    - {id: "1.4", domain: "1.0", title: "Explain threat intelligence and threat-hunting concepts."}
+    - {id: "1.5", domain: "1.0", title: "Explain the importance of efficiency and process improvement in security operations."}
+    - {id: "1.6", domain: "1.0", title: "Summarize concepts related to the use of AI in security operations."}
+    - {id: "2.1", domain: "2.0", title: "Given a scenario, implement the appropriate vulnerability scanning method."}
+    - {id: "2.2", domain: "2.0", title: "Given a scenario, analyze output from vulnerability assessment tools."}
+    - {id: "2.3", domain: "2.0", title: "Given a scenario, analyze data to prioritize and mitigate vulnerabilities."}
+    - {id: "2.4", domain: "2.0", title: "Explain concepts related to control types, risks, and vulnerability management."}
+    - {id: "3.1", domain: "3.0", title: "Summarize concepts related to attack methodology frameworks."}
+    - {id: "3.2", domain: "3.0", title: "Summarize the incident response process."}
+    - {id: "3.3", domain: "3.0", title: "Given a scenario, implement incident response techniques."}
+    - {id: "4.1", domain: "4.0", title: "Explain the importance of vulnerability management reporting and communication."}
+    - {id: "4.2", domain: "4.0", title: "Explain the importance of security operations and incident response reporting and communication."}
   notes: >-
     The old V3 exam (CS0-003) retires in English on 2026-12-22, so any 2027 attempt is on V4 (CS0-004). Use V4 study
-    materials only. Japanese, Portuguese and Spanish V3 run until 2027-03-23.
+    materials only. Japanese, Portuguese and Spanish V3 run until 2027-03-23. The V4 objectives document lists a
+    maximum of 85 questions (multiple-choice and performance-based), 165 minutes, a passing score of 750 on a
+    100-900 scale, and recommends 4 years of hands-on SOC or vulnerability analyst experience.
   topics: [sec.vuln_mgmt, sec.incident_response, sec.network_defense]
   sources:
+    - https://lecbyo.files.cmp.optimizely.com/download/68b1eae88e5011f08868a275d699e612
     - https://www.comptia.org/en-us/certifications/cybersecurity-analyst/v4/
     - https://www.comptia.org/en-us/certifications/cybersecurity-analyst/v3/
     - https://www.comptia.org/en-us/blog/the-new-comptia-cybersecurity-analyst-cysa-your-questions-answered/
