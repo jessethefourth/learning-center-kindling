@@ -1,0 +1,128 @@
+topic: web.react
+questions:
+  - id: q1
+    kind: multiple_choice
+    difficulty: 1
+    placement: true
+    prompt: "In React, what is a component?"
+    choices:
+      - "A function (named with a capital letter) that returns JSX"
+      - "A CSS file that styles one page"
+      - "A database table the page reads from"
+      - "A browser extension that renders HTML"
+    answer: "A function (named with a capital letter) that returns JSX"
+    explanation: "Components are functions that return markup (JSX). Pages are built by composing them; a capital first letter tells JSX it's your component, not an HTML tag."
+  - id: q2
+    kind: multiple_choice
+    difficulty: 2
+    placement: true
+    prompt: "A child component wants to change a value it received as a prop. What is the React way?"
+    choices:
+      - "Assign a new value to the prop directly"
+      - "Call a callback function the parent passed down, so the parent updates its state"
+      - "Store a global variable and reload the page"
+      - "Use a key to overwrite the prop"
+    answer: "Call a callback function the parent passed down, so the parent updates its state"
+    explanation: "Props are read-only and flow parent to child. The parent owns the state and passes a callback (like onChange) that the child calls to ask for a change."
+  - id: q3
+    kind: multiple_choice
+    difficulty: 2
+    placement: true
+    prompt: "A list of review cards can be reordered and deleted. What should each item's key be?"
+    choices: ["The array index", "Math.random()", "The card's stable id", "The card's position on screen"]
+    answer: "The card's stable id"
+    explanation: "Keys must be unique among siblings and stay the same between renders. An index describes a position, so it attaches the wrong item when the list changes; a random key changes every render."
+  - id: q4
+    kind: multiple_choice
+    difficulty: 3
+    placement: true
+    prompt: "Which update makes React reliably re-render when adding an answer to the answers object in state?"
+    choices:
+      - "answers[id] = value; setAnswers(answers)"
+      - "setAnswers({ ...answers, [id]: value })"
+      - "answers.push(value)"
+      - "delete answers[id]"
+    answer: "setAnswers({ ...answers, [id]: value })"
+    explanation: "State must be replaced, not mutated. Spreading into a new object gives React a different value to compare, so it re-renders. Mutating and passing the same object may be ignored."
+  - id: q5
+    kind: multiple_choice
+    difficulty: 2
+    prompt: "Why is onClick={save()} a bug?"
+    choices:
+      - "save runs during rendering instead of when the button is clicked"
+      - "onClick only accepts strings"
+      - "Functions can't be passed as props"
+      - "It's not a bug; it's the recommended form"
+    answer: "save runs during rendering instead of when the button is clicked"
+    explanation: "The parentheses call the function immediately. Pass the function itself (onClick={save}) or a wrapper (onClick={() => save()})."
+  - id: q6
+    kind: multiple_choice
+    difficulty: 3
+    prompt: "Where should you call a hook such as useState?"
+    choices:
+      - "At the top level of the component, not inside conditions or loops"
+      - "Inside an if statement, so it only runs when needed"
+      - "Inside the JSX, between curly braces"
+      - "Anywhere, as long as it's in a .tsx file"
+    answer: "At the top level of the component, not inside conditions or loops"
+    explanation: "React matches hooks by the order they're called on each render, so they must run in the same order every time."
+  - id: q7
+    kind: multiple_choice
+    difficulty: 3
+    prompt: "A component shows total = price * quantity, where price and quantity are already in state. What's the best way to handle total?"
+    choices:
+      - "Compute it during render from price and quantity"
+      - "Keep it in its own useState and update it in a useEffect"
+      - "Fetch it from the server with useQuery"
+      - "Store it in a global variable"
+    answer: "Compute it during render from price and quantity"
+    explanation: "Derived values should be calculated, not stored. A second copy in state can fall out of sync with the values it depends on."
+  - id: q8
+    kind: multiple_choice
+    difficulty: 3
+    prompt: "In Kindling, your topic progress comes from the backend. Which tool manages it on the front end?"
+    choices: ["useState in each page", "TanStack Query (useQuery)", "React Router", "CSS tokens"]
+    answer: "TanStack Query (useQuery)"
+    explanation: "Progress is server state: it lives on the backend, arrives asynchronously and can fail. TanStack Query fetches, caches by query key and refreshes it (see frontend/src/api/progress.ts)."
+  - id: q9
+    kind: multiple_choice
+    difficulty: 4
+    prompt: "After a mutation succeeds, Kindling calls invalidateQueries({ queryKey: ['progress'] }). Which cached queries are marked stale?"
+    choices:
+      - "Only the query whose key is exactly ['progress']"
+      - "Every query whose key starts with 'progress', such as ['progress', 'net.osi_tcpip']"
+      - "Every query in the app"
+      - "None; invalidation only deletes the mutation result"
+    answer: "Every query whose key starts with 'progress', such as ['progress', 'net.osi_tcpip']"
+    explanation: "Query keys match by prefix, so the general key covers the per-topic ones. Matching queries on screen are re-fetched."
+  - id: q10
+    kind: multiple_choice
+    difficulty: 2
+    prompt: "With the route path /topics/:id, which React Router hook reads the id in TopicPage?"
+    choices: ["useState", "useParams", "useQuery", "useEffect"]
+    answer: "useParams"
+    explanation: "useParams returns the URL parameters for the matched route. Query-string values like ?part=2 come from useSearchParams."
+  - id: q11
+    kind: order
+    difficulty: 3
+    prompt: "Put Kindling's topic page rendering checks in the order the code makes them."
+    choices:
+      - "If there's an error, show an error notice"
+      - "If there's no data yet, show a loading skeleton"
+      - "Otherwise, render the topic"
+    answer:
+      - "If there's an error, show an error notice"
+      - "If there's no data yet, show a loading skeleton"
+      - "Otherwise, render the topic"
+    explanation: "TopicPage checks detail.error first, then !detail.data (a skeleton), then renders the page. Every data-driven screen handles error, loading and success."
+  - id: q12
+    kind: multiple_choice
+    difficulty: 4
+    prompt: "Running Kindling with make web, you notice an effect's request fires twice on first load. What's the likely reason?"
+    choices:
+      - "StrictMode runs effects twice in development to expose bugs"
+      - "The backend is under attack"
+      - "TanStack Query always sends every request twice"
+      - "React Router reloads the page"
+    answer: "StrictMode runs effects twice in development to expose bugs"
+    explanation: "main.tsx wraps the app in StrictMode. In development only, React runs effects, cleans them up and runs them again, to surface impure code."

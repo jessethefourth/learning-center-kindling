@@ -1,0 +1,101 @@
+topic: web.html_css
+questions:
+  - id: q1
+    kind: multiple_choice
+    difficulty: 1
+    placement: true
+    prompt: "Which element should a \"Save\" control that submits a form be?"
+    choices: ["<div>", "<a>", "<button>", "<span>"]
+    answer: "<button>"
+    explanation: "A button does an action and gets keyboard support and the right screen reader role for free. Links go somewhere."
+  - id: q2
+    kind: multiple_choice
+    difficulty: 1
+    placement: true
+    prompt: "What is the alt text for a purely decorative image?"
+    choices: ["The file name", "alt=\"decoration\"", "alt=\"\" (empty)", "Leave the alt attribute out"]
+    answer: "alt=\"\" (empty)"
+    explanation: "Empty alt tells screen readers to skip the image. Leaving alt out makes many read the file name aloud."
+  - id: q3
+    kind: multiple_choice
+    difficulty: 2
+    placement: true
+    prompt: "A paragraph has class=\"note\". Rules p { color: red } and .note { color: blue } both apply. What color is it?"
+    choices: ["Red", "Blue", "Purple", "Whichever rule comes first"]
+    answer: "Blue"
+    explanation: "A class selector is more specific than an element selector, so it wins regardless of order."
+  - id: q4
+    kind: multiple_choice
+    difficulty: 2
+    prompt: "Two rules with exactly equal specificity set different padding on one element. Which applies?"
+    choices: ["The first one written", "The one written later", "Neither", "The larger value"]
+    answer: "The one written later"
+    explanation: "When importance and specificity tie, source order decides. Kindling commit 3e795e7 fixed a button bug caused by this."
+  - id: q5
+    kind: short_answer
+    difficulty: 3
+    prompt: "An element has width 300px, padding 10px on every side and a 2px border, with the default content-box sizing. How many pixels wide is it on screen?"
+    answer: "324"
+    explanation: "300 + 10 + 10 + 2 + 2 = 324. With box-sizing: border-box it would be 300."
+  - id: q6
+    kind: multiple_choice
+    difficulty: 2
+    placement: true
+    prompt: "What minimum contrast ratio does WCAG 2.2 (SC 1.4.3, level AA) require for normal-size text?"
+    choices: ["2:1", "3:1", "4.5:1", "7:1"]
+    answer: "4.5:1"
+    explanation: "4.5:1 for normal text and 3:1 for large text at AA. Kindling's tokens.test.ts checks every text color against 4.5:1."
+  - id: q7
+    kind: multiple_choice
+    difficulty: 2
+    prompt: "Why are Kindling's color tokens named --accent and --text-muted rather than --green and --grey?"
+    choices:
+      - "CSS forbids color names in variables"
+      - "Role names stay true when a theme changes the actual colors"
+      - "It makes the CSS file smaller"
+      - "Tailwind requires it"
+    answer: "Role names stay true when a theme changes the actual colors"
+    explanation: "A light theme can redefine --accent without renaming anything; --green would be a lie the moment it turned blue."
+  - id: q8
+    kind: multiple_choice
+    difficulty: 2
+    prompt: "You need a row of buttons side by side with even gaps. Which layout tool fits best?"
+    choices: ["Flexbox", "Grid with 12 rows", "Floats", "Absolute positioning"]
+    answer: "Flexbox"
+    explanation: "Flexbox lays things out in one direction with gap; grid is for rows and columns together."
+  - id: q9
+    kind: multiple_choice
+    difficulty: 3
+    prompt: "With grid-template-columns: 1fr 3fr and 800px of space (no gap), how wide is each column?"
+    choices: ["400px and 400px", "200px and 600px", "100px and 300px", "266px and 534px"]
+    answer: "200px and 600px"
+    explanation: "4 fractions in total, 800 / 4 = 200px each: 1 fraction = 200px, 3 fractions = 600px."
+  - id: q10
+    kind: multiple_choice
+    difficulty: 3
+    prompt: "In Kindling's App.tsx, the page uses md:grid. What happens on a phone narrower than 48rem?"
+    choices:
+      - "The grid still applies"
+      - "No grid: the sidebar stacks above the page, and the grid starts at 48rem (768px) and wider"
+      - "The sidebar is hidden"
+      - "The page scrolls sideways"
+    answer: "No grid: the sidebar stacks above the page, and the grid starts at 48rem (768px) and wider"
+    explanation: "Tailwind breakpoints are mobile-first min-width queries. md: means from 48rem up."
+  - id: q11
+    kind: multiple_choice
+    difficulty: 3
+    prompt: "Which media query lets a page switch off animations for users who asked their OS for less motion?"
+    choices: ["(max-width: 600px)", "(prefers-reduced-motion: reduce)", "(prefers-color-scheme: dark)", "(hover: none)"]
+    answer: "(prefers-reduced-motion: reduce)"
+    explanation: "Kindling's index.css sets animation and transition to none inside this query."
+  - id: q12
+    kind: multiple_choice
+    difficulty: 4
+    prompt: "WCAG 2.2 has two target size criteria. Which pairing is correct?"
+    choices:
+      - "2.5.8 (AA) 24 by 24 CSS px; 2.5.5 (AAA) 44 by 44 CSS px"
+      - "2.5.8 (AA) 44 by 44 CSS px; 2.5.5 (AAA) 24 by 24 CSS px"
+      - "Both require 48 by 48 CSS px"
+      - "Only phones are covered"
+    answer: "2.5.8 (AA) 24 by 24 CSS px; 2.5.5 (AAA) 44 by 44 CSS px"
+    explanation: "The AA minimum is 24 by 24 (with exceptions); the AAA enhanced target is 44 by 44. Kindling's design rules require 44px-tall controls."

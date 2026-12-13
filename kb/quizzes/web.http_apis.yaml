@@ -1,0 +1,97 @@
+topic: web.http_apis
+questions:
+  - id: q1
+    kind: multiple_choice
+    difficulty: 1
+    placement: true
+    prompt: "Which HTTP status class means the client sent a bad request?"
+    choices: ["2xx", "3xx", "4xx", "5xx"]
+    answer: "4xx"
+    explanation: "4xx is a client error (check what you sent); 5xx is a server error (check the server's logs)."
+  - id: q2
+    kind: multiple_choice
+    difficulty: 2
+    placement: true
+    prompt: "Which method should be used to read a resource without changing anything?"
+    choices: ["GET", "POST", "PUT", "DELETE"]
+    answer: "GET"
+    explanation: "GET is safe: it only reads."
+  - id: q3
+    kind: multiple_choice
+    difficulty: 2
+    placement: true
+    prompt: "What does 201 Created tell the client?"
+    choices: ["The request is still being processed", "A new resource was created", "Nothing was found", "The server crashed"]
+    answer: "A new resource was created"
+    explanation: "Kindling returns 201 when you tick a course lesson (POST /api/courses/{id}/lessons)."
+  - id: q4
+    kind: multiple_choice
+    difficulty: 3
+    placement: true
+    prompt: "Which method is idempotent: sending it twice has the same effect as sending it once?"
+    choices: ["POST", "PUT", "PATCH, always", "None of them"]
+    answer: "PUT"
+    explanation: "PUT sets a resource to a value; repeating it leaves the same result. POST may create a second record each time."
+  - id: q5
+    kind: multiple_choice
+    difficulty: 2
+    prompt: "Which of these is valid JSON?"
+    choices: ["{name: \"Kindling\"}", "{'name': 'Kindling'}", "{\"name\": \"Kindling\", \"parts\": 3}", "{\"name\": \"Kindling\",}"]
+    answer: "{\"name\": \"Kindling\", \"parts\": 3}"
+    explanation: "JSON needs double-quoted keys and strings, and no trailing comma."
+  - id: q6
+    kind: short_answer
+    difficulty: 2
+    prompt: "What status code does Kindling return for GET /api/topics/does.not_exist? (number)"
+    answer: "404"
+    explanation: "Not Found, with the body {\"detail\": \"Topic not found\"}."
+  - id: q7
+    kind: multiple_choice
+    difficulty: 3
+    prompt: "A script on another website sends a POST to Kindling with Content-Type: text/plain. What does Kindling reply?"
+    choices: ["200 OK", "404 Not Found", "415 Unsupported Media Type", "500 Internal Server Error"]
+    answer: "415 Unsupported Media Type"
+    explanation: "backend/app/security.py refuses writes that aren't JSON, which is part of its defense against cross-site request forgery."
+  - id: q8
+    kind: multiple_choice
+    difficulty: 3
+    prompt: "Why does requiring Content-Type: application/json help stop cross-site request forgery?"
+    choices:
+      - "JSON is encrypted"
+      - "Plain HTML forms can't send it, and a cross-site script must pass a CORS preflight that Kindling never grants"
+      - "Browsers block all POST requests to localhost"
+      - "JSON requests need a password"
+    answer: "Plain HTML forms can't send it, and a cross-site script must pass a CORS preflight that Kindling never grants"
+    explanation: "Forms send only form encodings or text/plain. A JSON request from another origin triggers a preflight first."
+  - id: q9
+    kind: multiple_choice
+    difficulty: 2
+    prompt: "In a REST-style API, which request best fits \"remove lesson 12 from my ticked lessons\"?"
+    choices: ["GET /api/removeLesson?n=12", "POST /api/delete", "DELETE /api/courses/{id}/lessons/passive/12", "PUT /api/lessons"]
+    answer: "DELETE /api/courses/{id}/lessons/passive/12"
+    explanation: "REST puts the noun (the resource) in the path and the verb in the method. This is Kindling's real untick route."
+  - id: q10
+    kind: multiple_choice
+    difficulty: 2
+    prompt: "What does it mean that HTTP is stateless?"
+    choices:
+      - "The server never stores any data"
+      - "Each request stands alone, so anything that must carry over (like a session) travels with every request"
+      - "Responses have no headers"
+      - "It only works without TLS"
+    answer: "Each request stands alone, so anything that must carry over (like a session) travels with every request"
+    explanation: "Cookies or an Authorization header carry identity on each request."
+  - id: q11
+    kind: multiple_choice
+    difficulty: 3
+    prompt: "You send a JSON body with an unexpected extra field to a Kindling write endpoint. Which status comes back?"
+    choices: ["200", "301", "422", "503"]
+    answer: "422"
+    explanation: "Request bodies forbid unknown fields, and FastAPI validation failures return 422 with a list of errors."
+  - id: q12
+    kind: multiple_choice
+    difficulty: 1
+    prompt: "In curl -i http://127.0.0.1:8000/api/health, what does -i add to the output?"
+    choices: ["The response status line and headers", "Interactive mode", "IPv6 only", "Ignore errors"]
+    answer: "The response status line and headers"
+    explanation: "Without -i, curl prints only the body. With it you see 200 OK and the security headers too."

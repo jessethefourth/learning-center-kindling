@@ -1,0 +1,98 @@
+topic: web.git
+questions:
+  - id: q1
+    kind: multiple_choice
+    difficulty: 1
+    placement: true
+    prompt: "Which command moves a change from your working tree into the staging area?"
+    choices: ["git commit", "git add", "git push", "git log"]
+    answer: "git add"
+    explanation: "git add stages a change; git commit then records the staged changes as a snapshot in history."
+  - id: q2
+    kind: multiple_choice
+    difficulty: 2
+    placement: true
+    prompt: "What is a Git branch?"
+    choices:
+      - "A full copy of the project folder on disk"
+      - "A movable name that points at a commit"
+      - "A backup stored on GitHub"
+      - "A list of ignored files"
+    answer: "A movable name that points at a commit"
+    explanation: "A branch is a lightweight pointer. When you commit on it, the name moves forward to the new commit."
+  - id: q3
+    kind: multiple_choice
+    difficulty: 3
+    placement: true
+    prompt: "A commit that teammates have already pulled introduced a bug. What is the safest way to undo it?"
+    choices: ["git reset --hard to before it and force-push", "git revert on that commit", "Delete the .git folder", "git commit --amend"]
+    answer: "git revert on that commit"
+    explanation: "revert adds a new commit that undoes the old one, so shared history isn't rewritten. Like a reversing entry in a ledger."
+  - id: q4
+    kind: multiple_choice
+    difficulty: 3
+    placement: true
+    prompt: "You add config.env to .gitignore, but it was committed last month. What is true?"
+    choices:
+      - "Git removes it from history automatically"
+      - "It is still tracked and still in old commits; untrack it with git rm --cached and rotate any secret in it"
+      - "It is deleted from your disk"
+      - "Nothing happens until you push"
+    answer: "It is still tracked and still in old commits; untrack it with git rm --cached and rotate any secret in it"
+    explanation: "The gitignore docs say files already tracked are not affected. Old commits keep the content, so a leaked secret must be changed."
+  - id: q5
+    kind: short_answer
+    difficulty: 2
+    prompt: "Which git subcommand lists where your branch has pointed recently, so you can find a commit you thought you lost? (one word)"
+    answer: "reflog"
+    explanation: "git reflog records every move of HEAD and branch tips, including after resets and amends."
+  - id: q6
+    kind: multiple_choice
+    difficulty: 2
+    prompt: "You staged notes.txt by mistake. Which command unstages it but keeps your edits on disk?"
+    choices: ["git restore notes.txt", "git restore --staged notes.txt", "git revert notes.txt", "git rm notes.txt"]
+    answer: "git restore --staged notes.txt"
+    explanation: "--staged works on the staging area only. Plain git restore would throw away your unstaged edits."
+  - id: q7
+    kind: multiple_choice
+    difficulty: 3
+    prompt: "Kindling's .gitignore has data/* followed by !data/.gitkeep. What is the effect?"
+    choices:
+      - "The whole data folder is tracked"
+      - "Everything inside data/ is ignored except the .gitkeep placeholder"
+      - "Nothing in data/ is ignored"
+      - "Only .gitkeep is ignored"
+    answer: "Everything inside data/ is ignored except the .gitkeep placeholder"
+    explanation: "data/* ignores the folder's contents (the progress database, backups) and ! re-includes one file, so the empty folder exists in a fresh clone."
+  - id: q8
+    kind: multiple_choice
+    difficulty: 2
+    prompt: "In .gitignore, what does the pattern build/ match?"
+    choices: ["Only a directory named build", "Only a file named build", "Both files and directories named build", "Everything except build"]
+    answer: "Only a directory named build"
+    explanation: "A trailing slash restricts a gitignore pattern to directories."
+  - id: q9
+    kind: multiple_choice
+    difficulty: 2
+    prompt: "Which is a well-formed Conventional Commit first line for fixing a broken login form?"
+    choices: ["Fixed stuff", "fix(web): login form submits on Enter again", "FIX!!! login", "web: changes"]
+    answer: "fix(web): login form submits on Enter again"
+    explanation: "Conventional Commits use type(scope): summary. The body after a blank line explains why."
+  - id: q10
+    kind: order
+    difficulty: 2
+    prompt: "Put these steps in order to get a new change onto the remote server."
+    choices: ["Edit the file", "git add the file", "git commit", "git push"]
+    answer: ["Edit the file", "git add the file", "git commit", "git push"]
+    explanation: "Working tree, then staging, then local history, then the remote."
+  - id: q11
+    kind: multiple_choice
+    difficulty: 3
+    prompt: "What does git remote -v show in the Kindling repo?"
+    choices:
+      - "The commit history"
+      - "The other copies of the repo it can push to and fetch from, with their URLs"
+      - "Uncommitted changes"
+      - "The ignored files"
+    answer: "The other copies of the repo it can push to and fetch from, with their URLs"
+    explanation: "A remote is a named copy elsewhere. Kindling has two: origin and learning-center."

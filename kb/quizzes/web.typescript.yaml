@@ -1,0 +1,83 @@
+topic: web.typescript
+questions:
+  - id: q1
+    kind: multiple_choice
+    difficulty: 2
+    placement: true
+    prompt: "When does TypeScript check your types?"
+    choices: ["While the browser runs the page", "Before running, when tsc checks the code; the types are then erased", "Only when an error is thrown", "On the server, for every request"]
+    answer: "Before running, when tsc checks the code; the types are then erased"
+    explanation: "The type checker works on the source code. What runs in the browser is plain JavaScript with the types removed."
+  - id: q2
+    kind: multiple_choice
+    difficulty: 2
+    placement: true
+    prompt: "type Grade = 'again' | 'hard' | 'good' | 'easy'. Which assignment is an error?"
+    choices: ["let g: Grade = 'good'", "let g: Grade = 'easy'", "let g: Grade = 'great'", "let g: Grade = 'again'"]
+    answer: "let g: Grade = 'great'"
+    explanation: "A union of literal types is a closed list. 'great' is not one of the four allowed strings."
+  - id: q3
+    kind: multiple_choice
+    difficulty: 2
+    prompt: "let count = 5; count = 'five'; There is no annotation. What does TypeScript do?"
+    choices: ["Nothing; without an annotation anything goes", "Reports an error, because it inferred count as number", "Converts 'five' to 5", "Changes count's type to string"]
+    answer: "Reports an error, because it inferred count as number"
+    explanation: "TypeScript infers a variable's type from its first value, so you rarely need to annotate local variables."
+  - id: q4
+    kind: multiple_choice
+    difficulty: 3
+    placement: true
+    prompt: "With strict mode on, why is function f(s: string | null) { return s.length; } an error?"
+    choices: ["length doesn't exist on strings", "s might be null, so it must be narrowed first", "Functions must declare a return type", "null is not a valid type"]
+    answer: "s might be null, so it must be narrowed first"
+    explanation: "Strict null checks make you prove a value isn't null, e.g. if (s === null) return 0; after that check TS knows s is a string."
+  - id: q5
+    kind: multiple_choice
+    difficulty: 2
+    prompt: "In type Lesson = { title: string; part?: number }, what does the ? mean?"
+    choices: ["part may be null only", "part is optional and may be left out", "part must be a positive number", "part is read-only"]
+    answer: "part is optional and may be left out"
+    explanation: "A ? after a property name makes it optional; its type becomes number | undefined."
+  - id: q6
+    kind: multiple_choice
+    difficulty: 3
+    placement: true
+    prompt: "Given function first<T>(items: T[]): T | undefined, what type does first(['a', 'b']) have?"
+    choices: ["T", "string", "string | undefined", "any"]
+    answer: "string | undefined"
+    explanation: "T is inferred as string from the argument, so the return type T | undefined becomes string | undefined."
+  - id: q7
+    kind: multiple_choice
+    difficulty: 3
+    prompt: "What is Exclude<'unknown' | 'learning' | 'tested_out', 'tested_out'>?"
+    choices: ["'tested_out'", "'unknown' | 'learning'", "'unknown' | 'learning' | 'tested_out'", "never"]
+    answer: "'unknown' | 'learning'"
+    explanation: "Exclude removes the listed members from a union. Kindling's ManualState uses it so you can't set a topic to tested_out by hand."
+  - id: q8
+    kind: multiple_choice
+    difficulty: 3
+    prompt: "Which type describes an object with one number for each Grade key?"
+    choices: ["Grade[]", "Record<Grade, number>", "Pick<Grade, number>", "Map<number, Grade>"]
+    answer: "Record<Grade, number>"
+    explanation: "Record<K, V> is an object whose keys are K and values are V. Kindling's STATE_LABELS is a Record<MasteryState, string>."
+  - id: q9
+    kind: multiple_choice
+    difficulty: 4
+    prompt: "Data arrives from an outside API you don't control. What is the safest type to give it before checking it?"
+    choices: ["any", "unknown", "The expected type, using as", "never"]
+    answer: "unknown"
+    explanation: "unknown forces you to narrow or validate before using the value. any switches checking off, and as asserts without checking anything."
+  - id: q10
+    kind: multiple_choice
+    difficulty: 4
+    prompt: "A variable is typed { balance: number }, but the server actually sent { \"balance\": \"1250\" } and the code used as to accept it. What happens at runtime?"
+    choices: ["TypeScript throws a type error", "The browser converts the string to a number", "The string is used as-is, and bugs like '1250' + 250 = '1250250' can follow", "The request is retried"]
+    answer: "The string is used as-is, and bugs like '1250' + 250 = '1250250' can follow"
+    explanation: "Types are erased before the code runs, so they can't check incoming data. Untrusted input needs runtime validation (in Kindling, the backend's Pydantic models)."
+  - id: q11
+    kind: multiple_choice
+    difficulty: 2
+    prompt: "What return type should async function load() { return 5; } have?"
+    choices: ["number", "Promise<number>", "void", "async<number>"]
+    answer: "Promise<number>"
+    explanation: "An async function always returns a promise, so the 5 is delivered as Promise<number>."

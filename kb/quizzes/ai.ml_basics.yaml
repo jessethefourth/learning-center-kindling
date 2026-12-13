@@ -1,0 +1,89 @@
+topic: ai.ml_basics
+questions:
+  - id: q1
+    kind: multiple_choice
+    difficulty: 1
+    placement: true
+    prompt: "What is the main difference between traditional software and machine learning?"
+    choices: ["ML runs only on GPUs", "In ML the computer learns a rule from labelled examples instead of a person writing the rule", "ML never makes mistakes on new data", "Traditional software cannot use numbers"]
+    answer: "In ML the computer learns a rule from labelled examples instead of a person writing the rule"
+    explanation: "Traditional code applies rules someone wrote (like Kindling's hand-set recommender weights). ML adjusts its parameters until its answers fit the examples."
+  - id: q2
+    kind: multiple_choice
+    difficulty: 2
+    placement: true
+    prompt: "A phishing detector reads each email's link count and sender age and predicts phishing or legitimate. In ML terms, what is \"phishing or legitimate\"?"
+    choices: ["A feature", "The label", "The loss", "A parameter"]
+    answer: "The label"
+    explanation: "Features are the inputs (link count, sender age). The label is the right answer the model learns to predict."
+  - id: q3
+    kind: multiple_choice
+    difficulty: 2
+    placement: true
+    prompt: "Predicting tomorrow's network bandwidth use in gigabytes is which kind of task?"
+    choices: ["Classification", "Regression", "Clustering", "Reinforcement learning"]
+    answer: "Regression"
+    explanation: "Regression predicts a number; classification predicts a category."
+  - id: q4
+    kind: multiple_choice
+    difficulty: 2
+    prompt: "A tool groups thousands of hosts by similar traffic patterns with no labels provided. Which family of ML is this?"
+    choices: ["Supervised learning", "Unsupervised learning", "Reinforcement learning", "Rule-based software"]
+    answer: "Unsupervised learning"
+    explanation: "With no labels, the model finds structure on its own. Clustering is a classic unsupervised task."
+  - id: q5
+    kind: order
+    difficulty: 2
+    prompt: "Put one round of the training loop in order."
+    choices: ["Start with a guess for the parameters", "Run the training examples through the model", "Compute the loss", "Adjust the parameters to reduce the loss"]
+    answer: ["Start with a guess for the parameters", "Run the training examples through the model", "Compute the loss", "Adjust the parameters to reduce the loss"]
+    explanation: "Guess, measure, adjust, then repeat many times. Gradient descent is the usual way to choose the adjustment."
+  - id: q6
+    kind: multiple_choice
+    difficulty: 3
+    placement: true
+    prompt: "A model scores 99% on its training data but 60% on new data. What is the most likely problem?"
+    choices: ["Underfitting", "Overfitting", "Too much test data", "The labels are features"]
+    answer: "Overfitting"
+    explanation: "It memorised the training examples, noise included, instead of the general pattern, so it fails on data it hasn't seen."
+  - id: q7
+    kind: multiple_choice
+    difficulty: 2
+    prompt: "Why is a test set kept apart from training?"
+    choices: ["To make training faster", "So the final score shows how the model does on data it has never seen", "Because test data has no labels", "To store the model's parameters"]
+    answer: "So the final score shows how the model does on data it has never seen"
+    explanation: "Grading a model on its own training examples is like taking an exam with the answer key: the score proves nothing."
+  - id: q8
+    kind: multiple_choice
+    difficulty: 3
+    prompt: "In a fraud detector (fraud = positive), a legitimate purchase is blocked as fraud. Which outcome is that?"
+    choices: ["True positive", "False positive", "False negative", "True negative"]
+    answer: "False positive"
+    explanation: "The model said positive (fraud) and was wrong: a false alarm."
+  - id: q9
+    kind: short_answer
+    difficulty: 3
+    prompt: "A detector flags 50 logins; 20 of them are real attacks. What is its precision, as a percentage? (number only)"
+    answer: "40"
+    explanation: "Precision = TP / (TP + FP) = 20 / 50 = 0.40 = 40%."
+  - id: q10
+    kind: multiple_choice
+    difficulty: 3
+    prompt: "There are 50 real attacks in a log and a detector catches 40 of them. What is its recall?"
+    choices: ["40%", "50%", "80%", "90%"]
+    answer: "80%"
+    explanation: "Recall = TP / (TP + FN) = 40 / 50 = 80%."
+  - id: q11
+    kind: multiple_choice
+    difficulty: 4
+    prompt: "2% of transactions are fraud. A model that always answers \"legitimate\" has what accuracy, and why is that misleading?"
+    choices: ["2%, because it catches no fraud", "50%, because it guesses", "98%, but it catches no fraud at all", "100%, because it never raises a false alarm"]
+    answer: "98%, but it catches no fraud at all"
+    explanation: "It is right on the 98% legitimate cases and has 0% recall. For rare events, look at precision and recall, not accuracy."
+  - id: q12
+    kind: multiple_choice
+    difficulty: 4
+    prompt: "A loan-default model includes the feature \"sent to collections\", recorded only after a customer defaults. What problem is this?"
+    choices: ["Drift", "Data leakage", "Underfitting", "Unsupervised learning"]
+    answer: "Data leakage"
+    explanation: "The feature contains the answer. Test scores look great, but at prediction time the field is always empty, so the model is useless in practice."

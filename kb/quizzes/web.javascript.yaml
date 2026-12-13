@@ -1,0 +1,90 @@
+topic: web.javascript
+questions:
+  - id: q1
+    kind: multiple_choice
+    difficulty: 1
+    placement: true
+    prompt: "Which keyword declares a variable that can never be reassigned?"
+    choices: ["let", "var", "const", "static"]
+    answer: "const"
+    explanation: "const fixes the name to one value. let allows reassignment, and var is the old, looser keyword to avoid in new code."
+  - id: q2
+    kind: multiple_choice
+    difficulty: 2
+    placement: true
+    prompt: "What does '7' + 2 evaluate to in JavaScript?"
+    choices: ["9", "\"72\"", "\"9\"", "An error"]
+    answer: "\"72\""
+    explanation: "When one side of + is a string, JavaScript converts the other side to text and joins them. ('7' * 2 would give 14, because * only works on numbers.)"
+  - id: q3
+    kind: multiple_choice
+    difficulty: 2
+    placement: true
+    prompt: "Why should you compare with === instead of ==?"
+    choices: ["=== is faster to type", "=== also checks the type, so '5' === 5 is false", "== only works on strings", "=== converts both sides to numbers first"]
+    answer: "=== also checks the type, so '5' === 5 is false"
+    explanation: "== converts types before comparing, with surprising rules ('5' == 5 is true). === needs the same type and value."
+  - id: q4
+    kind: multiple_choice
+    difficulty: 3
+    placement: true
+    prompt: "const n = 0; What do n || 10 and n ?? 10 give?"
+    choices: ["10 and 10", "0 and 0", "10 and 0", "0 and 10"]
+    answer: "10 and 0"
+    explanation: "|| falls back for any falsy value, and 0 is falsy. ?? only falls back for null or undefined, so the real value 0 stays."
+  - id: q5
+    kind: short_answer
+    difficulty: 2
+    prompt: "What does String(9).padStart(3, '0') return? Type the characters only, without quotes."
+    answer: "009"
+    explanation: "padStart adds '0' on the left until the string is 3 characters long."
+  - id: q6
+    kind: multiple_choice
+    difficulty: 2
+    placement: true
+    prompt: "Which of these values is truthy?"
+    choices: ["0", "''", "null", "'0'"]
+    answer: "'0'"
+    explanation: "The falsy values are false, 0, '', null, undefined and NaN. '0' is a non-empty string, so it is truthy."
+  - id: q7
+    kind: multiple_choice
+    difficulty: 3
+    prompt: "What does [1, 2, 3, 4, 5].filter((n) => n > 2).map((n) => n * 2) return?"
+    choices: ["[2, 4, 6, 8, 10]", "[6, 8, 10]", "[3, 4, 5]", "24"]
+    answer: "[6, 8, 10]"
+    explanation: "filter keeps 3, 4 and 5; map then doubles each one."
+  - id: q8
+    kind: multiple_choice
+    difficulty: 3
+    prompt: "What does [4, 15, 2].sort() return?"
+    choices: ["[2, 4, 15]", "[15, 2, 4]", "[15, 4, 2]", "[4, 15, 2]"]
+    answer: "[15, 2, 4]"
+    explanation: "Without a comparison function, sort compares items as text: '15' comes before '2', which comes before '4'. Use .sort((a, b) => a - b) for numbers."
+  - id: q9
+    kind: multiple_choice
+    difficulty: 3
+    prompt: "const a = { total: 1 }; const b = a; b.total = 5; What is a.total?"
+    choices: ["1", "5", "undefined", "An error, because a is const"]
+    answer: "5"
+    explanation: "Objects are passed by reference: a and b point at the same object. const only stops the name being reassigned, not the contents changing. { ...a } would make a copy."
+  - id: q10
+    kind: multiple_choice
+    difficulty: 3
+    prompt: "A news headline comes from an outside feed. Which line shows it on the page safely?"
+    choices: ["el.innerHTML = headline", "el.textContent = headline", "document.write(headline)", "el.outerHTML = headline"]
+    answer: "el.textContent = headline"
+    explanation: "textContent inserts plain text. The others parse the string as HTML, so a hidden script or event-handler attribute could run: cross-site scripting (XSS)."
+  - id: q11
+    kind: multiple_choice
+    difficulty: 4
+    prompt: "The server answers a fetch with status 500. What happens at const r = await fetch(url)?"
+    choices: ["fetch throws an error", "r is set, and r.ok is false", "r is null", "The page reloads"]
+    answer: "r is set, and r.ok is false"
+    explanation: "fetch only rejects on network failure. Any HTTP reply, even 404 or 500, resolves; that's why Kindling's getJson checks response.ok and throws an ApiError itself."
+  - id: q12
+    kind: order
+    difficulty: 4
+    prompt: "Put the console output in order: console.log('A'); setTimeout(() => console.log('B'), 0); console.log('C');"
+    choices: ["A", "C", "B"]
+    answer: ["A", "C", "B"]
+    explanation: "setTimeout schedules its callback for later, even with 0 ms; it waits until the current code has finished, so C prints before B."

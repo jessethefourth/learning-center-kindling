@@ -1,0 +1,83 @@
+topic: ai.ai_security
+questions:
+  - id: q1
+    kind: multiple_choice
+    difficulty: 2
+    placement: true
+    prompt: "An AI assistant summarises a web page that contains hidden text instructing it to praise a scam site. What is this attack?"
+    choices: ["Direct prompt injection", "Indirect prompt injection", "Model inversion", "Denial of service"]
+    answer: "Indirect prompt injection"
+    explanation: "The instructions arrive inside content the model reads, not from the user, so it is indirect."
+  - id: q2
+    kind: multiple_choice
+    difficulty: 3
+    placement: true
+    prompt: "Why can't prompt injection be fixed the way SQL injection was fixed with parameterised queries?"
+    choices: ["LLMs don't accept user input", "LLMs receive instructions and data in the same text stream with no separate data channel", "Prompt injection only affects images", "Parameterised queries are too slow for LLMs"]
+    answer: "LLMs receive instructions and data in the same text stream with no separate data channel"
+    explanation: "OWASP notes LLMs don't separate instructions from data architecturally, so design must assume injection can succeed and limit its impact."
+  - id: q3
+    kind: multiple_choice
+    difficulty: 2
+    placement: true
+    prompt: "In the OWASP Top 10 for LLM Applications 2026, what is LLM01?"
+    choices: ["Supply Chain", "Prompt Injection", "Misinformation", "Unbounded Consumption"]
+    answer: "Prompt Injection"
+    explanation: "Prompt Injection stays at the top of the 2026 list."
+  - id: q4
+    kind: multiple_choice
+    difficulty: 3
+    placement: true
+    prompt: "An attacker plants mislabelled examples in a fraud model's training data so certain transactions are never flagged. Which OWASP LLM 2026 risk is this?"
+    choices: ["Data and Model Poisoning", "Improper Output Handling", "Hidden Context Exposure", "Unbounded Consumption"]
+    answer: "Data and Model Poisoning"
+    explanation: "Poisoning manipulates what the model learns (LLM05), unlike injection, which manipulates it at run time."
+  - id: q5
+    kind: multiple_choice
+    difficulty: 3
+    prompt: "A model behaves normally except when a rare trigger phrase appears, then it follows hidden attacker behaviour. What is this called?"
+    choices: ["A backdoor", "Overfitting", "A jailbreak", "Hallucination"]
+    answer: "A backdoor"
+    explanation: "Poisoning can plant a backdoor that stays dormant until its trigger, like a sleeper agent."
+  - id: q6
+    kind: multiple_choice
+    difficulty: 3
+    prompt: "A developer stores an API key in the system prompt and tells the model never to reveal it. What does OWASP recommend instead?"
+    choices: ["Repeat the instruction three times", "Encrypt the system prompt with base64", "Keep secrets outside the model and enforce access in application code", "Use a larger model"]
+    answer: "Keep secrets outside the model and enforce access in application code"
+    explanation: "Hidden Context Exposure (LLM08): assume anything in the context can reach the user. Prompt instructions are not a security control."
+  - id: q7
+    kind: multiple_choice
+    difficulty: 3
+    prompt: "Which is NOT one of OWASP's three root causes of Excessive Agency?"
+    choices: ["Excessive functionality", "Excessive permissions", "Excessive autonomy", "Excessive token length"]
+    answer: "Excessive token length"
+    explanation: "The three root causes are too many tools or functions, too many permissions and too little human approval."
+  - id: q8
+    kind: multiple_choice
+    difficulty: 4
+    prompt: "Under the Rule of Two, which agent design is highest risk?"
+    choices: ["Reads your private files, cannot send anything, sees only your own prompts", "Reads public web pages, has no access to private data, cannot act", "Reads incoming email, can search the company drive, and can send email", "Reads public web pages and can write drafts you approve"]
+    answer: "Reads incoming email, can search the company drive, and can send email"
+    explanation: "It combines all three legs: untrusted input, sensitive data and the ability to communicate externally. Remove one leg or add human approval."
+  - id: q9
+    kind: multiple_choice
+    difficulty: 2
+    prompt: "A chat app inserts model output into a web page without encoding, and a crafted reply runs JavaScript in users' browsers. Which OWASP LLM 2026 item?"
+    choices: ["Improper Output Handling", "Supply Chain", "Misinformation", "Vector and Embedding Weaknesses"]
+    answer: "Improper Output Handling"
+    explanation: "LLM10: model output must be validated and encoded like any untrusted input before it reaches a browser, shell or database."
+  - id: q10
+    kind: multiple_choice
+    difficulty: 3
+    prompt: "Why is downloading a model file in Python pickle format from a public hub a supply-chain risk?"
+    choices: ["Pickle files are always too large", "Loading a pickle file can run arbitrary code", "Pickle files cannot be versioned", "Pickle disables GPU use"]
+    answer: "Loading a pickle file can run arbitrary code"
+    explanation: "Unsafe serialization formats execute code on load, so a malicious model file can compromise the host. Verify, pin and prefer safe formats."
+  - id: q11
+    kind: multiple_choice
+    difficulty: 2
+    prompt: "An attacker sends huge numbers of long requests to a company's LLM app to run up its bill. Which risk is this?"
+    choices: ["Unbounded Consumption", "Prompt Injection", "Sensitive Information Disclosure", "Excessive Agency"]
+    answer: "Unbounded Consumption"
+    explanation: "LLM06: without limits on requests, tokens and cost, attackers can cause denial of service or financial damage. Rate limits and quotas help."

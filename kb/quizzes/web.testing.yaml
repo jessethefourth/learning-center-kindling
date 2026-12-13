@@ -1,0 +1,111 @@
+topic: web.testing
+questions:
+  - id: q1
+    kind: multiple_choice
+    difficulty: 1
+    placement: true
+    prompt: "What is a regression?"
+    choices:
+      - "Something that used to work breaks after a change"
+      - "A test that runs slower than before"
+      - "A statistics formula used in test reports"
+      - "A feature that was removed on purpose"
+    answer: "Something that used to work breaks after a change"
+    explanation: "Automated tests re-check old behavior on every change, so regressions are caught before they ship."
+  - id: q2
+    kind: order
+    difficulty: 2
+    placement: true
+    prompt: "Put the three steps of a typical test in order."
+    choices: ["Arrange", "Act", "Assert"]
+    answer: ["Arrange", "Act", "Assert"]
+    explanation: "Set up inputs and the world, call the thing under test, then check the result."
+  - id: q3
+    kind: multiple_choice
+    difficulty: 2
+    placement: true
+    prompt: "How does a pytest test function receive a fixture?"
+    choices:
+      - "By naming the fixture as one of its parameters"
+      - "By importing it from the pytest module"
+      - "By calling fixture() at the top of the test"
+      - "Fixtures are global variables, so nothing is needed"
+    answer: "By naming the fixture as one of its parameters"
+    explanation: "pytest matches each argument name to a fixture, runs it and passes in the result, e.g. def test_x(client):"
+  - id: q4
+    kind: multiple_choice
+    difficulty: 3
+    placement: true
+    prompt: "In Vitest, why does expect({ a: 1 }).toBe({ a: 1 }) fail?"
+    choices:
+      - "toBe checks identity (Object.is), and these are two different objects; use toEqual"
+      - "Objects can't be compared in tests"
+      - "toBe only works with strings"
+      - "The keys are in the wrong order"
+    answer: "toBe checks identity (Object.is), and these are two different objects; use toEqual"
+    explanation: "toEqual compares contents deeply. toBe is for primitives like numbers and strings, or for checking it's the very same object."
+  - id: q5
+    kind: multiple_choice
+    difficulty: 2
+    prompt: "Which pytest feature runs one test body once for each of several inputs?"
+    choices: ["@pytest.fixture", "@pytest.mark.parametrize", "conftest.py", "assert"]
+    answer: "@pytest.mark.parametrize"
+    explanation: "Each value becomes its own reported test case. Vitest's equivalent is it.each."
+  - id: q6
+    kind: multiple_choice
+    difficulty: 3
+    prompt: "Kindling's client fixture builds the app on a new SQLite file in tmp_path for every test. What's the main benefit?"
+    choices:
+      - "Tests are isolated and the owner's real database is never touched"
+      - "Tests run on a remote server"
+      - "It makes the database faster in production"
+      - "It skips tests that need a database"
+    answer: "Tests are isolated and the owner's real database is never touched"
+    explanation: "Each test gets fresh data, so tests can't affect each other and can run in any order."
+  - id: q7
+    kind: multiple_choice
+    difficulty: 2
+    prompt: "A test sends a real HTTP request to the FastAPI app and checks what was saved in the database. What kind of test is it?"
+    choices: ["Unit test", "Integration test", "End-to-end browser test", "Load test"]
+    answer: "Integration test"
+    explanation: "It checks several parts working together (route, validation, database). A unit test checks one small function in isolation."
+  - id: q8
+    kind: multiple_choice
+    difficulty: 3
+    prompt: "A test passes on most days but fails on Sundays because the code calls the current date inside. What's the best fix?"
+    choices:
+      - "Pass the date into the function, and give the test a fixed date"
+      - "Re-run the test until it passes"
+      - "Delete the test"
+      - "Only run the test on weekdays"
+    answer: "Pass the date into the function, and give the test a fixed date"
+    explanation: "That's a flaky test. Injecting the date makes it repeatable; Kindling's recommender tests use a fixed NOW."
+  - id: q9
+    kind: multiple_choice
+    difficulty: 3
+    prompt: "You find a bug. What should you do before changing the code?"
+    choices:
+      - "Write a test that reproduces it and watch it fail"
+      - "Turn off the test suite"
+      - "Rewrite the whole module"
+      - "Delete the tests that cover that area"
+    answer: "Write a test that reproduces it and watch it fail"
+    explanation: "Then fix the code so the test passes. The bug can't silently return, and the failing run proves the test really checks it."
+  - id: q10
+    kind: multiple_choice
+    difficulty: 4
+    prompt: "Why does Kindling keep decisions like partFromSearch in frontend/src/lib instead of inside page components?"
+    choices:
+      - "Pure functions can be tested directly and quickly, without rendering a page"
+      - "Pages are not allowed to contain functions"
+      - "Vitest can only read files in src/lib"
+      - "It makes the app load faster for visitors"
+    answer: "Pure functions can be tested directly and quickly, without rendering a page"
+    explanation: "Same input, same output, no screen or network: the tests just call the function. Components stay thin and call it."
+  - id: q11
+    kind: multiple_choice
+    difficulty: 3
+    prompt: "Which test from the testing pyramid should you have the most of?"
+    choices: ["Fast unit tests", "End-to-end browser tests", "Manual tests", "Integration tests"]
+    answer: "Fast unit tests"
+    explanation: "Many fast unit tests, fewer integration tests and very few slow end-to-end tests give quick, reliable feedback."

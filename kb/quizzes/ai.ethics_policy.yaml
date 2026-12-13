@@ -1,0 +1,83 @@
+topic: ai.ethics_policy
+questions:
+  - id: q1
+    kind: multiple_choice
+    difficulty: 2
+    placement: true
+    prompt: "A hiring model had the \"sex\" field removed but still favours men. What is the most likely reason?"
+    choices: ["The model is overfitting to the test set", "A proxy variable correlated with sex still carries the pattern", "Removing fields always increases bias", "The model has too few parameters"]
+    answer: "A proxy variable correlated with sex still carries the pattern"
+    explanation: "Other features (gaps in employment, certain clubs or first names) can stand in for the removed one."
+  - id: q2
+    kind: multiple_choice
+    difficulty: 2
+    placement: true
+    prompt: "How does the EU AI Act decide which rules apply to an AI system?"
+    choices: ["By the size of the company", "By the risk level of how the system is used", "By the programming language", "Only by whether it is open source"]
+    answer: "By the risk level of how the system is used"
+    explanation: "It is risk-based: banned, high-risk, transparency risk and minimal risk tiers, with obligations growing with risk."
+  - id: q3
+    kind: multiple_choice
+    difficulty: 2
+    placement: true
+    prompt: "Under the EU AI Act, a bank's credit scoring model is in which tier?"
+    choices: ["Unacceptable (banned)", "High risk", "Transparency risk", "Minimal risk"]
+    answer: "High risk"
+    explanation: "The European Commission lists credit scoring among high-risk uses, alongside CV sorting for recruitment."
+  - id: q4
+    kind: multiple_choice
+    difficulty: 2
+    prompt: "Which of these is a banned practice under the EU AI Act?"
+    choices: ["A spam filter", "A customer-service chatbot", "Social scoring", "AI in a video game"]
+    answer: "Social scoring"
+    explanation: "Social scoring is a prohibited practice. Spam filters and games are minimal risk; chatbots carry transparency duties."
+  - id: q5
+    kind: multiple_choice
+    difficulty: 2
+    prompt: "What is the main EU AI Act duty for a website chatbot?"
+    choices: ["It must be registered as high risk", "Users must be told they are interacting with a machine", "It is banned", "It needs no disclosure at all"]
+    answer: "Users must be told they are interacting with a machine"
+    explanation: "Chatbots fall under transparency risk: disclose that it's AI."
+  - id: q6
+    kind: multiple_choice
+    difficulty: 3
+    placement: true
+    prompt: "Which statement about the NIST AI Risk Management Framework is true?"
+    choices: ["It is a federal law with fines", "It is voluntary guidance organised into Govern, Map, Measure and Manage", "It only applies to EU companies", "It replaced the EU AI Act"]
+    answer: "It is voluntary guidance organised into Govern, Map, Measure and Manage"
+    explanation: "NIST describes the AI RMF as guidelines for voluntary use, built around four functions."
+  - id: q7
+    kind: multiple_choice
+    difficulty: 3
+    prompt: "Which NIST AI RMF function covers testing a model's error rates across groups and tracking them over time?"
+    choices: ["Govern", "Map", "Measure", "Manage"]
+    answer: "Measure"
+    explanation: "Measure is where risks are tested and tracked with evaluations and metrics. Manage then acts on the results."
+  - id: q8
+    kind: multiple_choice
+    difficulty: 3
+    prompt: "Which is one of the NIST AI RMF's seven characteristics of trustworthy AI?"
+    choices: ["Fair with harmful bias managed", "Open source", "Profitable", "Fully autonomous"]
+    answer: "Fair with harmful bias managed"
+    explanation: "The seven are valid and reliable; safe; secure and resilient; accountable and transparent; explainable and interpretable; privacy-enhanced; and fair with harmful bias managed."
+  - id: q9
+    kind: multiple_choice
+    difficulty: 4
+    prompt: "After the 2026 Digital Omnibus on AI, when do the EU AI Act's high-risk rules for stand-alone uses such as hiring and credit scoring apply?"
+    choices: ["2 February 2025", "2 August 2026", "2 December 2027", "2 August 2028"]
+    answer: "2 December 2027"
+    explanation: "The Omnibus moved stand-alone (Annex III) high-risk rules to 2 December 2027 and product-embedded (Annex I) ones to 2 August 2028."
+  - id: q10
+    kind: order
+    difficulty: 4
+    prompt: "Put these EU AI Act milestones in date order, earliest first."
+    choices: ["The Act enters into force", "Prohibited practices banned", "Rules for general-purpose AI models apply", "High-risk rules for stand-alone uses apply"]
+    answer: ["The Act enters into force", "Prohibited practices banned", "Rules for general-purpose AI models apply", "High-risk rules for stand-alone uses apply"]
+    explanation: "1 August 2024, 2 February 2025, 2 August 2025, then 2 December 2027 after the Omnibus delay."
+  - id: q11
+    kind: multiple_choice
+    difficulty: 3
+    prompt: "A loan applicant is refused and the bank can only say \"the model said no\". Which ethical concern is this mainly about?"
+    choices: ["Labour", "Accountability and transparency", "Unbounded consumption", "Data poisoning"]
+    answer: "Accountability and transparency"
+    explanation: "Nobody can explain the decision or answer for it. High-risk rules require documentation, logging and human oversight for this reason."
