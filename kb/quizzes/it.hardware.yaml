@@ -1,0 +1,82 @@
+topic: it.hardware
+questions:
+  - id: q1
+    kind: multiple_choice
+    difficulty: 1
+    placement: true
+    prompt: "A PC slows to a crawl when many browser tabs are open, and the disk light stays on. Which part is the likely bottleneck?"
+    choices: ["CPU", "RAM", "PSU", "NIC"]
+    answer: "RAM"
+    explanation: "When RAM runs out, the OS swaps memory to disk, which is far slower. Constant disk activity during heavy use is the classic sign."
+  - id: q2
+    kind: multiple_choice
+    difficulty: 2
+    placement: true
+    prompt: "What does ECC RAM add over ordinary RAM?"
+    choices: ["Higher clock speeds", "Detection and correction of single-bit memory errors", "Data that survives power loss", "Built-in encryption"]
+    answer: "Detection and correction of single-bit memory errors"
+    explanation: "Error-correcting code memory catches and fixes single-bit errors, which is why servers use it. It needs CPU and motherboard support."
+  - id: q3
+    kind: multiple_choice
+    difficulty: 2
+    placement: true
+    prompt: "A file server uses RAID 1. A user deletes an important folder. What happens?"
+    choices: ["The mirror disk still has the folder", "The folder is deleted on both disks", "RAID 1 blocks the deletion", "The folder moves to the parity disk"]
+    answer: "The folder is deleted on both disks"
+    explanation: "RAID mirrors every write, including deletions. It protects against a disk failing, not against mistakes or ransomware; that's what backups are for."
+  - id: q4
+    kind: multiple_choice
+    difficulty: 2
+    placement: true
+    prompt: "Which component stores keys and records boot measurements so disk encryption can detect tampering?"
+    choices: ["BMC", "TPM", "CMOS battery", "Chipset"]
+    answer: "TPM"
+    explanation: "The trusted platform module holds keys and measures the boot chain. BitLocker and LUKS can bind the disk key to it."
+  - id: q5
+    kind: multiple_choice
+    difficulty: 1
+    prompt: "Which version of TPM does Windows 11 require?"
+    choices: ["1.2", "2.0", "3.0", "No TPM is required"]
+    answer: "2.0"
+    explanation: "Microsoft's Windows 11 system requirements list TPM version 2.0, along with UEFI firmware that supports Secure Boot."
+  - id: q6
+    kind: multiple_choice
+    difficulty: 3
+    prompt: "A hypervisor runs VMs very slowly and warns that hardware acceleration is unavailable. What should you check first?"
+    choices: ["That VT-x or AMD-V is enabled in UEFI", "That the PSU is large enough", "That the NIC is in full duplex", "That Secure Boot is disabled"]
+    answer: "That VT-x or AMD-V is enabled in UEFI"
+    explanation: "Hypervisors need the CPU's virtualization extensions, which are often off by default in firmware setup."
+  - id: q7
+    kind: short_answer
+    difficulty: 2
+    prompt: "Which Linux command lists PCIe devices such as the GPU, NIC and NVMe controller? (command name only)"
+    answer: "lspci"
+    explanation: "lspci lists devices on the PCI/PCIe bus. lsusb does the same for USB, lsblk for block devices."
+  - id: q8
+    kind: multiple_choice
+    difficulty: 3
+    prompt: "Two switches are joined with fiber. Each SFP module works elsewhere, but the link won't come up. What's the most likely cause?"
+    choices: ["The modules don't match each other or the fiber type", "The switches need ECC RAM", "The MAC addresses are the same", "The TPM is disabled"]
+    answer: "The modules don't match each other or the fiber type"
+    explanation: "Transceivers must match at both ends, e.g. single-mode optics on single-mode fiber at the same speed. Swapped TX/RX strands are the other usual suspect."
+  - id: q9
+    kind: multiple_choice
+    difficulty: 3
+    prompt: "Why should a server's out-of-band management port (BMC, such as iDRAC or iLO) be on a separate management network?"
+    choices: ["It's faster there", "It can power-cycle the server and see its console, so it's a high-value target", "It only works without DHCP", "It needs PoE"]
+    answer: "It can power-cycle the server and see its console, so it's a high-value target"
+    explanation: "The BMC gives full control of the machine even when the OS is down. Isolating it limits who can reach it."
+  - id: q10
+    kind: multiple_choice
+    difficulty: 2
+    prompt: "A PC reboots only when gaming, never when idle. Temperatures are normal. Which part do you suspect first?"
+    choices: ["The PSU", "The keyboard", "The NIC", "The CMOS battery"]
+    answer: "The PSU"
+    explanation: "Reboots under heavy load with normal temperatures point to a power supply that can't deliver enough or is failing."
+  - id: q11
+    kind: multiple_choice
+    difficulty: 3
+    prompt: "A NAS has a 2.5 Gbps NIC but copies top out near gigabit speed. ethtool shows Speed 1000Mb/s. What does that tell you?"
+    choices: ["The disks are failing", "The link negotiated at 1 Gbps, likely because the switch port or cable supports only gigabit", "The CPU is too slow", "RAID 1 halves network speed"]
+    answer: "The link negotiated at 1 Gbps, likely because the switch port or cable supports only gigabit"
+    explanation: "Link speed is negotiated with the other end. A gigabit switch port caps the link no matter how fast the NIC is."

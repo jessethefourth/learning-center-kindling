@@ -1,0 +1,82 @@
+topic: it.os_basics
+questions:
+  - id: q1
+    kind: multiple_choice
+    difficulty: 1
+    placement: true
+    prompt: "A laptop shows the IP address 169.254.12.40. What does that most likely mean?"
+    choices: ["It has a static IP", "It didn't get a DHCP lease and assigned itself an APIPA address", "DNS is down", "It's on a VPN"]
+    answer: "It didn't get a DHCP lease and assigned itself an APIPA address"
+    explanation: "169.254.0.0/16 is the automatic private (link-local) range a client uses when no DHCP server answers."
+  - id: q2
+    kind: multiple_choice
+    difficulty: 1
+    placement: true
+    prompt: "Which is the native file system of current macOS?"
+    choices: ["NTFS", "APFS", "ext4", "FAT32"]
+    answer: "APFS"
+    explanation: "Apple File System is macOS's default. Windows uses NTFS; Linux commonly uses ext4, Btrfs or XFS."
+  - id: q3
+    kind: multiple_choice
+    difficulty: 2
+    placement: true
+    prompt: "Which tool is the Linux equivalent of Windows Event Viewer on a systemd system?"
+    choices: ["journalctl", "lsmod", "top", "nmcli"]
+    answer: "journalctl"
+    explanation: "journalctl reads the systemd journal, where services and the kernel log their events."
+  - id: q4
+    kind: multiple_choice
+    difficulty: 2
+    placement: true
+    prompt: "A user can ping 8.8.8.8 but can't reach any website by name. What do you check next?"
+    choices: ["The default gateway", "DNS settings, then the DNS cache and hosts file", "The NIC driver", "The subnet mask"]
+    answer: "DNS settings, then the DNS cache and hosts file"
+    explanation: "Reaching an internet IP proves the address, mask and gateway work. Name resolution is what's failing."
+  - id: q5
+    kind: order
+    difficulty: 2
+    prompt: "Put the boot stages in order."
+    choices: ["Firmware (UEFI) and POST", "Boot loader", "Kernel loads drivers and mounts root", "Service manager starts services", "User login"]
+    answer: ["Firmware (UEFI) and POST", "Boot loader", "Kernel loads drivers and mounts root", "Service manager starts services", "User login"]
+    explanation: "Firmware finds the boot loader, which loads the kernel, which starts the init/service manager (systemd, launchd or the Windows Service Control Manager), and then users log in."
+  - id: q6
+    kind: multiple_choice
+    difficulty: 2
+    prompt: "Why do attackers like to edit the hosts file?"
+    choices: ["It disables the firewall", "Its entries are used before DNS, so they can redirect a name to a malicious address", "It stores passwords", "It controls which services start at boot"]
+    answer: "Its entries are used before DNS, so they can redirect a name to a malicious address"
+    explanation: "The hosts file is checked before the DNS server, so a planted entry silently sends, say, a bank's name to an attacker's server."
+  - id: q7
+    kind: short_answer
+    difficulty: 2
+    prompt: "Which systemd command (one word, the program name) shows and controls services on Linux?"
+    answer: "systemctl"
+    explanation: "systemctl status, start, stop, enable and --failed all manage systemd units."
+  - id: q8
+    kind: multiple_choice
+    difficulty: 3
+    prompt: "Email works but every browser fails to load sites. IP, gateway and DNS all test fine. What OS setting is a common culprit?"
+    choices: ["A manual proxy set in system settings", "The screen resolution", "The page file size", "The NTFS cluster size"]
+    answer: "A manual proxy set in system settings"
+    explanation: "Browsers follow the system proxy; many mail clients don't. An unexpected proxy is also a sign of malware, so scan afterwards."
+  - id: q9
+    kind: multiple_choice
+    difficulty: 2
+    prompt: "Which Windows command clears the local DNS resolver cache?"
+    choices: ["ipconfig /release", "ipconfig /flushdns", "netstat -r", "nslookup -clear"]
+    answer: "ipconfig /flushdns"
+    explanation: "/flushdns empties the cache. /release drops the DHCP lease, which is a different thing."
+  - id: q10
+    kind: multiple_choice
+    difficulty: 3
+    prompt: "After an update, a PC halts during boot with an \"inaccessible boot device\" error. Which stage is failing?"
+    choices: ["Firmware POST", "Kernel loading the storage driver or mounting the system disk", "User login", "The DNS resolver"]
+    answer: "Kernel loading the storage driver or mounting the system disk"
+    explanation: "The firmware and boot loader worked; the kernel can't reach the disk, often due to a storage driver or controller mode change."
+  - id: q11
+    kind: multiple_choice
+    difficulty: 3
+    prompt: "On Linux, which pair of commands shows the IP address and the default gateway?"
+    choices: ["ip addr and ip route", "ls and cd", "lsblk and df", "ps and kill"]
+    answer: "ip addr and ip route"
+    explanation: "ip addr lists addresses on each interface; ip route shows the routing table, including the default route (gateway)."

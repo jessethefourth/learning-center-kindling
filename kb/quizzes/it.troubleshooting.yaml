@@ -1,0 +1,82 @@
+topic: it.troubleshooting
+questions:
+  - id: q1
+    kind: order
+    difficulty: 2
+    placement: true
+    prompt: "Put CompTIA's troubleshooting steps in order."
+    choices: ["Identify the problem", "Establish a theory of probable cause", "Test the theory to determine the cause", "Establish a plan of action and identify potential effects", "Implement the solution or escalate", "Verify full system functionality and implement preventive measures", "Document findings, actions, outcomes and lessons learned"]
+    answer: ["Identify the problem", "Establish a theory of probable cause", "Test the theory to determine the cause", "Establish a plan of action and identify potential effects", "Implement the solution or escalate", "Verify full system functionality and implement preventive measures", "Document findings, actions, outcomes and lessons learned"]
+    explanation: "Identify, theorize, test, plan, implement or escalate, verify, document."
+  - id: q2
+    kind: multiple_choice
+    difficulty: 1
+    placement: true
+    prompt: "During the first step, which question most often leads straight to the cause?"
+    choices: ["What changed recently?", "What colour is the case?", "How old is the user?", "Which browser is fastest?"]
+    answer: "What changed recently?"
+    explanation: "Most problems follow a change: an update, new hardware, a moved cable or a new password."
+  - id: q3
+    kind: multiple_choice
+    difficulty: 2
+    placement: true
+    prompt: "Your theory is tested and turns out to be wrong. What does the method say to do?"
+    choices: ["Implement the fix anyway", "Establish a new theory or escalate", "Close the ticket", "Skip to documentation"]
+    answer: "Establish a new theory or escalate"
+    explanation: "An unconfirmed theory sends you back to step 2, or to escalation if you're out of ideas or authority."
+  - id: q4
+    kind: multiple_choice
+    difficulty: 2
+    placement: true
+    prompt: "One application can't connect while everything else on the PC works. Which approach fits best?"
+    choices: ["Bottom-up, starting with the cable", "Top-down, starting with the application", "Replace the NIC", "Reimage the PC"]
+    answer: "Top-down, starting with the application"
+    explanation: "Other apps prove the lower layers work, so start where the symptom is: the application and its settings."
+  - id: q5
+    kind: multiple_choice
+    difficulty: 2
+    prompt: "Before changing anything on a user's PC, what does step 1 tell you to do?"
+    choices: ["Back up the user's data", "Update the BIOS", "Reinstall the OS", "Disable the antivirus"]
+    answer: "Back up the user's data"
+    explanation: "A fix can go wrong. A backup turns a mistake into an inconvenience instead of data loss."
+  - id: q6
+    kind: short_answer
+    difficulty: 3
+    prompt: "With divide and conquer (half-splitting), how many tests at most do you need to find one fault among 8 equally likely parts in a chain?"
+    answer: "3"
+    explanation: "Each test halves the suspects: 8, 4, 2, 1. That's three tests (2^3 = 8)."
+  - id: q7
+    kind: multiple_choice
+    difficulty: 3
+    prompt: "The print spooler crashes every morning; restarting it works until the next day. A driver from last week's update causes the crash. What is the root cause?"
+    choices: ["The stuck print queue", "The spooler crash", "The bad driver pushed by the update", "The user printing too much"]
+    answer: "The bad driver pushed by the update"
+    explanation: "The queue is the symptom, the spooler crash is the immediate cause, and the bad driver is the root cause. Fixing it stops the repeat."
+  - id: q8
+    kind: multiple_choice
+    difficulty: 2
+    prompt: "What happens right after you implement a fix?"
+    choices: ["Document and close", "Verify full system functionality and add preventive measures", "Establish a new theory", "Escalate"]
+    answer: "Verify full system functionality and add preventive measures"
+    explanation: "Check that everything works, not just the symptom, and stop it recurring. Then document."
+  - id: q9
+    kind: multiple_choice
+    difficulty: 2
+    prompt: "Which belongs in a good escalation ticket?"
+    choices: ["The tests you ran and their results", "Only the user's name", "Your guess with no evidence", "Nothing; the next tier will start fresh"]
+    answer: "The tests you ran and their results"
+    explanation: "Exact symptoms, when it started, what changed and what you tested mean the next tier doesn't repeat your work."
+  - id: q10
+    kind: multiple_choice
+    difficulty: 3
+    prompt: "Which incident response phase lines up with the troubleshooting step \"document findings and lessons learned\"?"
+    choices: ["Preparation", "Detection and analysis", "Containment", "Post-incident activity (lessons learned)"]
+    answer: "Post-incident activity (lessons learned)"
+    explanation: "Both processes end with a review so the same problem is handled faster, or prevented, next time."
+  - id: q11
+    kind: multiple_choice
+    difficulty: 3
+    prompt: "A fix needs a firewall change outside your permissions, during business hours. What should you do?"
+    choices: ["Make the change with a shared admin password", "Escalate, with the evidence and a proposed plan, and follow change management", "Tell the user it can't be fixed", "Disable the firewall temporarily"]
+    answer: "Escalate, with the evidence and a proposed plan, and follow change management"
+    explanation: "Implement-or-escalate: when the fix is beyond your authority, a well-documented escalation is the correct step."
