@@ -17,6 +17,7 @@
   issuer: CompTIA
   barrier_tier: 2
   status: active
+  owner_status: studying   # 2027 goal, first in line (placement interview)
   current_exam: {code: N10-009, version: V9, launched: 2024-06-20}
   domains: [Networking concepts, Network implementation, Network operations, Network security, Network troubleshooting]
   topics: [net.osi_tcpip, net.ports_protocols, net.subnetting, net.network_hardware, net.routing_switching,
@@ -31,6 +32,7 @@
   issuer: CompTIA
   barrier_tier: 2
   status: active
+  owner_status: planned    # 2027 goal, after Network+
   current_exams:
     - {code: SY0-801, version: V8, launched: 2026-11-17}
     - {code: SY0-701, version: V7, launched: 2023-11-07, retires_english: 2027-06-11}
@@ -57,6 +59,7 @@
   issuer: CompTIA
   barrier_tier: 2
   status: unverified
+  owner_status: planned    # 2027 goal, after Security+
   topics: [sec.vuln_mgmt, sec.incident_response, sec.network_defense]
 - id: cert.cisco_ccna
   title: Cisco CCNA

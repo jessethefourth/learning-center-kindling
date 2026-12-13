@@ -3,10 +3,10 @@ from fastapi.testclient import TestClient
 
 from app.config import KB_DIR
 from app.kb.graph import build_graph
-from app.kb.models import Career, CareerUtility, Topic, TopicUtility
+from app.kb.models import Career, CareerUtility, Certification, Topic, TopicUtility
 from app.kb.store import build_store
 from app.main import create_app
-from app.services.careers import cert_is_verified, readiness
+from app.services.careers import cert_is_verified, cert_readiness, readiness
 
 
 def topic(tid, prereqs=(), hours=2):
@@ -106,3 +106,43 @@ def test_real_kb_verified_certs_have_sources():
     for c in store.kb.certifications:
         if cert_is_verified(c):
             assert c.sources and c.verified_on
+
+
+def cert(cid, owner_status, topics):
+    return Certification(
+        id=cid,
+        title=cid,
+        issuer="X",
+        barrier_tier=2,
+        status="unverified",
+        owner_status=owner_status,
+        topics=topics,
+    )
+
+
+def test_cert_readiness_counts_listed_topics_only_and_puts_studying_first():
+    certs = [
+        cert("cert.b", "planned", ["net.dns"]),
+        cert("cert.a", "studying", ["net.subnet", "net.dns", "net.gone"]),  # net.gone: not in KB
+        cert("cert.c", "earned", ["net.osi"]),  # earned: not a goal, left out
+        cert("cert.d", None, ["net.osi"]),
+    ]
+    # net.osi is done but isn't listed for cert.a: no prerequisite chains here.
+    mastery = {"net.osi": "mastered", "net.subnet": "practiced", "net.dns": "learning"}
+    out = cert_readiness(certs, TOPICS, mastery)
+    assert [(r.cert.id, r.topics_done, r.topics_total) for r in out] == [
+        ("cert.a", 1, 2),
+        ("cert.b", 0, 1),
+    ]
+
+
+def test_cert_readiness_endpoint_lists_the_2027_goals(client):
+    rows = client.get("/api/certs/readiness").json()
+    assert [r["id"] for r in rows] == [
+        "cert.comptia_network_plus",
+        "cert.comptia_security_plus",
+        "cert.comptia_cysa_plus",
+    ]
+    for r in rows:
+        assert 0 <= r["topics_done"] <= r["topics_total"] > 0
+    assert next(r for r in rows if r["id"] == "cert.comptia_cysa_plus")["verified"] is False

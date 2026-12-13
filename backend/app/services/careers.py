@@ -71,3 +71,33 @@ def readiness(
         topics_total=len(needed),
         next_topics=[(t, ready(t)) for t in ordered[:top]],
     )
+
+
+# Certifications the owner is working toward, in the order they should show up.
+GOAL_STATUSES = ("studying", "planned")
+
+
+@dataclass
+class CertReadiness:
+    cert: Certification
+    topics_done: int
+    topics_total: int
+
+
+def cert_readiness(
+    certs: list[Certification], topics: dict[str, Topic], mastery: dict[str, str]
+) -> list[CertReadiness]:
+    """Topics done / topics listed, for each cert the owner is studying or planning.
+
+    Simpler than career readiness on purpose: it counts only the topics the KB lists for the cert
+    (no prerequisite chains, no hour weighting), so "4/9" means four of the nine listed topics.
+    Studying comes before planned; otherwise the KB's order is kept.
+    """
+    goals = [c for c in certs if c.owner_status in GOAL_STATUSES]
+    goals.sort(key=lambda c: GOAL_STATUSES.index(c.owner_status or "planned"))
+    out = []
+    for c in goals:
+        listed = [t for t in c.topics if t in topics]
+        done = [t for t in listed if mastery.get(t, "unknown") in DONE]
+        out.append(CertReadiness(cert=c, topics_done=len(done), topics_total=len(listed)))
+    return out

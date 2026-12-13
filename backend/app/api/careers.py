@@ -12,6 +12,7 @@ from app.kb.store import KBStore
 from app.services.careers import (
     career_is_verified,
     cert_is_verified,
+    cert_readiness,
     is_it_electrical_overlap,
     readiness,
 )
@@ -145,3 +146,31 @@ def careers_progress(request: Request) -> list[CareerOut]:
         )
     out.sort(key=lambda x: (-x.priority, x.title))
     return out
+
+
+class CertReadinessOut(BaseModel):
+    id: str
+    title: str
+    owner_status: str
+    verified: bool
+    topics_done: int
+    topics_total: int
+
+
+@router.get("/certs/readiness")
+def certs_readiness(request: Request) -> list[CertReadinessOut]:
+    """The Today screen's readiness bars: one per cert you're studying or planning."""
+    store: KBStore = request.app.state.kb
+    with request.app.state.db() as session:
+        mastery = {m.topic_id: m.state for m in session.scalars(select(Mastery))}
+    return [
+        CertReadinessOut(
+            id=r.cert.id,
+            title=r.cert.title,
+            owner_status=r.cert.owner_status or "planned",
+            verified=cert_is_verified(r.cert),
+            topics_done=r.topics_done,
+            topics_total=r.topics_total,
+        )
+        for r in cert_readiness(store.kb.certifications, store.topics, mastery)
+    ]
