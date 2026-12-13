@@ -1,37 +1,48 @@
 import { useState } from 'react';
-import { Link } from 'react-router';
 import { useDomains, useTopics } from '../api/kb';
 import { useNews, useNewsSources, useRefreshNews, type NewsFilter } from '../api/news';
 import { useUpdateSettings } from '../api/recommend';
 import type { NewsItem } from '../api/types';
 import { ApiError } from '../api/client';
+import {
+  Button,
+  Card,
+  CardHeader,
+  Checkbox,
+  EmptyState,
+  Notice,
+  Page,
+  PageHeader,
+  Select,
+  Skeleton,
+  TopicChip,
+} from '../components/ui';
 import { ago, safeHref, wordCount } from '../lib/news';
 
 /** A Spanish story laid out for reading practice: big text, word count, and a reminder to try first. */
 function ReadingPractice({ item, onClose }: { item: NewsItem; onClose: () => void }) {
   const href = safeHref(item.url);
   return (
-    <section className="rounded border-2 border-orange-400/70 p-5">
-      <p className="text-xs tracking-wide text-orange-700 uppercase dark:text-orange-400">
-        Práctica de lectura · {wordCount(`${item.title} ${item.summary}`)} palabras
+    <Card className="border-accent">
+      <p className="text-accent font-mono text-label">
+        práctica de lectura · {wordCount(`${item.title} ${item.summary}`)} palabras
       </p>
-      <h2 className="mt-2 font-serif text-2xl leading-snug">{item.title}</h2>
-      <p className="mt-3 font-serif text-xl leading-relaxed">{item.summary}</p>
-      <p className="mt-4 text-sm text-neutral-600 dark:text-neutral-400">
+      {/* Bigger text for reading practice, still the app's own font. */}
+      <h2 className="mt-2 text-[24px] leading-snug font-semibold">{item.title}</h2>
+      <p className="mt-3 text-[20px] leading-relaxed">{item.summary}</p>
+      <p className="text-muted text-secondary mt-4">
         Read it twice before checking any word. Then say the main idea out loud in Spanish, using
         the past tense (pretérito) for what happened.
       </p>
-      <div className="mt-3 flex gap-4 text-sm">
+      <div className="mt-4 flex flex-wrap items-center gap-4">
         {href && (
-          <a className="underline" href={href} target="_blank" rel="noopener noreferrer">
+          <a href={href} target="_blank" rel="noopener noreferrer">
             Read the full story ({item.source_title})
           </a>
         )}
-        <button className="underline" onClick={onClose}>
-          Close
-        </button>
+        <Button onClick={onClose}>Close</Button>
       </div>
-    </section>
+    </Card>
   );
 }
 
@@ -63,145 +74,144 @@ export default function NewsPage() {
         ? 'Refresh failed.'
         : null;
 
-  const select =
-    'rounded border border-neutral-300 bg-transparent p-1 text-sm dark:border-neutral-700';
-
   return (
-    <div className="mx-auto grid max-w-6xl gap-6 p-6 md:grid-cols-[1fr_16rem]">
-      <article>
-        <h1 className="text-2xl font-bold">News</h1>
-        <p className="mt-1 text-sm text-neutral-500">
-          Fetched by Kindling&apos;s backend (your browser never contacts the feeds), tagged to
-          topics by keyword, and kept for 30 days.
-        </p>
-        <div className="mt-3 flex flex-wrap items-center gap-3">
-          <select
-            className={select}
-            value={filter.field ?? ''}
-            onChange={(e) => setFilter({ ...filter, field: e.target.value || undefined })}
-            aria-label="Field"
+    <Page width="wide">
+      <PageHeader
+        title="News"
+        description="Fetched by Kindling’s backend (your browser never contacts the feeds), tagged to topics by keyword, and kept for 30 days."
+      />
+      <div className="grid gap-6 md:grid-cols-[minmax(0,1fr)_16rem]">
+        <div className="min-w-0 space-y-4">
+          <div className="flex flex-wrap items-center gap-3">
+            <Select
+              value={filter.field ?? ''}
+              onChange={(e) => setFilter({ ...filter, field: e.target.value || undefined })}
+              aria-label="Field"
+            >
+              <option value="">All fields</option>
+              {(domains.data ?? []).map((d) => (
+                <option key={d.id} value={d.id}>
+                  {d.title}
+                </option>
+              ))}
+            </Select>
+            <Select
+              value={filter.lang ?? ''}
+              onChange={(e) =>
+                setFilter({ ...filter, lang: (e.target.value || undefined) as NewsFilter['lang'] })
+              }
+              aria-label="Language"
+            >
+              <option value="">English and Spanish</option>
+              <option value="en">English</option>
+              <option value="es">Español</option>
+            </Select>
+          </div>
+
+          {reading && <ReadingPractice item={reading} onClose={() => setReading(null)} />}
+
+          {news.error && <Notice tone="danger">Couldn&apos;t load news.</Notice>}
+          {news.isLoading && [0, 1, 2].map((i) => <Skeleton key={i} className="h-32 w-full" />)}
+          {news.data && news.data.length === 0 && (
+            <EmptyState title="No stories here yet">
+              Press “Refresh now”, or wait for the hourly update.
+            </EmptyState>
+          )}
+          <ul
+            className={`space-y-3 transition-opacity ${news.isPlaceholderData ? 'opacity-60' : ''}`}
           >
-            <option value="">All fields</option>
-            {(domains.data ?? []).map((d) => (
-              <option key={d.id} value={d.id}>
-                {d.title}
-              </option>
-            ))}
-          </select>
-          <select
-            className={select}
-            value={filter.lang ?? ''}
-            onChange={(e) =>
-              setFilter({ ...filter, lang: (e.target.value || undefined) as NewsFilter['lang'] })
-            }
-            aria-label="Language"
-          >
-            <option value="">English and Spanish</option>
-            <option value="en">English</option>
-            <option value="es">Español</option>
-          </select>
+            {(news.data ?? []).map((n) => {
+              const href = safeHref(n.url);
+              return (
+                <Card as="li" key={n.id}>
+                  <p className="text-muted font-mono text-label">
+                    {n.source_title} · {ago(n.published_at)}
+                    {n.lang === 'es' && ' · es'}
+                  </p>
+                  <h2 className="mt-1 font-semibold">
+                    {/* Feed text is plain text and React shows it as text: nothing in it can run. */}
+                    {href ? (
+                      <a
+                        className="text-text hover:text-accent-text no-underline"
+                        href={href}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                      >
+                        {n.title}
+                      </a>
+                    ) : (
+                      n.title
+                    )}
+                  </h2>
+                  {n.summary && <p className="text-muted text-secondary mt-1">{n.summary}</p>}
+                  <div className="mt-3 flex flex-wrap items-center gap-2">
+                    {n.topics.map((t) => (
+                      <TopicChip key={t} id={t} label={topicTitle.get(t) ?? t} />
+                    ))}
+                    {n.lang === 'es' && (
+                      <Button className="ml-auto" onClick={() => setReading(n)}>
+                        Reading practice
+                      </Button>
+                    )}
+                  </div>
+                </Card>
+              );
+            })}
+          </ul>
         </div>
 
-        {reading && (
-          <div className="mt-4">
-            <ReadingPractice item={reading} onClose={() => setReading(null)} />
-          </div>
-        )}
-
-        {news.error && <p className="mt-4 text-red-600">Couldn&apos;t load news.</p>}
-        {news.data && news.data.length === 0 && (
-          <p className="mt-6 text-sm text-neutral-500">
-            No stories here yet. Press “Refresh now”, or wait for the hourly update.
-          </p>
-        )}
-        <ul className="mt-4 space-y-3">
-          {(news.data ?? []).map((n) => {
-            const href = safeHref(n.url);
-            return (
-              <li
-                key={n.id}
-                className="rounded border border-neutral-200 p-3 dark:border-neutral-800"
-              >
-                <p className="text-xs text-neutral-500">
-                  {n.source_title} · {ago(n.published_at)} {n.lang === 'es' && '· ES'}
-                </p>
-                <h2 className="mt-1 font-medium">
-                  {/* Feed text is plain text and React shows it as text: nothing in it can run. */}
-                  {href ? (
-                    <a className="underline" href={href} target="_blank" rel="noopener noreferrer">
-                      {n.title}
-                    </a>
-                  ) : (
-                    n.title
-                  )}
-                </h2>
-                {n.summary && (
-                  <p className="mt-1 text-sm text-neutral-700 dark:text-neutral-300">{n.summary}</p>
-                )}
-                <div className="mt-2 flex flex-wrap items-center gap-2">
-                  {n.topics.map((t) => (
-                    <Link
-                      key={t}
-                      to={`/topics/${encodeURIComponent(t)}`}
-                      className="rounded bg-neutral-200 px-1.5 py-0.5 text-xs dark:bg-neutral-800"
-                    >
-                      {topicTitle.get(t) ?? t}
-                    </Link>
-                  ))}
-                  {n.lang === 'es' && (
-                    <button className="ml-auto text-xs underline" onClick={() => setReading(n)}>
-                      Reading practice
-                    </button>
-                  )}
-                </div>
-              </li>
-            );
-          })}
-        </ul>
-      </article>
-
-      <aside className="space-y-3">
-        <section className="rounded border border-neutral-200 p-3 text-sm dark:border-neutral-800">
-          <p>
-            Last update: {sources.data?.last_refresh ? ago(sources.data.last_refresh) : 'not yet'}
-          </p>
-          <button
-            disabled={refresh.isPending}
-            onClick={() => refresh.mutate()}
-            className="mt-2 rounded bg-neutral-900 px-3 py-1 text-white disabled:opacity-50 dark:bg-white dark:text-neutral-900"
-          >
-            {refresh.isPending ? 'Refreshing…' : 'Refresh now'}
-          </button>
-          {refresh.data && (
-            <p className="mt-1 text-xs">
-              +{refresh.data.added} new
-              {Object.keys(refresh.data.errors).length > 0 &&
-                ` · ${Object.keys(refresh.data.errors).length} feed(s) failed`}
+        <aside className="space-y-4">
+          <Card>
+            <p className="text-muted font-mono text-label">
+              last update: {sources.data?.last_refresh ? ago(sources.data.last_refresh) : 'not yet'}
             </p>
-          )}
-          {refreshError && <p className="mt-1 text-xs text-red-600">{refreshError}</p>}
-        </section>
-        <section className="rounded border border-neutral-200 p-3 text-sm dark:border-neutral-800">
-          <h2 className="font-semibold">Sources</h2>
-          <ul className="mt-2 space-y-1">
-            {(sources.data?.sources ?? []).map((s) => (
-              <li key={s.id}>
-                <label className="flex items-center gap-2">
-                  <input
-                    type="checkbox"
+            <div className="mt-3">
+              <Button
+                variant="primary"
+                disabled={refresh.isPending}
+                onClick={() => refresh.mutate()}
+              >
+                {refresh.isPending ? 'Refreshing…' : 'Refresh now'}
+              </Button>
+            </div>
+            {refresh.data && (
+              <Notice tone="success" className="mt-2">
+                +{refresh.data.added} new
+                {Object.keys(refresh.data.errors).length > 0 &&
+                  ` · ${Object.keys(refresh.data.errors).length} feed(s) failed`}
+              </Notice>
+            )}
+            {refreshError && (
+              <Notice tone="danger" className="mt-2">
+                {refreshError}
+              </Notice>
+            )}
+          </Card>
+          <Card>
+            <CardHeader title="Sources" />
+            <ul className="mt-2">
+              {(sources.data?.sources ?? []).map((s) => (
+                <li key={s.id}>
+                  <Checkbox
                     checked={s.enabled}
                     disabled={!s.verified || updateSettings.isPending}
                     onChange={(e) => toggleSource(s.id, e.target.checked)}
+                    label={
+                      <span className="flex items-baseline justify-between gap-2">
+                        <span className="text-secondary">{s.title}</span>
+                        <span className="text-muted font-mono text-tag">{s.lang}</span>
+                      </span>
+                    }
                   />
-                  <span className="flex-1">{s.title}</span>
-                  <span className="text-xs text-neutral-500 uppercase">{s.lang}</span>
-                </label>
-                {!s.verified && <p className="pl-6 text-xs text-neutral-500">Not verified yet</p>}
-              </li>
-            ))}
-          </ul>
-        </section>
-      </aside>
-    </div>
+                  {!s.verified && (
+                    <p className="text-muted text-label mb-2 ml-8">Not verified yet</p>
+                  )}
+                </li>
+              ))}
+            </ul>
+          </Card>
+        </aside>
+      </div>
+    </Page>
   );
 }

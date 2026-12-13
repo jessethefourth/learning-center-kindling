@@ -1,20 +1,28 @@
 import { useState } from 'react';
 import { Link } from 'react-router';
-import { useDomains } from '../api/kb';
+import { useCertReadiness } from '../api/careers';
+import { useNews } from '../api/news';
 import { useToday } from '../api/recommend';
 import type { TodayItem } from '../api/types';
-import { BUDGETS, minutesByKind } from '../lib/factors';
-import { fieldColor } from '../lib/graphElements';
-import LessonBadge from '../components/LessonBadge';
+import {
+  ButtonLink,
+  Card,
+  CardHeader,
+  EmptyState,
+  Notice,
+  Page,
+  PageHeader,
+  ProgressBar,
+  Segmented,
+  Skeleton,
+  Tag,
+  TaskRow,
+} from '../components/ui';
+import { BUDGETS } from '../lib/factors';
+import { safeHref } from '../lib/news';
+import { dateLine, queueNumber, rowAction } from '../lib/today';
 
-const KIND_LABEL: Record<TodayItem['kind'], string> = {
-  review: 'Review',
-  continue: 'Continue',
-  bridge: 'Wildcard bridge',
-  news: 'News',
-  apply: 'Apply it',
-  next: 'Next up',
-};
+const BUDGET_OPTIONS = BUDGETS.map((b) => ({ value: b.minutes, label: b.label }));
 
 function loadBudget(): number {
   try {
@@ -25,12 +33,194 @@ function loadBudget(): number {
   }
 }
 
+function QueueRow({ item, index }: { item: TodayItem; index: number }) {
+  const action = rowAction(item);
+  return (
+    <TaskRow
+      number={queueNumber(index)}
+      tone={item.kind === 'bridge' ? 'bridge' : 'accent'}
+      title={item.title}
+      subtitle={
+        <>
+          {item.topic_id && item.kind !== 'review' && (
+            <>
+              <span className="font-mono">{item.topic_id}</span>
+              {' · '}
+            </>
+          )}
+          {item.why}
+          {item.topic_id && item.kind !== 'review' && !item.has_lesson && ' · no lesson yet'}
+        </>
+      }
+      minutes={item.minutes}
+      action={
+        <ButtonLink to={action.to} variant={action.variant}>
+          {action.label}
+        </ButtonLink>
+      }
+    />
+  );
+}
+
+function Queue({ minutes }: { minutes: number }) {
+  const plan = useToday(minutes);
+  return (
+    <Card pad={false} aria-busy={plan.isFetching}>
+      <div className="border-border text-muted flex justify-between border-b px-4 py-3 font-mono text-label">
+        <span>queue</span>
+        <span>{plan.data ? `${plan.data.planned} min planned` : '…'}</span>
+      </div>
+      {plan.error && (
+        <Notice tone="danger" className="px-4 py-3">
+          Couldn&apos;t build today&apos;s plan.
+        </Notice>
+      )}
+      {!plan.data && !plan.error && (
+        <ul aria-hidden>
+          {[0, 1, 2].map((i) => (
+            <li key={i} className="border-border flex items-center gap-4 border-b px-4 py-3">
+              <Skeleton className="h-4 w-8" />
+              <div className="flex-1 space-y-2">
+                <Skeleton className="h-4 w-1/2" />
+                <Skeleton className="h-3 w-1/3" />
+              </div>
+              <Skeleton className="h-12 w-24" />
+            </li>
+          ))}
+        </ul>
+      )}
+      {plan.data && plan.data.items.length > 0 && (
+        // While a new budget loads, the old plan stays (keepPreviousData), slightly dimmed.
+        <ol className={`transition-opacity ${plan.isPlaceholderData ? 'opacity-60' : ''}`}>
+          {plan.data.items.map((item, i) => (
+            <QueueRow
+              key={`${item.kind}-${item.ref ?? item.topic_id}-${i}`}
+              item={item}
+              index={i}
+            />
+          ))}
+        </ol>
+      )}
+      {plan.data && plan.data.items.length === 0 && (
+        <div className="p-4">
+          <EmptyState title="Nothing to plan">
+            Every ready topic is done. Look for what&apos;s next on the{' '}
+            <Link to="/graph">graph</Link>.
+          </EmptyState>
+        </div>
+      )}
+    </Card>
+  );
+}
+
+function NewsCard() {
+  const news = useNews({});
+  const tagged = (news.data ?? []).filter((n) => n.topics.length > 0).slice(0, 3);
+  return (
+    <Card aria-busy={news.isLoading}>
+      <CardHeader title="News · tagged to your graph" aside={<Link to="/news">all news</Link>} />
+      {news.error && (
+        <Notice tone="danger" className="mt-3">
+          Couldn&apos;t load news.
+        </Notice>
+      )}
+      {news.isLoading && (
+        <div className="mt-3 space-y-4">
+          {[0, 1, 2].map((i) => (
+            <div key={i} className="space-y-2">
+              <Skeleton className="h-4 w-full" />
+              <Skeleton className="h-3 w-1/3" />
+            </div>
+          ))}
+        </div>
+      )}
+      {news.data && tagged.length === 0 && (
+        <div className="mt-3">
+          <EmptyState title="No tagged stories yet">
+            The hourly update tags stories to your topics. You can also refresh on the{' '}
+            <Link to="/news">News</Link> page.
+          </EmptyState>
+        </div>
+      )}
+      <ul className="mt-2">
+        {tagged.map((n) => {
+          const href = safeHref(n.url);
+          return (
+            <li key={n.id} className="border-border border-b py-3 last:border-b-0">
+              {/* Feed text is plain text and React shows it as text: nothing in it can run. */}
+              {href ? (
+                <a
+                  className="text-text hover:text-accent-text no-underline"
+                  href={href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  {n.title}
+                </a>
+              ) : (
+                <p>{n.title}</p>
+              )}
+              <p className="mt-1">
+                <Tag>{n.topics.join(' · ')}</Tag>
+              </p>
+            </li>
+          );
+        })}
+      </ul>
+    </Card>
+  );
+}
+
+function CertCard() {
+  const certs = useCertReadiness();
+  return (
+    <Card aria-busy={certs.isLoading}>
+      <CardHeader title="Cert readiness" aside="topics done / listed" />
+      {certs.error && (
+        <Notice tone="danger" className="mt-3">
+          Couldn&apos;t load readiness.
+        </Notice>
+      )}
+      <ul className="mt-4 space-y-4">
+        {certs.isLoading &&
+          [0, 1, 2].map((i) => (
+            <li key={i} className="space-y-2">
+              <Skeleton className="h-4 w-1/2" />
+              <Skeleton className="h-2 w-full" />
+            </li>
+          ))}
+        {certs.data?.map((c) => (
+          <li key={c.id}>
+            <div className="flex flex-wrap justify-between gap-x-3 font-mono text-label">
+              <span>
+                {c.title.toLowerCase()}
+                {!c.verified && <span className="text-muted"> · unverified</span>}
+              </span>
+              <span>
+                {c.topics_done}/{c.topics_total}
+              </span>
+            </div>
+            <div className="mt-2">
+              <ProgressBar
+                value={c.topics_total ? c.topics_done / c.topics_total : 0}
+                label={`${c.title}: ${c.topics_done} of ${c.topics_total} topics done`}
+              />
+            </div>
+          </li>
+        ))}
+      </ul>
+      {certs.data?.length === 0 && (
+        <EmptyState title="No certs marked as goals">
+          Set <code>owner_status: studying</code> or <code>planned</code> in{' '}
+          <code>kb/certifications.yaml</code>.
+        </EmptyState>
+      )}
+    </Card>
+  );
+}
+
 export default function TodayPage() {
   const [minutes, setMinutes] = useState(loadBudget);
-  const plan = useToday(minutes);
-  const domains = useDomains();
-  const fieldOf = (topicId: string | null) =>
-    domains.data?.find((d) => topicId?.startsWith(`${d.id}.`));
 
   const choose = (m: number) => {
     setMinutes(m);
@@ -41,99 +231,27 @@ export default function TodayPage() {
     }
   };
 
-  const byKind = plan.data ? minutesByKind(plan.data.items) : {};
-
   return (
-    <article className="mx-auto max-w-3xl p-6">
-      <h1 className="text-2xl font-bold">Today</h1>
-      <p className="mt-1 text-sm text-neutral-500">How much time do you have?</p>
-      <div className="mt-3 flex flex-wrap gap-2" role="group" aria-label="Time budget">
-        {BUDGETS.map((b) => (
-          <button
-            key={b.minutes}
-            onClick={() => choose(b.minutes)}
-            aria-pressed={minutes === b.minutes}
-            className={`rounded border px-3 py-1 text-sm ${
-              minutes === b.minutes
-                ? 'border-neutral-900 bg-neutral-900 text-white dark:border-white dark:bg-white dark:text-neutral-900'
-                : 'border-neutral-300 hover:bg-neutral-200 dark:border-neutral-700 dark:hover:bg-neutral-800'
-            }`}
-          >
-            {b.label}
-          </button>
-        ))}
+    <Page>
+      <PageHeader
+        eyebrow={dateLine(new Date())}
+        title={`Today · ${minutes} min`}
+        actions={
+          <Segmented
+            label="Time available"
+            options={BUDGET_OPTIONS}
+            value={minutes}
+            onChange={choose}
+          />
+        }
+      />
+      <div className="space-y-6">
+        <Queue minutes={minutes} />
+        <div className="grid grid-cols-[repeat(auto-fit,minmax(min(100%,18rem),1fr))] gap-4">
+          <NewsCard />
+          <CertCard />
+        </div>
       </div>
-
-      {plan.error && <p className="mt-6 text-red-600">Couldn&apos;t build today&apos;s plan.</p>}
-      {!plan.data && !plan.error && <p className="mt-6">Planning…</p>}
-      {plan.data && (
-        <>
-          <p className="mt-4 text-sm text-neutral-600 dark:text-neutral-400">
-            {plan.data.planned} of {plan.data.minutes} minutes planned
-            {Object.keys(byKind).length > 0 &&
-              ': ' +
-                Object.entries(byKind)
-                  .map(([k, m]) => `${KIND_LABEL[k as TodayItem['kind']].toLowerCase()} ${m}`)
-                  .join(' · ')}
-          </p>
-          <ol className="mt-4 space-y-3">
-            {plan.data.items.map((item, i) => {
-              const domain = fieldOf(item.topic_id);
-              return (
-                <li
-                  key={`${item.kind}-${item.ref ?? item.topic_id}-${i}`}
-                  className="rounded border border-neutral-200 p-3 dark:border-neutral-800"
-                >
-                  <div className="flex items-center gap-2 text-xs tracking-wide text-neutral-500 uppercase">
-                    {domain && (
-                      <span
-                        className="inline-block h-2.5 w-2.5 rounded-full"
-                        style={{ backgroundColor: fieldColor(domain) }}
-                      />
-                    )}
-                    {KIND_LABEL[item.kind]} · {item.minutes} min
-                    {item.topic_id && item.kind !== 'review' && (
-                      <span className="ml-auto normal-case">
-                        <LessonBadge ready={item.has_lesson} />
-                      </span>
-                    )}
-                  </div>
-                  <p className="mt-1 font-medium">
-                    {item.kind === 'review' ? (
-                      <Link className="underline" to="/reviews">
-                        {item.title}
-                      </Link>
-                    ) : item.topic_id ? (
-                      <Link
-                        className="underline"
-                        to={`/topics/${encodeURIComponent(item.topic_id)}`}
-                      >
-                        {item.title}
-                      </Link>
-                    ) : item.kind === 'news' ? (
-                      <Link className="underline" to="/news">
-                        {item.title}
-                      </Link>
-                    ) : (
-                      item.title
-                    )}
-                  </p>
-                  <p className="text-sm text-neutral-600 dark:text-neutral-400">{item.why}</p>
-                </li>
-              );
-            })}
-          </ol>
-          {plan.data.items.length === 0 && (
-            <p className="mt-6 text-sm text-neutral-500">
-              Nothing to plan: every ready topic is done. Check the{' '}
-              <Link className="underline" to="/graph">
-                graph
-              </Link>
-              .
-            </p>
-          )}
-        </>
-      )}
-    </article>
+    </Page>
   );
 }

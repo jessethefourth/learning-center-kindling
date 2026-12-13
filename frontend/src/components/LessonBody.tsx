@@ -11,15 +11,15 @@ import type { Lesson } from '../api/types';
 export default function LessonBody({ lesson }: { lesson: Lesson }) {
   return (
     <div>
-      <p className="text-sm text-neutral-500">About {lesson.est_minutes} minutes</p>
+      <p className="text-muted font-mono text-label">~{lesson.est_minutes} min</p>
       <div className="lesson" dangerouslySetInnerHTML={{ __html: lesson.html }} />
       {lesson.sources.length > 0 && (
-        <div className="mt-4 text-xs text-neutral-500">
+        <div className="text-muted mt-4 text-label">
           Sources:{' '}
           {lesson.sources.map((s, i) => (
             <span key={s}>
               {i > 0 && ' · '}
-              <a className="underline" href={s} target="_blank" rel="noopener noreferrer">
+              <a href={s} target="_blank" rel="noopener noreferrer">
                 {new URL(s).hostname}
               </a>
             </span>

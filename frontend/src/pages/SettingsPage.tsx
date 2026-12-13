@@ -4,6 +4,16 @@ import { Link } from 'react-router';
 import { downloadBackup, restoreBackup } from '../api/backup';
 import { useRecommendations, useSettings, useUpdateSettings } from '../api/recommend';
 import WeightSliders from '../components/WeightSliders';
+import {
+  Button,
+  Card,
+  CardHeader,
+  Input,
+  Notice,
+  Page,
+  PageHeader,
+  Skeleton,
+} from '../components/ui';
 
 function TimeBudget() {
   const settings = useSettings();
@@ -14,48 +24,46 @@ function TimeBudget() {
     if (settings.data?.weekly_hours) setHours(Number(settings.data.weekly_hours));
     if (settings.data?.session_minutes) setSession(Number(settings.data.session_minutes));
   }, [settings.data]);
-  const input =
-    'w-24 rounded border border-neutral-300 bg-transparent p-1 text-sm dark:border-neutral-700';
   return (
-    <section className="rounded border border-neutral-200 p-4 dark:border-neutral-800">
-      <h2 className="font-semibold">Your time</h2>
+    <Card>
+      <CardHeader title="Your time" />
       <form
-        className="mt-2 flex flex-wrap items-end gap-4 text-sm"
+        className="mt-3 flex flex-wrap items-end gap-4"
         onSubmit={(e) => {
           e.preventDefault();
           update.mutate({ weekly_hours: hours, session_minutes: session });
         }}
       >
-        <label className="flex flex-col gap-1">
+        <label className="text-secondary flex flex-col gap-1">
           Hours per week
-          <input
+          <Input
             type="number"
             min={1}
             max={80}
             step={0.5}
-            className={input}
+            className="w-24 font-mono"
             value={hours}
             onChange={(e) => setHours(Number(e.target.value))}
           />
         </label>
-        <label className="flex flex-col gap-1">
+        <label className="text-secondary flex flex-col gap-1">
           Usual session (minutes)
-          <input
+          <Input
             type="number"
             min={5}
             max={480}
-            className={input}
+            className="w-24 font-mono"
             value={session}
             onChange={(e) => setSession(Number(e.target.value))}
           />
         </label>
-        <button className="rounded bg-neutral-900 px-3 py-1 text-white dark:bg-white dark:text-neutral-900">
+        <Button type="submit" variant="primary">
           Save
-        </button>
-        {update.isSuccess && <span className="text-green-700 dark:text-green-400">Saved.</span>}
-        {update.isError && <span className="text-red-600">Couldn’t save.</span>}
+        </Button>
+        {update.isSuccess && <Notice tone="success">Saved.</Notice>}
+        {update.isError && <Notice tone="danger">Couldn’t save.</Notice>}
       </form>
-    </section>
+    </Card>
   );
 }
 
@@ -66,9 +74,6 @@ function BackupBox() {
   const [file, setFile] = useState<File | null>(null);
   const [message, setMessage] = useState<{ ok: boolean; text: string } | null>(null);
   const [busy, setBusy] = useState(false);
-  const input =
-    'w-full rounded border border-neutral-300 bg-transparent p-1 text-sm dark:border-neutral-700';
-
   const doExport = async () => {
     if (exportPass && exportPass.length < 12) {
       setMessage({
@@ -108,90 +113,86 @@ function BackupBox() {
   };
 
   return (
-    <section className="rounded border border-neutral-200 p-4 dark:border-neutral-800">
-      <h2 className="font-semibold">Backup and restore</h2>
-      <p className="mt-1 text-xs text-neutral-500">
+    <Card>
+      <CardHeader title="Backup and restore" />
+      <p className="text-muted text-secondary mt-1">
         Your progress (topic states, log, review cards and settings) as one file. With a passphrase
         the file is encrypted: without the passphrase it can&apos;t be read or restored, and
         there&apos;s no way to recover a forgotten one.
       </p>
-      <div className="mt-3 grid gap-4 md:grid-cols-2">
-        <div className="space-y-2 text-sm">
-          <p className="font-medium">Export</p>
-          <input
+      <div className="mt-4 grid gap-6 md:grid-cols-2">
+        <div className="space-y-2">
+          <p className="font-semibold">Export</p>
+          <Input
             type="password"
             autoComplete="new-password"
             placeholder="Passphrase (optional, 12+ characters)"
-            className={input}
+            aria-label="Export passphrase"
+            className="w-full"
             value={exportPass}
             onChange={(e) => setExportPass(e.target.value)}
           />
-          <button
-            disabled={busy}
-            onClick={doExport}
-            className="rounded bg-neutral-900 px-3 py-1 text-white disabled:opacity-50 dark:bg-white dark:text-neutral-900"
-          >
+          <Button variant="primary" disabled={busy} onClick={doExport}>
             Download backup
-          </button>
+          </Button>
         </div>
-        <div className="space-y-2 text-sm">
-          <p className="font-medium">Restore</p>
+        <div className="space-y-2">
+          <p className="font-semibold">Restore</p>
           <input
             type="file"
             accept="application/json,.json"
             onChange={(e) => setFile(e.target.files?.[0] ?? null)}
-            className="text-sm"
+            aria-label="Backup file"
+            className="text-secondary file:rounded-button file:border-accent file:text-accent-text block min-h-11 w-full file:mr-3 file:min-h-11 file:border-2 file:bg-transparent file:px-4 file:font-bold"
           />
-          <input
+          <Input
             type="password"
             autoComplete="off"
             placeholder="Passphrase (if the backup is encrypted)"
-            className={input}
+            aria-label="Restore passphrase"
+            className="w-full"
             value={importPass}
             onChange={(e) => setImportPass(e.target.value)}
           />
-          <button
-            disabled={busy || !file}
-            onClick={doImport}
-            className="rounded border border-red-600 px-3 py-1 text-red-700 disabled:opacity-50 dark:text-red-400"
-          >
+          {/* Destructive, so it stays a quiet outlined button, and asks to confirm. */}
+          <Button disabled={busy || !file} onClick={doImport}>
             Restore from file
-          </button>
+          </Button>
         </div>
       </div>
       {message && (
-        <p
-          className={`mt-3 text-sm ${message.ok ? 'text-green-700 dark:text-green-400' : 'text-red-600'}`}
-        >
+        <Notice tone={message.ok ? 'success' : 'danger'} className="mt-3">
           {message.text}
-        </p>
+        </Notice>
       )}
-      <p className="mt-3 text-xs text-neutral-500">
+      <p className="text-muted text-label mt-4">
         From a terminal: <code>make backup</code>, <code>make backup-encrypted</code>,{' '}
         <code>make restore FILE=…</code>
       </p>
-    </section>
+    </Card>
   );
 }
 
 export default function SettingsPage() {
   const recs = useRecommendations(1);
   return (
-    <article className="mx-auto max-w-3xl space-y-4 p-6">
-      <h1 className="text-2xl font-bold">Settings</h1>
-      <TimeBudget />
-      {recs.data && <WeightSliders saved={recs.data.weights} />}
-      <section className="rounded border border-neutral-200 p-4 text-sm dark:border-neutral-800">
-        <h2 className="font-semibold">News sources</h2>
-        <p className="mt-1">
-          Turn feeds on or off on the{' '}
-          <Link className="underline" to="/news">
-            News
-          </Link>{' '}
-          page.
-        </p>
-      </section>
-      <BackupBox />
-    </article>
+    <Page width="narrow">
+      <PageHeader title="Settings" />
+      <div className="space-y-4">
+        <TimeBudget />
+        {recs.data ? (
+          <WeightSliders saved={recs.data.weights} />
+        ) : (
+          <Skeleton className="h-96 w-full" />
+        )}
+        <Card>
+          <CardHeader title="News sources" />
+          <p className="text-secondary mt-1">
+            Turn feeds on or off on the <Link to="/news">News</Link> page.
+          </p>
+        </Card>
+        <BackupBox />
+      </div>
+    </Page>
   );
 }

@@ -65,7 +65,7 @@ describe('toGraphElements', () => {
 
   it('colors nodes by field and marks bridge topics', () => {
     const osi = nodes(toGraphElements(topics, bridges, domains, all))[0];
-    expect(osi.data.color).toBe('#2563eb');
+    expect(osi.data.color).toBe('#60a5fa'); // blue, the dark-theme shade
     expect(osi.classes).toContain('bridge-topic');
   });
 

@@ -2,24 +2,29 @@ import type { ElementDefinition } from 'cytoscape';
 import type { Bridge, Domain, ProgressMap, TopicSummary } from '../api/types';
 import { stateOf } from './mastery';
 
-/** Color names from kb/domains.yaml mapped to concrete colors that read on light and dark. */
+/**
+ * DATA COLORS, not theme colors: one per field, so fields can be told apart on the graph and in
+ * lists. Color names come from kb/domains.yaml. Lighter shades so the dots read on the dark
+ * background (each is >= 3:1 against --bg). Field names are always shown as text too, so color is
+ * never the only clue. See docs/DESIGN.md, "Data colors".
+ */
 export const FIELD_COLORS: Record<string, string> = {
-  slate: '#64748b',
-  blue: '#2563eb',
-  gray: '#6b7280',
-  red: '#dc2626',
-  indigo: '#4f46e5',
-  violet: '#7c3aed',
-  amber: '#d97706',
-  green: '#16a34a',
-  pink: '#db2777',
-  orange: '#ea580c',
-  yellow: '#ca8a04',
-  brown: '#92400e',
-  teal: '#0d9488',
-  purple: '#9333ea',
+  slate: '#94a3b8',
+  blue: '#60a5fa',
+  gray: '#9ca3af',
+  red: '#f87171',
+  indigo: '#818cf8',
+  violet: '#a78bfa',
+  amber: '#fbbf24',
+  green: '#4ade80',
+  pink: '#f472b6',
+  orange: '#fb923c',
+  yellow: '#facc15',
+  brown: '#c4925f',
+  teal: '#2dd4bf',
+  purple: '#c084fc',
 };
-export const FALLBACK_COLOR = '#737373';
+export const FALLBACK_COLOR = '#9aa3ad';
 
 export function fieldColor(domain: Domain | undefined): string {
   return (domain && FIELD_COLORS[domain.color]) ?? FALLBACK_COLOR;

@@ -17,5 +17,9 @@ export default defineConfig({
     proxy: { '/api': { target: API_TARGET } },
   },
   preview: { host: DEV_HOST, port: 4173, strictPort: true },
-  test: { include: ['tests/**/*.test.ts', 'tests/**/*.test.tsx'] },
+  test: {
+    include: ['tests/**/*.test.ts', 'tests/**/*.test.tsx'],
+    // Vitest skips CSS by default; tests/tokens.test.ts reads the tokens file's text.
+    css: { include: [/tokens\.css/] },
+  },
 });

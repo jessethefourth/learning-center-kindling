@@ -4,6 +4,7 @@ import { usePlacementStatus, useProgress, useReimportPlacement } from '../api/pr
 import type { MasteryState } from '../api/types';
 import { MasteryDot } from '../components/MasteryLegend';
 import { countByField, STATE_LABELS } from '../lib/mastery';
+import { Button, Card, CardHeader, Notice, Page, PageHeader, PageSkeleton } from '../components/ui';
 import { fieldColor } from '../lib/graphElements';
 
 const COLUMNS: MasteryState[] = ['unknown', 'learning', 'practiced', 'mastered', 'tested_out'];
@@ -23,38 +24,39 @@ function PlacementBox() {
   };
 
   return (
-    <section className="mt-6 rounded border border-neutral-200 p-4 text-sm dark:border-neutral-800">
-      <h2 className="font-semibold">Placement</h2>
-      <p className="mt-1">
+    <Card className="mt-6">
+      <CardHeader title="Placement" />
+      <p className="text-secondary mt-1">
         {imported_on
           ? `Your starting point came from the placement check on ${imported_on}.`
           : 'No placement imported yet.'}
       </p>
       {newer_available ? (
-        <button
-          onClick={run}
-          disabled={reimport.isPending}
-          className="mt-2 rounded bg-neutral-900 px-3 py-1 text-white disabled:opacity-50 dark:bg-white dark:text-neutral-900"
-        >
-          Import the newer results ({results_assessed_on})
-        </button>
+        <div className="mt-3">
+          <Button variant="primary" onClick={run} disabled={reimport.isPending}>
+            Import the newer results ({results_assessed_on})
+          </Button>
+        </div>
       ) : (
-        <p className="mt-1 text-neutral-500">
+        <p className="text-muted text-secondary mt-2">
           To retake it: open <code>docs/placement-assessment.html</code>, replace{' '}
           <code>kb/placement_results.yaml</code> with the new results, review{' '}
           <code>kb/placement_overrides.yaml</code>, and restart <code>make api</code>. An import
           button appears here. Or take the shorter{' '}
-          <Link className="underline" to="/placement">
-            in-app placement check
-          </Link>{' '}
-          for fields that have quiz questions.
+          <Link to="/placement">in-app placement check</Link> for fields that have quiz questions.
         </p>
       )}
       {reimport.isSuccess && (
-        <p className="mt-1 text-green-700">Imported {reimport.data.imported_topics} topics.</p>
+        <Notice tone="success" className="mt-2">
+          Imported {reimport.data.imported_topics} topics.
+        </Notice>
       )}
-      {reimport.isError && <p className="mt-1 text-red-600">The import failed.</p>}
-    </section>
+      {reimport.isError && (
+        <Notice tone="danger" className="mt-2">
+          The import failed.
+        </Notice>
+      )}
+    </Card>
   );
 }
 
@@ -63,24 +65,36 @@ export default function ProgressPage() {
   const topics = useTopics();
   const progress = useProgress();
 
+  const header = <PageHeader title="Your progress" />;
   if (domains.error || topics.error || progress.error) {
-    return <p className="p-6 text-red-600">Couldn&apos;t load progress. Is `make api` running?</p>;
+    return (
+      <Page>
+        {header}
+        <Notice tone="danger">Couldn&apos;t load progress. Is `make api` running?</Notice>
+      </Page>
+    );
   }
-  if (!domains.data || !topics.data || !progress.data) return <p className="p-6">Loading…</p>;
+  if (!domains.data || !topics.data || !progress.data)
+    return (
+      <Page>
+        {header}
+        <PageSkeleton rows={2} />
+      </Page>
+    );
 
   const counts = countByField(topics.data, progress.data);
 
   return (
-    <article className="mx-auto max-w-4xl p-6">
-      <h1 className="text-2xl font-bold">Your progress</h1>
-      <div className="mt-4 overflow-x-auto">
-        <table className="w-full text-sm">
+    <Page>
+      {header}
+      <Card pad={false} className="overflow-x-auto">
+        <table className="text-secondary w-full">
           <thead>
-            <tr className="text-left text-neutral-500">
-              <th className="py-1 pr-3 font-normal">Field</th>
+            <tr className="text-muted border-border border-b text-left">
+              <th className="px-4 py-3 font-normal">Field</th>
               {COLUMNS.map((s) => (
-                <th key={s} className="px-2 py-1 text-right font-normal">
-                  <span className="inline-flex items-center gap-1">
+                <th key={s} className="px-3 py-3 text-right font-normal">
+                  <span className="inline-flex items-center gap-2">
                     <MasteryDot state={s} />
                     {STATE_LABELS[s]}
                   </span>
@@ -93,10 +107,11 @@ export default function ProgressPage() {
               const c = counts.get(d.id);
               if (!c) return null;
               return (
-                <tr key={d.id} className="border-t border-neutral-200 dark:border-neutral-800">
-                  <td className="py-1 pr-3">
+                <tr key={d.id} className="border-border border-b last:border-b-0">
+                  <td className="px-4 py-2">
                     <span className="inline-flex items-center gap-2">
                       <span
+                        aria-hidden
                         className="inline-block h-3 w-3 rounded-full"
                         style={{ backgroundColor: fieldColor(d) }}
                       />
@@ -104,8 +119,8 @@ export default function ProgressPage() {
                     </span>
                   </td>
                   {COLUMNS.map((s) => (
-                    <td key={s} className="px-2 py-1 text-right tabular-nums">
-                      {c[s] || <span className="text-neutral-400">·</span>}
+                    <td key={s} className="px-3 py-2 text-right font-mono">
+                      {c[s] || <span className="text-muted">·</span>}
                     </td>
                   ))}
                 </tr>
@@ -113,15 +128,11 @@ export default function ProgressPage() {
             })}
           </tbody>
         </table>
-      </div>
-      <p className="mt-2 text-xs text-neutral-500">
-        Open any topic from the{' '}
-        <Link className="underline" to="/graph">
-          graph
-        </Link>{' '}
-        to change its state or log a session.
+      </Card>
+      <p className="text-muted text-label mt-3">
+        Open any topic from the <Link to="/graph">graph</Link> to change its state or log a session.
       </p>
       <PlacementBox />
-    </article>
+    </Page>
   );
 }

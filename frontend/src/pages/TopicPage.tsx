@@ -6,20 +6,27 @@ import ProgressPanel from '../components/ProgressPanel';
 import { useContentIndex, useLesson } from '../api/learn';
 import LessonBody from '../components/LessonBody';
 import QuizRunner from '../components/QuizRunner';
+import {
+  Card,
+  EmptyState,
+  Notice,
+  Page,
+  PageHeader,
+  PageSkeleton,
+  SectionTitle,
+  Tag,
+  TextLink,
+  TopicChip,
+} from '../components/ui';
 import { fieldColor } from '../lib/graphElements';
 
 function TopicLinks({ items, empty }: { items: TopicRef[]; empty: string }) {
-  if (items.length === 0) return <p className="text-sm text-neutral-500">{empty}</p>;
+  if (items.length === 0) return <p className="text-muted text-secondary">{empty}</p>;
   return (
     <ul className="flex flex-wrap gap-2">
       {items.map((t) => (
         <li key={t.id}>
-          <Link
-            to={`/topics/${encodeURIComponent(t.id)}`}
-            className="inline-block rounded border border-neutral-300 px-2 py-0.5 text-sm hover:bg-neutral-200 dark:border-neutral-700 dark:hover:bg-neutral-800"
-          >
-            {t.title}
-          </Link>
+          <TopicChip id={t.id} label={t.title} />
         </li>
       ))}
     </ul>
@@ -28,10 +35,8 @@ function TopicLinks({ items, empty }: { items: TopicRef[]; empty: string }) {
 
 function Section({ title, children }: { title: string; children: React.ReactNode }) {
   return (
-    <section className="mt-6">
-      <h2 className="mb-2 text-sm font-semibold tracking-wide text-neutral-500 uppercase">
-        {title}
-      </h2>
+    <section className="mt-8">
+      <SectionTitle>{title}</SectionTitle>
       {children}
     </section>
   );
@@ -50,93 +55,97 @@ export default function TopicPage() {
   if (detail.error) {
     const notFound = detail.error instanceof ApiError && [404, 422].includes(detail.error.status);
     return (
-      <div className="p-6">
-        <p className="text-red-600">
+      <Page width="narrow">
+        <TextLink to="/graph">← Graph</TextLink>
+        <Notice tone="danger">
           {notFound ? 'No topic with that id.' : 'Couldn’t load this topic.'}
-        </p>
-        <Link className="text-indigo-600 underline" to="/graph">
-          Back to the graph
-        </Link>
-      </div>
+        </Notice>
+      </Page>
     );
   }
-  if (!detail.data) return <p className="p-6">Loading…</p>;
+  if (!detail.data)
+    return (
+      <Page width="narrow">
+        <TextLink to="/graph">← Graph</TextLink>
+        <PageSkeleton />
+      </Page>
+    );
 
   const { topic, prereqs, unlocks, unlocks_total, bridges, careers, certifications } = detail.data;
   const domain = domains.data?.find((d) => d.id === topic.field);
   const titles = new Map((allTopics.data ?? []).map((t) => [t.id, t.title]));
 
   return (
-    <article className="mx-auto max-w-3xl p-6">
-      <Link className="text-sm text-indigo-600 underline" to="/graph">
-        ← Graph
-      </Link>
-      <p className="mt-4 flex items-center gap-2 text-sm">
-        <span
-          className="inline-block h-3 w-3 rounded-full"
-          style={{ backgroundColor: fieldColor(domain) }}
-        />
-        {domain?.title ?? topic.field}
-        <span className="text-neutral-500">· {topic.id}</span>
-      </p>
-      <h1 className="mt-1 text-2xl font-bold">{topic.title}</h1>
-      <p className="mt-2 text-lg">{topic.summary}</p>
+    <Page width="narrow">
+      <TextLink to="/graph">← Graph</TextLink>
+      <PageHeader
+        eyebrow={
+          <span className="inline-flex items-center gap-2">
+            <span
+              aria-hidden
+              className="inline-block h-3 w-3 rounded-full"
+              style={{ backgroundColor: fieldColor(domain) }}
+            />
+            {domain?.title ?? topic.field} · {topic.id}
+          </span>
+        }
+        title={topic.title}
+        description={topic.summary}
+      />
 
-      <dl className="mt-4 grid grid-cols-3 gap-3 text-sm">
-        <div>
-          <dt className="text-neutral-500">Difficulty</dt>
-          <dd>{topic.difficulty} / 5</dd>
-        </div>
-        <div>
-          <dt className="text-neutral-500">Time</dt>
-          <dd>~{topic.est_hours} h</dd>
-        </div>
-        <div>
-          <dt className="text-neutral-500">Unlocks</dt>
-          <dd>{unlocks_total} topics</dd>
-        </div>
-      </dl>
-      <p className="mt-3 text-sm">
-        <span className="text-neutral-500">Usefulness (0–5): </span>
+      <Card>
+        <dl className="grid grid-cols-3 gap-4">
+          <div>
+            <dt className="text-muted font-mono text-label">difficulty</dt>
+            <dd className="font-mono">{topic.difficulty}/5</dd>
+          </div>
+          <div>
+            <dt className="text-muted font-mono text-label">time</dt>
+            <dd className="font-mono">~{topic.est_hours}h</dd>
+          </div>
+          <div>
+            <dt className="text-muted font-mono text-label">unlocks</dt>
+            <dd className="font-mono">{unlocks_total} topics</dd>
+          </div>
+        </dl>
+      </Card>
+      <p className="text-secondary mt-3">
+        <span className="text-muted">Usefulness (0–5): </span>
         everyday life {topic.utility.everyday} · helping others {topic.utility.civic} · job demand{' '}
         {topic.utility.demand}
       </p>
-      <p
-        className={`mt-3 inline-block rounded px-2 py-0.5 text-sm ${
-          hasLesson
-            ? 'bg-green-600/10 text-green-800 dark:text-green-300'
-            : 'bg-neutral-200 text-neutral-600 dark:bg-neutral-800 dark:text-neutral-400'
-        }`}
-      >
-        {hasLesson
-          ? `Lesson ready${lesson.data ? ` · about ${lesson.data.est_minutes} min` : ''}${hasQuiz ? ' · quiz' : ''}`
-          : 'No lesson written for this topic yet'}
+      <p className="mt-3">
+        <Tag tone={hasLesson ? 'accent' : 'muted'}>
+          {hasLesson
+            ? `lesson ready${lesson.data ? ` · ~${lesson.data.est_minutes} min` : ''}${hasQuiz ? ' · quiz' : ''}`
+            : 'no lesson written for this topic yet'}
+        </Tag>
       </p>
       <Section title="Lesson">
         {hasLesson && lesson.data ? (
           <LessonBody lesson={lesson.data} />
+        ) : hasLesson ? (
+          <PageSkeleton rows={2} />
         ) : (
-          <p className="text-sm text-neutral-500">
-            {hasLesson ? 'Loading…' : 'No lesson written for this topic yet.'}
-          </p>
+          <EmptyState title="No lesson written for this topic yet." />
         )}
       </Section>
       <Section title="Quiz">
         {hasQuiz ? (
           <QuizRunner key={id} quizId={id} allowTestOut />
         ) : (
-          <p className="text-sm text-neutral-500">No quiz for this topic yet.</p>
+          <p className="text-muted text-secondary">No quiz for this topic yet.</p>
         )}
       </Section>
       <Section title="Your progress">
         <ProgressPanel topicId={topic.id} color={fieldColor(domain)} />
       </Section>
       {topic.baseline === 'aplus' && (
-        <p className="mt-2 text-sm text-green-700 dark:text-green-400">
+        <Notice tone="success" className="mt-3">
           Covered by your CompTIA A+.
-        </p>
+        </Notice>
       )}
-      {topic.utility_note && <p className="mt-2 text-xs text-neutral-500">{topic.utility_note}</p>}
+      {topic.utility_note && <p className="text-muted text-label mt-2">{topic.utility_note}</p>}
 
       <Section title="Learn these first">
         <TopicLinks items={prereqs} empty="Nothing: you can start here." />
@@ -146,38 +155,36 @@ export default function TopicPage() {
       </Section>
       <Section title="Bridges">
         {bridges.length === 0 ? (
-          <p className="text-sm text-neutral-500">Not part of a bridge yet.</p>
+          <p className="text-muted text-secondary">Not part of a bridge yet.</p>
         ) : (
           <ul className="space-y-3">
             {bridges.map((b) => (
-              <li key={b.id} className="rounded border border-yellow-400/60 p-3">
-                <p className="font-medium">{b.title}</p>
-                <p className="text-sm">{b.why}</p>
-                <p className="mt-1 text-xs text-neutral-500">
+              <Card as="li" key={b.id} className="border-bridge">
+                <p className="text-bridge-text font-semibold">{b.title}</p>
+                <p className="text-secondary mt-1">{b.why}</p>
+                <p className="text-muted text-label mt-2">
                   Connects:{' '}
                   {b.connects.map((c, i) => (
                     <span key={c}>
                       {i > 0 && ', '}
                       {c === topic.id ? (
-                        <strong>{topic.title}</strong>
+                        <strong className="text-text">{topic.title}</strong>
                       ) : (
-                        <Link className="underline" to={`/topics/${encodeURIComponent(c)}`}>
-                          {titles.get(c) ?? c}
-                        </Link>
+                        <Link to={`/topics/${encodeURIComponent(c)}`}>{titles.get(c) ?? c}</Link>
                       )}
                     </span>
                   ))}
                 </p>
-              </li>
+              </Card>
             ))}
           </ul>
         )}
       </Section>
       <Section title="Careers that need it">
         {careers.length === 0 ? (
-          <p className="text-sm text-neutral-500">None listed.</p>
+          <p className="text-muted text-secondary">None listed.</p>
         ) : (
-          <ul className="list-disc pl-5 text-sm">
+          <ul className="text-secondary list-disc space-y-1 pl-6">
             {careers.map((c) => (
               <li key={c.id}>{c.title}</li>
             ))}
@@ -186,15 +193,15 @@ export default function TopicPage() {
       </Section>
       <Section title="Certifications">
         {certifications.length === 0 ? (
-          <p className="text-sm text-neutral-500">None listed.</p>
+          <p className="text-muted text-secondary">None listed.</p>
         ) : (
-          <ul className="list-disc pl-5 text-sm">
+          <ul className="text-secondary list-disc space-y-1 pl-6">
             {certifications.map((c) => (
               <li key={c.id}>{c.title}</li>
             ))}
           </ul>
         )}
       </Section>
-    </article>
+    </Page>
   );
 }

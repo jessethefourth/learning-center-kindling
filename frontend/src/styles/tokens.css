@@ -1,0 +1,55 @@
+/*
+ * Design tokens: the ONE place colors, radii, type sizes and timings are defined.
+ * Named by role (what a value is for), never by look ("--accent", not "--green"), so a light
+ * theme later is one more block that redefines these, with no component changes.
+ * index.css maps them into Tailwind (bg-surface, text-muted, rounded-card, ...).
+ * The full guide, with contrast ratios, is docs/DESIGN.md. tests/tokens.test.ts re-checks
+ * every text/background pairing below against WCAG 4.5:1 whenever tests run.
+ */
+:root {
+  color-scheme: dark;
+
+  /* ---- surfaces, from back to front */
+  --bg: #15171c; /* the page */
+  --surface: #1b1e24; /* cards */
+  --surface-raised: #23272f; /* active nav item, inputs, skeletons */
+  --border: #2a2e37; /* card edges, dividers, progress track */
+
+  /* ---- text */
+  --text: #e8eaed;
+  --text-muted: #9aa3ad;
+
+  /* ---- accent: primary actions, progress, "done", status */
+  --accent: #6ee7b7;
+  --accent-text: #a7f3d0; /* accent-colored text on dark */
+  --on-accent: #0d2a20; /* text on a filled accent background */
+
+  /* ---- bridges only (topics that connect two fields) */
+  --bridge: #b4a7f5;
+  --bridge-text: #d4ccfa;
+
+  /* ---- errors only */
+  --danger: #fca5a5;
+
+  /* ---- type: IBM Plex, self-hosted (main.tsx imports the font files) */
+  --typeface-sans: 'IBM Plex Sans', ui-sans-serif, system-ui, sans-serif; /* text, headings */
+  --typeface-mono: 'IBM Plex Mono', ui-monospace, monospace; /* labels, dates, IDs, numbers */
+  --size-title: 34px; /* page title, weight 600 */
+  --size-section: 16px; /* section title, weight 600 */
+  --size-body: 15px;
+  --size-secondary: 14px;
+  --size-label: 13px; /* mono labels */
+  --size-tag: 12px; /* mono tags, topic IDs */
+
+  /* ---- spacing scale: 4, 8, 12, 16, 24, 32, 40px (Tailwind steps 1, 2, 3, 4, 6, 8, 10) */
+
+  /* ---- shape */
+  --corner-button: 6px; /* buttons, nav items */
+  --corner-panel: 8px; /* small panels */
+  --corner-card: 10px; /* cards */
+
+  /* ---- motion (all of it is switched off under prefers-reduced-motion) */
+  --duration-fast: 150ms; /* hover, press */
+  --duration-route: 200ms; /* page changes */
+  --motion-ease: cubic-bezier(0, 0, 0.2, 1);
+}

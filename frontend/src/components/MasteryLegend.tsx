@@ -1,10 +1,17 @@
 import type { MasteryState } from '../api/types';
+import { FALLBACK_COLOR } from '../lib/graphElements';
 import { STATE_LABELS } from '../lib/mastery';
 
 /** A small dot drawn the same way the graph draws a topic in this state. */
-export function MasteryDot({ state, color = '#737373' }: { state: MasteryState; color?: string }) {
+export function MasteryDot({
+  state,
+  color = FALLBACK_COLOR,
+}: {
+  state: MasteryState;
+  color?: string;
+}) {
   const base = 'inline-block h-3.5 w-3.5 shrink-0 rounded-full';
-  const faint = `${color}1f`; // the color at ~12% opacity (hex alpha)
+  const faint = `color-mix(in srgb, ${color} 12%, transparent)`; // the color at 12% strength
   const styles: Record<MasteryState, React.CSSProperties> = {
     unknown: { border: `1px dashed ${color}`, backgroundColor: faint },
     learning: { border: `3px solid ${color}`, backgroundColor: faint },
@@ -26,7 +33,7 @@ export default function MasteryLegend() {
     ['mastered', 'Mastered or tested out'],
   ];
   return (
-    <ul className="space-y-1 text-xs text-neutral-600 dark:text-neutral-400">
+    <ul className="text-muted text-secondary space-y-1">
       {rows.map(([state, label]) => (
         <li key={state} className="flex items-center gap-2">
           <MasteryDot state={state} />

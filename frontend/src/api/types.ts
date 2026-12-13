@@ -266,6 +266,15 @@ export type Cert = {
   sources: string[];
 };
 
+export type CertReadiness = {
+  id: string;
+  title: string;
+  owner_status: 'studying' | 'planned';
+  verified: boolean;
+  topics_done: number;
+  topics_total: number;
+};
+
 export type CareerProgress = {
   id: string;
   title: string;

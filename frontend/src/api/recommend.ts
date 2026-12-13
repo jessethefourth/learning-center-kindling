@@ -1,4 +1,4 @@
-import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
+import { keepPreviousData, useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { getJson, sendJson } from './client';
 import type { FactorName, Recommendations, Settings, TodayPlan } from './types';
 
@@ -12,6 +12,8 @@ export const useToday = (minutes: number) =>
   useQuery({
     queryKey: ['progress', 'today', minutes],
     queryFn: () => getJson<TodayPlan>(`/today?minutes=${minutes}`),
+    // Switching the time budget keeps showing the old plan until the new one arrives: no flash.
+    placeholderData: keepPreviousData,
   });
 
 export const useSettings = () =>

@@ -1,18 +1,8 @@
 import { useEffect, useState } from 'react';
 import { useUpdateSettings } from '../api/recommend';
 import type { FactorName } from '../api/types';
-import { FACTOR_INFO, FACTOR_ORDER } from '../lib/factors';
-
-/** Colors for the factor bars: one per factor, readable on light and dark. */
-export const FACTOR_COLORS: Record<FactorName, string> = {
-  career_pull: '#2563eb',
-  value_per_effort: '#16a34a',
-  bridge_bonus: '#ca8a04',
-  interest: '#db2777',
-  leverage: '#7c3aed',
-  balance: '#0d9488',
-  freshness: '#a3a3a3',
-};
+import { FACTOR_COLORS, FACTOR_INFO, FACTOR_ORDER } from '../lib/factors';
+import { Button, Card, CardHeader, Notice } from './ui';
 
 export default function WeightSliders({ saved }: { saved: Record<FactorName, number> }) {
   const update = useUpdateSettings();
@@ -20,24 +10,25 @@ export default function WeightSliders({ saved }: { saved: Record<FactorName, num
   useEffect(() => setDraft(saved), [saved]);
 
   return (
-    <section className="rounded border border-neutral-200 p-4 dark:border-neutral-800">
-      <h2 className="font-semibold">What matters to you</h2>
-      <p className="text-xs text-neutral-500">
+    <Card>
+      <CardHeader title="What matters to you" />
+      <p className="text-muted text-secondary mt-1">
         Drag a slider, then let go to save. The list re-ranks.
       </p>
-      <ul className="mt-3 space-y-3">
+      <ul className="mt-4 space-y-4">
         {FACTOR_ORDER.map((f) => (
           <li key={f}>
-            <label className="block text-sm">
-              <span className="flex items-center justify-between">
+            <label className="block">
+              <span className="flex items-center justify-between gap-2">
                 <span className="flex items-center gap-2">
                   <span
-                    className="inline-block h-2.5 w-2.5 rounded-sm"
+                    aria-hidden
+                    className="inline-block h-3 w-3 rounded-full"
                     style={{ backgroundColor: FACTOR_COLORS[f] }}
                   />
                   {FACTOR_INFO[f].label}
                 </span>
-                <span className="tabular-nums text-neutral-500">{draft[f].toFixed(2)}</span>
+                <span className="text-muted font-mono text-label">{draft[f].toFixed(2)}</span>
               </span>
               <input
                 type="range"
@@ -45,23 +36,24 @@ export default function WeightSliders({ saved }: { saved: Record<FactorName, num
                 max={1}
                 step={0.05}
                 value={draft[f]}
-                className="w-full"
+                className="h-11 w-full"
                 onChange={(e) => setDraft({ ...draft, [f]: Number(e.target.value) })}
                 onPointerUp={() => update.mutate({ weights: { [f]: draft[f] } })}
                 onKeyUp={() => update.mutate({ weights: { [f]: draft[f] } })}
               />
-              <span className="text-xs text-neutral-500">{FACTOR_INFO[f].help}</span>
+              <span className="text-muted text-label block">{FACTOR_INFO[f].help}</span>
             </label>
           </li>
         ))}
       </ul>
-      <button
-        className="mt-3 text-sm underline"
-        onClick={() => update.mutate({ reset_weights: true })}
-      >
-        Reset to defaults
-      </button>
-      {update.isError && <p className="text-sm text-red-600">Couldn’t save.</p>}
-    </section>
+      <div className="mt-4">
+        <Button onClick={() => update.mutate({ reset_weights: true })}>Reset to defaults</Button>
+      </div>
+      {update.isError && (
+        <Notice tone="danger" className="mt-2">
+          Couldn’t save.
+        </Notice>
+      )}
+    </Card>
   );
 }

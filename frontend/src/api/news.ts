@@ -1,4 +1,4 @@
-import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
+import { keepPreviousData, useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { getJson, sendJson } from './client';
 import type { NewsItem, NewsSources, RefreshResult } from './types';
 
@@ -11,6 +11,7 @@ export const useNews = (f: NewsFilter) => {
   return useQuery({
     queryKey: ['news', f.field ?? '', f.lang ?? ''],
     queryFn: () => getJson<NewsItem[]>(`/news?${params.toString()}`),
+    placeholderData: keepPreviousData, // changing a filter keeps the old list until the new one lands
   });
 };
 

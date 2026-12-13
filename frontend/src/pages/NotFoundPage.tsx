@@ -1,12 +1,13 @@
-import { Link } from 'react-router';
+import { ButtonLink, EmptyState, Page, PageHeader } from '../components/ui';
 
 export default function NotFoundPage() {
   return (
-    <div className="p-6">
-      <h1 className="text-xl font-semibold">Page not found</h1>
-      <Link className="text-indigo-600 underline" to="/">
-        Back to Today
-      </Link>
-    </div>
+    <Page width="narrow">
+      <PageHeader eyebrow="404" title="Page not found" />
+      <EmptyState
+        title="Nothing lives at this address."
+        action={<ButtonLink to="/">Back to Today</ButtonLink>}
+      />
+    </Page>
   );
 }

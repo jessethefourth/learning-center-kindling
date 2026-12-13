@@ -1,4 +1,5 @@
 import type { AnswerValue, PublicQuestion } from '../api/types';
+import { Button, Input } from './ui';
 
 type Props = {
   question: PublicQuestion;
@@ -13,15 +14,17 @@ export default function QuestionInput({ question, value, onChange, disabled }: P
     return (
       <fieldset className="space-y-1" disabled={disabled}>
         {question.choices.map((c) => (
-          <label key={c} className="flex items-start gap-2 text-sm">
+          <label
+            key={c}
+            className="rounded-button hover:bg-surface-raised flex min-h-11 cursor-pointer items-center gap-3 px-2 transition-colors"
+          >
             <input
               type="radio"
               name={`q-${question.id}`}
               checked={value === c}
               onChange={() => onChange(c)}
-              className="mt-1"
             />
-            {c}
+            <span className="min-w-0 flex-1">{c}</span>
           </label>
         ))}
       </fieldset>
@@ -29,14 +32,15 @@ export default function QuestionInput({ question, value, onChange, disabled }: P
   }
   if (question.kind === 'short_answer') {
     return (
-      <input
+      <Input
         type="text"
         maxLength={500}
         disabled={disabled}
-        className="w-full rounded border border-neutral-300 bg-transparent p-1 text-sm dark:border-neutral-700"
+        className="w-full"
         value={typeof value === 'string' ? value : ''}
         onChange={(e) => onChange(e.target.value)}
         placeholder="Your answer"
+        aria-label="Your answer"
       />
     );
   }
@@ -48,31 +52,29 @@ export default function QuestionInput({ question, value, onChange, disabled }: P
     onChange(next);
   };
   return (
-    <ol className="space-y-1 text-sm">
+    <ol className="space-y-2">
       {items.map((item, i) => (
         <li key={item} className="flex items-center gap-2">
-          <span className="w-5 text-right text-neutral-500">{i + 1}.</span>
-          <span className="flex-1 rounded border border-neutral-300 px-2 py-0.5 dark:border-neutral-700">
+          <span className="text-muted w-6 text-right font-mono">{i + 1}</span>
+          <span className="rounded-button border-border bg-surface-raised flex min-h-11 min-w-0 flex-1 items-center border px-3">
             {item}
           </span>
-          <button
-            type="button"
+          <Button
+            square
             disabled={disabled || i === 0}
             onClick={() => move(i, -1)}
             aria-label={`Move ${item} up`}
-            className="px-1 disabled:opacity-30"
           >
             ↑
-          </button>
-          <button
-            type="button"
+          </Button>
+          <Button
+            square
             disabled={disabled || i === items.length - 1}
             onClick={() => move(i, 1)}
             aria-label={`Move ${item} down`}
-            className="px-1 disabled:opacity-30"
           >
             ↓
-          </button>
+          </Button>
         </li>
       ))}
     </ol>
