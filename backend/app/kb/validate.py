@@ -194,6 +194,9 @@ def validate_kb(kb: KnowledgeBase) -> list[str]:
     # ---- certification objectives ----
     errors.extend(_objective_errors(kb, topics))
 
+    # ---- lesson structure ----
+    errors.extend(_structure_errors(kb))
+
     # ---- outside courses ----
     for d in _dupes([c.id for c in kb.courses]):
         err(f"courses.yaml: duplicate course id '{d}'")
@@ -299,4 +302,64 @@ def _objective_errors(kb: KnowledgeBase, topics: dict) -> list[str]:  # noqa: C9
         for q in quiz.questions:
             if q.objective:
                 check(f"{path}: {q.id}", q.objective, topic)
+    return errors
+
+
+# Every topic lesson (or lesson part) has these sections, in this order. A heading may add a
+# subtitle ("Example: a travel day") or repeat ("Example 1", "Example 2"); other headings may sit
+# between them.
+LESSON_SECTIONS = ("Learn", "Example", "Practice", "Apply it", "Bridges", "Summary")
+
+# Words that signal an electrical task on live mains wiring. `elec.*` lessons may describe such
+# work but never assign it, so their "Apply it" sections must not contain these (CLAUDE.md).
+MAINS_TASK_WORDS = (
+    "breaker panel",
+    "service panel",
+    "panel cover",
+    "load center",
+    "120 v",
+    "120v",
+    "120-volt",
+    "240 v",
+    "240v",
+    "240-volt",
+    "mains wiring",
+    "live circuit",
+    "replace an outlet",
+    "replace a receptacle",
+    "install an outlet",
+    "install a receptacle",
+    "wire a switch",
+    "replace a switch",
+)
+
+
+def _section_name(heading: str) -> str | None:
+    for name in LESSON_SECTIONS:
+        if heading == name or heading.startswith((f"{name}:", f"{name} ")):
+            return name
+    return None
+
+
+def _structure_errors(kb: KnowledgeBase) -> list[str]:
+    errors = []
+    for path, sections in sorted(kb.lesson_sections.items()):
+        topic = kb.topic_lessons[path].topic
+        found: list[str] = []
+        for h, text in sections:
+            if topic.startswith("elec.") and _section_name(h) == "Apply it":
+                hits = [w for w in MAINS_TASK_WORDS if w in text.lower()]
+                if hits:
+                    errors.append(
+                        f"{path}: an electrical Apply it task must be low-voltage, battery or "
+                        f"simulator work (found: {', '.join(hits)})"
+                    )
+            name = _section_name(h)
+            if name and (not found or found[-1] != name):
+                found.append(name)
+        if tuple(found) != LESSON_SECTIONS:
+            errors.append(
+                f"{path}: sections must be {', '.join(LESSON_SECTIONS)} in that order; "
+                f"found {', '.join(found) or 'none'}"
+            )
     return errors

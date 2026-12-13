@@ -63,6 +63,9 @@ Run `ip addr` in a terminal. Find your computer's IPv4 address and its `/` numbe
 Write the last byte of your address in binary, then do the AND with the mask by hand. Check your answer
 against what `ip route` shows as your local network.
 
+## Bridges
+Subnet masks and PLC ladder logic both run on Boolean logic: an AND of an IP address and a mask gives the network, and a rung of ladder logic is an AND/OR expression controlling a motor.
+
 ## Summary
 - A byte is 8 bits, worth 128 down to 1. That's why IPv4 parts run from 0 to 255.
 - One hex digit is 4 bits. F = 15, FF = 255.

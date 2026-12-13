@@ -66,6 +66,9 @@ page for Spanish practice. Do the three readings, mark it up, and write a claim-
 paragraph of about 5–7 sentences. Then read it aloud to someone and ask them whether your evidence
 convinces them.
 
+## Bridges
+Close reading is the same skill as reading logs during incident response: slow down, notice the exact words, and ask why this detail is here. It also feeds *Reading Spanish literature in Spanish*, where every word choice matters even more.
+
 ## Summary
 - Read three times: for sense, with a pencil, for meaning.
 - Look at diction, imagery, syntax, voice and structure.

@@ -73,6 +73,9 @@ Write a one-page IR plan for your home network. Include:
 Then practice integrity checking: run `sha256sum` on any file, change one character, run it again, and
 compare the hashes.
 
+## Bridges
+Incident response follows the same pattern as a kitchen's response to a food-safety problem or a bank's response to fraud: contain first, find the cause, fix it, and write down what you learned. It leads directly into the CySA+ security operations and reporting topics.
+
 ## Summary
 - The lifecycle: preparation, detection, analysis, containment, eradication, recovery, lessons learned (NIST SP 800-61).
 - Collect evidence in order of volatility. Keep a chain of custody. Hash what you collect.

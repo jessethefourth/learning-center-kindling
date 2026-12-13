@@ -79,6 +79,9 @@ for example capacitors, springs, hydraulic or air pressure, gravity.
    dish machine from a kitchen. List its energy sources, isolation points, how to verify zero energy,
    and who is notified.
 
+## Bridges
+Safety only works if every person on the crew understands it, so job-site Spanish (see *Job-site Spanish*) is a safety skill, not just a language one. Lockout/tagout also mirrors IT change control: nobody works on a system until it is isolated, labelled and verified.
+
 ## Summary
 - Current through the body causes the harm. Arc flash burns and blasts. Work de-energized whenever possible.
 - OSHA 1910.333 and 1910.147 are the law. NFPA 70E says how to work safely.

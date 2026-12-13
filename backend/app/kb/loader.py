@@ -131,6 +131,8 @@ class KnowledgeBase:
     quizzes: dict[str, Quiz] = field(default_factory=dict)  # file name -> quiz
     topic_lessons: dict[str, TopicLessonMeta] = field(default_factory=dict)
     build_lessons: dict[str, BuildLessonMeta] = field(default_factory=dict)
+    # Each topic lesson's "## " sections as (heading, text), in order (for the structure checks).
+    lesson_sections: dict[str, list[tuple[str, str]]] = field(default_factory=dict)
     # Which file each topic came from, for error messages.
     topic_files: dict[str, str] = field(default_factory=dict)
 
@@ -183,6 +185,23 @@ class _Reader:
         return self.validate(path, data, model)
 
 
+def _sections(body: str) -> list[tuple[str, str]]:
+    """(heading, text) for each level-2 section ("## Learn") of a markdown body.
+
+    Headings inside fenced code blocks don't count.
+    """
+    out: list[tuple[str, list[str]]] = []
+    fenced = False
+    for line in body.splitlines():
+        if line.startswith("```"):
+            fenced = not fenced
+        if not fenced and line.startswith("## "):
+            out.append((line[3:].strip(), []))
+        elif out:
+            out[-1][1].append(line)
+    return [(h, "\n".join(lines)) for h, lines in out]
+
+
 def load_kb(kb_dir: Path) -> KnowledgeBase:
     """Load and validate every KB file's shape. Raises KBLoadError if any file is invalid.
 
@@ -227,7 +246,7 @@ def load_kb(kb_dir: Path) -> KnowledgeBase:
     lessons_dir = kb_dir / "lessons"
     for path in sorted(lessons_dir.glob("*.md")) + sorted((lessons_dir / "build").glob("*.md")):
         try:
-            front, _ = split_frontmatter(_read_text(path))
+            front, body = split_frontmatter(_read_text(path))
             data = parse_yaml_text(front)
         except (ValueError, UnicodeDecodeError) as exc:
             r.errors.append(f"{r.rel(path)}: {exc}")
@@ -237,6 +256,8 @@ def load_kb(kb_dir: Path) -> KnowledgeBase:
         if meta is not None:
             target = kb.build_lessons if is_build else kb.topic_lessons
             target[r.rel(path)] = meta
+            if not is_build:
+                kb.lesson_sections[r.rel(path)] = _sections(body)
 
     if r.errors:
         raise KBLoadError(r.errors)

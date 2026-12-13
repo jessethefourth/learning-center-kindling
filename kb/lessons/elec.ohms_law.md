@@ -64,6 +64,9 @@ law, different job site.
 
 No breadboard? Use a free online circuit simulator and do the same steps.
 
+## Bridges
+Power over Ethernet budgets are Ohm's law and P = V × I applied to network gear: a switch's PoE budget in watts limits how many access points and cameras it can feed. The same habit of checking volts, amps and watts carries straight into the Network+ hardware lessons.
+
 ## Summary
 - V = I × R, and P = V × I (also I²R and V²/R).
 - Series resistances add. Parallel branches share the voltage, and their currents add.

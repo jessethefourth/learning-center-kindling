@@ -78,6 +78,9 @@ Pick a payment app you use. From its website (privacy policy, help pages or secu
 
 Write three sentences, one per topic. Then note which Security+ control each one depends on.
 
+## Bridges
+PCI DSS is a security framework written for the payments industry, so it overlaps directly with application security (OWASP) and with the controls you'll meet in Security+. KYC and AML checks are also a fraud-detection problem, which ties this topic to fraud and risk.
+
 ## Summary
 - KYC: know who the customer is (CIP), what's normal for them (CDD), and dig deeper for high risk (EDD).
 - AML: placement, layering, integration. CTRs for cash over $10,000; SARs for suspicious activity; structuring is a crime.

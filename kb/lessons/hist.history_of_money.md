@@ -56,6 +56,9 @@ transfer, a payment app) and who you had to trust for it to work. Then choose on
 criminal would need to compromise to steal that payment. That's a threat model, as in the Phase 7
 build lesson.
 
+## Bridges
+Every new payment technology repeats old questions about trust, settlement and who issues money. Keep them in mind when you reach the FinTech landscape and stablecoins: they are the same questions in new clothes.
+
 ## Summary
 - Money is a medium of exchange, a unit of account and a store of value. It's built on trust.
 - The path: credit and commodity money, then coins (Lydia), paper (Song China, goldsmiths), central banks, the gold standard, fiat money (since 1971 for the dollar), and digital ledgers.

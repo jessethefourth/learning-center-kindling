@@ -27,7 +27,20 @@ def run(kb_dir: Path) -> tuple[bool, list[str]]:
         f"{len(kb.careers)} careers, {len(kb.certifications)} certifications, "
         f"{len(kb.quizzes)} quizzes, {lessons} lessons"
     )
-    return True, [summary, *_coverage_lines(kb_dir)]
+    return True, [summary, _completeness_line(kb), *_coverage_lines(kb_dir)]
+
+
+def _completeness_line(kb) -> str:  # noqa: ANN001 - a KnowledgeBase
+    """How many topics have a lesson and a quiz (a report, not an error: new topics can wait)."""
+    topics = {t.id for t in kb.topics}
+    with_lesson = topics & {m.topic for m in kb.topic_lessons.values()}
+    with_quiz = topics & {q.topic for q in kb.quizzes.values()}
+    n = len(topics)
+    line = f"Lessons: {len(with_lesson)}/{n} topics · Quizzes: {len(with_quiz)}/{n}"
+    missing = sorted(topics - (with_lesson & with_quiz))
+    if missing and len(missing) <= 10:
+        line += " (missing: " + ", ".join(missing) + ")"
+    return line
 
 
 def _coverage_lines(kb_dir: Path) -> list[str]:

@@ -62,6 +62,9 @@ then strain. Pour some into three glasses. Add vinegar to one, nothing to anothe
 the third. Record the colors: pinkish for acid, purple for neutral, blue-green for base. Then test
 lemon juice and a pinch of soap, and place them on the pH table above.
 
+## Bridges
+Browning and baking are chemical reactions you can taste, so the kitchen is your lab: the Maillard reaction and baking science lessons apply exactly these ideas of reactions, heat and proportions.
+
 ## Summary
 - Protons decide the element. Atoms bond by sharing (covalent) or transferring (ionic) electrons.
 - Reactions rearrange atoms, and mass is conserved.

@@ -56,6 +56,9 @@ Cook, or just plan, one Spanish dish, and list every ingredient with where it or
 Write the list **in Spanish**: *las patatas vienen de los Andes, el tomate viene de México*. Count how
 many ingredients crossed the Atlantic after 1492.
 
+## Bridges
+Tomatoes, potatoes, chocolate and chiles all crossed the Atlantic in the Columbian Exchange, so the story runs through world cuisines and through everyday Spanish vocabulary (*el tomate* comes from Nahuatl *tomatl*).
+
 ## Summary
 - Crops, animals, people and diseases crossed the Atlantic both ways after 1492, a process named by Crosby (1972).
 - Disease, war and forced labor devastated Indigenous populations, and sugar drove the slave trade.

@@ -99,6 +99,9 @@ Every evening this week, say **three sentences out loud** about your day, the wa
 Record yourself on your phone. At the end of the week, listen back and correct one sentence a day.
 Bonus: read a BBC Mundo story in Reading practice on the News page and find one example of each tense.
 
+## Bridges
+*Don Quijote* is told almost entirely in the preterite and imperfect, and it was written at the height of the Spanish empire, so reading even a few pages of it (see *Cervantes and the Spanish Golden Age*) practises these tenses and history at the same time.
+
 ## Summary
 - **Preterite:** completed events (*ayer comí*). **Imperfect:** background and habits (*siempre comía*).
 - The imperfect sets the scene and the preterite interrupts it.

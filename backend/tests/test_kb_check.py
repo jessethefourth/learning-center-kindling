@@ -210,6 +210,11 @@ CERT_WITH_OUTLINE = """
 """
 
 
+REST = (
+    "\n## Example\nE.\n\n## Practice\nP.\n\n## Apply it\nA.\n\n## Bridges\nB.\n\n## Summary\n- S.\n"
+)
+
+
 def lesson(kb: Path, name: str, topic: str, part: int | None = None, objectives=()) -> None:
     (kb / "lessons").mkdir(exist_ok=True)
     lines = [f"id: lesson.{name}", f"topic: {topic}", "title: A part", "est_minutes: 30"]
@@ -217,7 +222,9 @@ def lesson(kb: Path, name: str, topic: str, part: int | None = None, objectives=
         lines.append(f"part: {part}")
     if objectives:
         lines.append("objectives: [" + ", ".join(objectives) + "]")
-    (kb / "lessons" / name).write_text("---\n" + "\n".join(lines) + "\n---\n\n## Learn\nText.\n")
+    (kb / "lessons" / name).write_text(
+        "---\n" + "\n".join(lines) + "\n---\n\n## Learn\nText.\n" + REST
+    )
 
 
 @pytest.fixture
@@ -299,3 +306,68 @@ def test_kb_check_reports_objective_coverage(outline_kb: Path):
     assert any(
         "Demo+: 0/2 objectives" in line and "1.1 (no quiz question)" in line for line in lines
     )
+
+
+# ---------- lesson structure and the electrical safety rule (Phase 11) ----------
+
+
+def write_lesson(kb: Path, name: str, topic: str, body: str) -> None:
+    front = f"---\nid: lesson.{name}\ntopic: {topic}\ntitle: A lesson\nest_minutes: 30\n---\n\n"
+    (kb / "lessons").mkdir(exist_ok=True)
+    (kb / "lessons" / name).write_text(front + body)
+
+
+FULL = (
+    "## Learn\nL.\n\n## Example: one\nE.\n\n## Example 2\nE.\n\n## Practice\nP.\n\n"
+    "## Apply it\n{apply}\n\n## Bridges\nB.\n\n## Summary\n- S.\n"
+)
+
+
+def test_lesson_with_all_sections_passes(kb_copy: Path):
+    write_lesson(kb_copy, "net.osi.md", "net.osi", FULL.format(apply="Make a repo."))
+    assert problems(kb_copy) == []
+
+
+@pytest.mark.parametrize(
+    "body",
+    [
+        "## Learn\nL.\n\n## Practice\nP.\n",  # sections missing
+        FULL.format(apply="x").replace("## Bridges", "## Links"),  # one renamed
+        "## Summary\nS.\n\n" + FULL.format(apply="x").replace("## Summary\n- S.\n", ""),  # order
+    ],
+)
+def test_lesson_structure_is_checked(kb_copy: Path, body: str):
+    write_lesson(kb_copy, "net.osi.md", "net.osi", body)
+    assert any("sections must be" in p for p in problems(kb_copy))
+
+
+def test_headings_inside_code_blocks_do_not_count(kb_copy: Path):
+    body = FULL.format(apply="x").replace(
+        "## Practice\nP.", "```\n## Summary\n```\n\n## Practice\nP."
+    )
+    write_lesson(kb_copy, "net.osi.md", "net.osi", body)
+    assert problems(kb_copy) == []
+
+
+def test_electrical_apply_it_must_not_assign_mains_work(kb_copy: Path):
+    (kb_copy / "lessons" / "elec.ohms_law.part1.md").unlink(missing_ok=True)
+    write_lesson(
+        kb_copy,
+        "elec.ohms_law.md",
+        "elec.ohms_law",
+        FULL.format(apply="Open the breaker panel and test a 120 V circuit."),
+    )
+    found = problems(kb_copy)
+    assert any("low-voltage" in p and "breaker panel" in p for p in found)
+    write_lesson(
+        kb_copy,
+        "elec.ohms_law.md",
+        "elec.ohms_law",
+        FULL.format(apply="Build a 9 V battery circuit on a breadboard."),
+    )
+    assert problems(kb_copy) == []
+
+
+def test_completeness_line_is_reported():
+    ok, lines = run(KB_DIR)
+    assert ok and lines[1].startswith("Lessons: ")

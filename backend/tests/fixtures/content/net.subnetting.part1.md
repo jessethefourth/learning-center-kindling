@@ -9,3 +9,18 @@ objectives: [cert.comptia_network_plus:1.7]
 
 ## Learn
 Part 1 text.
+
+## Example
+E.
+
+## Practice
+P.
+
+## Apply it
+A.
+
+## Bridges
+B.
+
+## Summary
+- S.
