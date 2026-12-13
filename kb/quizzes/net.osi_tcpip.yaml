@@ -4,36 +4,42 @@ questions:
     kind: multiple_choice
     difficulty: 2
     placement: true
+    objective: cert.comptia_network_plus:1.1
     prompt: "At which OSI layer do routers forward traffic by IP address?"
     choices: ["Layer 2 (Data link)", "Layer 3 (Network)", "Layer 4 (Transport)", "Layer 7 (Application)"]
     answer: "Layer 3 (Network)"
     explanation: "Routers read IP addresses, which live at layer 3. Switches use MAC addresses at layer 2."
   - id: q2
     kind: order
-    difficulty: 2
+    difficulty: 1
     placement: true
+    objective: cert.comptia_network_plus:1.1
     prompt: "Put the bottom four OSI layers in order, from layer 1 up."
     choices: ["Physical", "Data link", "Network", "Transport"]
     answer: ["Physical", "Data link", "Network", "Transport"]
-    explanation: "Please Do Not Throw...: Physical, Data link, Network, Transport."
+    explanation: "Please Do Not Throw...: Physical, Data link, Network, Transport. Signals first, then local delivery, then delivery across networks, then delivery to the right program."
   - id: q3
     kind: multiple_choice
     difficulty: 2
     placement: true
+    objective: cert.comptia_network_plus:1.1
     prompt: "What is the unit of data at OSI layer 2?"
     choices: ["Bit", "Frame", "Packet", "Segment"]
     answer: "Frame"
-    explanation: "Layer 2 (Ethernet, Wi-Fi) sends frames; layer 3 sends packets; layer 4 TCP sends segments."
+    explanation: "Layer 2 (Ethernet, Wi-Fi) sends frames; layer 3 sends packets; layer 4 TCP sends segments; layer 1 sends bits."
   - id: q4
     kind: multiple_choice
     difficulty: 2
+    placement: true
+    objective: cert.comptia_network_plus:1.4
     prompt: "What is the order of TCP's three-way handshake?"
     choices: ["SYN, SYN-ACK, ACK", "ACK, SYN, FIN", "SYN, ACK, SYN-ACK", "HELLO, ACK, DONE"]
     answer: "SYN, SYN-ACK, ACK"
-    explanation: "The client says SYN, the server answers SYN-ACK, and the client confirms with ACK (RFC 9293)."
+    explanation: "The client says SYN, the server answers SYN-ACK, and the client confirms with ACK (RFC 9293). Only then does data flow."
   - id: q5
     kind: multiple_choice
     difficulty: 2
+    objective: cert.comptia_network_plus:1.4
     prompt: "Which layer-4 protocol suits a live voice call best, and why?"
     choices:
       - "TCP, because it resends lost data"
@@ -41,11 +47,68 @@ questions:
       - "ICMP, because it's faster"
       - "ARP, because it finds the other caller"
     answer: "UDP, because late audio is useless and resending would add delay"
-    explanation: "Real-time traffic prefers UDP: a resent sound arriving a second late only makes things worse."
+    explanation: "Real-time traffic prefers UDP: a resent sound arriving a second late only makes things worse. ICMP and ARP are not layer-4 transports."
   - id: q6
     kind: multiple_choice
     difficulty: 3
+    objective: cert.comptia_network_plus:1.1
     prompt: "In the 4-layer TCP/IP model, which layer matches OSI layers 5, 6 and 7?"
     choices: ["Link", "Internet", "Transport", "Application"]
     answer: "Application"
     explanation: "RFC 1122's Application layer covers what OSI splits into Session, Presentation and Application."
+  - id: q7
+    kind: multiple_choice
+    difficulty: 3
+    objective: cert.comptia_network_plus:1.1
+    prompt: "Two programs exchange a text file, but accented letters arrive garbled because they disagree on character encoding. Which OSI layer's job is this?"
+    choices: ["Layer 4 (Transport)", "Layer 5 (Session)", "Layer 6 (Presentation)", "Layer 7 (Application)"]
+    answer: "Layer 6 (Presentation)"
+    explanation: "Presentation handles data formats, encoding, compression and encryption. The bytes arrived fine (transport worked); they were just interpreted in the wrong format."
+  - id: q8
+    kind: order
+    difficulty: 3
+    objective: cert.comptia_network_plus:1.1
+    prompt: "A browser sends an HTTP request. Put the wrappers in the order they are added on the way down the stack."
+    choices: ["Ethernet frame header", "TCP header", "IP header", "HTTP data"]
+    answer: ["HTTP data", "TCP header", "IP header", "Ethernet frame header"]
+    explanation: "Encapsulation goes top-down: application data, then the transport header (ports), then the network header (IP addresses), then the data link header (MAC addresses). The receiver unwraps in reverse."
+  - id: q9
+    kind: multiple_choice
+    difficulty: 3
+    objective: cert.comptia_network_plus:1.4
+    prompt: "Which IPSec component provides encryption of the payload?"
+    choices: ["AH", "ESP", "IKE", "GRE"]
+    answer: "ESP"
+    explanation: "ESP (Encapsulating Security Payload) encrypts and can also authenticate. AH only authenticates and checks integrity, IKE negotiates keys, and GRE is a separate tunneling protocol with no encryption."
+  - id: q10
+    kind: multiple_choice
+    difficulty: 4
+    objective: cert.comptia_network_plus:1.4
+    prompt: "A site-to-site VPN won't come up. The firewall allows ESP but the logs show dropped packets to UDP 500. What is being blocked?"
+    choices: ["The GRE tunnel", "IKE key negotiation", "AH authentication", "ICMP echo replies"]
+    answer: "IKE key negotiation"
+    explanation: "IKE runs on UDP 500 (and UDP 4500 with NAT traversal). Without it the peers never agree on keys, so no ESP traffic can flow even though ESP itself is allowed."
+  - id: q11
+    kind: multiple_choice
+    difficulty: 4
+    objective: cert.comptia_network_plus:1.4
+    prompt: "Why would a network engineer run GRE inside IPSec instead of GRE alone?"
+    choices:
+      - "GRE alone can't carry multicast"
+      - "GRE alone provides no encryption"
+      - "IPSec makes GRE use TCP for reliability"
+      - "GRE alone only works on the local LAN"
+    answer: "GRE alone provides no encryption"
+    explanation: "GRE (IP protocol 47) just wraps packets so they can cross another network, including multicast and routing traffic. It hides nothing, so IPSec is added to encrypt the tunnel."
+  - id: q12
+    kind: multiple_choice
+    difficulty: 5
+    objective: cert.comptia_network_plus:1.4
+    prompt: "A public DNS service answers on one IP address from data centers on several continents, and each user reaches the closest one. Which traffic type is this, and which type does IPv6 not have at all?"
+    choices:
+      - "Multicast; IPv6 has no anycast"
+      - "Anycast; IPv6 has no broadcast"
+      - "Broadcast; IPv6 has no multicast"
+      - "Unicast; IPv6 has no anycast"
+    answer: "Anycast; IPv6 has no broadcast"
+    explanation: "Anycast advertises one address from many places and routing delivers to the nearest. IPv6 dropped broadcast and uses multicast (ff00::/8) for jobs like neighbor discovery instead."

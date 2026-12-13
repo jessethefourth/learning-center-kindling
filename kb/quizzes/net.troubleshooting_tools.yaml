@@ -4,6 +4,7 @@ questions:
     kind: multiple_choice
     difficulty: 3
     placement: true
+    objective: cert.comptia_network_plus:5.5
     prompt: "How does traceroute discover each router along a path?"
     choices:
       - "It asks DNS for the route"
@@ -14,8 +15,9 @@ questions:
     explanation: "TTL 1 reaches hop 1, TTL 2 reaches hop 2, and so on; each expiry reveals that hop."
   - id: q2
     kind: multiple_choice
-    difficulty: 3
+    difficulty: 2
     placement: true
+    objective: cert.comptia_network_plus:5.5
     prompt: "You can ping 1.1.1.1 but not example.com. Which tool confirms the cause?"
     choices: ["traceroute", "dig", "a cable tester", "ss"]
     answer: "dig"
@@ -24,13 +26,15 @@ questions:
     kind: multiple_choice
     difficulty: 2
     placement: true
+    objective: cert.comptia_network_plus:5.5
     prompt: "Which command shows the programs listening for TCP connections on this Linux machine?"
     choices: ["ping -l", "ss -tlnp", "dig -x", "ip route"]
     answer: "ss -tlnp"
-    explanation: "-t TCP, -l listening, -n numeric, -p show the process."
+    explanation: "-t TCP, -l listening, -n numeric, -p show the process. netstat -tlnp does the same on older systems."
   - id: q4
     kind: multiple_choice
-    difficulty: 3
+    difficulty: 2
+    objective: cert.comptia_network_plus:5.5
     prompt: "A server doesn't answer ping. What can you conclude?"
     choices:
       - "It's definitely down"
@@ -42,14 +46,83 @@ questions:
   - id: q5
     kind: order
     difficulty: 3
+    objective: cert.comptia_network_plus:5.1
     prompt: "Order these checks for 'websites won't load', bottom-up."
     choices: ["Check the link and IP address", "Ping the gateway", "Ping an internet IP", "Test DNS with dig"]
     answer: ["Check the link and IP address", "Ping the gateway", "Ping an internet IP", "Test DNS with dig"]
-    explanation: "Each step rules out a layer before moving up, halving the problem each time."
+    explanation: "A bottom-to-top OSI approach: each step rules out a layer before moving up, halving the problem each time."
   - id: q6
     kind: multiple_choice
-    difficulty: 2
+    difficulty: 1
+    objective: cert.comptia_network_plus:5.5
     prompt: "Which ICMP message does ping send?"
     choices: ["Echo Request", "Time Exceeded", "Destination Unreachable", "Redirect"]
     answer: "Echo Request"
     explanation: "ping sends Echo Request and expects Echo Reply (RFC 792)."
+  - id: q7
+    kind: order
+    difficulty: 3
+    placement: true
+    objective: cert.comptia_network_plus:5.1
+    prompt: "Put CompTIA's troubleshooting steps in order."
+    choices:
+      - "Test the theory to determine the cause"
+      - "Document findings, actions, outcomes, and lessons learned"
+      - "Identify the problem"
+      - "Implement the solution or escalate as necessary"
+      - "Establish a theory of probable cause"
+      - "Verify full system functionality and implement preventive measures"
+      - "Establish a plan of action and identify potential effects"
+    answer:
+      - "Identify the problem"
+      - "Establish a theory of probable cause"
+      - "Test the theory to determine the cause"
+      - "Establish a plan of action and identify potential effects"
+      - "Implement the solution or escalate as necessary"
+      - "Verify full system functionality and implement preventive measures"
+      - "Document findings, actions, outcomes, and lessons learned"
+    explanation: "Identify, theorize, test, plan, implement, verify, document. You test before you plan, and documentation comes last (though you record notes throughout)."
+  - id: q8
+    kind: multiple_choice
+    difficulty: 3
+    objective: cert.comptia_network_plus:5.2
+    prompt: "A switch port shows steadily rising CRC errors and runts. What is the most likely cause?"
+    choices: ["A full DHCP pool", "A damaged cable or duplex mismatch", "A missing default route", "An expired certificate"]
+    answer: "A damaged cable or duplex mismatch"
+    explanation: "CRC errors mean frames arrive damaged; runts are frames under 64 bytes. Both point at layer 1/2: cabling, interference or duplex mismatch."
+  - id: q9
+    kind: multiple_choice
+    difficulty: 3
+    objective: cert.comptia_network_plus:5.2
+    prompt: "New PoE cameras power on, but the last three plugged in stay dark. Other ports work. Most likely cause?"
+    choices: ["TX/RX transposed", "The switch's PoE power budget is exceeded", "Wrong VLAN", "Channel overlap"]
+    answer: "The switch's PoE power budget is exceeded"
+    explanation: "A PoE switch has a total power budget; once it's used up, further devices get no power. `show power inline` confirms it."
+  - id: q10
+    kind: multiple_choice
+    difficulty: 4
+    objective: cert.comptia_network_plus:5.3
+    prompt: "All switches use the default STP priority. Which becomes the root bridge?"
+    choices: ["The newest switch", "The switch with the lowest MAC address", "The switch with the most ports", "The switch with the highest MAC address"]
+    answer: "The switch with the lowest MAC address"
+    explanation: "Lowest bridge ID wins: priority first, then MAC as tie-break. With equal priorities the lowest MAC (often the oldest switch) wins, so set the core switch's priority deliberately."
+  - id: q11
+    kind: multiple_choice
+    difficulty: 4
+    objective: cert.comptia_network_plus:5.4
+    prompt: "VoIP calls are choppy. Average ping is 35 ms, but individual replies swing between 5 and 150 ms. Which issue is this?"
+    choices: ["Low bandwidth", "Jitter", "Attenuation", "DNS failure"]
+    answer: "Jitter"
+    explanation: "Jitter is variation in delay. Voice can handle steady moderate latency but not wild swings; QoS that prioritizes voice is the usual fix."
+  - id: q12
+    kind: multiple_choice
+    difficulty: 5
+    objective: cert.comptia_network_plus:5.3
+    prompt: "A PC is set to 10.1.1.50 with mask 255.255.0.0; the network is really 10.1.1.0/24 with gateway 10.1.1.1. It reaches local hosts but not 10.1.2.20 on another subnet. Why?"
+    choices:
+      - "It treats 10.1.2.20 as local and ARPs for it instead of sending to the gateway"
+      - "The DHCP pool is exhausted"
+      - "STP is blocking its port"
+      - "Its DNS server is wrong"
+    answer: "It treats 10.1.2.20 as local and ARPs for it instead of sending to the gateway"
+    explanation: "With a /16 mask, 10.1.2.20 looks like the same network, so the PC never uses its gateway. An incorrect subnet mask breaks reachability to some remote hosts but not others."

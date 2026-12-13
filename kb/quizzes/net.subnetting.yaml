@@ -4,6 +4,7 @@ questions:
     kind: short_answer
     difficulty: 3
     placement: true
+    objective: cert.comptia_network_plus:1.7
     prompt: "How many usable hosts are in a /26?"
     answer: "62"
     explanation: "A /26 leaves 6 host bits: 2^6 = 64 addresses, minus network and broadcast = 62."
@@ -11,6 +12,7 @@ questions:
     kind: multiple_choice
     difficulty: 3
     placement: true
+    objective: cert.comptia_network_plus:1.7
     prompt: "What is the network address of 192.168.10.77/27?"
     choices: ["192.168.10.0", "192.168.10.64", "192.168.10.77", "192.168.10.96"]
     answer: "192.168.10.64"
@@ -19,6 +21,7 @@ questions:
     kind: multiple_choice
     difficulty: 2
     placement: true
+    objective: cert.comptia_network_plus:1.7
     prompt: "A laptop shows the address 169.254.33.10. What does that most likely mean?"
     choices: ["It's on the internet directly", "It couldn't get an address from DHCP", "It's a loopback address", "It's a public address"]
     answer: "It couldn't get an address from DHCP"
@@ -26,6 +29,7 @@ questions:
   - id: q4
     kind: multiple_choice
     difficulty: 3
+    objective: cert.comptia_network_plus:1.7
     prompt: "You need at least 50 hosts in one subnet. What's the smallest prefix that fits?"
     choices: ["/25", "/26", "/27", "/28"]
     answer: "/26"
@@ -33,12 +37,14 @@ questions:
   - id: q5
     kind: short_answer
     difficulty: 2
+    objective: cert.comptia_network_plus:1.7
     prompt: "What is the subnet mask for a /24, in dotted decimal?"
     answer: "255.255.255.0"
     explanation: "24 ones: three bytes of 255, then a byte of 0."
   - id: q6
     kind: multiple_choice
     difficulty: 3
+    objective: cert.comptia_network_plus:1.7
     prompt: "Which of these is a private (RFC 1918) address?"
     choices: ["172.20.5.9", "172.32.5.9", "8.8.8.8", "100.200.1.1"]
     answer: "172.20.5.9"
@@ -46,7 +52,49 @@ questions:
   - id: q7
     kind: multiple_choice
     difficulty: 3
+    objective: cert.comptia_network_plus:1.7
     prompt: "What's the broadcast address of 10.1.1.200/29?"
     choices: ["10.1.1.255", "10.1.1.207", "10.1.1.203", "10.1.1.201"]
     answer: "10.1.1.207"
     explanation: "Block size 8: 200 is a block start (25 x 8), so the block is .200-.207 and .207 is the broadcast."
+  - id: q8
+    kind: multiple_choice
+    difficulty: 1
+    placement: true
+    objective: cert.comptia_network_plus:1.7
+    prompt: "Which IPv4 address class is reserved for multicast?"
+    choices: ["Class A", "Class B", "Class D", "Class E"]
+    answer: "Class D"
+    explanation: "Class D covers first octets 224-239 (leading bits 1110) and is used for multicast groups. Class E (240-255) is experimental; A, B and C were the old unicast network sizes."
+  - id: q9
+    kind: short_answer
+    difficulty: 2
+    objective: cert.comptia_network_plus:1.7
+    prompt: "Write the decimal number 200 as 8-bit binary."
+    answer: "11001000"
+    explanation: "Walk the place values 128, 64, 32, 16, 8, 4, 2, 1: 128 fits (72 left), 64 fits (8 left), 32 no, 16 no, 8 fits (0 left), then all zeros. 128 + 64 + 8 = 200."
+  - id: q10
+    kind: multiple_choice
+    difficulty: 5
+    objective: cert.comptia_network_plus:1.7
+    prompt: "Using VLSM on 192.168.50.0/24, you assign subnets largest first: Sales needs 100 hosts and gets the first subnet, then Engineering needs 50 hosts. What is Engineering's subnet?"
+    choices: ["192.168.50.64/26", "192.168.50.128/26", "192.168.50.128/25", "192.168.50.100/26"]
+    answer: "192.168.50.128/26"
+    explanation: "Sales needs 100 hosts, so a /25 (126 usable) covering .0-.127. Engineering needs 50, so a /26 (62 usable; a /27 only has 30), starting right after Sales at .128 and running to .191. .64 overlaps Sales and .100 isn't on a 64-address boundary."
+  - id: q11
+    kind: multiple_choice
+    difficulty: 3
+    placement: true
+    objective: cert.comptia_network_plus:1.8
+    prompt: "Which is a correctly shortened form of 2001:0db8:0000:0000:0001:0000:0000:00ab?"
+    choices: ["2001:db8::1::ab", "2001:db8::1:0:0:ab", "2001:db8:1::ab", "21:db8::1:0:0:ab"]
+    answer: "2001:db8::1:0:0:ab"
+    explanation: "Drop leading zeros in each group (0db8 to db8, 00ab to ab), then replace ONE run of zero groups with ::. Two :: are ambiguous, 2001:db8:1::ab loses a zero group's position, and 21 drops trailing zeros, which is never allowed."
+  - id: q12
+    kind: multiple_choice
+    difficulty: 4
+    objective: cert.comptia_network_plus:1.8
+    prompt: "A mobile carrier gives phones only IPv6 addresses, yet users can still open websites that have only IPv4 addresses. Which approach makes this work?"
+    choices: ["Dual stack on every phone", "NAT64 with DNS64", "A 6to4 tunnel on each website", "APIPA"]
+    answer: "NAT64 with DNS64"
+    explanation: "DNS64 builds an IPv6 answer by embedding the site's IPv4 address in 64:ff9b::/96, and the NAT64 gateway translates the IPv6 traffic to IPv4. Dual stack would need IPv4 on the phones, which they don't have."

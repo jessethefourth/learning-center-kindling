@@ -4,35 +4,40 @@ questions:
     kind: multiple_choice
     difficulty: 3
     placement: true
+    objective: cert.comptia_network_plus:2.1
     prompt: "A route table has 10.0.0.0/8 and 10.1.2.0/24. Which route carries traffic to 10.1.2.9?"
     choices: ["10.0.0.0/8, because it's listed first", "10.1.2.0/24, because the longest prefix wins", "Both, alternately", "The default route"]
     answer: "10.1.2.0/24, because the longest prefix wins"
     explanation: "Routers pick the most specific matching route: the one with the longest prefix."
   - id: q2
     kind: multiple_choice
-    difficulty: 3
+    difficulty: 2
     placement: true
+    objective: cert.comptia_network_plus:2.2
     prompt: "What is a switch port called that carries several tagged VLANs to another switch?"
     choices: ["Access port", "Trunk port", "Mirror port", "Console port"]
     answer: "Trunk port"
     explanation: "Trunks carry many VLANs using 802.1Q tags; access ports belong to a single VLAN."
   - id: q3
     kind: multiple_choice
-    difficulty: 4
+    difficulty: 2
     placement: true
+    objective: cert.comptia_network_plus:2.1
     prompt: "Which routing protocol connects different organizations across the internet?"
     choices: ["RIP", "OSPF", "BGP", "ARP"]
     answer: "BGP"
     explanation: "BGP (RFC 4271) is the path-vector protocol between autonomous systems; OSPF is used inside one."
   - id: q4
     kind: short_answer
-    difficulty: 3
+    difficulty: 1
+    objective: cert.comptia_network_plus:2.1
     prompt: "Write the default route in CIDR notation."
     answer: "0.0.0.0/0"
     explanation: "A /0 matches every address, so it's the route used when nothing more specific matches."
   - id: q5
     kind: multiple_choice
-    difficulty: 3
+    difficulty: 2
+    objective: cert.comptia_network_plus:2.1
     prompt: "How do many devices at home share one public IP address?"
     choices: ["VLAN tagging", "PAT (NAT overload) tracks each connection by port", "DHCP gives them all the same address", "DNS round-robin"]
     answer: "PAT (NAT overload) tracks each connection by port"
@@ -40,6 +45,7 @@ questions:
   - id: q6
     kind: multiple_choice
     difficulty: 3
+    objective: cert.comptia_network_plus:2.2
     prompt: "Why put security cameras on their own VLAN?"
     choices:
       - "Cameras need more bandwidth"
@@ -48,3 +54,51 @@ questions:
       - "To give them public addresses"
     answer: "So traffic between cameras and other devices must pass through a router where rules can block it"
     explanation: "Segmentation limits what a hacked camera could reach."
+  - id: q7
+    kind: short_answer
+    difficulty: 3
+    placement: true
+    objective: cert.comptia_network_plus:2.1
+    prompt: "What is the default administrative distance of OSPF on Cisco routers?"
+    answer: "110"
+    explanation: "Cisco defaults: connected 0, static 1, eBGP 20, internal EIGRP 90, OSPF 110, RIP 120, iBGP 200. Lower AD is trusted more."
+  - id: q8
+    kind: multiple_choice
+    difficulty: 5
+    objective: cert.comptia_network_plus:2.1
+    prompt: "A router learns 172.16.5.0/24 from OSPF and from RIP, and has a static route for 172.16.0.0/16. Which route carries traffic to 172.16.5.20?"
+    choices: ["The static /16, because static AD 1 is lowest", "The OSPF /24", "The RIP /24, because its hop count is smaller", "All three, load-balanced"]
+    answer: "The OSPF /24"
+    explanation: "Longest prefix is checked first, so the /16 loses despite its low AD. Between the two /24s, OSPF (AD 110) beats RIP (AD 120). Metrics are only compared within one protocol."
+  - id: q9
+    kind: multiple_choice
+    difficulty: 4
+    objective: cert.comptia_network_plus:2.1
+    prompt: "Two routers share a gateway address so PCs keep working if one router fails. What is this?"
+    choices: ["PAT", "A first hop redundancy protocol (FHRP) with a virtual IP", "Link aggregation", "A floating static route"]
+    answer: "A first hop redundancy protocol (FHRP) with a virtual IP"
+    explanation: "HSRP, VRRP and GLBP let routers share a VIP. PCs point at the VIP, and the standby router takes it over if the active one dies."
+  - id: q10
+    kind: multiple_choice
+    difficulty: 4
+    objective: cert.comptia_network_plus:2.1
+    prompt: "One router port connects to a switch trunk and routes between VLANs 10 and 20. What does the router use?"
+    choices: ["Two SVIs", "Subinterfaces with 802.1Q encapsulation", "A voice VLAN", "Static NAT"]
+    answer: "Subinterfaces with 802.1Q encapsulation"
+    explanation: "Router on a stick: each subinterface (e.g. Gi0/0.10) is bound to one VLAN tag with its own IP address. SVIs do the same job on a layer-3 switch."
+  - id: q11
+    kind: multiple_choice
+    difficulty: 3
+    objective: cert.comptia_network_plus:2.2
+    prompt: "Two switches are cabled together twice for redundancy. What stops a broadcast storm?"
+    choices: ["Spanning tree blocks one of the links", "The native VLAN", "Jumbo frames", "The TTL in the Ethernet frame"]
+    answer: "Spanning tree blocks one of the links"
+    explanation: "Ethernet frames have no TTL, so loops never die out on their own. STP elects a root bridge and blocks redundant ports until they're needed."
+  - id: q12
+    kind: multiple_choice
+    difficulty: 4
+    objective: cert.comptia_network_plus:2.2
+    prompt: "Users report slow transfers on one link, and the switch shows rising CRC errors and late collisions. What's the likely cause?"
+    choices: ["A duplex mismatch", "The native VLAN is set to 999", "LACP is enabled", "The MTU is 1500"]
+    answer: "A duplex mismatch"
+    explanation: "When one end is full duplex and the other half, the half-duplex side sees collisions and errors. Set both to auto, or both to the same fixed values."

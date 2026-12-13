@@ -1,0 +1,102 @@
+topic: sec.network_defense
+questions:
+  - id: q1
+    kind: multiple_choice
+    difficulty: 2
+    placement: true
+    objective: cert.comptia_network_plus:4.1
+    prompt: "Which AAA protocol is best suited to logging every command a network admin runs on a router?"
+    choices: ["RADIUS", "TACACS+", "LDAP", "SAML"]
+    answer: "TACACS+"
+    explanation: "TACACS+ (TCP 49) separates authentication, authorization and accounting, so it can authorize and log each command. RADIUS is aimed at network access (Wi-Fi, VPN, 802.1X), LDAP queries a directory and SAML carries SSO assertions to web apps."
+  - id: q2
+    kind: multiple_choice
+    difficulty: 2
+    placement: true
+    objective: cert.comptia_network_plus:4.2
+    prompt: "A switch's MAC address table fills with thousands of fake entries and it starts sending frames out every port. Which attack is this?"
+    choices: ["ARP poisoning", "MAC flooding", "VLAN hopping", "DNS poisoning"]
+    answer: "MAC flooding"
+    explanation: "MAC flooding overflows the table that maps MAC addresses to ports. Many switches then fail open and flood like a hub, letting the attacker sniff other people's traffic."
+  - id: q3
+    kind: multiple_choice
+    difficulty: 3
+    placement: true
+    objective: cert.comptia_network_plus:4.3
+    prompt: "In 802.1X, what role does the access switch play?"
+    choices: ["Supplicant", "Authenticator", "Authentication server", "Certificate authority"]
+    answer: "Authenticator"
+    explanation: "The client is the supplicant, the switch or AP is the authenticator that blocks the port until approval, and the authentication server (usually RADIUS) makes the decision."
+  - id: q4
+    kind: multiple_choice
+    difficulty: 3
+    placement: true
+    objective: cert.comptia_network_plus:4.3
+    prompt: "Where should a company place its public-facing web server?"
+    choices: ["On the internal trusted LAN", "In a screened subnet", "On the guest Wi-Fi", "In the same VLAN as the database"]
+    answer: "In a screened subnet"
+    explanation: "A screened subnet (formerly DMZ) sits between untrusted and trusted zones. The internet can reach the server on set ports, but a compromise there doesn't put the attacker inside the trusted LAN."
+  - id: q5
+    kind: multiple_choice
+    difficulty: 1
+    objective: cert.comptia_network_plus:4.1
+    prompt: "A router admin page shows an encrypted HTTPS connection but a browser warning that the certificate is not trusted. What is the most likely reason?"
+    choices: ["The certificate is self-signed", "The data is not encrypted", "The router uses LDAP", "The certificate uses MFA"]
+    answer: "The certificate is self-signed"
+    explanation: "A self-signed certificate still encrypts traffic, but no certificate authority in a PKI vouches for it, so the browser can't confirm the identity."
+  - id: q6
+    kind: multiple_choice
+    difficulty: 2
+    objective: cert.comptia_network_plus:4.2
+    prompt: "Clients start receiving IP addresses, a gateway and a DNS server from an unexpected range. Which threat fits best?"
+    choices: ["Rogue DHCP server", "Evil twin", "Shoulder surfing", "VLAN hopping"]
+    answer: "Rogue DHCP server"
+    explanation: "DHCP clients accept the first offer. A rogue DHCP server can hand out its own gateway or DNS to put the attacker on-path, or a wrong subnet that causes an outage."
+  - id: q7
+    kind: multiple_choice
+    difficulty: 3
+    objective: cert.comptia_network_plus:4.2
+    prompt: "What is the difference between DNS spoofing and DNS poisoning?"
+    choices: ["Spoofing forges a DNS answer; poisoning stores a forged record in a cache that serves many users", "Spoofing affects only IPv6; poisoning affects only IPv4", "Spoofing is a DoS attack; poisoning is a phishing attack", "There is no difference; they use different ports"]
+    answer: "Spoofing forges a DNS answer; poisoning stores a forged record in a cache that serves many users"
+    explanation: "Same pattern as ARP: spoofing is the forged message, poisoning is the corrupted cache it leaves behind. A poisoned resolver misleads everyone who uses it until the record expires."
+  - id: q8
+    kind: multiple_choice
+    difficulty: 4
+    objective: cert.comptia_network_plus:4.3
+    prompt: "An ACL reads: rule 1 'permit tcp any any eq 443', rule 2 'deny tcp host 198.51.100.7 any eq 443'. What happens to HTTPS from 198.51.100.7?"
+    choices: ["It is denied by rule 2", "It is permitted by rule 1", "It is denied by the implicit deny", "It is logged and dropped"]
+    answer: "It is permitted by rule 1"
+    explanation: "ACLs are processed top-down and stop at the first match. Rule 1 matches all HTTPS, so rule 2 is never reached. Specific rules must go above general ones."
+  - id: q9
+    kind: multiple_choice
+    difficulty: 4
+    objective: cert.comptia_network_plus:4.2
+    prompt: "An attacker sends a frame with two 802.1Q tags, the outer one matching the trunk's native VLAN. What is this?"
+    choices: ["Switch spoofing", "Double tagging VLAN hopping", "MAC flooding", "ARP spoofing"]
+    answer: "Double tagging VLAN hopping"
+    explanation: "The first switch strips the native-VLAN outer tag and forwards the frame over the trunk; the next switch reads the inner tag and delivers it to the target VLAN. Using an unused native VLAN defeats it."
+  - id: q10
+    kind: multiple_choice
+    difficulty: 3
+    objective: cert.comptia_network_plus:4.3
+    prompt: "Why is MAC filtering considered a weak access control?"
+    choices: ["MAC addresses are easily spoofed", "It only works on IPv6", "It requires a RADIUS server", "It encrypts traffic too slowly"]
+    answer: "MAC addresses are easily spoofed"
+    explanation: "An attacker can watch allowed devices and copy one of their MAC addresses. 802.1X, which authenticates an identity with credentials or a certificate, is the strong alternative."
+  - id: q11
+    kind: multiple_choice
+    difficulty: 5
+    objective: cert.comptia_network_plus:4.1
+    prompt: "A payment processor wants to shrink the part of its network that a PCI DSS assessment must cover. Which measure does that most directly?"
+    choices: ["Segmenting cardholder systems from the rest of the network", "Adding a honeypot", "Switching from RADIUS to TACACS+", "Enabling geofencing on staff phones"]
+    answer: "Segmenting cardholder systems from the rest of the network"
+    explanation: "Systems that can't reach the cardholder data environment can fall outside the assessment scope. Good segmentation reduces both risk and audit effort; the other options are useful controls but don't define scope."
+  - id: q12
+    kind: multiple_choice
+    difficulty: 5
+    objective: cert.comptia_network_plus:4.3
+    prompt: "Port security, DHCP snooping and 802.1X are all enabled. Which remaining attack is a switch-level control least able to stop?"
+    choices: ["An evil twin access point in the parking lot", "MAC flooding on an access port", "A rogue DHCP server on a desk port", "An unknown laptop plugged into a wall jack"]
+    answer: "An evil twin access point in the parking lot"
+    explanation: "An evil twin never touches your switches: it lures wireless clients to the attacker's own AP. Defenses are 802.1X/WPA-Enterprise with server certificate validation, wireless monitoring and user training. The others are stopped by port security, DHCP snooping and 802.1X."

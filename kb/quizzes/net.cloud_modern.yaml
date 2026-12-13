@@ -1,0 +1,101 @@
+topic: net.cloud_modern
+questions:
+  - id: q1
+    kind: multiple_choice
+    difficulty: 2
+    placement: true
+    objective: cert.comptia_network_plus:1.3
+    prompt: "You manage the operating system, patches and apps; the provider manages the hardware and virtualization. Which service model is this?"
+    choices: ["SaaS", "PaaS", "IaaS", "On-premises"]
+    answer: "IaaS"
+    explanation: "Infrastructure as a service rents you virtual machines and networks; everything from the OS up is yours. PaaS also runs the OS and runtime for you, and SaaS runs everything."
+  - id: q2
+    kind: multiple_choice
+    difficulty: 2
+    placement: true
+    objective: cert.comptia_network_plus:1.3
+    prompt: "Servers in a private subnet must download updates but must not accept connections started from the internet. What do they route through?"
+    choices: ["Internet gateway", "NAT gateway", "Direct Connect", "Security group"]
+    answer: "NAT gateway"
+    explanation: "A NAT gateway allows outbound connections and their replies but blocks inbound connections from outside. An internet gateway allows both directions, which is what makes a subnet public."
+  - id: q3
+    kind: multiple_choice
+    difficulty: 3
+    placement: true
+    objective: cert.comptia_network_plus:1.8
+    prompt: "A new SD-WAN branch router is shipped unconfigured, plugged in on site, and downloads its configuration from the controller. Which feature is this?"
+    choices: ["Application aware routing", "Zero-touch provisioning", "Transport agnostic", "Dynamic inventory"]
+    answer: "Zero-touch provisioning"
+    explanation: "Zero-touch provisioning means no engineer configures the box on site: it phones home to the central controller and pulls its config."
+  - id: q4
+    kind: multiple_choice
+    difficulty: 3
+    placement: true
+    objective: cert.comptia_network_plus:1.8
+    prompt: "An engineer changes a firewall by hand, so it no longer matches the configuration stored in the repository. What is this called?"
+    choices: ["Configuration drift", "Multitenancy", "Elasticity", "Conflict identification"]
+    answer: "Configuration drift"
+    explanation: "Drift is the gap between the declared configuration (the files) and the live device. IaC tools detect it and restore the declared state, which also supports compliance."
+  - id: q5
+    kind: multiple_choice
+    difficulty: 1
+    objective: cert.comptia_network_plus:1.3
+    prompt: "Many customers share the same physical servers in a public cloud, kept apart by software isolation. What is this property called?"
+    choices: ["Multitenancy", "Scalability", "Hybrid cloud", "NFV"]
+    answer: "Multitenancy"
+    explanation: "Each customer is a tenant sharing the provider's hardware. It is what makes public cloud efficient, and why isolation between tenants matters for security."
+  - id: q6
+    kind: multiple_choice
+    difficulty: 2
+    objective: cert.comptia_network_plus:1.3
+    prompt: "A website adds servers automatically during a sale and removes them when traffic drops. Which property best describes this?"
+    choices: ["Elasticity", "Scalability", "Multitenancy", "Data locality"]
+    answer: "Elasticity"
+    explanation: "Scalability is the ability to grow. Elasticity is growing and shrinking automatically with demand, so you only use (and pay for) what you need right now."
+  - id: q7
+    kind: multiple_choice
+    difficulty: 3
+    objective: cert.comptia_network_plus:1.3
+    prompt: "Which cloud firewall control applies to individual instances and is stateful?"
+    choices: ["Network security group", "Network security list / network ACL", "Internet gateway", "Direct Connect"]
+    answer: "Network security group"
+    explanation: "Security groups attach to instances or their interfaces and remember allowed connections, so replies are let back in automatically. Security lists and network ACLs apply to whole subnets; AWS network ACLs are stateless."
+  - id: q8
+    kind: multiple_choice
+    difficulty: 3
+    objective: cert.comptia_network_plus:1.3
+    prompt: "A company wants a private, dedicated circuit into its cloud provider that does not cross the public internet. Which option fits?"
+    choices: ["Site-to-site VPN", "Direct Connect", "NAT gateway", "SaaS"]
+    answer: "Direct Connect"
+    explanation: "Direct Connect is a dedicated private link into the provider's network, with steadier latency than a VPN, which tunnels across the public internet."
+  - id: q9
+    kind: short_answer
+    difficulty: 4
+    objective: cert.comptia_network_plus:1.8
+    prompt: "VXLAN carries Ethernet frames inside UDP. What is the IANA-assigned destination UDP port for VXLAN?"
+    answer: "4789"
+    explanation: "RFC 7348 uses UDP port 4789. Wrapping layer 2 frames in UDP/IP lets them cross a routed network, which enables data center interconnect."
+  - id: q10
+    kind: multiple_choice
+    difficulty: 4
+    objective: cert.comptia_network_plus:1.8
+    prompt: "Why do large multitenant data centers use VXLAN instead of ordinary VLANs?"
+    choices: ["Its 24-bit identifier allows about 16 million segments instead of about 4,094", "It encrypts all traffic by default", "It replaces IP routing with MAC routing", "It only works on fiber links"]
+    answer: "Its 24-bit identifier allows about 16 million segments instead of about 4,094"
+    explanation: "A VLAN ID is 12 bits (4094 usable); the VXLAN network identifier is 24 bits (2^24 = 16,777,216). VXLAN does not encrypt traffic on its own."
+  - id: q11
+    kind: multiple_choice
+    difficulty: 4
+    objective: cert.comptia_network_plus:1.8
+    prompt: "What is the difference between SASE and SSE?"
+    choices: ["SSE is the cloud-delivered security services of SASE without the SD-WAN networking part", "SSE is on-premises only; SASE is cloud only", "SASE is for wireless; SSE is for wired", "They are two names for VXLAN"]
+    answer: "SSE is the cloud-delivered security services of SASE without the SD-WAN networking part"
+    explanation: "SASE combines SD-WAN with cloud security services such as a secure web gateway, CASB, firewall as a service and zero trust network access. SSE is just that security bundle."
+  - id: q12
+    kind: order
+    difficulty: 5
+    objective: cert.comptia_network_plus:1.8
+    prompt: "Put these infrastructure-as-code change steps in a sensible order."
+    choices: ["Create a branch", "Edit the template", "Review and resolve any merge conflict", "Merge to the central repository's main branch", "Automation applies the change to the dynamic inventory"]
+    answer: ["Create a branch", "Edit the template", "Review and resolve any merge conflict", "Merge to the central repository's main branch", "Automation applies the change to the dynamic inventory"]
+    explanation: "Work happens on a branch, gets reviewed (git flags conflicting edits for a human), merges into the single source of truth, and only then does automation push it to every device the inventory currently lists."

@@ -2,8 +2,9 @@ topic: net.network_hardware
 questions:
   - id: q1
     kind: multiple_choice
-    difficulty: 2
+    difficulty: 1
     placement: true
+    objective: cert.comptia_network_plus:1.2
     prompt: "What does a switch use to decide which port to send a frame out of?"
     choices: ["IP address", "MAC address", "Port number", "Host name"]
     answer: "MAC address"
@@ -12,6 +13,7 @@ questions:
     kind: multiple_choice
     difficulty: 2
     placement: true
+    objective: cert.comptia_network_plus:1.5
     prompt: "Two buildings are 300 m apart. What should connect them?"
     choices: ["Cat5e copper", "Cat6 copper", "Fiber", "A longer crossover cable"]
     answer: "Fiber"
@@ -20,6 +22,7 @@ questions:
     kind: multiple_choice
     difficulty: 2
     placement: true
+    objective: cert.comptia_network_plus:1.2
     prompt: "A switch receives a frame for a MAC address it hasn't learned yet. What does it do?"
     choices: ["Drops it", "Floods it out every port except the one it came in on", "Sends it to the router", "Asks DNS"]
     answer: "Floods it out every port except the one it came in on"
@@ -27,20 +30,77 @@ questions:
   - id: q4
     kind: short_answer
     difficulty: 3
+    objective: cert.comptia_network_plus:5.2
     prompt: "A switch has a 370 W PoE budget. How many 25 W cameras can it power at most (whole number)?"
     answer: "14"
-    explanation: "370 / 25 = 14.8, so 14, and in practice leave some headroom."
+    explanation: "370 / 25 = 14.8, so 14, and in practice leave some headroom. Exceeding the budget leaves some devices unpowered."
   - id: q5
     kind: multiple_choice
     difficulty: 2
+    objective: cert.comptia_network_plus:5.2
     prompt: "In PoE, which device supplies the power?"
     choices: ["PD (powered device)", "PSE (power sourcing equipment)", "The access point", "The router's DHCP server"]
     answer: "PSE (power sourcing equipment)"
     explanation: "The PSE (usually a switch) supplies power; the PD (camera, AP, phone) receives it."
   - id: q6
     kind: multiple_choice
-    difficulty: 2
+    difficulty: 1
+    objective: cert.comptia_network_plus:1.2
     prompt: "Which device moves packets between different IP networks?"
     choices: ["Hub", "Switch", "Router", "Patch panel"]
     answer: "Router"
     explanation: "Routing between networks is layer 3; that's the router's job."
+  - id: q7
+    kind: multiple_choice
+    difficulty: 3
+    placement: true
+    objective: cert.comptia_network_plus:1.2
+    prompt: "Which device sits inline and can drop malicious packets, not just alert on them?"
+    choices: ["IDS", "IPS", "NAS", "CDN"]
+    answer: "IPS"
+    explanation: "An IPS is inline, so every packet passes through it and it can block. An IDS watches a copy of the traffic and only alerts."
+  - id: q8
+    kind: multiple_choice
+    difficulty: 3
+    objective: cert.comptia_network_plus:1.2
+    prompt: "Servers need storage that appears to them as a local disk (raw blocks) over Fibre Channel. What is that?"
+    choices: ["NAS", "SAN", "CDN", "Proxy"]
+    answer: "SAN"
+    explanation: "A SAN delivers block storage over Fibre Channel or iSCSI. A NAS shares files and folders over SMB or NFS."
+  - id: q9
+    kind: multiple_choice
+    difficulty: 4
+    objective: cert.comptia_network_plus:1.2
+    prompt: "What happens to an IP packet's TTL at each router, and why?"
+    choices:
+      - "It increases by 1, to measure distance"
+      - "It decreases by 1 and the packet is dropped at 0, so loops can't keep a packet alive forever"
+      - "It resets to 64, so the packet can always reach its goal"
+      - "It sets how many seconds a DNS answer is cached"
+    answer: "It decreases by 1 and the packet is dropped at 0, so loops can't keep a packet alive forever"
+    explanation: "IP TTL is a hop limit. (DNS has a separate TTL that is a cache time in seconds.) Traceroute works by sending packets with TTL 1, 2, 3 and so on."
+  - id: q10
+    kind: multiple_choice
+    difficulty: 4
+    objective: cert.comptia_network_plus:1.5
+    prompt: "You need a 10 Gb/s link between a server and a switch 2 m away in the same rack, as cheaply as possible. What fits best?"
+    choices: ["Single-mode fiber with LR optics", "An SFP+ DAC (twinax) cable", "RG-6 coax with F-type ends", "A Cat5e patch cord"]
+    answer: "An SFP+ DAC (twinax) cable"
+    explanation: "Direct attach copper has the transceivers built onto a short twinax cable: cheap and low power for in-rack runs. Cat5e is rated for 1 Gb/s."
+  - id: q11
+    kind: multiple_choice
+    difficulty: 3
+    placement: true
+    objective: cert.comptia_network_plus:1.6
+    prompt: "In a data center, traffic from a web server to a database server in the same building is called what?"
+    choices: ["North-south", "East-west", "Hub and spoke", "Point to point"]
+    answer: "East-west"
+    explanation: "East-west traffic stays inside the data center; north-south enters or leaves it. Spine and leaf designs are built for heavy east-west traffic."
+  - id: q12
+    kind: multiple_choice
+    difficulty: 5
+    objective: cert.comptia_network_plus:2.4
+    prompt: "A new switch's ports face the cold aisle. Which airflow version should you order?"
+    choices: ["Port-side exhaust", "Port-side intake", "Either; airflow direction doesn't matter", "Side-to-side only"]
+    answer: "Port-side intake"
+    explanation: "The switch should breathe in from the cold aisle and blow out into the hot aisle. With its ports on the cold side, it must take air in on the port side."

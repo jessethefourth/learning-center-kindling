@@ -4,21 +4,24 @@ questions:
     kind: short_answer
     difficulty: 1
     placement: true
+    objective: cert.comptia_network_plus:1.4
     prompt: "Which port does SSH use by default?"
     answer: "22"
-    explanation: "SSH is TCP 22 (IANA registry)."
+    explanation: "SSH is TCP 22 (IANA registry). SFTP runs inside SSH, so it shares port 22."
   - id: q2
     kind: multiple_choice
     difficulty: 2
     placement: true
+    objective: cert.comptia_network_plus:1.4
     prompt: "Which protocol and port should replace Telnet (23) for remote administration?"
     choices: ["HTTP on 80", "SSH on 22", "FTP on 21", "SNMP on 161"]
     answer: "SSH on 22"
     explanation: "Telnet sends everything, including passwords, unencrypted. SSH encrypts the session."
   - id: q3
     kind: multiple_choice
-    difficulty: 2
+    difficulty: 1
     placement: true
+    objective: cert.comptia_network_plus:1.4
     prompt: "DNS uses which port?"
     choices: ["25", "53", "110", "443"]
     answer: "53"
@@ -26,6 +29,8 @@ questions:
   - id: q4
     kind: multiple_choice
     difficulty: 2
+    placement: true
+    objective: cert.comptia_network_plus:1.4
     prompt: "Which pair is correct?"
     choices: ["RDP: 3389", "SMB: 143", "NTP: 25", "IMAP: 445"]
     answer: "RDP: 3389"
@@ -33,6 +38,7 @@ questions:
   - id: q5
     kind: multiple_choice
     difficulty: 2
+    objective: cert.comptia_network_plus:1.4
     prompt: "Your browser's side of a connection uses port 51734. What kind of port is that?"
     choices: ["Well-known", "Registered", "Dynamic (ephemeral)", "Reserved for DNS"]
     answer: "Dynamic (ephemeral)"
@@ -40,6 +46,7 @@ questions:
   - id: q6
     kind: multiple_choice
     difficulty: 3
+    objective: cert.comptia_network_plus:1.4
     prompt: "Why is every listening port a security concern?"
     choices:
       - "Ports slow the computer down"
@@ -48,3 +55,66 @@ questions:
       - "They aren't, if the computer has antivirus"
     answer: "Each one is a way in, so it adds to the attack surface"
     explanation: "Fewer listeners, and listeners bound to 127.0.0.1 where possible, means fewer doors to attack."
+  - id: q7
+    kind: short_answer
+    difficulty: 2
+    objective: cert.comptia_network_plus:1.4
+    prompt: "Which port does LDAPS (LDAP over TLS) use?"
+    answer: "636"
+    explanation: "LDAP is 389 and LDAPS is 636. LDAPS wraps the whole directory session, including the bind password, in TLS."
+  - id: q8
+    kind: multiple_choice
+    difficulty: 3
+    objective: cert.comptia_network_plus:1.4
+    prompt: "A switch needs to download its firmware at boot with no login. Which protocol and port is it most likely using?"
+    choices: ["FTP on TCP 21", "TFTP on UDP 69", "SFTP on TCP 22", "SMB on TCP 445"]
+    answer: "TFTP on UDP 69"
+    explanation: "TFTP is small enough to live in firmware and has no authentication, which is why devices use it for network boot and config pulls, and why it belongs only on a trusted management network."
+  - id: q9
+    kind: multiple_choice
+    difficulty: 3
+    objective: cert.comptia_network_plus:1.4
+    prompt: "Which list is all UDP-based services from the Network+ port list?"
+    choices:
+      - "DHCP 67/68, NTP 123, SNMP 161/162, syslog 514"
+      - "SSH 22, Telnet 23, SMTP 25, HTTP 80"
+      - "LDAP 389, SMB 445, SQL Server 1433, RDP 3389"
+      - "FTP 20/21, HTTPS 443, LDAPS 636, SMTPS 587"
+    answer: "DHCP 67/68, NTP 123, SNMP 161/162, syslog 514"
+    explanation: "DHCP, NTP, SNMP and classic syslog all run over UDP: small messages where a quick send matters more than a handshake. The other groups are TCP services."
+  - id: q10
+    kind: multiple_choice
+    difficulty: 4
+    objective: cert.comptia_network_plus:1.4
+    prompt: "A user behind a home router can log in to an FTP server, but file transfers and directory listings hang. What's the most likely fix?"
+    choices:
+      - "Switch the client to passive mode"
+      - "Move the server to port 22"
+      - "Switch the client to active mode"
+      - "Use TFTP instead"
+    answer: "Switch the client to passive mode"
+    explanation: "Login uses the control connection to 21, which works. In active mode the server tries to connect back to the client for data, and the client's NAT/firewall blocks it. In passive mode the client opens the data connection itself."
+  - id: q11
+    kind: multiple_choice
+    difficulty: 4
+    objective: cert.comptia_network_plus:1.4
+    prompt: "An audit finds network switches answering SNMP with the community string 'public'. What is the best remediation?"
+    choices:
+      - "Move SNMP from port 161 to 1161"
+      - "Migrate to SNMPv3 with authentication and encryption, or disable SNMP"
+      - "Change the community string to 'private'"
+      - "Allow SNMP only on port 162"
+    answer: "Migrate to SNMPv3 with authentication and encryption, or disable SNMP"
+    explanation: "SNMPv1/v2c community strings are shared passwords sent in clear text, and 'public'/'private' are well-known defaults. SNMPv3 adds real users, authentication and encryption on the same ports; changing ports is only obscurity."
+  - id: q12
+    kind: multiple_choice
+    difficulty: 5
+    objective: cert.comptia_network_plus:1.4
+    prompt: "IP phones register successfully over SIP, but every call has no audio in either direction. What is the most likely cause?"
+    choices:
+      - "TCP 5061 is blocked"
+      - "UDP 5060 is blocked"
+      - "The RTP media ports (a range of dynamic UDP ports) are blocked"
+      - "DNS on port 53 is blocked"
+    answer: "The RTP media ports (a range of dynamic UDP ports) are blocked"
+    explanation: "Registration proves SIP signalling (5060/5061) works. SIP only sets up the call; the audio travels separately as RTP on other UDP ports, which the firewall or NAT must also allow."

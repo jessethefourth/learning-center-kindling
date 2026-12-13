@@ -1,0 +1,109 @@
+topic: net.network_operations
+questions:
+  - id: q1
+    kind: multiple_choice
+    difficulty: 1
+    placement: true
+    objective: cert.comptia_network_plus:3.1
+    prompt: "Which diagram shows subnets, VLANs and routing, regardless of where devices physically sit?"
+    choices: ["Rack diagram", "Logical diagram", "Cable map", "Physical diagram"]
+    answer: "Logical diagram"
+    explanation: "Logical diagrams show how traffic flows (addressing, VLANs, routing). Physical diagrams, rack diagrams and cable maps show where things are and how they're wired."
+  - id: q2
+    kind: multiple_choice
+    difficulty: 2
+    placement: true
+    objective: cert.comptia_network_plus:3.1
+    prompt: "A vendor announces it will no longer release patches or provide help for a switch model. What has the switch reached?"
+    choices: ["End-of-life (EOL)", "End-of-support (EOS)", "Baseline", "Decommissioning"]
+    answer: "End-of-support (EOS)"
+    explanation: "EOL means the product is no longer sold; EOS means no more support or patches, which makes it a growing security risk."
+  - id: q3
+    kind: multiple_choice
+    difficulty: 3
+    objective: cert.comptia_network_plus:3.1
+    prompt: "An admin compares every router's running configuration with the approved hardened template to find unapproved changes. What is that template?"
+    choices: ["Production configuration", "Backup configuration", "Baseline/golden configuration", "Service-level agreement"]
+    answer: "Baseline/golden configuration"
+    explanation: "The golden (baseline) config is the approved standard; the production config is what's running now; the difference is drift."
+  - id: q4
+    kind: short_answer
+    difficulty: 2
+    placement: true
+    objective: cert.comptia_network_plus:3.2
+    prompt: "On which UDP port does an SNMP manager receive traps?"
+    answer: "162"
+    explanation: "Managers poll agents on UDP 161; agents send traps to the manager on UDP 162 (N10-009 port list: SNMP 161/162)."
+  - id: q5
+    kind: multiple_choice
+    difficulty: 3
+    objective: cert.comptia_network_plus:3.2
+    prompt: "Why should SNMPv3 be used instead of SNMPv2c?"
+    choices:
+      - "v3 uses TCP instead of UDP"
+      - "v2c community strings are sent in plain text; v3 adds authentication and encryption"
+      - "v2c cannot send traps"
+      - "v3 does not need a MIB"
+    answer: "v2c community strings are sent in plain text; v3 adds authentication and encryption"
+    explanation: "A v2c community string is effectively a clear-text password. v3 supports per-user authentication and privacy (authPriv)."
+  - id: q6
+    kind: multiple_choice
+    difficulty: 3
+    objective: cert.comptia_network_plus:3.2
+    prompt: "You need to know which hosts talked to which, on which ports and how many bytes, without storing packet contents. Which method fits?"
+    choices: ["Packet capture", "Flow data (NetFlow/IPFIX)", "Syslog", "Port mirroring"]
+    answer: "Flow data (NetFlow/IPFIX)"
+    explanation: "Flow records are conversation summaries (metadata), like a phone bill. Packet capture stores full contents."
+  - id: q7
+    kind: multiple_choice
+    difficulty: 4
+    objective: cert.comptia_network_plus:3.2
+    prompt: "Which tool collects logs from many sources and correlates them to raise security alerts?"
+    choices: ["Syslog collector", "SIEM", "IPAM", "Wi-Fi analyzer"]
+    answer: "SIEM"
+    explanation: "A syslog collector gathers and stores logs; a SIEM also correlates events across sources, alerts and supports investigations."
+  - id: q8
+    kind: multiple_choice
+    difficulty: 2
+    placement: true
+    objective: cert.comptia_network_plus:3.3
+    prompt: "A business says it can afford to lose at most 30 minutes of data. Which metric is that?"
+    choices: ["RTO", "RPO", "MTBF", "MTTR"]
+    answer: "RPO"
+    explanation: "Recovery point objective is the maximum acceptable data loss, measured back in time from the incident. RTO is acceptable downtime."
+  - id: q9
+    kind: multiple_choice
+    difficulty: 3
+    objective: cert.comptia_network_plus:3.3
+    prompt: "Which DR site has equipment installed but needs data restored from backups before use?"
+    choices: ["Cold site", "Warm site", "Hot site", "Active-active site"]
+    answer: "Warm site"
+    explanation: "Cold = space and power only; warm = hardware ready, data not current; hot = ready with live or near-live data."
+  - id: q10
+    kind: multiple_choice
+    difficulty: 4
+    objective: cert.comptia_network_plus:3.3
+    prompt: "Managers talk through a ransomware scenario in a meeting room without touching any systems. What kind of test is this?"
+    choices: ["Validation test", "Tabletop exercise", "Failover test", "Penetration test"]
+    answer: "Tabletop exercise"
+    explanation: "A tabletop exercise walks through the plan in discussion. Validation tests actually restore data or fail over to prove the plan works."
+  - id: q11
+    kind: multiple_choice
+    difficulty: 4
+    objective: cert.comptia_network_plus:3.5
+    prompt: "Remote staff connect to the VPN, and all their traffic, including general web browsing, passes through company filtering. Which configuration is this?"
+    choices: ["Split tunnel", "Full tunnel", "Site-to-site VPN", "Clientless VPN"]
+    answer: "Full tunnel"
+    explanation: "Full tunnel sends everything through the VPN. Split tunnel sends only company-bound traffic through it."
+  - id: q12
+    kind: multiple_choice
+    difficulty: 5
+    objective: cert.comptia_network_plus:3.5
+    prompt: "A WAN outage has cut off a remote router, and admins still need to reach its CLI. Which design makes that possible?"
+    choices:
+      - "In-band management over SSH"
+      - "Out-of-band management via a console server on a cellular link"
+      - "A clientless VPN portal"
+      - "A split-tunnel VPN"
+    answer: "Out-of-band management via a console server on a cellular link"
+    explanation: "In-band management uses the same network that just failed. Out-of-band uses a separate path (here cellular to the console port), so it still works."

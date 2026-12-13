@@ -2,38 +2,43 @@ topic: net.network_services
 questions:
   - id: q1
     kind: order
-    difficulty: 2
+    difficulty: 1
     placement: true
+    objective: cert.comptia_network_plus:3.4
     prompt: "Put the four DHCP messages in order."
     choices: ["Discover", "Offer", "Request", "Acknowledge"]
     answer: ["Discover", "Offer", "Request", "Acknowledge"]
     explanation: "DORA: the client discovers, the server offers, the client requests, the server acknowledges (RFC 2131)."
   - id: q2
     kind: multiple_choice
-    difficulty: 3
+    difficulty: 2
     placement: true
+    objective: cert.comptia_network_plus:3.4
     prompt: "Pinging 1.1.1.1 works, but pinging example.com fails. Which service is the likely problem?"
     choices: ["DHCP", "DNS", "NTP", "SNMP"]
     answer: "DNS"
     explanation: "The network path works (the IP ping succeeds), so turning the name into an address is what's failing."
   - id: q3
     kind: multiple_choice
-    difficulty: 2
+    difficulty: 1
     placement: true
+    objective: cert.comptia_network_plus:3.4
     prompt: "Which DNS record lists a domain's mail servers?"
     choices: ["A", "CNAME", "MX", "PTR"]
     answer: "MX"
-    explanation: "MX = mail exchanger. A maps to IPv4, CNAME is an alias, PTR is a reverse lookup."
+    explanation: "MX = mail exchange. A maps to IPv4, CNAME is an alias, PTR is a reverse lookup."
   - id: q4
     kind: multiple_choice
-    difficulty: 3
+    difficulty: 2
+    objective: cert.comptia_network_plus:3.4
     prompt: "Which of these does a DHCP lease NOT normally provide?"
     choices: ["Default gateway", "DNS servers", "Subnet mask", "The user's password"]
     answer: "The user's password"
-    explanation: "DHCP carries network settings (address, mask, gateway, DNS), never credentials."
+    explanation: "DHCP carries network settings (address, mask, gateway via option 3, DNS via option 6), never credentials."
   - id: q5
     kind: multiple_choice
-    difficulty: 3
+    difficulty: 2
+    objective: cert.comptia_network_plus:3.4
     prompt: "Why can a badly wrong system clock break HTTPS?"
     choices:
       - "HTTPS uses NTP to encrypt"
@@ -45,13 +50,64 @@ questions:
   - id: q6
     kind: short_answer
     difficulty: 2
+    objective: cert.comptia_network_plus:3.4
     prompt: "Which UDP port does NTP use?"
     answer: "123"
-    explanation: "NTP is UDP 123 (RFC 5905, IANA)."
+    explanation: "NTP is UDP 123 (RFC 5905, and the N10-009 port list)."
   - id: q7
     kind: multiple_choice
     difficulty: 2
+    objective: cert.comptia_network_plus:3.4
     prompt: "Which record type does a reverse lookup (address to name) use?"
     choices: ["PTR", "AAAA", "TXT", "NS"]
     answer: "PTR"
-    explanation: "PTR records map an address back to a name; `dig -x` queries them."
+    explanation: "PTR records live in reverse zones (in-addr.arpa, ip6.arpa) and map an address back to a name; `dig -x` queries them."
+  - id: q8
+    kind: multiple_choice
+    difficulty: 3
+    placement: true
+    objective: cert.comptia_network_plus:3.4
+    prompt: "A network printer only supports DHCP but must always have 10.0.5.20. What do you configure on the DHCP server?"
+    choices: ["An exclusion for 10.0.5.20", "A reservation for the printer's MAC address", "A shorter lease time", "A DHCP relay"]
+    answer: "A reservation for the printer's MAC address"
+    explanation: "A reservation ties one address to one MAC, so the printer always gets it. An exclusion only stops the server handing the address out, so the printer would get nothing in particular."
+  - id: q9
+    kind: multiple_choice
+    difficulty: 3
+    objective: cert.comptia_network_plus:3.4
+    prompt: "Clients on VLAN 20 get 169.254.x.x addresses. The only DHCP server is on VLAN 10 and its VLAN 20 scope is correct. What is most likely missing?"
+    choices: ["A PTR record", "A DHCP relay (ip helper-address) on the VLAN 20 router interface", "An MX record", "SLAAC on the server"]
+    answer: "A DHCP relay (ip helper-address) on the VLAN 20 router interface"
+    explanation: "DHCP Discover is a broadcast, and routers don't forward broadcasts. A relay turns it into a unicast to the server and sets giaddr so the right scope is used."
+  - id: q10
+    kind: multiple_choice
+    difficulty: 4
+    objective: cert.comptia_network_plus:3.4
+    prompt: "An IPv6 router advertisement has the O flag set and the M flag clear. What do hosts do?"
+    choices:
+      - "Get their address and DNS from DHCPv6"
+      - "Build their address with SLAAC and get extras such as DNS from DHCPv6"
+      - "Use only link-local addresses"
+      - "Fall back to IPv4"
+    answer: "Build their address with SLAAC and get extras such as DNS from DHCPv6"
+    explanation: "M (managed) means 'get your address from DHCPv6'. O (other) alone means SLAAC for the address, DHCPv6 only for other settings."
+  - id: q11
+    kind: multiple_choice
+    difficulty: 4
+    objective: cert.comptia_network_plus:3.4
+    prompt: "Which statement about DNSSEC is true?"
+    choices:
+      - "It encrypts DNS queries so others can't read them"
+      - "It signs DNS answers so resolvers can verify they weren't altered"
+      - "It moves DNS to port 853"
+      - "It replaces the hosts file"
+    answer: "It signs DNS answers so resolvers can verify they weren't altered"
+    explanation: "DNSSEC provides integrity and authenticity (RRSIG, DNSKEY, DS records) but no privacy. DoT (TCP 853) and DoH (443) provide the encryption."
+  - id: q12
+    kind: multiple_choice
+    difficulty: 5
+    objective: cert.comptia_network_plus:3.4
+    prompt: "A trading firm needs clocks on its servers aligned to well under a microsecond, and its switches support hardware timestamping. Which protocol fits?"
+    choices: ["NTP", "NTS", "PTP", "SNMP"]
+    answer: "PTP"
+    explanation: "PTP (IEEE 1588) uses hardware timestamps for sub-microsecond accuracy. NTP is typically millisecond-level; NTS adds authentication to NTP but not precision."

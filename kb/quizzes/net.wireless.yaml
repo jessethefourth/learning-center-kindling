@@ -1,0 +1,110 @@
+topic: net.wireless
+questions:
+  - id: q1
+    kind: multiple_choice
+    difficulty: 2
+    placement: true
+    objective: cert.comptia_network_plus:2.3
+    prompt: "Which set of 2.4 GHz channels do not overlap with each other?"
+    choices: ["1, 2 and 3", "1, 6 and 11", "1, 5 and 9", "3, 7 and 12"]
+    answer: "1, 6 and 11"
+    explanation: "2.4 GHz channel centres are only 5 MHz apart but each signal is about 20 MHz wide, so only channels five apart (1, 6, 11) stay clear of each other."
+  - id: q2
+    kind: multiple_choice
+    difficulty: 1
+    placement: true
+    objective: cert.comptia_network_plus:2.3
+    prompt: "Which band travels farthest and through walls best, but is the most crowded?"
+    choices: ["2.4 GHz", "5 GHz", "6 GHz", "60 GHz"]
+    answer: "2.4 GHz"
+    explanation: "Lower frequencies pass obstacles better. 2.4 GHz is also shared with microwaves, Bluetooth and nearly every neighbour."
+  - id: q3
+    kind: multiple_choice
+    difficulty: 3
+    placement: true
+    objective: cert.comptia_network_plus:2.3
+    prompt: "What does a BSSID identify?"
+    choices: ["The network name users see", "One AP radio, by its MAC address", "A group of APs sharing one name", "The RADIUS server"]
+    answer: "One AP radio, by its MAC address"
+    explanation: "The SSID is the name; each radio broadcasting it has its own BSSID. Many APs sharing one SSID form an ESS (ESSID)."
+  - id: q4
+    kind: multiple_choice
+    difficulty: 4
+    objective: cert.comptia_network_plus:2.3
+    prompt: "An AP on a 5 GHz channel suddenly moves to another channel, and clients drop briefly. Which 802.11h feature likely caused it?"
+    choices: ["TPC", "DFS", "Band steering", "SAE"]
+    answer: "DFS"
+    explanation: "Dynamic frequency selection makes the AP leave a channel when it detects radar. TPC (the other 802.11h feature) only lowers transmit power."
+  - id: q5
+    kind: multiple_choice
+    difficulty: 3
+    objective: cert.comptia_network_plus:2.3
+    prompt: "Many APs in an office share 80 MHz-wide 5 GHz channels and performance is poor. What usually helps?"
+    choices: ["Use wider 160 MHz channels", "Use narrower channels so neighbouring APs don't overlap", "Move everyone to 2.4 GHz at 40 MHz", "Turn off band steering"]
+    answer: "Use narrower channels so neighbouring APs don't overlap"
+    explanation: "Wider channels use more of the band, so fewer non-overlapping channels remain. In dense deployments, 20 or 40 MHz often gives better total throughput."
+  - id: q6
+    kind: multiple_choice
+    difficulty: 2
+    objective: cert.comptia_network_plus:2.3
+    prompt: "Which antenna type would you use for a wireless link between two buildings?"
+    choices: ["Omnidirectional", "Directional", "Either; they're the same", "No antenna; use ad hoc mode"]
+    answer: "Directional"
+    explanation: "A point-to-point link needs focused energy aimed at the other end. Omnidirectional antennas spread signal all around, which suits ceiling APs."
+  - id: q7
+    kind: multiple_choice
+    difficulty: 3
+    objective: cert.comptia_network_plus:2.3
+    prompt: "A company has 60 APs and wants channel, power and security settings managed centrally. Which AP type fits?"
+    choices: ["Autonomous APs", "Lightweight APs with a wireless LAN controller", "Ad hoc mode", "Mesh with no controller"]
+    answer: "Lightweight APs with a wireless LAN controller"
+    explanation: "Lightweight APs take their configuration from a controller (usually over CAPWAP). Autonomous APs must each be configured by hand."
+  - id: q8
+    kind: multiple_choice
+    difficulty: 4
+    placement: true
+    objective: cert.comptia_network_plus:2.3
+    prompt: "What makes WPA3-Personal resistant to offline password guessing?"
+    choices: ["TKIP encryption", "SAE (simultaneous authentication of equals)", "A captive portal", "Hiding the SSID"]
+    answer: "SAE (simultaneous authentication of equals)"
+    explanation: "With WPA2's PSK handshake, an attacker can capture it and guess passwords offline. SAE forces every guess to be a live exchange with the AP."
+  - id: q9
+    kind: multiple_choice
+    difficulty: 3
+    objective: cert.comptia_network_plus:2.3
+    prompt: "Why use Enterprise (802.1X) authentication instead of a PSK in a 200-person company?"
+    choices:
+      - "It doesn't need any server"
+      - "Each user has their own login, so one account can be disabled and connections are logged"
+      - "It makes Wi-Fi faster"
+      - "It removes the need for encryption"
+    answer: "Each user has their own login, so one account can be disabled and connections are logged"
+    explanation: "802.1X passes each login to a RADIUS server. With a PSK, everyone shares one password and you can't tell users apart."
+  - id: q10
+    kind: multiple_choice
+    difficulty: 4
+    objective: cert.comptia_network_plus:2.3
+    prompt: "A hotel uses an open Wi-Fi network with a captive portal that asks for a room number. Is guest traffic encrypted over the air?"
+    choices: ["Yes, the portal encrypts it", "No, the portal only controls access", "Yes, because guests have a room number", "Only on 2.4 GHz"]
+    answer: "No, the portal only controls access"
+    explanation: "A captive portal decides who gets online. Encryption needs WPA2/WPA3 or Enhanced Open (OWE)."
+  - id: q11
+    kind: multiple_choice
+    difficulty: 3
+    objective: cert.comptia_network_plus:4.2
+    prompt: "An employee plugs a personal access point into a desk network port. What is this?"
+    choices: ["Evil twin", "Rogue AP", "Captive portal", "Band steering"]
+    answer: "Rogue AP"
+    explanation: "A rogue AP is unauthorized hardware attached to your network, bypassing perimeter and access controls. An evil twin imitates your SSID to lure users."
+  - id: q12
+    kind: multiple_choice
+    difficulty: 5
+    objective: cert.comptia_network_plus:4.2
+    prompt: "Users are knocked off Wi-Fi, then reconnect to an AP with the company SSID that shows a login page asking for their domain password. What is happening, and what best prevents it?"
+    choices:
+      - "A rogue AP; disable DHCP"
+      - "An evil twin; WPA3 with protected management frames and 802.1X clients that validate the server certificate"
+      - "A DFS event; turn off 802.11h"
+      - "Band steering; disable 5 GHz"
+    answer: "An evil twin; WPA3 with protected management frames and 802.1X clients that validate the server certificate"
+    explanation: "Deauthentication floods push users onto the attacker's copy of the SSID, which harvests credentials. Protected management frames block spoofed deauths, and certificate checking stops clients trusting the fake AP."
