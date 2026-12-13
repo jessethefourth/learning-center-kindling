@@ -145,4 +145,7 @@ def test_cert_readiness_endpoint_lists_the_2027_goals(client):
     ]
     for r in rows:
         assert 0 <= r["topics_done"] <= r["topics_total"] > 0
-    assert next(r for r in rows if r["id"] == "cert.comptia_cysa_plus")["verified"] is False
+    # The "verified" flag must mirror the KB record, whatever /refresh-certs last found.
+    certs = {c.id: c for c in build_store(KB_DIR).kb.certifications}
+    for r in rows:
+        assert r["verified"] is cert_is_verified(certs[r["id"]])

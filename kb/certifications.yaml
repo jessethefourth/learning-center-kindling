@@ -22,10 +22,16 @@
   domains: [Networking concepts, Network implementation, Network operations, Network security, Network troubleshooting]
   topics: [net.osi_tcpip, net.ports_protocols, net.subnetting, net.network_hardware, net.routing_switching,
            net.network_services, net.wireless, net.troubleshooting_tools, sec.network_defense]
+  notes: >-
+    CompTIA estimates N10-009 retirement about three years after launch (2027) but has not announced a date.
+    Secondary sources (not CompTIA) expect a V10 exam, N10-010, around April-June 2027, adding an AI objective.
+    CompTIA usually keeps the old version available for about 6 months after a new one launches. Recheck the
+    official page before booking.
   sources:
     - https://www.comptia.org/en-us/certifications/network/
     - https://www.comptia.org/en-us/blog/what-is-on-the-comptia-network-exam/
-  verified_on: 2026-12-10
+    - https://www.openpassai.com/blog/comptia-network-plus-v10-n10-010/
+  verified_on: 2026-12-13
 
 - id: cert.comptia_security_plus
   title: CompTIA Security+
@@ -47,53 +53,122 @@
     - https://www.infosectrain.com/blog/comptia-security-sy0-801-vs-sy0-701-key-differences-exam-advice
   verified_on: 2026-12-10
 
-# ---- To verify with /refresh-certs before showing exam details ----
 - id: cert.comptia_linux_plus
   title: CompTIA Linux+
   issuer: CompTIA
   barrier_tier: 2
-  status: unverified
+  status: active
+  current_exam: {code: XK0-006, version: V8, launched: 2025-07-15}
+  notes: >-
+    Up to 90 questions, 90 minutes, passing score 720 on a 100-900 scale. The old XK0-005 English exam
+    retired 2026-01-13 (date from secondary sources). CompTIA estimates XK0-006 retirement around 2028.
   topics: [linux.cli_basics, linux.permissions, linux.systemd_services, linux.shell_scripting, linux.ssh_hardening]
+  sources:
+    - https://www.comptia.org/en/certifications/linux/
+    - https://open-exam-prep.com/study-guides/comptia-linux-plus/exam-overview-and-strategy/exam-overview
+  verified_on: 2026-12-13
 - id: cert.comptia_cysa_plus
   title: CompTIA CySA+
   issuer: CompTIA
   barrier_tier: 2
-  status: unverified
+  status: active
   owner_status: planned    # 2027 goal, after Security+
+  current_exam: {code: CS0-004, version: V4, launched: 2026-06-23}
+  notes: >-
+    The old V3 exam (CS0-003) retires in English on 2026-12-22, so any 2027 attempt is on V4 (CS0-004). Use V4 study
+    materials only. Japanese, Portuguese and Spanish V3 run until 2027-03-23.
   topics: [sec.vuln_mgmt, sec.incident_response, sec.network_defense]
+  sources:
+    - https://www.comptia.org/en-us/certifications/cybersecurity-analyst/v4/
+    - https://www.comptia.org/en-us/certifications/cybersecurity-analyst/v3/
+    - https://www.comptia.org/en-us/blog/the-new-comptia-cybersecurity-analyst-cysa-your-questions-answered/
+  verified_on: 2026-12-13
 - id: cert.cisco_ccna
   title: Cisco CCNA
   issuer: Cisco
   barrier_tier: 2
-  status: unverified
+  status: active
+  current_exams:
+    - {code: 200-301, version: v1.1, launched: 2024-08-20}
+  notes: >-
+    Cisco says the last day to test on 200-301 v1.1 is 2027-02-02 and CCNA v2.0 goes live 2027-02-03.
+    Study v2.0 materials if you will test after early February 2027.
   topics: [net.routing_switching, net.network_services, net.wireless]
+  sources:
+    - https://www.cisco.com/site/us/en/learn/training-certifications/exams/ccna.html
+    - https://blogs.cisco.com/learning/understanding-the-updated-ccna-v1-1-with-ai-machine-learning-and-more
+  verified_on: 2026-12-13
 - id: cert.bicsi_installer
-  title: BICSI Installer credentials
+  title: BICSI Installer 1 (INST1)
   issuer: BICSI
   barrier_tier: 2
-  status: unverified
+  status: active
+  notes: >-
+    Entry-level, non-renewable certificate. Two-part exam (hands-on tasks and a written multiple-choice test);
+    both must be passed. BICSI requires no prior installation experience and no BICSI training to sit the
+    exam. Next steps are Installer 2 (Copper or Optical Fiber) and Technician. Check the current handbook for
+    question count and fees; older materials disagree.
   topics: [net.structured_cabling, elec.low_voltage]
+  sources:
+    - https://www.bicsi.org/education-certification/certification/cabling-installation/in1
+    - https://www.bicsi.org/docs/default-source/handbooks/installationhandbook09102025_1034.pdf
+  verified_on: 2026-12-13
 - id: cert.osha_10_construction
   title: OSHA 10-Hour Construction
   issuer: OSHA Outreach Training Program
   barrier_tier: 1
-  status: unverified
+  status: active
+  notes: >-
+    A voluntary awareness course for newer workers; the completion card is issued by an OSHA-authorized
+    trainer (online through authorized providers is allowed). OSHA itself does not require it, but some
+    employers and states do. It is a completion card, not a license or certification.
   topics: [elec.safety]
+  sources:
+    - https://www.osha.gov/training/outreach
+    - https://www.osha.gov/training/outreach/faq
+  verified_on: 2026-12-13
 - id: cert.nabcep_pv_associate
   title: NABCEP PV Associate
   issuer: NABCEP
   barrier_tier: 2
-  status: unverified
+  status: active
+  notes: >-
+    Entry-level solar credential. Usual route is a course with a NABCEP Associate Registered Training Provider,
+    who registers you for the exam; an experience route also exists. The exam was updated for 2026 (new job
+    task analysis); check current domain weights in the 2026 JTA.
   topics: [elec.solar_pv]
+  sources:
+    - https://www.nabcep.org/certifications/associate-program/
+    - https://www.nabcep.org/enroll-now/
+    - https://www.nabcep.org/wp-content/uploads/2026/04/PVA-JTA-V.2026.2-FINAL.pdf
+  verified_on: 2026-12-13
 - id: cert.evitp
   title: EV infrastructure training (EVITP)
   issuer: EVITP
-  barrier_tier: 2
-  status: unverified
+  barrier_tier: 3
+  status: active
+  notes: >-
+    Only for electricians: you need a state license or certification, or (where a state has no license)
+    8,000 documented hours of electrical construction work. Pennsylvania has no statewide license, so check
+    how EVITP treats your municipal license. 20-hour course plus exam; valid three years, then renewal.
+    This sits late in the electrician plan, after journeyman level.
   topics: [elec.ev_charging]
+  sources:
+    - https://evitp.org/frequently-asked-questions/
+    - https://evitp.org/training/
+    - https://evitp.org/evitp-recertification-2/
+  verified_on: 2026-12-13
 - id: cert.ics_security
   title: Industrial control system security credential (e.g. GICSP or ISA/IEC 62443)
   issuer: various
   barrier_tier: 2
-  status: unverified
+  status: active
+  notes: >-
+    Two common options. GIAC GICSP: vendor-neutral, no formal prerequisites, usually prepared with SANS ICS410.
+    ISA/IEC 62443 Cybersecurity Fundamentals Specialist: course plus exam from ISA, the first of four ISA/IEC
+    62443 certificates, no renewal required. Prices vary and change; check each issuer before planning.
   topics: [sec.ot_ics]
+  sources:
+    - https://www.giac.org/certifications/global-industrial-cyber-security-professional-gicsp/
+    - https://www.isa.org/certification/certificate-programs/isa-iec-62443-cybersecurity-certificate-program
+  verified_on: 2026-12-13
