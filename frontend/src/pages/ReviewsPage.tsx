@@ -1,8 +1,11 @@
 import { useQueryClient } from '@tanstack/react-query';
 import { useState } from 'react';
-import { Link } from 'react-router';
+import { Link, useSearchParams } from 'react-router';
 import { gradeCard, revealCard, useDueReviews } from '../api/learn';
+import { useDuePhrases } from '../api/phrases';
 import type { AnswerValue, CardAnswer, Grade } from '../api/types';
+import PhraseReviews from '../components/PhraseReviews';
+import { GRADES } from '../lib/grades';
 import QuestionInput, { formatAnswer } from '../components/QuestionInput';
 import {
   Button,
@@ -13,16 +16,10 @@ import {
   Page,
   PageHeader,
   PageSkeleton,
+  Segmented,
 } from '../components/ui';
 
-const GRADES: { grade: Grade; label: string; help: string }[] = [
-  { grade: 'again', label: 'Again', help: 'Didn’t know it' },
-  { grade: 'hard', label: 'Hard', help: 'Got it, with effort' },
-  { grade: 'good', label: 'Good', help: 'Got it' },
-  { grade: 'easy', label: 'Easy', help: 'Too easy' },
-];
-
-export default function ReviewsPage() {
+function QuizReviews() {
   const due = useDueReviews();
   const qc = useQueryClient();
   const [index, setIndex] = useState(0);
@@ -32,20 +29,8 @@ export default function ReviewsPage() {
   const [done, setDone] = useState(0);
   const [error, setError] = useState(false);
 
-  if (due.error)
-    return (
-      <Page width="narrow">
-        <PageHeader title="Reviews" />
-        <Notice tone="danger">Couldn&apos;t load reviews.</Notice>
-      </Page>
-    );
-  if (!due.data)
-    return (
-      <Page width="narrow">
-        <PageHeader title="Reviews" />
-        <PageSkeleton rows={1} />
-      </Page>
-    );
+  if (due.error) return <Notice tone="danger">Couldn&apos;t load reviews.</Notice>;
+  if (!due.data) return <PageSkeleton rows={1} />;
   const card = due.data[index];
 
   const reveal = async () => {
@@ -78,11 +63,12 @@ export default function ReviewsPage() {
   };
 
   return (
-    <Page width="narrow">
-      <PageHeader
-        eyebrow={card ? `${index + 1} of ${due.data.length} due` : undefined}
-        title="Reviews"
-      />
+    <>
+      {card && (
+        <p className="text-muted mb-2 font-mono text-label">
+          {index + 1} of {due.data.length} due
+        </p>
+      )}
       {!card ? (
         <EmptyState
           title={done > 0 ? `All done: ${done} reviewed.` : 'Nothing due right now.'}
@@ -159,6 +145,34 @@ export default function ReviewsPage() {
           )}
         </Card>
       )}
+    </>
+  );
+}
+
+type Tab = 'quiz' | 'phrases';
+
+/** Two kinds of review: quiz questions you missed or flagged, and your own phrase cards. */
+export default function ReviewsPage() {
+  const [params, setParams] = useSearchParams();
+  const tab: Tab = params.get('tab') === 'phrases' ? 'phrases' : 'quiz';
+  const quiz = useDueReviews();
+  const phrases = useDuePhrases();
+  const count = (n: number | undefined) => (n ? ` (${n})` : '');
+  return (
+    <Page width="narrow">
+      <PageHeader title="Reviews" />
+      <div className="mb-4">
+        <Segmented
+          label="Which reviews"
+          options={[
+            { value: 'quiz', label: `Quiz cards${count(quiz.data?.length)}` },
+            { value: 'phrases', label: `Your phrases${count(phrases.data?.length)}` },
+          ]}
+          value={tab}
+          onChange={(t) => setParams(t === 'phrases' ? { tab: 'phrases' } : {}, { replace: true })}
+        />
+      </div>
+      {tab === 'phrases' ? <PhraseReviews /> : <QuizReviews />}
     </Page>
   );
 }

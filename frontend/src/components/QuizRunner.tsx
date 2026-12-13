@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { useQuiz, useSubmitQuiz } from '../api/learn';
 import type { AnswerValue } from '../api/types';
+import { isSpanishTopic } from '../lib/accents';
 import QuestionInput, { formatAnswer } from './QuestionInput';
 import { Button, Card, Checkbox, Notice, Panel, Skeleton, Tag } from './ui';
 
@@ -70,6 +71,7 @@ export default function QuizRunner({
                 value={answers[q.id]}
                 onChange={(v) => setAnswers({ ...answers, [q.id]: v })}
                 disabled={!!result}
+                accents={isSpanishTopic(quizId)}
               />
               {!result && (
                 <Checkbox

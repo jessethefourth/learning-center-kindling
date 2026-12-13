@@ -1,4 +1,5 @@
 import type { TodayItem } from '../api/types';
+import { courseHref } from './courses';
 
 export type RowAction = {
   label: string;
@@ -10,11 +11,21 @@ export type RowAction = {
  * What each Today row's button says and does. Reviews are the one primary action (do these
  * first); bridges get the bridge color; everything else is a quieter secondary button.
  */
-export function rowAction(item: Pick<TodayItem, 'kind' | 'topic_id'>): RowAction {
+export function rowAction(
+  item: Pick<TodayItem, 'kind' | 'topic_id'> & { ref?: TodayItem['ref'] },
+): RowAction {
   const topic = item.topic_id ? `/topics/${encodeURIComponent(item.topic_id)}` : null;
   switch (item.kind) {
     case 'review':
       return { label: 'Let’s go', variant: 'primary', to: '/reviews' };
+    case 'phrase':
+      return { label: 'Review', variant: 'secondary', to: '/reviews?tab=phrases' };
+    case 'course':
+      return {
+        label: 'Open',
+        variant: 'secondary',
+        to: typeof item.ref === 'string' ? courseHref(item.ref) : '/courses',
+      };
     case 'continue':
       return { label: 'Continue', variant: 'secondary', to: topic ?? '/next' };
     case 'bridge':

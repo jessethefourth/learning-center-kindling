@@ -4,8 +4,10 @@ import GraphPage from './pages/GraphPage';
 import { BuildLessonPage, BuildLessonsPage } from './pages/BuildLessonsPage';
 import CareersPage from './pages/CareersPage';
 import CertObjectivesPage from './pages/CertObjectivesPage';
+import CoursePage from './pages/CoursePage';
 import NewsPage from './pages/NewsPage';
 import NotFoundPage from './pages/NotFoundPage';
+import PhrasesPage from './pages/PhrasesPage';
 import PlacementCheckPage from './pages/PlacementCheckPage';
 import ReviewsPage from './pages/ReviewsPage';
 import SettingsPage from './pages/SettingsPage';
@@ -32,6 +34,8 @@ export default function App() {
             <Route path="/news" element={<NewsPage />} />
             <Route path="/careers" element={<CareersPage />} />
             <Route path="/certs/:id" element={<CertObjectivesPage />} />
+            <Route path="/courses/:id" element={<CoursePage />} />
+            <Route path="/phrases" element={<PhrasesPage />} />
             <Route path="/settings" element={<SettingsPage />} />
             <Route path="/build" element={<BuildLessonsPage />} />
             <Route path="/build/:id" element={<BuildLessonPage />} />

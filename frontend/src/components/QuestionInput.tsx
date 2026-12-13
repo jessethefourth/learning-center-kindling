@@ -1,4 +1,6 @@
+import { useRef } from 'react';
 import type { AnswerValue, PublicQuestion } from '../api/types';
+import AccentBar from './AccentBar';
 import { Button, Input } from './ui';
 
 type Props = {
@@ -6,10 +8,12 @@ type Props = {
   value: AnswerValue | undefined;
   onChange: (v: AnswerValue) => void;
   disabled?: boolean;
+  accents?: boolean; // show the Spanish character buttons under a typed answer
 };
 
 /** The answer control for one question: radio buttons, a text box, or an orderable list. */
-export default function QuestionInput({ question, value, onChange, disabled }: Props) {
+export default function QuestionInput({ question, value, onChange, disabled, accents }: Props) {
+  const box = useRef<HTMLInputElement>(null);
   if (question.kind === 'multiple_choice') {
     return (
       <fieldset className="space-y-1" disabled={disabled}>
@@ -31,17 +35,22 @@ export default function QuestionInput({ question, value, onChange, disabled }: P
     );
   }
   if (question.kind === 'short_answer') {
+    const text = typeof value === 'string' ? value : '';
     return (
-      <Input
-        type="text"
-        maxLength={500}
-        disabled={disabled}
-        className="w-full"
-        value={typeof value === 'string' ? value : ''}
-        onChange={(e) => onChange(e.target.value)}
-        placeholder="Your answer"
-        aria-label="Your answer"
-      />
+      <>
+        <Input
+          ref={box}
+          type="text"
+          maxLength={500}
+          disabled={disabled}
+          className="w-full"
+          value={text}
+          onChange={(e) => onChange(e.target.value)}
+          placeholder="Your answer"
+          aria-label="Your answer"
+        />
+        {accents && <AccentBar target={box} value={text} onChange={onChange} disabled={disabled} />}
+      </>
     );
   }
   // order: start from the shuffled list and move items up or down

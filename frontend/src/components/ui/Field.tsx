@@ -1,11 +1,11 @@
-import type { InputHTMLAttributes, SelectHTMLAttributes } from 'react';
+import type { ComponentPropsWithRef, SelectHTMLAttributes } from 'react';
 
 const FIELD =
   'min-h-11 rounded-button border border-border bg-surface-raised px-3 text-text ' +
   'placeholder:text-muted transition-colors hover:border-muted disabled:opacity-50';
 
 /** A text, number or password box, 44px tall. */
-export function Input({ className = '', ...rest }: InputHTMLAttributes<HTMLInputElement>) {
+export function Input({ className = '', ...rest }: ComponentPropsWithRef<'input'>) {
   return <input className={`${FIELD} ${className}`} {...rest} />;
 }
 
@@ -19,7 +19,7 @@ export function Checkbox({
   label,
   className = '',
   ...rest
-}: Omit<InputHTMLAttributes<HTMLInputElement>, 'type'> & { label: React.ReactNode }) {
+}: Omit<ComponentPropsWithRef<'input'>, 'type'> & { label: React.ReactNode }) {
   return (
     <label className={`flex min-h-11 cursor-pointer items-center gap-3 ${className}`}>
       <input type="checkbox" {...rest} />

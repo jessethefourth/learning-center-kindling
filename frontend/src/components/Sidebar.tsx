@@ -5,6 +5,7 @@ const NAV: { to: string; label: string; end?: boolean }[] = [
   { to: '/', label: 'Today', end: true },
   { to: '/next', label: 'Next' },
   { to: '/reviews', label: 'Reviews' },
+  { to: '/phrases', label: 'Phrases' },
   { to: '/news', label: 'News' },
   { to: '/careers', label: 'Careers' },
   { to: '/graph', label: 'Graph' },

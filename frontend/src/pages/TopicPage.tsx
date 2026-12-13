@@ -4,7 +4,9 @@ import { useDomains, useTopic, useTopics } from '../api/kb';
 import type { Lesson, TopicRef } from '../api/types';
 import ProgressPanel from '../components/ProgressPanel';
 import { useContentIndex, useLesson } from '../api/learn';
+import { useCourses } from '../api/courses';
 import LessonBody from '../components/LessonBody';
+import SuggestedPhrases from '../components/SuggestedPhrases';
 import QuizRunner from '../components/QuizRunner';
 import {
   Card,
@@ -20,6 +22,7 @@ import {
   TopicChip,
 } from '../components/ui';
 import { fieldColor } from '../lib/graphElements';
+import { courseHref } from '../lib/courses';
 import { partFromSearch } from '../lib/lessons';
 
 function TopicLinks({ items, empty }: { items: TopicRef[]; empty: string }) {
@@ -90,6 +93,8 @@ export default function TopicPage() {
   const hasLesson = content.data?.topic_lessons.includes(id) ?? false;
   const hasQuiz = content.data?.quizzes.includes(id) ?? false;
   const lesson = useLesson('topic', id, hasLesson, part);
+  const courses = useCourses();
+  const studyCourses = (courses.data ?? []).filter((c) => c.topic_ids.includes(id));
 
   if (detail.error) {
     const notFound = detail.error instanceof ApiError && [404, 422].includes(detail.error.status);
@@ -165,6 +170,17 @@ export default function TopicPage() {
             : 'no lesson written for this topic yet'}
         </Tag>
       </p>
+      {studyCourses.length > 0 && (
+        <p className="text-secondary mt-3">
+          <span className="text-muted">Studying with: </span>
+          {studyCourses.map((c, i) => (
+            <span key={c.id}>
+              {i > 0 && ', '}
+              <TextLink to={courseHref(c.id)}>{c.title}</TextLink>
+            </span>
+          ))}
+        </p>
+      )}
       <Section title="Lesson">
         {hasLesson && lesson.data ? (
           <>
@@ -173,6 +189,11 @@ export default function TopicPage() {
               onPick={(p) => setSearch(p === 1 ? {} : { part: String(p) })}
             />
             <LessonBody lesson={lesson.data} />
+            <SuggestedPhrases
+              key={`${id}-${part}`}
+              phrases={lesson.data.phrases ?? []}
+              source={`${id}${lesson.data.part ? ` part ${lesson.data.part}` : ''}`.slice(0, 60)}
+            />
           </>
         ) : hasLesson ? (
           <PageSkeleton rows={2} />

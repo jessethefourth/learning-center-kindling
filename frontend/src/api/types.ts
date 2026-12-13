@@ -130,7 +130,7 @@ export type Recommendations = {
 };
 
 export type TodayItem = {
-  kind: 'review' | 'continue' | 'bridge' | 'news' | 'apply' | 'next';
+  kind: 'review' | 'phrase' | 'course' | 'continue' | 'bridge' | 'news' | 'apply' | 'next';
   minutes: number;
   topic_id: string | null;
   title: string;
@@ -174,6 +174,7 @@ export type Lesson = {
   part?: number | null; // which part this is; null for a single-file lesson
   parts?: { part: number; title: string; est_minutes: number }[];
   objectives?: ObjectiveLabel[];
+  phrases?: SuggestedPhrase[]; // phrase cards the lesson suggests you add
 };
 
 export type QuestionKind = 'multiple_choice' | 'short_answer' | 'order';
@@ -336,3 +337,53 @@ export type CareerProgress = {
   verified_on: string | null;
   sources: string[];
 };
+
+// ---------- Phase 10: outside courses and your own phrase cards ----------
+
+export type SuggestedPhrase = { front: string; back: string };
+
+export type CourseSummary = {
+  id: string;
+  title: string;
+  publisher: string;
+  lessons: number;
+  status: 'active' | 'unverified';
+  passive_done: number;
+  active_done: number;
+  next_passive: number | null;
+  on_today: boolean;
+  topic_ids: string[];
+};
+
+export type Course = CourseSummary & {
+  active_wave_from: number | null;
+  minutes_per_lesson: number;
+  active_minutes: number;
+  notes: string | null;
+  sources: string[];
+  verified_on: string;
+  main_topic: { id: string; title: string };
+  topics: { id: string; title: string }[];
+  next_active: number | null;
+  active_open: boolean;
+  active_limit: number;
+  ticked_today: boolean;
+  today: { minutes: number; passive: number | null; active: number | null; title: string } | null;
+  passive_lessons: number[];
+  active_lessons: number[];
+};
+
+export type Wave = 'passive' | 'active';
+
+export type Phrase = {
+  id: number;
+  front: string;
+  back: string;
+  note: string | null;
+  source: string | null;
+  due_at: string;
+  created_at: string;
+};
+
+export type PhraseInput = { front: string; back: string; note?: string; source?: string };
+export type PhraseList = { total: number; due: number; items: Phrase[] };

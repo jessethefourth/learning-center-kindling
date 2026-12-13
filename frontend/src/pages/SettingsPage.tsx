@@ -2,8 +2,10 @@ import { useQueryClient } from '@tanstack/react-query';
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router';
 import { downloadBackup, restoreBackup } from '../api/backup';
+import { useCourses } from '../api/courses';
 import { useRecommendations, useSettings, useUpdateSettings } from '../api/recommend';
 import WeightSliders from '../components/WeightSliders';
+import { courseHref } from '../lib/courses';
 import {
   Button,
   Card,
@@ -173,6 +175,30 @@ function BackupBox() {
   );
 }
 
+/** Outside courses (e.g. Assimil): where to find them and whether they show on Today. */
+function CoursesBox() {
+  const courses = useCourses();
+  if (!courses.data || courses.data.length === 0) return null;
+  return (
+    <Card>
+      <CardHeader title="Courses" />
+      <ul className="mt-1">
+        {courses.data.map((c) => (
+          <li key={c.id} className="flex min-h-11 flex-wrap items-center justify-between gap-2">
+            <Link to={courseHref(c.id)}>{c.title}</Link>
+            <span className="text-muted font-mono text-label">
+              {c.passive_done}/{c.lessons} · {c.on_today ? 'on Today' : 'hidden from Today'}
+            </span>
+          </li>
+        ))}
+      </ul>
+      <p className="text-muted text-secondary mt-1">
+        Open a course to tick lessons or show or hide it on Today.
+      </p>
+    </Card>
+  );
+}
+
 export default function SettingsPage() {
   const recs = useRecommendations(1);
   return (
@@ -185,6 +211,7 @@ export default function SettingsPage() {
         ) : (
           <Skeleton className="h-96 w-full" />
         )}
+        <CoursesBox />
         <Card>
           <CardHeader title="News sources" />
           <p className="text-secondary mt-1">
