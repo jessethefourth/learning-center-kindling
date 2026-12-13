@@ -1,0 +1,92 @@
+topic: web.deployment
+questions:
+  - id: q1
+    kind: multiple_choice
+    difficulty: 2
+    placement: true
+    prompt: "A server binds to 127.0.0.1:8000. Who can connect to it?"
+    choices: ["Only programs on the same computer", "Any device on the same LAN", "Anyone on the internet", "Only devices with a valid certificate"]
+    answer: "Only programs on the same computer"
+    explanation: "127.0.0.1 is the loopback address. Binding to 0.0.0.0 would accept connections on every network interface."
+  - id: q2
+    kind: short_answer
+    difficulty: 2
+    placement: true
+    prompt: "Which IPv4 address means \"listen on every network interface\" when a server binds to it?"
+    answer: "0.0.0.0"
+    explanation: "0.0.0.0 is the wildcard address. Kindling's rules forbid it until remote access is explicitly approved."
+  - id: q3
+    kind: multiple_choice
+    difficulty: 2
+    prompt: "Which is a difference between Kindling's make api and make serve?"
+    choices: ["make serve auto-reloads on code changes", "make api serves a built frontend/dist", "make serve builds the front end and runs one process on one port with no reload", "make api listens on 0.0.0.0"]
+    answer: "make serve builds the front end and runs one process on one port with no reload"
+    explanation: "Development (make api + make web) uses reload and the Vite dev server on a second port. Production (make serve) runs the built files from one back-end process."
+  - id: q4
+    kind: multiple_choice
+    difficulty: 3
+    placement: true
+    prompt: "According to the Twelve-Factor App approach, where should a production database password live?"
+    choices: ["In a constant in the source code", "In a comment in the README", "In an environment variable or secrets store, not in the code repository", "In the git commit message"]
+    answer: "In an environment variable or secrets store, not in the code repository"
+    explanation: "Config that varies between deploys, especially credentials, is kept strictly separate from code so the repo could be published without exposing secrets."
+  - id: q5
+    kind: multiple_choice
+    difficulty: 2
+    prompt: "Which Kindling file pins the exact nixpkgs revision, so Python, Node and uv are identical for everyone?"
+    choices: ["flake.lock", "Makefile", "backend/pyproject.toml", ".gitignore"]
+    answer: "flake.lock"
+    explanation: "flake.nix says which inputs to use; flake.lock records the exact revision. uv.lock and package-lock.json do the same for Python and npm packages."
+  - id: q6
+    kind: multiple_choice
+    difficulty: 3
+    placement: true
+    prompt: "What does TLS termination at a reverse proxy mean?"
+    choices: ["The proxy blocks all TLS traffic", "The proxy handles HTTPS with the certificate and passes plain HTTP to the app on the same machine", "The app handles TLS and the proxy only logs", "TLS certificates expire when the proxy restarts"]
+    answer: "The proxy handles HTTPS with the certificate and passes plain HTTP to the app on the same machine"
+    explanation: "The proxy holds the certificate and decrypts; the app behind it can stay on loopback and speak plain HTTP locally."
+  - id: q7
+    kind: multiple_choice
+    difficulty: 4
+    prompt: "An app behind a reverse proxy reads the client IP from X-Forwarded-For. What must it do?"
+    choices: ["Trust the header from any client", "Trust the header only when the request comes from its own proxy", "Ignore the proxy and use TLS client certificates instead", "Copy the header into the Host header"]
+    answer: "Trust the header only when the request comes from its own proxy"
+    explanation: "Anyone can send the header. If the app trusts it from everyone, an attacker can claim any IP, including 127.0.0.1. Uvicorn's --forwarded-allow-ips sets which proxies are trusted."
+  - id: q8
+    kind: multiple_choice
+    difficulty: 3
+    prompt: "In ACME (used by Let's Encrypt), how does a server prove it controls a domain?"
+    choices: ["By paying with a card in the domain owner's name", "By completing a challenge, such as serving a file at a well-known HTTP path or creating a DNS record", "By emailing a scan of ID", "By opening port 22 to the CA"]
+    answer: "By completing a challenge, such as serving a file at a well-known HTTP path or creating a DNS record"
+    explanation: "The CA issues challenges, checks them from several network locations, and issues the certificate if they pass. Renewal repeats this automatically."
+  - id: q9
+    kind: multiple_choice
+    difficulty: 2
+    prompt: "In the 3-2-1 backup guideline described by CISA, what does the 1 stand for?"
+    choices: ["One backup per day", "One copy stored off-site", "One encryption key", "One restore test per year"]
+    answer: "One copy stored off-site"
+    explanation: "3 copies, on 2 different types of storage media, with 1 copy off-site."
+  - id: q10
+    kind: multiple_choice
+    difficulty: 4
+    prompt: "For a single-user app like Kindling, why is a private overlay network (WireGuard or Tailscale) usually safer than a public reverse proxy with a login page?"
+    choices: ["It makes TLS unnecessary everywhere", "Only enrolled devices can reach the app, so there is no public login page for the whole internet to attack", "It is faster than HTTPS", "It removes the need for backups"]
+    answer: "Only enrolled devices can reach the app, so there is no public login page for the whole internet to attack"
+    explanation: "A public proxy invites every scanner and bot to try the login. An overlay keeps the service unreachable to anyone you haven't enrolled."
+  - id: q11
+    kind: order
+    difficulty: 3
+    prompt: "Put the steps of make serve in order."
+    choices:
+      - "npm run build type-checks and bundles the front end into frontend/dist"
+      - "python -m app --serve checks that HOST is a loopback address"
+      - "Uvicorn starts with reload off"
+      - "The app opens the database and applies pending migrations"
+      - "It serves the API and the built front end on 127.0.0.1:8000"
+    answer:
+      - "npm run build type-checks and bundles the front end into frontend/dist"
+      - "python -m app --serve checks that HOST is a loopback address"
+      - "Uvicorn starts with reload off"
+      - "The app opens the database and applies pending migrations"
+      - "It serves the API and the built front end on 127.0.0.1:8000"
+    explanation: "Build first; then __main__.py refuses a non-loopback host, starts Uvicorn without reload, and app startup prepares the database before serving."

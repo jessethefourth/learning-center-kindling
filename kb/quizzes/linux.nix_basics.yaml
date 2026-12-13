@@ -1,0 +1,89 @@
+topic: linux.nix_basics
+questions:
+  - id: q1
+    kind: multiple_choice
+    difficulty: 2
+    placement: true
+    prompt: "What does the hash in a store path like /nix/store/<hash>-coreutils-9.x represent?"
+    choices: ["The date it was installed", "A hash of all the build's inputs (source, build script, dependencies)", "A random ID", "The checksum of the downloaded tarball only"]
+    answer: "A hash of all the build's inputs (source, build script, dependencies)"
+    explanation: "Change any input and the path changes, so different builds of the same version can sit side by side."
+  - id: q2
+    kind: multiple_choice
+    difficulty: 3
+    placement: true
+    prompt: "Which nixos-rebuild subcommand activates a change now but leaves the boot default unchanged?"
+    choices: ["switch", "boot", "test", "build"]
+    answer: "test"
+    explanation: "test activates without adding a boot entry, so a reboot returns to the previous generation. boot does the opposite; build changes nothing."
+  - id: q3
+    kind: multiple_choice
+    difficulty: 3
+    placement: true
+    prompt: "What is flake.lock for?"
+    choices: ["It stops other users editing flake.nix", "It pins each input to an exact revision and content hash", "It caches build outputs", "It stores secrets for the build"]
+    answer: "It pins each input to an exact revision and content hash"
+    explanation: "flake.nix may say nixos-unstable, but the lock records the exact commit, so builds stay identical until you run nix flake update."
+  - id: q4
+    kind: multiple_choice
+    difficulty: 2
+    placement: true
+    prompt: "What's wrong with `environment.systemPackages = with pkgs; [ git, curl ];`?"
+    choices: ["Nix lists are separated by spaces, not commas", "with must come after the list", "Packages must be quoted", "Nothing"]
+    answer: "Nix lists are separated by spaces, not commas"
+    explanation: "Write [ git curl ]. Commas appear only in function argument sets like { pkgs, ... }."
+  - id: q5
+    kind: short_answer
+    difficulty: 2
+    prompt: "What does `let a = 2; b = a + 3; in a * b` evaluate to?"
+    answer: "10"
+    explanation: "a = 2 and b = 2 + 3 = 5, so a * b = 10."
+  - id: q6
+    kind: multiple_choice
+    difficulty: 3
+    prompt: "After `sudo nix-collect-garbage -d`, what have you given up?"
+    choices: ["Nothing; it only removes unused downloads", "The ability to roll back to older generations", "Your current system", "Your flake.lock"]
+    answer: "The ability to roll back to older generations"
+    explanation: "-d deletes all old generations first, then collects the store paths only they were keeping alive."
+  - id: q7
+    kind: multiple_choice
+    difficulty: 3
+    prompt: "In Kindling's flake.nix, what does `UV_PYTHON_DOWNLOADS = \"never\";` inside mkShell become?"
+    choices: ["A package installed in the shell", "An environment variable set in the dev shell", "A Nix build flag", "A line in flake.lock"]
+    answer: "An environment variable set in the dev shell"
+    explanation: "mkShell turns extra attributes into environment variables, so uv sees UV_PYTHON_DOWNLOADS=never and uses Nix's Python."
+  - id: q8
+    kind: multiple_choice
+    difficulty: 2
+    prompt: "Which command updates only the nixpkgs input of a flake?"
+    choices: ["nix flake update nixpkgs", "nix-channel --update", "nixos-rebuild switch --upgrade", "nix flake lock --all"]
+    answer: "nix flake update nixpkgs"
+    explanation: "Naming the input updates just that entry in flake.lock; nix flake update with no name updates them all."
+  - id: q9
+    kind: multiple_choice
+    difficulty: 3
+    prompt: "A new file in your flake's git repo is reported missing during a Nix build. Likely cause?"
+    choices: ["The Nix store is full", "The file isn't tracked by git yet", "Flakes can't read YAML", "The file needs chmod 755"]
+    answer: "The file isn't tracked by git yet"
+    explanation: "Flakes in a git repository only see tracked files. git add it (no commit needed)."
+  - id: q10
+    kind: multiple_choice
+    difficulty: 2
+    prompt: "What does `nix shell nixpkgs#nmap` do?"
+    choices: ["Installs nmap permanently for all users", "Opens a shell with nmap on PATH that disappears when you exit", "Adds nmap to configuration.nix", "Runs an nmap scan of localhost"]
+    answer: "Opens a shell with nmap on PATH that disappears when you exit"
+    explanation: "It's temporary: nothing is added to your profile or system, and the store path can be garbage-collected later."
+  - id: q11
+    kind: multiple_choice
+    difficulty: 4
+    prompt: "Which flake output does `sudo nixos-rebuild switch --flake .#nixos` build?"
+    choices: ["devShells.x86_64-linux.nixos", "packages.x86_64-linux.nixos", "nixosConfigurations.nixos", "homeConfigurations.nixos"]
+    answer: "nixosConfigurations.nixos"
+    explanation: "nixos-rebuild looks up nixosConfigurations.<name>; the part after # names the host configuration."
+  - id: q12
+    kind: order
+    difficulty: 3
+    prompt: "Put these in the order they happen when you change your config and run nixos-rebuild switch."
+    choices: ["Evaluate the Nix configuration", "Build or download the needed store paths", "Create a new system generation", "Activate it and set it as the boot default"]
+    answer: ["Evaluate the Nix configuration", "Build or download the needed store paths", "Create a new system generation", "Activate it and set it as the boot default"]
+    explanation: "Nix evaluates the expressions into derivations, realises them in the store, records the new generation's profile link, then runs the activation script and updates the bootloader."

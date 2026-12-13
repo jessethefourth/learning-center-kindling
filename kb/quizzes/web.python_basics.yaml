@@ -1,0 +1,99 @@
+topic: web.python_basics
+questions:
+  - id: q1
+    kind: multiple_choice
+    difficulty: 1
+    placement: true
+    prompt: "What does the Python expression \"3\" + \"4\" give?"
+    choices: ["7", "\"34\"", "\"7\"", "A TypeError"]
+    answer: "\"34\""
+    explanation: "Both values are strings, so + joins the text. \"3\" + 4 (string plus int) would be the TypeError."
+  - id: q2
+    kind: short_answer
+    difficulty: 2
+    placement: true
+    prompt: "What is the value of 17 % 5 in Python?"
+    answer: "2"
+    explanation: "% gives the remainder: 5 goes into 17 three times (15), leaving 2. 17 // 5 would be 3."
+  - id: q3
+    kind: multiple_choice
+    difficulty: 2
+    prompt: "Kindling's normalize() returns \" \".join(text.casefold().split()). What does it return for \"  Sudo   APT \"?"
+    choices: ["\"  sudo   apt \"", "\"sudo apt\"", "\"sudoapt\"", "[\"sudo\", \"apt\"]"]
+    answer: "\"sudo apt\""
+    explanation: "casefold() lowercases, split() breaks on any run of spaces and drops the empty bits, and join glues the pieces back with single spaces."
+  - id: q4
+    kind: multiple_choice
+    difficulty: 2
+    placement: true
+    prompt: "You need to store which lesson numbers you've ticked and ask \"is lesson 12 ticked?\" quickly. Which container fits best?"
+    choices: ["list", "tuple", "set", "str"]
+    answer: "set"
+    explanation: "A set holds unique items and checks membership with `in` instantly. A list would have to be searched item by item."
+  - id: q5
+    kind: multiple_choice
+    difficulty: 2
+    prompt: "Which numbers does range(2, 6) produce?"
+    choices: ["2, 3, 4, 5, 6", "2, 3, 4, 5", "3, 4, 5, 6", "0, 1, 2, 3, 4, 5"]
+    answer: "2, 3, 4, 5"
+    explanation: "range starts at the first number and stops before the second: the end is excluded."
+  - id: q6
+    kind: multiple_choice
+    difficulty: 3
+    prompt: "What does [x * 2 for x in [1, 2, 3, 4] if x % 2 == 1] give?"
+    choices: ["[2, 6]", "[4, 8]", "[1, 3]", "[2, 4, 6, 8]"]
+    answer: "[2, 6]"
+    explanation: "The filter keeps the odd numbers (1 and 3), and each is doubled: 2 and 6."
+  - id: q7
+    kind: multiple_choice
+    difficulty: 2
+    placement: true
+    prompt: "mastery = {\"net.wireless\": \"practiced\"}. What does mastery.get(\"net.dns\", \"unknown\") return?"
+    choices: ["None", "\"unknown\"", "\"practiced\"", "It raises KeyError"]
+    answer: "\"unknown\""
+    explanation: "get() returns the default you give when the key is missing. mastery[\"net.dns\"] (square brackets) would raise KeyError."
+  - id: q8
+    kind: multiple_choice
+    difficulty: 3
+    prompt: "A quiz has 12 questions and you get 9 right. Kindling's grade() gives score = 9 / 12 and passes at score >= 0.8. Is it a pass?"
+    choices: ["Yes, 0.9", "Yes, 0.8", "No, 0.75", "No, 0.7"]
+    answer: "No, 0.75"
+    explanation: "9 / 12 = 0.75, which is below 0.8. You'd need 10 of 12 (about 0.83)."
+  - id: q9
+    kind: multiple_choice
+    difficulty: 3
+    prompt: "What does a Python function return if it has no return statement?"
+    choices: ["0", "An empty string", "None", "It raises an error"]
+    answer: "None"
+    explanation: "Every function returns something; without an explicit return it's None."
+  - id: q10
+    kind: multiple_choice
+    difficulty: 3
+    prompt: "Which statement about type hints such as def f(n: int) -> str is true?"
+    choices: ["Python refuses to run the function if you pass a str", "They convert the argument to int automatically", "Python itself doesn't enforce them; editors, linters and libraries like Pydantic use them", "They only work inside dataclasses"]
+    answer: "Python itself doesn't enforce them; editors, linters and libraries like Pydantic use them"
+    explanation: "Hints are labels. Tools read them, and FastAPI/Pydantic turn them into real validation of incoming data."
+  - id: q11
+    kind: multiple_choice
+    difficulty: 3
+    prompt: "Why do Kindling's loaders use yaml.safe_load instead of yaml.load?"
+    choices: ["It's faster on large files", "It only builds plain data, never arbitrary Python objects from the file", "It checks the file's spelling", "It encrypts the file while reading"]
+    answer: "It only builds plain data, never arbitrary Python objects from the file"
+    explanation: "Plain yaml.load can construct arbitrary Python objects, so a malicious file could run code. safe_load sticks to standard types like dicts, lists, strings and numbers."
+  - id: q12
+    kind: order
+    difficulty: 4
+    prompt: "Put the steps of Kindling's do_export (make backup) in order."
+    choices:
+      - "Read your progress from the database"
+      - "Encrypt it, if you asked for an encrypted backup"
+      - "Create data/backups/ with owner-only permissions if needed"
+      - "Create a new file that must not already exist (O_EXCL), mode 600"
+      - "Write the data as JSON and close the file"
+    answer:
+      - "Read your progress from the database"
+      - "Encrypt it, if you asked for an encrypted backup"
+      - "Create data/backups/ with owner-only permissions if needed"
+      - "Create a new file that must not already exist (O_EXCL), mode 600"
+      - "Write the data as JSON and close the file"
+    explanation: "export_data reads the session, encrypt runs only for backup-encrypted, then mkdir, os.open with O_EXCL, and json.dump inside a with block that closes the file."

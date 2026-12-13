@@ -1,0 +1,81 @@
+topic: linux.cli_basics
+questions:
+  - id: q1
+    kind: multiple_choice
+    difficulty: 2
+    placement: true
+    prompt: "Which command sends both normal output and errors of `build.sh` into log.txt?"
+    choices: ["./build.sh 2>&1 > log.txt", "./build.sh > log.txt 2>&1", "./build.sh >> log.txt", "./build.sh | log.txt"]
+    answer: "./build.sh > log.txt 2>&1"
+    explanation: "The shell applies redirections left to right: stdout goes to the file first, then stderr copies stdout. In the other order, stderr copies the screen before stdout moves."
+  - id: q2
+    kind: multiple_choice
+    difficulty: 2
+    placement: true
+    prompt: "Which signal does `kill 4242` send when no signal is named?"
+    choices: ["SIGKILL (9)", "SIGTERM (15)", "SIGHUP (1)", "SIGINT (2)"]
+    answer: "SIGTERM (15)"
+    explanation: "SIGTERM is the default: a polite request the program can catch to clean up. SIGKILL must be asked for with -9."
+  - id: q3
+    kind: multiple_choice
+    difficulty: 3
+    placement: true
+    prompt: "On NixOS, where does the `ls` you run from a normal shell actually live?"
+    choices: ["/usr/bin/ls", "/bin/ls", "In /nix/store, reached through a symlink in /run/current-system/sw/bin", "/etc/static/bin/ls"]
+    answer: "In /nix/store, reached through a symlink in /run/current-system/sw/bin"
+    explanation: "NixOS keeps /usr/bin and /bin almost empty (just env and sh). System packages appear as symlinks under /run/current-system/sw/bin pointing into the store."
+  - id: q4
+    kind: multiple_choice
+    difficulty: 3
+    placement: true
+    prompt: "You delete the original file that both a hard link and a symlink point to. What happens?"
+    choices: ["Both still show the data", "Both break", "The hard link still shows the data; the symlink dangles", "The symlink still works; the hard link breaks"]
+    answer: "The hard link still shows the data; the symlink dangles"
+    explanation: "A hard link is another name for the same inode, so the data lives until the last name is removed. A symlink stores a path, which no longer exists."
+  - id: q5
+    kind: short_answer
+    difficulty: 1
+    prompt: "What exit code does a command return when it succeeds?"
+    answer: "0"
+    explanation: "Zero means success; any non-zero value is a failure. `echo $?` shows the last command's code."
+  - id: q6
+    kind: multiple_choice
+    difficulty: 2
+    prompt: "In `make lint && make test`, when does `make test` run?"
+    choices: ["Always", "Only if make lint succeeds", "Only if make lint fails", "At the same time as make lint"]
+    answer: "Only if make lint succeeds"
+    explanation: "&& runs the right side only after a zero (success) exit code. || is the opposite, and ; runs both regardless."
+  - id: q7
+    kind: multiple_choice
+    difficulty: 2
+    prompt: "Why should you write `find . -name '*.md'` with quotes?"
+    choices: ["find requires all arguments to be quoted", "So the shell passes the pattern to find instead of expanding it into file names first", "To make the search case-insensitive", "Quotes make find search hidden folders"]
+    answer: "So the shell passes the pattern to find instead of expanding it into file names first"
+    explanation: "Globs are expanded by the shell before a command runs. Single quotes keep *.md literal so find can match it in every folder."
+  - id: q8
+    kind: multiple_choice
+    difficulty: 3
+    prompt: "Why does `sort` usually come before `uniq -c` in a pipeline?"
+    choices: ["uniq only merges duplicate lines that are next to each other", "uniq can't read from a pipe", "sort removes duplicates and uniq counts the rest", "uniq -c sorts by count automatically"]
+    answer: "uniq only merges duplicate lines that are next to each other"
+    explanation: "Without sorting first, the same line appearing in two places would be counted as two separate groups."
+  - id: q9
+    kind: multiple_choice
+    difficulty: 2
+    prompt: "You press Ctrl-Z on a running program. What state is it in, and how do you resume it in the background?"
+    choices: ["Killed; rerun it with &", "Paused (SIGTSTP); type bg", "Still running in the background; nothing needed", "Paused; type fg to run it in the background"]
+    answer: "Paused (SIGTSTP); type bg"
+    explanation: "Ctrl-Z stops the job. bg resumes it in the background; fg brings it back to the foreground."
+  - id: q10
+    kind: multiple_choice
+    difficulty: 3
+    prompt: "You hand-edit /etc/hosts on NixOS with sudo. What happens on the next nixos-rebuild switch?"
+    choices: ["The edit is kept forever", "The rebuild fails", "The file is regenerated from your configuration and the edit is lost", "NixOS copies the edit into configuration.nix"]
+    answer: "The file is regenerated from your configuration and the edit is lost"
+    explanation: "/etc/hosts is a symlink into /etc/static, generated from the configuration. Put the entry in an option such as networking.hosts instead."
+  - id: q11
+    kind: short_answer
+    difficulty: 2
+    prompt: "Which command shows which programs are listening on TCP and UDP ports (the modern replacement for netstat)?"
+    answer: "ss"
+    explanation: "ss -tulpn lists TCP (t) and UDP (u) listening (l) sockets with process names (p), numerically (n)."

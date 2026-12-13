@@ -1,0 +1,82 @@
+topic: linux.permissions
+questions:
+  - id: q1
+    kind: short_answer
+    difficulty: 2
+    placement: true
+    prompt: "What is the octal mode for rwxr-x--- ?"
+    answer: "750"
+    explanation: "Owner rwx = 4+2+1 = 7, group r-x = 4+1 = 5, other --- = 0."
+  - id: q2
+    kind: multiple_choice
+    difficulty: 3
+    placement: true
+    prompt: "A folder has r but not x for you. What can you do?"
+    choices: ["Open the files inside but not list them", "List the file names but not open the files", "Nothing at all", "Delete files inside"]
+    answer: "List the file names but not open the files"
+    explanation: "On a directory, r lets you read its list of names and x lets you enter it and reach the files. Without x you see names only."
+  - id: q3
+    kind: multiple_choice
+    difficulty: 3
+    placement: true
+    prompt: "What decides whether you can delete a file?"
+    choices: ["Write permission on the file", "Write (and execute) permission on the folder containing it", "Being in the file's group", "Read permission on the file"]
+    answer: "Write (and execute) permission on the folder containing it"
+    explanation: "Deleting removes an entry from the folder, so it needs w on the folder (plus x to reach it). The sticky bit adds an extra owner check."
+  - id: q4
+    kind: multiple_choice
+    difficulty: 2
+    placement: true
+    prompt: "Your umask is 077. What mode does a newly created file get?"
+    choices: ["700", "600", "644", "755"]
+    answer: "600"
+    explanation: "New files start from 666; removing 077 leaves 600 (rw-------). Kindling's make db-reset uses umask 077 so backups are born owner-only."
+  - id: q5
+    kind: multiple_choice
+    difficulty: 2
+    prompt: "Which mode is right for an SSH private key?"
+    choices: ["644", "755", "600", "777"]
+    answer: "600"
+    explanation: "Only the owner should read or write it. SSH refuses keys that other users can read."
+  - id: q6
+    kind: multiple_choice
+    difficulty: 3
+    prompt: "What does the setuid bit on a program do?"
+    choices: ["Lets only the owner run it", "Runs it with the privileges of the file's owner", "Prevents others from deleting it", "Makes new files inherit the folder's group"]
+    answer: "Runs it with the privileges of the file's owner"
+    explanation: "A setuid-root program runs as root whoever starts it, which is why attackers search for them (find / -perm -4000)."
+  - id: q7
+    kind: multiple_choice
+    difficulty: 2
+    prompt: "/tmp shows drwxrwxrwt. What does the final t (sticky bit) do?"
+    choices: ["Deletes files after a reboot", "Stops users deleting or renaming other users' files", "Makes the folder read-only", "Encrypts files in the folder"]
+    answer: "Stops users deleting or renaming other users' files"
+    explanation: "Everyone may write in /tmp, but with the sticky bit only a file's owner (or root) can remove it."
+  - id: q8
+    kind: multiple_choice
+    difficulty: 3
+    prompt: "Why are sudo and passwd in /run/wrappers/bin on NixOS instead of in the Nix store?"
+    choices: ["The store is read-only and can't hold setuid files, so NixOS creates setuid wrappers there", "They are too large for the store", "They are downloaded at boot", "Root can't read the Nix store"]
+    answer: "The store is read-only and can't hold setuid files, so NixOS creates setuid wrappers there"
+    explanation: "Programs that need setuid get small wrapper copies outside the store, created at activation."
+  - id: q9
+    kind: multiple_choice
+    difficulty: 3
+    prompt: "You add a group to users.users.<you>.extraGroups and rebuild, but you still lack the group's access. Most likely fix?"
+    choices: ["Run nix-collect-garbage", "Log out and log back in", "chmod 777 the device", "Run nixos-rebuild test"]
+    answer: "Log out and log back in"
+    explanation: "A session's group list is fixed at login. A new login (or newgrp in one shell) picks up the new membership."
+  - id: q10
+    kind: multiple_choice
+    difficulty: 2
+    prompt: "Which best describes least privilege?"
+    choices: ["Give admins every permission to avoid tickets", "Give each account only the access its job needs", "Use one shared account for all services", "Remove all permissions from root"]
+    answer: "Give each account only the access its job needs"
+    explanation: "Limiting access limits the damage when an account or program is compromised."
+  - id: q11
+    kind: multiple_choice
+    difficulty: 4
+    prompt: "A team folder should let members of group devs create files that other devs can edit, with no access for anyone else. Which mode fits best?"
+    choices: ["0777", "2770", "1755", "0700"]
+    answer: "2770"
+    explanation: "770 gives owner and group full access and others nothing; the setgid bit (2) makes new files inherit the devs group so teammates can work on them."
