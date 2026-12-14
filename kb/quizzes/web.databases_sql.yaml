@@ -1,0 +1,129 @@
+topic: web.databases_sql
+questions:
+  - id: q1
+    kind: multiple_choice
+    difficulty: 2
+    placement: true
+    prompt: "Which query safely looks up a topic typed in by a user, using Python's sqlite3 module?"
+    choices:
+      - "cur.execute(\"SELECT * FROM mastery WHERE topic_id = ?\", (user_input,))"
+      - "cur.execute(f\"SELECT * FROM mastery WHERE topic_id = '{user_input}'\")"
+      - "cur.execute(\"SELECT * FROM mastery WHERE topic_id = '\" + user_input + \"'\")"
+      - "cur.execute(\"SELECT * FROM mastery WHERE topic_id = '%s'\" % user_input)"
+    answer: "cur.execute(\"SELECT * FROM mastery WHERE topic_id = ?\", (user_input,))"
+    explanation: "The ? placeholder sends the value separately from the SQL text, so it can never be run as SQL. The other three paste user text into the query: SQL injection."
+  - id: q2
+    kind: multiple_choice
+    difficulty: 2
+    placement: true
+    prompt: "Which query returns activity rows that have no rating?"
+    choices:
+      - "SELECT * FROM activity WHERE rating IS NULL"
+      - "SELECT * FROM activity WHERE rating = NULL"
+      - "SELECT * FROM activity WHERE rating = 0"
+      - "SELECT * FROM activity WHERE rating = ''"
+    answer: "SELECT * FROM activity WHERE rating IS NULL"
+    explanation: "NULL means unknown, so rating = NULL is never true. Use IS NULL."
+  - id: q3
+    kind: multiple_choice
+    difficulty: 3
+    placement: true
+    prompt: "You want topics that have more than 3 sessions in the activity table. Which query is correct?"
+    choices:
+      - "SELECT topic_id, COUNT(*) FROM activity GROUP BY topic_id HAVING COUNT(*) > 3"
+      - "SELECT topic_id, COUNT(*) FROM activity WHERE COUNT(*) > 3 GROUP BY topic_id"
+      - "SELECT topic_id, COUNT(*) FROM activity GROUP BY topic_id WHERE COUNT(*) > 3"
+      - "SELECT topic_id FROM activity HAVING topic_id > 3"
+    answer: "SELECT topic_id, COUNT(*) FROM activity GROUP BY topic_id HAVING COUNT(*) > 3"
+    explanation: "WHERE filters rows before grouping, so it can't see counts. HAVING filters the groups after GROUP BY."
+  - id: q4
+    kind: multiple_choice
+    difficulty: 3
+    placement: true
+    prompt: "news_item has 300 stories; 120 of them have at least one row in news_tag. How many rows does news_item LEFT JOIN news_tag ... WHERE news_tag.news_id IS NULL return?"
+    choices: ["180", "120", "300", "0"]
+    answer: "180"
+    explanation: "A LEFT JOIN keeps every story; stories with no tag get NULLs on the tag side. 300 - 120 = 180 untagged stories."
+  - id: q5
+    kind: multiple_choice
+    difficulty: 3
+    prompt: "In an ordinary (non-STRICT) SQLite table, a column is declared n INTEGER. What happens with INSERT INTO t (n) VALUES ('abc')?"
+    choices:
+      - "It's accepted and stored as TEXT"
+      - "It's refused with a type error"
+      - "It's stored as 0"
+      - "It's stored as NULL"
+    answer: "It's accepted and stored as TEXT"
+    explanation: "Column types in SQLite are preferences (type affinity). Only a STRICT table refuses the wrong type. That's why Kindling adds CHECK constraints and validates in the API."
+  - id: q6
+    kind: multiple_choice
+    difficulty: 2
+    prompt: "In a SQLAlchemy model, which column definition allows NULL values?"
+    choices:
+      - "note: Mapped[str | None] = mapped_column(Text)"
+      - "note: Mapped[str] = mapped_column(Text)"
+      - "note: Mapped[str] = mapped_column(Text, primary_key=True)"
+      - "note: Mapped[int] = mapped_column(Integer)"
+    answer: "note: Mapped[str | None] = mapped_column(Text)"
+    explanation: "Mapped[X | None] makes the column nullable; Mapped[X] without None becomes NOT NULL."
+  - id: q7
+    kind: multiple_choice
+    difficulty: 3
+    prompt: "You open Kindling's database in the sqlite3 shell and delete a news_item row. Its news_tag rows (declared ON DELETE CASCADE) are still there. Why?"
+    choices:
+      - "Foreign key enforcement is off until PRAGMA foreign_keys = ON is run on that connection"
+      - "CASCADE only works for UPDATE, not DELETE"
+      - "The sqlite3 shell opens databases read-only"
+      - "The news_tag table has no primary key"
+    answer: "Foreign key enforcement is off until PRAGMA foreign_keys = ON is run on that connection"
+    explanation: "SQLite disables foreign keys by default, per connection. Kindling turns them on every time it connects, in backend/app/db/session.py."
+  - id: q8
+    kind: multiple_choice
+    difficulty: 3
+    prompt: "EXPLAIN QUERY PLAN shows SEARCH activity USING INDEX ix_activity_topic_id for one query and SCAN activity for another. What does SCAN mean?"
+    choices:
+      - "SQLite read every row of the table"
+      - "SQLite used the primary key index"
+      - "The query had a syntax error"
+      - "The query returned no rows"
+    answer: "SQLite read every row of the table"
+    explanation: "SEARCH means an index let SQLite jump to matching rows; SCAN means a full read. A LIKE pattern starting with % typically forces a SCAN."
+  - id: q9
+    kind: multiple_choice
+    difficulty: 2
+    prompt: "Inside BEGIN ... the first UPDATE succeeds and the second fails a CHECK constraint, then you run ROLLBACK. What's the state of the table?"
+    choices:
+      - "Exactly as it was before BEGIN"
+      - "The first UPDATE is kept, the second isn't"
+      - "Both updates are kept"
+      - "The table is emptied"
+    answer: "Exactly as it was before BEGIN"
+    explanation: "ROLLBACK undoes everything since BEGIN. That's the point of a transaction: all or nothing."
+  - id: q10
+    kind: multiple_choice
+    difficulty: 3
+    prompt: "In INSERT ... ON CONFLICT(topic_id) DO UPDATE SET state = excluded.state, what is excluded.state?"
+    choices:
+      - "The state value the INSERT tried to write"
+      - "The state value already in the table"
+      - "A state that's not allowed by the CHECK constraint"
+      - "The state of a deleted row"
+    answer: "The state value the INSERT tried to write"
+    explanation: "excluded refers to the row that was refused by the conflict, so the upsert copies the new values onto the existing row."
+  - id: q11
+    kind: short_answer
+    difficulty: 2
+    prompt: "Name the small table in which Alembic records which migration a database has had."
+    answer: "alembic_version"
+    explanation: "It holds one row with the current revision id. alembic upgrade head runs every migration after that one, in order."
+  - id: q12
+    kind: multiple_choice
+    difficulty: 4
+    prompt: "You rename a model column from note to comment and run alembic revision --autogenerate. What should you expect, and why review it?"
+    choices:
+      - "A drop of note and an add of comment, which would delete the existing notes unless you edit it into a rename"
+      - "A clean rename that keeps all the data"
+      - "No change, because autogenerate ignores column names"
+      - "An error, because SQLite can't rename columns"
+    answer: "A drop of note and an add of comment, which would delete the existing notes unless you edit it into a rename"
+    explanation: "Alembic's documentation says autogenerate can't detect renames: they come out as a drop plus an add. Always read the draft migration before running it."

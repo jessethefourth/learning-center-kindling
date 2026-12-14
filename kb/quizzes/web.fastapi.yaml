@@ -1,0 +1,129 @@
+topic: web.fastapi
+questions:
+  - id: q1
+    kind: multiple_choice
+    difficulty: 1
+    placement: true
+    prompt: "In FastAPI, what does the decorator @router.get(\"/phrases/due\") do to the function below it?"
+    choices:
+      - "Registers it to answer GET requests for that path"
+      - "Runs it once when the server starts"
+      - "Sends a GET request to that path"
+      - "Caches its result for later requests"
+    answer: "Registers it to answer GET requests for that path"
+    explanation: "A decorator ties one HTTP method and path to the function. Each matching request calls the function and its return value becomes the JSON response."
+  - id: q2
+    kind: multiple_choice
+    difficulty: 2
+    placement: true
+    prompt: "A route is declared as @router.get(\"/progress/{topic_id}\") with a parameter topic_id: str. Where does FastAPI read topic_id from?"
+    choices: ["The URL path", "The query string", "The JSON body", "A cookie"]
+    answer: "The URL path"
+    explanation: "A parameter whose name appears in {braces} in the path is a path parameter. Simple parameters not in the path come from the query string; Pydantic models come from the body."
+  - id: q3
+    kind: short_answer
+    difficulty: 2
+    placement: true
+    prompt: "What HTTP status code does FastAPI send, by default, when a request's input fails validation (for example ?limit=ten for an int parameter)?"
+    answer: "422"
+    explanation: "FastAPI answers 422 Unprocessable Content with a list of what was wrong and where, and never calls your function."
+  - id: q4
+    kind: multiple_choice
+    difficulty: 3
+    placement: true
+    prompt: "Kindling's topic id pattern is ^[a-z]{2,10}\\.[a-z0-9_]{1,60}$. What does GET /api/progress/web.nosuch return if no such topic exists?"
+    choices: ["404, because the shape is valid but the topic doesn't exist", "422, because the pattern fails", "200 with an empty body", "500, because the lookup crashes"]
+    answer: "404, because the shape is valid but the topic doesn't exist"
+    explanation: "web.nosuch matches the pattern, so validation passes. The route's own code looks it up, finds nothing and raises HTTPException(404). Wrong shape (e.g. Not-An-Id) would be 422."
+  - id: q5
+    kind: multiple_choice
+    difficulty: 2
+    prompt: "Which declaration makes limit an optional query parameter that defaults to 50 and must be between 1 and 200?"
+    choices:
+      - "limit: Annotated[int, Query(ge=1, le=200)] = 50"
+      - "limit: int = Query(50, gt=1, lt=200, required=True)"
+      - "limit: Annotated[str, Query(min_length=1, max_length=200)] = \"50\""
+      - "limit: Annotated[int, Path(ge=1, le=200)]"
+    answer: "limit: Annotated[int, Query(ge=1, le=200)] = 50"
+    explanation: "ge and le mean greater-or-equal and less-or-equal, and the = 50 default makes it optional. Path(...) is for path parameters, and gt/lt would exclude 1 and 200."
+  - id: q6
+    kind: multiple_choice
+    difficulty: 3
+    prompt: "A request body model sets model_config = ConfigDict(extra=\"forbid\"). A client sends one field the model doesn't declare. What happens?"
+    choices:
+      - "The request is refused with 422, naming the extra field"
+      - "The extra field is silently ignored"
+      - "The extra field is saved to the database"
+      - "The server returns 500"
+    answer: "The request is refused with 422, naming the extra field"
+    explanation: "Pydantic ignores unknown fields by default; extra=\"forbid\" turns them into a validation error (\"Extra inputs are not permitted\"), which makes probing and client mistakes visible."
+  - id: q7
+    kind: multiple_choice
+    difficulty: 3
+    prompt: "A route's return type is ActivityOut, but the function returns data that also contains an internal field ActivityOut doesn't declare. What does the client receive?"
+    choices:
+      - "Only the fields declared on ActivityOut"
+      - "Every field, including the internal one"
+      - "A 500 error because the shapes differ"
+      - "Nothing until the model is updated"
+    answer: "Only the fields declared on ActivityOut"
+    explanation: "The return type acts as the response model: FastAPI converts and filters the output to the declared fields, so internal data doesn't leak by accident."
+  - id: q8
+    kind: multiple_choice
+    difficulty: 2
+    prompt: "Why does Kindling's ManualState type, Literal[\"unknown\", \"learning\", \"practiced\", \"mastered\"], leave out tested_out?"
+    choices:
+      - "So tested_out can only be earned through placement or a quiz, not picked by hand"
+      - "Because Literal types can hold at most four values"
+      - "Because tested_out is stored in a different table"
+      - "To make the database smaller"
+    answer: "So tested_out can only be earned through placement or a quiz, not picked by hand"
+    explanation: "Literal limits a field to exact values. Sending tested_out to PUT /api/progress/{topic_id} gets a 422."
+  - id: q9
+    kind: multiple_choice
+    difficulty: 3
+    prompt: "Middleware is added to an app in the order A, then B, then C. Which one sees an incoming request first?"
+    choices: ["C", "A", "B", "They all see it at the same time"]
+    answer: "C"
+    explanation: "Each added middleware wraps everything added before it, so the last one added is the outermost and runs first on the way in (and last on the way out). Kindling adds its middleware in reverse for this reason."
+  - id: q10
+    kind: multiple_choice
+    difficulty: 3
+    prompt: "Why does Kindling build its app inside a create_app(...) function that takes db_path as a parameter?"
+    choices:
+      - "So each test can create a fresh app with a throwaway database"
+      - "Because FastAPI requires every app to be built in a function"
+      - "To make the server start faster"
+      - "So the database path can be changed by any website"
+    answer: "So each test can create a fresh app with a throwaway database"
+    explanation: "This app factory pattern lets the tests call create_app(db_path=tmp_path / \"k.sqlite\") and never touch the owner's real progress."
+  - id: q11
+    kind: multiple_choice
+    difficulty: 2
+    prompt: "You add a new router in backend/app/api/notes.py, but its routes return 404. What's the most likely missing step?"
+    choices:
+      - "app.include_router(...) for it in create_app"
+      - "Restarting the database"
+      - "Adding async to every route"
+      - "Writing a migration"
+    answer: "app.include_router(...) for it in create_app"
+    explanation: "A router's routes only exist once the router is plugged into the app with include_router."
+  - id: q12
+    kind: order
+    difficulty: 4
+    prompt: "Put these in the order a POST to /api/activity from Kindling's own frontend passes through them."
+    choices:
+      - "Security headers middleware"
+      - "Trusted host check"
+      - "Write protection (CSRF) check"
+      - "Body size limit"
+      - "Pydantic validation of the body"
+      - "The route function"
+    answer:
+      - "Security headers middleware"
+      - "Trusted host check"
+      - "Write protection (CSRF) check"
+      - "Body size limit"
+      - "Pydantic validation of the body"
+      - "The route function"
+    explanation: "The four middleware layers run first (in the order the comment in backend/app/main.py lists), then FastAPI validates the body against the model, and only then does the route run."
