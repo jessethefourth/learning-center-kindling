@@ -1,0 +1,119 @@
+topic: sec.governance_risk
+questions:
+  - id: q1
+    kind: multiple_choice
+    difficulty: 2
+    placement: true
+    objective: "cert.comptia_security_plus:5.1"
+    prompt: "A FinTech's document states: \"All production databases use AES-256 encryption at rest and TLS 1.2 or later in transit.\" Which GRC artifact is this?"
+    choices: ["Policy", "Standard", "Procedure", "Guideline"]
+    answer: "Standard"
+    explanation: "It is mandatory and names specific technologies and values, which makes it a standard. A policy states the general requirement (encrypt customer data), a procedure gives steps, and a guideline only recommends."
+  - id: q2
+    kind: multiple_choice
+    difficulty: 3
+    objective: "cert.comptia_security_plus:5.1"
+    prompt: "After a regional cloud outage, a payments company's support staff switch to a manual dispute process while IT restores the ledger database in another region. Which pair of plans is in use?"
+    choices: ["Incident response plan and AUP", "Business continuity plan and disaster recovery plan", "Data retention policy and runbook", "Vulnerability disclosure policy and baseline"]
+    answer: "Business continuity plan and disaster recovery plan"
+    explanation: "The BCP keeps the business operating (manual disputes); the DRP restores the IT systems (the ledger database). The DRP is part of the broader continuity effort."
+  - id: q3
+    kind: multiple_choice
+    difficulty: 2
+    placement: true
+    objective: "cert.comptia_security_plus:5.2"
+    prompt: "A bank decides to stop offering a high-risk prepaid card product because its fraud and AML exposure exceeds the board's appetite. Which risk treatment is this?"
+    choices: ["Transfer", "Accept", "Avoid", "Mitigate"]
+    answer: "Avoid"
+    explanation: "Ending the activity that creates the risk is avoidance. Insurance would be transfer, adding controls would be mitigation, and documenting and living with it would be acceptance."
+  - id: q4
+    kind: short_answer
+    difficulty: 3
+    objective: "cert.comptia_security_plus:5.2"
+    prompt: "A card-processing server cluster is valued at $120,000. A ransomware event would destroy 50% of its value, and such an event is expected once every five years. What is the ALE in dollars? Enter digits only, no $ or commas."
+    answer: "12000"
+    explanation: "SLE = AV x EF = $120,000 x 0.5 = $60,000. ARO = 1/5 = 0.2. ALE = SLE x ARO = $60,000 x 0.2 = $12,000 per year."
+  - id: q5
+    kind: multiple_choice
+    difficulty: 3
+    objective: "cert.comptia_security_plus:5.2"
+    prompt: "After MFA and encryption are added, a risk is still rated medium, and the business owner signs off on it. What is the remaining risk called, and where is it recorded?"
+    choices: ["Inherent risk, in the BIA", "Residual risk, in the risk register", "Risk appetite, in the AUP", "Exposure factor, in the SLA"]
+    answer: "Residual risk, in the risk register"
+    explanation: "Residual risk is what remains after controls. It is accepted by the owner and tracked in the risk register, which records owner, score, treatment and review dates. Inherent risk is the level before controls."
+  - id: q6
+    kind: multiple_choice
+    difficulty: 2
+    placement: true
+    objective: "cert.comptia_security_plus:5.3"
+    prompt: "A lender wants to inspect its KYC vendor's controls after a suspected incident, but the vendor refuses. Which contract clause should have been in the MSA?"
+    choices: ["Right to audit", "Statement of work", "Service-level objective", "Memorandum of understanding"]
+    answer: "Right to audit"
+    explanation: "A right-to-audit clause lets the customer or its auditor inspect the vendor's controls. Without it, the customer can only request evidence. A SOW covers one project, an SLO is an internal target, and an MOU is usually non-binding intent."
+  - id: q7
+    kind: multiple_choice
+    difficulty: 3
+    objective: "cert.comptia_security_plus:5.3"
+    prompt: "A FinTech can't run its own tests against a hyperscale cloud provider's shared platform, so it relies on the provider's SOC 2 Type 2 report. Which third-party risk limitation does this best illustrate?"
+    choices: ["Vendor lock-in", "Assurance mechanisms", "Conflict of interest", "Staffing limitations"]
+    answer: "Assurance mechanisms"
+    explanation: "When you can't test or audit a vendor directly, you depend on the assurance it offers, such as an independent SOC 2 Type 2 attestation covering how controls operated over a period."
+  - id: q8
+    kind: multiple_choice
+    difficulty: 2
+    placement: true
+    objective: "cert.comptia_security_plus:5.4"
+    prompt: "A payments company uses a cloud email service to send statements to EU customers. Under GDPR, what are the company and the email service?"
+    choices: ["Both are controllers", "The company is the processor; the email service is the controller", "The company is the controller; the email service is the processor", "Neither; GDPR covers only EU-based companies"]
+    answer: "The company is the controller; the email service is the processor"
+    explanation: "The controller decides why and how personal data is processed; the processor processes it on the controller's behalf (GDPR Article 4). GDPR can apply to non-EU companies handling EU residents' data."
+  - id: q9
+    kind: multiple_choice
+    difficulty: 3
+    objective: "cert.comptia_security_plus:5.4"
+    prompt: "Legal counsel announces expected litigation over a disputed wire. The retention schedule says the related chat logs should be deleted next week. What must happen?"
+    choices: ["Delete them on schedule to follow the retention policy", "Place them under legal hold so they are preserved", "Anonymize them and keep only statistics", "Ask the customer to opt in to keeping them"]
+    answer: "Place them under legal hold so they are preserved"
+    explanation: "A legal hold suspends normal deletion for data relevant to expected litigation or an investigation, overriding the retention schedule. Destroying it could be spoliation of evidence."
+  - id: q10
+    kind: multiple_choice
+    difficulty: 2
+    objective: "cert.comptia_security_plus:5.4"
+    prompt: "Each year every employee at a money transmitter must click to confirm they have read the updated code of conduct. Which compliance-monitoring element is this?"
+    choices: ["Acknowledgement", "Attestation by an independent auditor", "Gap analysis", "Legal order"]
+    answer: "Acknowledgement"
+    explanation: "An acknowledgement records that a person received and read a policy. An attestation is a formal statement that controls are in place or effective, such as management's or an auditor's."
+  - id: q11
+    kind: multiple_choice
+    difficulty: 2
+    placement: true
+    objective: "cert.comptia_security_plus:5.5"
+    prompt: "An auditor picks 40 of 2,000 user accounts at random and checks that each has an approved access request. Which data-gathering technique is this?"
+    choices: ["Interview", "Sampling", "Benchmarking", "Passive reconnaissance"]
+    answer: "Sampling"
+    explanation: "Sampling tests a subset of a large population to draw a conclusion about the whole control."
+  - id: q12
+    kind: multiple_choice
+    difficulty: 3
+    objective: "cert.comptia_security_plus:5.5"
+    prompt: "A bank's red team and SOC analysts sit together during an exercise, sharing each attack step so detections can be tuned on the spot. Which kind of penetration testing is this?"
+    choices: ["Unknown environment", "Defensive", "Integrated", "Physical"]
+    answer: "Integrated"
+    explanation: "Integrated (purple team) testing combines offensive (red) and defensive (blue) work in real time. Unknown environment describes how much the testers know, not how teams cooperate."
+  - id: q13
+    kind: multiple_choice
+    difficulty: 2
+    placement: true
+    objective: "cert.comptia_security_plus:5.6"
+    prompt: "A finance clerk changed a vendor's bank details after an email that appeared to come from the vendor's CFO. Which training should the finance team receive next?"
+    choices: ["Initial onboarding training on the AUP", "Targeted training on business email compromise", "Removable media training", "Ongoing training on clean desk rules"]
+    answer: "Targeted training on business email compromise"
+    explanation: "This is BEC. Finance is a high-risk role for it, so targeted training (with verification by a known phone number before changing payment details) fits best. Corrective one-to-one coaching for the clerk would also be appropriate."
+  - id: q14
+    kind: multiple_choice
+    difficulty: 3
+    objective: "cert.comptia_security_plus:5.6"
+    prompt: "A CISO wants a measure that shows whether phishing awareness is actually improving detection, not just making employees cautious. Which metric is best?"
+    choices: ["Training completion rate in the LMS", "Phishing report rate and time to report", "Number of policies published on the portal", "Number of one-to-many sessions held"]
+    answer: "Phishing report rate and time to report"
+    explanation: "Report rate and speed show employees spotting and escalating threats, which also warns the SOC early. Completion and session counts measure activity, not effectiveness."
