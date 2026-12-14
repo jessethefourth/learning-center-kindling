@@ -1,0 +1,102 @@
+topic: sec.iam
+questions:
+  - id: q1
+    kind: multiple_choice
+    difficulty: 2
+    placement: true
+    objective: "cert.comptia_security_plus:4.5"
+    prompt: "An employee moved from accounts payable to treasury six months ago and can still approve vendor payments. Which problem does this show, and which process should have caught it?"
+    choices: ["Privilege creep; an access review and a proper mover process", "Identity proofing failure; a background check", "Password reuse; a blocklist check", "Federation failure; a SAML assertion"]
+    answer: "Privilege creep; an access review and a proper mover process"
+    explanation: "When a role changes, the old rights must be removed as well as new ones added. Leftover rights pile up (privilege creep); periodic access reviews catch what the mover process missed."
+  - id: q2
+    kind: multiple_choice
+    difficulty: 2
+    placement: true
+    objective: "cert.comptia_security_plus:4.5"
+    prompt: "Classified documents carry labels, users hold clearances, and users cannot change who may read a file. Which access control model is in use?"
+    choices: ["Discretionary access control", "Mandatory access control", "Role-based access control", "Rule-based access control"]
+    answer: "Mandatory access control"
+    explanation: "MAC is enforced by the system from labels and clearances; owners can't override it. In DAC the owner decides; RBAC uses job roles."
+  - id: q3
+    kind: multiple_choice
+    difficulty: 3
+    objective: "cert.comptia_security_plus:4.5"
+    prompt: "A policy grants access to payroll only to HR staff, on company-managed devices, from inside the country, between 8 a.m. and 6 p.m. Which model fits BEST?"
+    choices: ["Attribute-based access control", "Discretionary access control", "Mandatory access control", "Role-based access control alone"]
+    answer: "Attribute-based access control"
+    explanation: "ABAC evaluates several attributes of the user, device, resource and environment (department, device state, location, time) in one policy. RBAC alone only knows the role."
+  - id: q4
+    kind: multiple_choice
+    difficulty: 2
+    objective: "cert.comptia_security_plus:4.5"
+    prompt: "Three front-desk employees share one login to the scheduling system. What is the MAIN security problem?"
+    choices: ["The password is too long", "Actions can't be attributed to one person, so there is no accountability", "Shared accounts can't use TLS", "It violates the CER of the biometric reader"]
+    answer: "Actions can't be attributed to one person, so there is no accountability"
+    explanation: "Shared or generic accounts break accountability and non-repudiation: logs show the account, not who used it. Give each person an individual account."
+  - id: q5
+    kind: multiple_choice
+    difficulty: 3
+    placement: true
+    objective: "cert.comptia_security_plus:4.5"
+    prompt: "Administrators should hold domain admin rights only for approved, time-limited tasks, with credentials stored and rotated by a vault. Which solution provides this?"
+    choices: ["Privileged access management with just-in-time permissions", "A shared admin account with a long password", "Federation with a partner IdP", "A content filter"]
+    answer: "Privileged access management with just-in-time permissions"
+    explanation: "PAM tools grant just-in-time elevation, vault and rotate privileged passwords, issue ephemeral credentials and can record admin sessions."
+  - id: q6
+    kind: multiple_choice
+    difficulty: 3
+    placement: true
+    objective: "cert.comptia_security_plus:4.5"
+    prompt: "A user receives dozens of MFA push prompts late at night and finally taps Approve. Which control would BEST prevent a repeat?"
+    choices: ["Number matching or phishing-resistant FIDO2 keys", "Longer password expiration", "Switching to SMS codes", "Disabling account lockout"]
+    answer: "Number matching or phishing-resistant FIDO2 keys"
+    explanation: "This is MFA fatigue (push bombing). Number matching makes the user type a number shown on the login screen, and FIDO2 keys remove the push entirely. SMS is weaker, not stronger."
+  - id: q7
+    kind: multiple_choice
+    difficulty: 2
+    objective: "cert.comptia_security_plus:4.5"
+    prompt: "Which combination is true multifactor authentication?"
+    choices: ["Password and a security question", "PIN and a fingerprint", "Two different passwords", "Smart card and a badge"]
+    answer: "PIN and a fingerprint"
+    explanation: "MFA needs different factor types. A PIN is something you know and a fingerprint is something you are. The other pairs repeat one type."
+  - id: q8
+    kind: multiple_choice
+    difficulty: 3
+    objective: "cert.comptia_security_plus:4.5"
+    prompt: "Under NIST SP 800-63B-4, which password policy is recommended for a password used as the only authentication factor?"
+    choices: ["8 characters with mandatory symbols, changed every 90 days", "At least 15 characters, checked against a blocklist, no scheduled expiration", "12 characters, no paste allowed, changed every 60 days", "Any length, but at least one uppercase letter and one digit"]
+    answer: "At least 15 characters, checked against a blocklist, no scheduled expiration"
+    explanation: "SP 800-63B-4 sets a 15-character minimum for single-factor passwords (8 when part of MFA), bans composition rules and scheduled changes, requires a blocklist check and says to allow password managers and pasting."
+  - id: q9
+    kind: multiple_choice
+    difficulty: 3
+    objective: "cert.comptia_security_plus:4.5"
+    prompt: "A budgeting app needs read-only access to a user's bank transaction API without ever learning the user's banking password. Which protocol is designed for this?"
+    choices: ["OAuth 2.0", "LDAP", "Kerberos", "RADIUS"]
+    answer: "OAuth 2.0"
+    explanation: "OAuth 2.0 is delegated authorization: the user approves, and the app receives an access token limited by scopes (here, read-only). It does not by itself authenticate the user; OpenID Connect adds that."
+  - id: q10
+    kind: multiple_choice
+    difficulty: 3
+    objective: "cert.comptia_security_plus:4.5"
+    prompt: "Employees should log in to a SaaS app with their corporate identity. The SaaS vendor supports a standard that exchanges signed XML assertions from the company's identity provider. Which standard is it?"
+    choices: ["SAML 2.0", "OAuth 2.0", "TOTP", "SPF"]
+    answer: "SAML 2.0"
+    explanation: "SAML carries XML assertions signed by the IdP to the service provider. OpenID Connect does the same job with JSON ID tokens; OAuth alone is authorization."
+  - id: q11
+    kind: multiple_choice
+    difficulty: 3
+    objective: "cert.comptia_security_plus:4.5"
+    prompt: "A biometric vendor lowers its false acceptance rate (FAR) by making matching stricter. What happens, and which metric compares systems fairly?"
+    choices: ["FRR rises; compare the crossover error rate (CER)", "FRR falls; compare the FAR only", "Nothing else changes; compare enrollment time", "FRR rises; compare the FAR only"]
+    answer: "FRR rises; compare the crossover error rate (CER)"
+    explanation: "Stricter matching rejects more legitimate users, so the false rejection rate rises. The CER is the point where FAR equals FRR; a lower CER means a more accurate system."
+  - id: q12
+    kind: multiple_choice
+    difficulty: 2
+    objective: "cert.comptia_security_plus:4.5"
+    prompt: "A help desk resets passwords for anyone who calls and gives an employee's name and department. Which IAM concept is weak here?"
+    choices: ["Identity proofing", "Federation", "Time-of-day restrictions", "Attestation"]
+    answer: "Identity proofing"
+    explanation: "A password reset is a form of re-proofing: the help desk must verify the caller's identity with stronger evidence (a callback, a manager's approval, a verified second factor), or social engineers take over accounts."
