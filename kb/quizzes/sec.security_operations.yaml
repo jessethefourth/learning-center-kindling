@@ -1,0 +1,135 @@
+topic: sec.security_operations
+questions:
+  - id: q1
+    kind: multiple_choice
+    difficulty: 2
+    placement: true
+    objective: "cert.comptia_security_plus:4.4"
+    prompt: "A network team wants to know which internal hosts sent the most data to the internet last night, without storing packet contents. Which data should they collect?"
+    choices: ["SNMP traps", "NetFlow/IPFIX records", "Full packet captures", "SCAP results"]
+    answer: "NetFlow/IPFIX records"
+    explanation: "Flow records hold metadata (addresses, ports, bytes, times) but no payload. SNMP traps report device events, packet captures store full content, and SCAP checks configurations."
+  - id: q2
+    kind: multiple_choice
+    difficulty: 3
+    objective: "cert.comptia_security_plus:4.4"
+    prompt: "A SIEM rule for failed logins fires dozens of times every Tuesday night when the authorized vulnerability scanner runs, and analysts have started ignoring it. What is the best action?"
+    choices: ["Delete the rule", "Tune the rule to exclude the scanner's source for that pattern while still logging it", "Turn off the vulnerability scanner", "Raise the rule's severity so analysts pay attention"]
+    answer: "Tune the rule to exclude the scanner's source for that pattern while still logging it"
+    explanation: "Alert tuning reduces false positives without creating blind spots. Deleting the rule causes false negatives, and raising severity makes alert fatigue worse."
+  - id: q3
+    kind: multiple_choice
+    difficulty: 3
+    placement: true
+    objective: "cert.comptia_cysa_plus:1.1"
+    prompt: "During an investigation, logs from a firewall, a domain controller and a web server can't be placed in a reliable sequence because their timestamps disagree by several minutes. Which logging concept was neglected?"
+    choices: ["Retention", "Ingestion", "Time synchronization", "Log integrity"]
+    answer: "Time synchronization"
+    explanation: "Without NTP from a common trusted source (and UTC storage), events from different devices can't be correlated into an accurate timeline."
+  - id: q4
+    kind: multiple_choice
+    difficulty: 4
+    objective: "cert.comptia_cysa_plus:1.1"
+    prompt: "A water utility wants intrusion detection on its SCADA network. Which approach best fits operational technology priorities?"
+    choices: ["Weekly authenticated vulnerability scans of every PLC", "Passive monitoring from a network TAP feeding an OT-aware IDS", "Installing EDR agents on all controllers", "Routing SCADA traffic through a cloud SASE proxy for TLS inspection"]
+    answer: "Passive monitoring from a network TAP feeding an OT-aware IDS"
+    explanation: "OT puts availability and safety first. Active scans and new agents can disrupt fragile controllers, so passive monitoring of copied traffic is the usual choice."
+  - id: q5
+    kind: multiple_choice
+    difficulty: 3
+    placement: true
+    objective: "cert.comptia_cysa_plus:1.2"
+    prompt: "EDR shows winword.exe launched powershell.exe -w hidden -enc followed by a long Base64 string, which then connected to an external IP. Antivirus raised no alert. What best explains the silence?"
+    choices: ["The file was a zero-day exploit kit", "The activity used legitimate built-in binaries (living off the land), so there was no malicious file to match", "PowerShell traffic is always encrypted", "The EDR agent was disabled"]
+    answer: "The activity used legitimate built-in binaries (living off the land), so there was no malicious file to match"
+    explanation: "Signed system tools like PowerShell don't match malware signatures. The indicators are behavioral: an Office parent process, a hidden window, an encoded command and an outbound connection."
+  - id: q6
+    kind: multiple_choice
+    difficulty: 2
+    objective: "cert.comptia_cysa_plus:1.2"
+    prompt: "A user's account logs in successfully from Philadelphia at 09:00 and from Singapore at 09:25. Which indicator is this?"
+    choices: ["Impossible travel", "Typosquatting", "Enumeration", "Resource consumption"]
+    answer: "Impossible travel"
+    explanation: "No one can travel that distance in 25 minutes, so one of the sessions is probably using stolen credentials (or a VPN that needs checking)."
+  - id: q7
+    kind: multiple_choice
+    difficulty: 3
+    placement: true
+    objective: "cert.comptia_cysa_plus:1.3"
+    prompt: "An analyst wants a structured record of every connection, DNS query and HTTP request on a network segment, rather than only signature alerts. Which tool fits best?"
+    choices: ["Snort", "Zeek", "YARA", "WHOIS"]
+    answer: "Zeek"
+    explanation: "Zeek is a network security monitor that writes logs such as conn.log, dns.log and http.log. Snort is signature-based, YARA matches files and WHOIS looks up domain registration."
+  - id: q8
+    kind: multiple_choice
+    difficulty: 3
+    objective: "cert.comptia_cysa_plus:1.3"
+    prompt: "An analyst suspects a confidential internal spreadsheet contains a malicious macro. What is the safest first check with VirusTotal?"
+    choices: ["Upload the file so all engines scan it", "Search VirusTotal for the file's SHA-256 hash", "Email the file to VirusTotal support", "Rename the file and upload it"]
+    answer: "Search VirusTotal for the file's SHA-256 hash"
+    explanation: "Submitted files' contents may be shared with premium VirusTotal customers, so uploading could leak confidential data. A hash lookup reveals nothing about the content."
+  - id: q9
+    kind: multiple_choice
+    difficulty: 3
+    objective: "cert.comptia_cysa_plus:1.4"
+    prompt: "According to the Pyramid of Pain, which detection would cause an attacker the most trouble to evade?"
+    choices: ["Blocking the malware's file hash", "Blocking the C2 server's IP address", "Detecting the group's credential-dumping behavior", "Blocking the phishing domain"]
+    answer: "Detecting the group's credential-dumping behavior"
+    explanation: "Behaviors are TTPs, at the top of the pyramid. Hashes, IPs and domains are cheap for attackers to change."
+  - id: q10
+    kind: multiple_choice
+    difficulty: 4
+    objective: "cert.comptia_cysa_plus:1.4"
+    prompt: "A threat report shared with your SOC is marked TLP:AMBER+STRICT. Who may you share it with?"
+    choices: ["Anyone, publicly", "Your wider industry community", "Only people within your own organization", "Only the named individuals in the meeting"]
+    answer: "Only people within your own organization"
+    explanation: "FIRST's TLP 2.0: AMBER+STRICT restricts sharing to your organization. Plain AMBER also allows clients on a need-to-know basis, GREEN allows your community, and RED is for named recipients only."
+  - id: q11
+    kind: multiple_choice
+    difficulty: 3
+    objective: "cert.comptia_cysa_plus:1.4"
+    prompt: "In a STRIDE threat model of a payments app, a customer can deny making a transfer because no record links the action to them. Which threat category is this?"
+    choices: ["Spoofing", "Tampering", "Repudiation", "Elevation of privilege"]
+    answer: "Repudiation"
+    explanation: "Repudiation threats break non-repudiation: without trustworthy audit logs (and ideally digital signatures), users can deny their actions."
+  - id: q12
+    kind: multiple_choice
+    difficulty: 2
+    objective: "cert.comptia_cysa_plus:1.5"
+    prompt: "A SOC wants its alert platform to notify the SOAR the instant a new high-severity alert is created, without the SOAR polling for it. Which integration is this?"
+    choices: ["A webhook", "A plug-in", "Infrastructure as code", "A runbook"]
+    answer: "A webhook"
+    explanation: "A webhook pushes an HTTP message when an event happens. With API polling, the receiving tool has to keep asking."
+  - id: q13
+    kind: multiple_choice
+    difficulty: 3
+    objective: "cert.comptia_security_plus:4.6"
+    prompt: "A SOAR playbook automatically disabled every account with five failed logins and locked out the whole finance team during a password-spray attack. Which consideration was most clearly missing?"
+    choices: ["Guardrails", "CI/CD", "Desired state management", "Predictive analysis"]
+    answer: "Guardrails"
+    explanation: "Guardrails such as human approval, rate limits or exception lists stop automation from doing damage at machine speed."
+  - id: q14
+    kind: multiple_choice
+    difficulty: 3
+    objective: "cert.comptia_security_plus:4.6"
+    prompt: "A company's servers are defined in version-controlled configuration that is reapplied regularly, so any manual change is automatically reverted. Which automation use case is this?"
+    choices: ["Ticket management", "Desired state management", "Anomaly detection", "User provisioning"]
+    answer: "Desired state management"
+    explanation: "The declared configuration is the desired state; tooling detects and corrects drift. It also enforces baselines, one of the intended outcomes."
+  - id: q15
+    kind: multiple_choice
+    difficulty: 4
+    placement: true
+    objective: "cert.comptia_security_plus:4.8"
+    prompt: "An analyst suspects fileless malware on a running server and must preserve evidence before it's rebooted. What should be captured first?"
+    choices: ["A bit-level copy of the disk", "A memory dump", "A VM snapshot from last week", "The firewall's NetFlow records"]
+    answer: "A memory dump"
+    explanation: "RAM is the most volatile source and holds fileless malware, running processes and network connections. It's lost on reboot, so it comes before the disk image."
+  - id: q16
+    kind: multiple_choice
+    difficulty: 3
+    objective: "cert.comptia_security_plus:4.8"
+    prompt: "An investigation finds that an employee emailed customer data to a personal account and that a fraudulent supplier payment was approved. Which stakeholders should be brought in?"
+    choices: ["HR, legal and accounts (finance)", "Only the IT help desk", "Only law enforcement", "Marketing and sales"]
+    answer: "HR, legal and accounts (finance)"
+    explanation: "HR handles employee matters, legal handles preservation and notification duties, and accounts (finance) handles the payment and recovering the funds."

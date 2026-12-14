@@ -1,0 +1,135 @@
+topic: sec.vuln_mgmt
+questions:
+  - id: q1
+    kind: multiple_choice
+    difficulty: 3
+    placement: true
+    objective: "cert.comptia_cysa_plus:2.1"
+    prompt: "A vulnerability scan of Linux servers reports dozens of possible OpenSSH and Apache CVEs, all inferred from service banners. Patch records show the servers are current. What should the analyst change first to improve accuracy?"
+    choices: ["Switch to a credentialed scan", "Switch to a passive scan", "Run an external scan instead", "Increase the scan's thread count"]
+    answer: "Switch to a credentialed scan"
+    explanation: "A credentialed scan logs in and reads the installed package versions, so it isn't fooled by banners that don't reflect backported fixes. Passive and external scans see even less, and more threads only change speed."
+  - id: q2
+    kind: multiple_choice
+    difficulty: 3
+    objective: "cert.comptia_cysa_plus:2.1"
+    prompt: "A manufacturing plant's engineer warns that an older PLC froze during last year's active scan. The plant still needs to know what runs on that network. Which approach fits best?"
+    choices: ["A passive scan that watches traffic from a SPAN port", "An aggressive credentialed scan during the night shift", "An external scan from the internet", "Skipping the OT segment and recording it as compliant"]
+    answer: "A passive scan that watches traffic from a SPAN port"
+    explanation: "Passive scanning infers devices and software from observed traffic and sends nothing to fragile OT devices. This is the sensitivity-levels and operations planning consideration in action."
+  - id: q3
+    kind: multiple_choice
+    difficulty: 2
+    objective: "cert.comptia_cysa_plus:2.1"
+    prompt: "An auditor asks whether the company's Windows servers are configured according to its chosen hardening standard. Which scan answers this question?"
+    choices: ["A security baseline scan against a benchmark such as CIS", "A mapping scan", "A breach and attack simulation", "A DAST scan"]
+    answer: "A security baseline scan against a benchmark such as CIS"
+    explanation: "Baseline (configuration compliance) scanning compares settings with a standard such as a CIS Benchmark. Mapping finds hosts, BAS tests detections and DAST tests running web apps."
+  - id: q4
+    kind: multiple_choice
+    difficulty: 2
+    placement: true
+    objective: "cert.comptia_cysa_plus:2.2"
+    prompt: "An Nmap scan of a server shows `8443/tcp filtered`. What can the analyst conclude?"
+    choices: ["Something, usually a firewall, blocked the probes, so Nmap can't tell whether a service listens", "No service is listening on 8443", "A service is listening and accepted the connection", "The port is open but the service version is unknown"]
+    answer: "Something, usually a firewall, blocked the probes, so Nmap can't tell whether a service listens"
+    explanation: "Filtered means Nmap's probes were dropped or blocked, so the port's state is unknown. Closed means reachable with nothing listening; open means a service answered."
+  - id: q5
+    kind: multiple_choice
+    difficulty: 3
+    objective: "cert.comptia_cysa_plus:2.2"
+    prompt: "A SOC manager wants to confirm that the EDR and SIEM actually alert when an attacker uses a specific MITRE ATT&CK technique. Which tool fits?"
+    choices: ["Atomic Red Team", "Masscan", "Nikto", "Checkov"]
+    answer: "Atomic Red Team"
+    explanation: "Atomic Red Team (like Caldera) is a breach and attack simulation tool with tests mapped to ATT&CK techniques. It tests whether controls and detections work. Masscan finds open ports, Nikto checks web servers and Checkov scans infrastructure-as-code."
+  - id: q6
+    kind: multiple_choice
+    difficulty: 3
+    objective: "cert.comptia_cysa_plus:2.2"
+    prompt: "A DevOps team wants misconfigurations in its Terraform files caught before anything is deployed to the cloud. Which tool is designed for this?"
+    choices: ["Checkov", "Prowler", "Burp Suite", "Angry IP Scanner"]
+    answer: "Checkov"
+    explanation: "Checkov does static analysis of infrastructure-as-code (Terraform, CloudFormation, Kubernetes and more) before deployment. Prowler checks cloud accounts that already exist, Burp tests web apps and Angry IP Scanner sweeps IP ranges."
+  - id: q7
+    kind: multiple_choice
+    difficulty: 3
+    placement: true
+    objective: "cert.comptia_cysa_plus:2.3"
+    prompt: "Two critical (CVSS 9.8) findings sit on similar internal servers. Finding A has an EPSS score of 0.91 and is in the CISA KEV catalog; finding B has an EPSS score of 0.01. How should the analyst prioritize?"
+    choices: ["Fix A first, because it is far more likely to be exploited and is already being exploited", "Fix B first, because a low EPSS means it's still undiscovered", "Treat them equally, because their CVSS scores match", "Accept both, because the servers are internal"]
+    answer: "Fix A first, because it is far more likely to be exploited and is already being exploited"
+    explanation: "CVSS measures severity, not likelihood. EPSS estimates the probability of exploitation in the next 30 days, and KEV confirms exploitation in the wild, so A goes first."
+  - id: q8
+    kind: multiple_choice
+    difficulty: 4
+    objective: "cert.comptia_cysa_plus:2.3"
+    prompt: "Which reading of `CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:C/C:H/I:H/A:H` is correct?"
+    choices: ["Network-reachable, low complexity, no privileges, no user interaction, impact extends beyond the vulnerable component, high C/I/A impact", "Needs local access and a user click, impact limited to the vulnerable component", "Needs high privileges over the network, with only availability affected", "Adjacent network only, high complexity, scope unchanged"]
+    answer: "Network-reachable, low complexity, no privileges, no user interaction, impact extends beyond the vulnerable component, high C/I/A impact"
+    explanation: "AV:N network, AC:L low complexity, PR:N no privileges, UI:N no interaction, S:C scope changed, C/I/A all High. This is the NVD vector for Log4Shell (CVE-2021-44228), base score 10.0."
+  - id: q9
+    kind: multiple_choice
+    difficulty: 3
+    objective: "cert.comptia_cysa_plus:2.3"
+    prompt: "A vendor won't release a patch for a vulnerable building controller for 18 months. What is the best course of action?"
+    choices: ["Approve a time-limited exception and apply compensating controls such as isolating its segment and monitoring it", "Ignore the finding until the patch arrives", "Mark it as a false positive", "Remove it from the asset inventory so it stops appearing in reports"]
+    answer: "Approve a time-limited exception and apply compensating controls such as isolating its segment and monitoring it"
+    explanation: "When remediation isn't available, the risk is formally accepted through a documented, expiring exception signed by the risk owner, and reduced with compensating controls. Hiding or relabeling the finding is a governance failure."
+  - id: q10
+    kind: multiple_choice
+    difficulty: 2
+    placement: true
+    objective: "cert.comptia_cysa_plus:2.4"
+    prompt: "An EDR agent automatically isolates a laptop from the network when it detects ransomware behavior. Which control type and function is this?"
+    choices: ["Technical, responsive", "Administrative, detective", "Physical, preventative", "Technical, corrective"]
+    answer: "Technical, responsive"
+    explanation: "It's software (technical), and it acts during the incident to contain it (responsive). Corrective controls restore things afterward, such as reimaging or restoring backups."
+  - id: q11
+    kind: multiple_choice
+    difficulty: 2
+    objective: "cert.comptia_cysa_plus:2.4"
+    prompt: "A company retires a legacy file-transfer server rather than trying to patch its many vulnerabilities. Which risk management strategy is this?"
+    choices: ["Avoid", "Transfer", "Accept", "Mitigate"]
+    answer: "Avoid"
+    explanation: "Stopping the risky activity altogether is avoidance. Transfer moves the financial impact (insurance, contracts), accept carries it knowingly, and mitigate adds controls."
+  - id: q12
+    kind: multiple_choice
+    difficulty: 3
+    objective: "cert.comptia_cysa_plus:2.4"
+    prompt: "A new critical vulnerability is announced in a widely used open-source logging library. Which artifact lets a software company answer 'which of our products include it?' fastest?"
+    choices: ["A software bill of materials (SBOM)", "A DAST report", "A risk appetite statement", "A SAMM assessment"]
+    answer: "A software bill of materials (SBOM)"
+    explanation: "An SBOM lists every component and version in each product, so a search answers the question in minutes. DAST tests running behavior, risk appetite is a leadership statement and SAMM measures program maturity."
+  - id: q13
+    kind: multiple_choice
+    difficulty: 2
+    placement: true
+    objective: "cert.comptia_security_plus:4.3"
+    prompt: "A security team compares its IP address management records with the results of a discovery scan and finds 40 live hosts that aren't recorded. Which identification method made this gap visible?"
+    choices: ["IPAM", "CSPM", "Source code review", "Penetration test report review"]
+    answer: "IPAM"
+    explanation: "IP address management (IPAM) tracks allocated addresses. Comparing it with discovery results reveals unknown, possibly rogue or shadow-IT hosts. CSPM checks cloud configuration and source code review finds flaws in code."
+  - id: q14
+    kind: multiple_choice
+    difficulty: 3
+    objective: "cert.comptia_security_plus:4.3"
+    prompt: "A penetration test report shows that two medium-severity findings were chained to gain domain administrator rights. How should the vulnerability team treat those findings?"
+    choices: ["Raise both to top priority, because they are proven exploitable together", "Keep them at medium, because CVSS scores don't change", "Close them, because the test is over", "Wait for the next scheduled scan to confirm them"]
+    answer: "Raise both to top priority, because they are proven exploitable together"
+    explanation: "Penetration test report review is a prioritization input: a demonstrated attack chain shows real impact in this environment, which outweighs each finding's generic base score."
+  - id: q15
+    kind: multiple_choice
+    difficulty: 2
+    objective: "cert.comptia_security_plus:4.3"
+    prompt: "A system administrator reports that a critical patch has been installed on all affected servers. What should happen before the vulnerability tickets are closed?"
+    choices: ["Rescan the servers to verify the vulnerability is gone", "Close them immediately, because the administrator confirmed it", "Lower the findings' CVSS scores", "File an exception for each server"]
+    answer: "Rescan the servers to verify the vulnerability is gone"
+    explanation: "Verification (validation of remediation) needs evidence: a rescan or retest showing the fixed version or setting. Patches sometimes fail, need a reboot or miss a host."
+  - id: q16
+    kind: multiple_choice
+    difficulty: 2
+    objective: "cert.comptia_security_plus:4.3"
+    prompt: "A company wants outside researchers to report website flaws privately and safely, without paying rewards. What should it publish?"
+    choices: ["A responsible disclosure policy with a contact, for example in /.well-known/security.txt", "A bug bounty program with payment tiers", "Its internal vulnerability scan reports", "Its CVSS environmental scores"]
+    answer: "A responsible disclosure policy with a contact, for example in /.well-known/security.txt"
+    explanation: "A responsible (coordinated) disclosure policy tells researchers how to report and what's allowed; security.txt (RFC 9116) publishes the contact. A bug bounty adds payment, which the company doesn't want here."
