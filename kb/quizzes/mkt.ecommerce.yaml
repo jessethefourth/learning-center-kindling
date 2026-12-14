@@ -1,0 +1,89 @@
+topic: mkt.ecommerce
+questions:
+  - id: q1
+    kind: multiple_choice
+    difficulty: 1
+    placement: true
+    prompt: "What is a SKU?"
+    choices: ["A shipping label format", "A unique code for one exact product variant", "A type of payment token", "A customer loyalty score"]
+    answer: "A unique code for one exact product variant"
+    explanation: "Stock-keeping unit: 'apron, black, large' and 'apron, black, medium' get different SKUs so stock and sales are tracked per variant."
+  - id: q2
+    kind: order
+    difficulty: 2
+    placement: true
+    prompt: "Put these steps of an online card payment in order."
+    choices: ["Authorization", "Capture", "Settlement"]
+    answer: ["Authorization", "Capture", "Settlement"]
+    explanation: "The issuer authorizes and places a hold, the merchant captures (often at shipping), and settlement moves the money to the merchant later."
+  - id: q3
+    kind: multiple_choice
+    difficulty: 3
+    placement: true
+    prompt: "Why do a payment provider's hosted fields (iframe) shrink a merchant's PCI DSS scope?"
+    choices: ["They make the site load faster", "The card number goes straight to the provider and the merchant only receives a token", "They encrypt the merchant's database", "They remove the need for HTTPS"]
+    answer: "The card number goes straight to the provider and the merchant only receives a token"
+    explanation: "Systems that never store, process or transmit card numbers fall outside most of PCI scope. A token is useless to a thief."
+  - id: q4
+    kind: multiple_choice
+    difficulty: 3
+    prompt: "In EMV 3-D Secure, who decides whether a shopper gets an extra challenge (like a one-time code)?"
+    choices: ["The merchant", "The shopper's card issuer", "The shipping carrier", "The web browser"]
+    answer: "The shopper's card issuer"
+    explanation: "The merchant sends transaction, payment-method and device data; the issuer assesses risk, approving low-risk purchases silently and challenging risky ones."
+  - id: q5
+    kind: multiple_choice
+    difficulty: 2
+    prompt: "Shoppers often abandon carts at the last step when shipping costs suddenly appear. What's the best fix?"
+    choices: ["Add more form fields", "Show shipping costs early, on the product or cart page", "Require account creation", "Hide the total until after payment"]
+    answer: "Show shipping costs early, on the product or cart page"
+    explanation: "Surprise costs are a top cause of abandonment. Most checkout fixes are subtraction: no surprises, guest checkout, fewer fields."
+  - id: q6
+    kind: multiple_choice
+    difficulty: 2
+    prompt: "Which fulfillment model lets you sell without ever buying or holding stock?"
+    choices: ["Self-fulfillment", "Third-party logistics (3PL)", "Dropshipping", "Click-and-collect"]
+    answer: "Dropshipping"
+    explanation: "The supplier ships straight to your customer. The catch: thin margins and no control over quality or speed, while your brand takes the blame."
+  - id: q7
+    kind: short_answer
+    difficulty: 3
+    placement: true
+    prompt: "Under the FTC's Mail, Internet, or Telephone Order Merchandise Rule, if a US seller makes no shipping-time claim, within how many days must it reasonably expect to ship? (Number only.)"
+    answer: "30"
+    explanation: "With no shipping statement, the seller needs a reasonable basis to ship within 30 days of a properly completed order (the rule allows 50 days when the seller arranges credit for the purchase)."
+  - id: q8
+    kind: multiple_choice
+    difficulty: 3
+    prompt: "Under that FTC rule, a seller realizes it can't ship on time. What must it do?"
+    choices: ["Nothing, as long as it ships eventually", "Tell the customer, give a revised date and offer the option to cancel", "Issue store credit automatically", "Cancel the order without telling the customer"]
+    answer: "Tell the customer, give a revised date and offer the option to cancel"
+    explanation: "The customer must get a delay notice and the choice to cancel. A required refund must be money, not store credit."
+  - id: q9
+    kind: multiple_choice
+    difficulty: 2
+    prompt: "What is a chargeback?"
+    choices: ["A discount code", "A refund the merchant chooses to give", "A card issuer reversing a charge after the cardholder disputes it", "A shipping surcharge"]
+    answer: "A card issuer reversing a charge after the cardholder disputes it"
+    explanation: "The merchant loses the money, often the goods too, and pays a fee, though it can contest with evidence."
+  - id: q10
+    kind: multiple_choice
+    difficulty: 3
+    prompt: "An order brings in $60. Costs: product $25, shipping $7, packaging $1, payment fees $2.10, ad cost $12. What is its contribution margin?"
+    choices: ["$12.90", "$14.90", "$24.90", "$35.10"]
+    answer: "$12.90"
+    explanation: "Costs = 25 + 7 + 1 + 2.10 + 12 = $47.10. Margin = 60 − 47.10 = $12.90. Check: 12.90 + 47.10 = 60."
+  - id: q11
+    kind: multiple_choice
+    difficulty: 3
+    prompt: "A customer signs for a parcel, then tells their bank it never arrived. Which evidence best helps the merchant contest the chargeback?"
+    choices: ["A screenshot of the product page", "Tracking with signed delivery confirmation", "The merchant's return policy", "A copy of the ad the customer clicked"]
+    answer: "Tracking with signed delivery confirmation"
+    explanation: "This is 'friendly' fraud. Proof of delivery to the customer's address directly answers the 'not received' claim."
+  - id: q12
+    kind: multiple_choice
+    difficulty: 4
+    prompt: "A merchant fully outsources card entry and validates PCI DSS with SAQ A. Since the January 2025 SAQ A update, what must it still confirm about its own site?"
+    choices: ["That it stores card numbers encrypted", "That its site isn't susceptible to script attacks that could affect its e-commerce systems", "That it runs its own payment gateway", "Nothing; outsourcing removes all duties"]
+    answer: "That its site isn't susceptible to script attacks that could affect its e-commerce systems"
+    explanation: "The PCI Council removed requirements 6.4.3 and 11.6.1 from SAQ A and added this eligibility criterion, effective 31 March 2025."

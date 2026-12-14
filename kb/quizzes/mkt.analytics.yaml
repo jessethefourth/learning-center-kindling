@@ -1,0 +1,89 @@
+topic: mkt.analytics
+questions:
+  - id: q1
+    kind: multiple_choice
+    difficulty: 1
+    placement: true
+    prompt: "An ad gets 50,000 impressions and 600 clicks. What is its click-through rate?"
+    choices: ["0.12%", "1.2%", "12%", "8.3%"]
+    answer: "1.2%"
+    explanation: "CTR = clicks ÷ impressions = 600 ÷ 50,000 = 0.012 = 1.2%. Check: 1.2% of 50,000 = 600."
+  - id: q2
+    kind: multiple_choice
+    difficulty: 2
+    placement: true
+    prompt: "A landing page had 1,200 visitors and 36 purchases. What is the conversion rate?"
+    choices: ["0.3%", "3%", "3.6%", "33%"]
+    answer: "3%"
+    explanation: "Conversion rate = conversions ÷ visitors = 36 ÷ 1,200 = 0.03 = 3%. Check: 3% of 1,200 = 36."
+  - id: q3
+    kind: short_answer
+    difficulty: 2
+    prompt: "A campaign costs $250 and brings in $1,000 of revenue. What is its ROAS? (Number only.)"
+    answer: "4"
+    explanation: "ROAS = revenue ÷ ad spend = 1,000 ÷ 250 = 4, so $4 of revenue per $1 spent. Revenue isn't profit, so compare it to the margin."
+  - id: q4
+    kind: multiple_choice
+    difficulty: 2
+    prompt: "You spend $900 on ads and win 30 new customers. What is the customer acquisition cost (CAC)?"
+    choices: ["$3", "$27", "$30", "$300"]
+    answer: "$30"
+    explanation: "CAC = spend ÷ new customers = 900 ÷ 30 = $30. Check: 30 × $30 = $900."
+  - id: q5
+    kind: multiple_choice
+    difficulty: 2
+    placement: true
+    prompt: "Which of these is the most actionable metric for deciding where to move ad budget?"
+    choices: ["Total followers", "Page views", "Conversion rate per channel", "Likes on the last post"]
+    answer: "Conversion rate per channel"
+    explanation: "Followers, views and likes are vanity metrics. Conversion rate by channel tells you which channel turns visitors into customers, so it drives a decision."
+  - id: q6
+    kind: multiple_choice
+    difficulty: 2
+    prompt: "A shopper clicks an Instagram ad, later opens a newsletter link, then buys after a Google search. Under last-click attribution, which channel gets the credit?"
+    choices: ["Instagram", "The newsletter", "Google search", "All three equally"]
+    answer: "Google search"
+    explanation: "Last-click gives all credit to the final touch before the purchase. First-click would credit Instagram; linear would split it."
+  - id: q7
+    kind: multiple_choice
+    difficulty: 3
+    placement: true
+    prompt: "Why are visitors assigned to version A or B at random in an A/B test?"
+    choices: ["It's cheaper to run", "So the change is the only systematic difference between the groups", "So each group gets exactly the same number of buyers", "Because analytics tools can't track chosen groups"]
+    answer: "So the change is the only systematic difference between the groups"
+    explanation: "Random assignment spreads every other factor (device, mood, loyalty) evenly on average, so a difference in results can be credited to the change."
+  - id: q8
+    kind: multiple_choice
+    difficulty: 3
+    prompt: "A marketer checks an A/B test every morning and plans to stop the moment B is ahead. What's wrong with this?"
+    choices: ["Nothing, it saves time", "Repeated peeking makes chance swings look like real wins", "Tests must always run exactly 30 days", "B must always be stopped first"]
+    answer: "Repeated peeking makes chance swings look like real wins"
+    explanation: "Small samples swing by chance. Stopping at the first lucky moment inflates false winners; set the sample size in advance and wait for it."
+  - id: q9
+    kind: multiple_choice
+    difficulty: 4
+    prompt: "An A/B test's conversion gap gives a z-score of 1.4. Using the common 95% rule of thumb (|z| above about 1.96), what should you conclude?"
+    choices: ["B is proven better", "The gap could easily be chance; don't declare a winner yet", "A is proven better", "The test is invalid and must be deleted"]
+    answer: "The gap could easily be chance; don't declare a winner yet"
+    explanation: "1.4 is below 1.96, so a gap this size happens by chance more than 5% of the time when there's no real difference."
+  - id: q10
+    kind: multiple_choice
+    difficulty: 3
+    prompt: "Under the EU ePrivacy rule on storing or reading data on a user's device, which of these normally needs the visitor's consent first?"
+    choices: ["A shopping-cart cookie", "A login session cookie the user asked for", "A third-party advertising pixel", "None of them"]
+    answer: "A third-party advertising pixel"
+    explanation: "Cart and login cookies are strictly necessary for a service the user requested. Advertising and analytics tracking, including pixels (per EDPB Guidelines 2/2023), needs consent."
+  - id: q11
+    kind: multiple_choice
+    difficulty: 3
+    prompt: "Under California's privacy law, which browser signal must covered businesses honor as a request to stop selling or sharing personal information?"
+    choices: ["Do Not Track header", "Global Privacy Control (GPC)", "SameSite cookie flag", "Content-Security-Policy"]
+    answer: "Global Privacy Control (GPC)"
+    explanation: "The California Attorney General's CCPA guidance says a user-enabled global privacy control must be honored as a valid opt-out of sale or sharing."
+  - id: q12
+    kind: multiple_choice
+    difficulty: 4
+    prompt: "What does PCI DSS v4.0.1 requirement 6.4.3 deal with?"
+    choices: ["Encrypting stored card numbers", "Managing and authorizing the scripts that run on payment pages", "Quarterly external vulnerability scans", "Multi-factor authentication for administrators"]
+    answer: "Managing and authorizing the scripts that run on payment pages"
+    explanation: "6.4.3 covers payment-page scripts (inventory, authorization, integrity); its partner 11.6.1 detects unauthorized changes. Both target e-skimming and became mandatory on 31 March 2025."

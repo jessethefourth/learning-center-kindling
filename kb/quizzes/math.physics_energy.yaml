@@ -1,0 +1,89 @@
+topic: math.physics_energy
+questions:
+  - id: q1
+    kind: multiple_choice
+    difficulty: 1
+    placement: true
+    prompt: "Which unit measures power (the rate of energy use)?"
+    choices: ["Joule", "Watt", "Kilowatt-hour", "Newton"]
+    answer: "Watt"
+    explanation: "1 watt = 1 joule per second. Joules and kWh measure amounts of energy; newtons measure force."
+  - id: q2
+    kind: multiple_choice
+    difficulty: 2
+    placement: true
+    prompt: "How many joules are in 1 kilowatt-hour?"
+    choices: ["1,000", "3,600", "60,000", "3,600,000"]
+    answer: "3,600,000"
+    explanation: "1 kWh = 1,000 W × 3,600 s = 3,600,000 J (3.6 MJ). Check: 1,000 × 3,600 = 3.6 million."
+  - id: q3
+    kind: short_answer
+    difficulty: 2
+    placement: true
+    prompt: "A 2,000 W space heater runs for 3 hours. How many kWh does it use? (Number only.)"
+    answer: "6"
+    explanation: "kWh = kW × hours = 2 × 3 = 6 kWh. Check in Wh: 2,000 × 3 = 6,000 Wh = 6 kWh."
+  - id: q4
+    kind: multiple_choice
+    difficulty: 2
+    prompt: "How much work does it take to lift a 5 kg pot 2 m? (Use g = 9.8 m/s².)"
+    choices: ["10 J", "49 J", "98 J", "196 J"]
+    answer: "98 J"
+    explanation: "W = m × g × h = 5 × 9.8 × 2 = 98 J. Check: weight 49 N × 2 m = 98 J."
+  - id: q5
+    kind: multiple_choice
+    difficulty: 2
+    placement: true
+    prompt: "A bulb takes in 1,000 J of electrical energy and gives out 250 J as light. What is its efficiency?"
+    choices: ["4%", "25%", "75%", "250%"]
+    answer: "25%"
+    explanation: "Efficiency = useful out ÷ in = 250 ÷ 1,000 = 0.25 = 25%. The other 750 J became heat. Efficiency can never exceed 100%."
+  - id: q6
+    kind: multiple_choice
+    difficulty: 2
+    prompt: "A USB charger supplies 5 V at 3 A. What power does it deliver?"
+    choices: ["1.67 W", "8 W", "15 W", "35 W"]
+    answer: "15 W"
+    explanation: "P = V × I = 5 × 3 = 15 W. Check: 15 ÷ 5 = 3 A."
+  - id: q7
+    kind: multiple_choice
+    difficulty: 2
+    prompt: "Someone says 'my PC uses 300 watts, so my bill will be 300 kWh.' What's the mistake?"
+    choices: ["Watts and kWh are the same thing", "Watts are a rate; you need the hours of use to get energy in kWh", "PCs are measured in amps, not watts", "kWh only applies to heaters"]
+    answer: "Watts are a rate; you need the hours of use to get energy in kWh"
+    explanation: "Energy = power × time. 300 W for 10 hours = 3 kWh; the bill depends on how long it runs."
+  - id: q8
+    kind: multiple_choice
+    difficulty: 3
+    prompt: "A 1,500 W oven element runs for 2 hours. At 20 cents per kWh, what does it cost?"
+    choices: ["$0.30", "$0.60", "$3.00", "$6.00"]
+    answer: "$0.60"
+    explanation: "Energy = 1.5 kW × 2 h = 3 kWh. Cost = 3 × $0.20 = $0.60. Check: 1,500 × 2 = 3,000 Wh = 3 kWh."
+  - id: q9
+    kind: multiple_choice
+    difficulty: 3
+    prompt: "Water needs 4,186 J to warm 1 kg by 1 °C. How much energy warms 2 kg of water by 50 °C?"
+    choices: ["209,300 J", "418,600 J", "837,200 J", "4,186 J"]
+    answer: "418,600 J"
+    explanation: "4,186 × 2 × 50 = 4,186 × 100 = 418,600 J. Check: 2 × 50 = 100, and 4,186 × 100 = 418,600."
+  - id: q10
+    kind: multiple_choice
+    difficulty: 3
+    prompt: "According to ENERGY STAR, about what share of an induction hob's heating energy reaches what's in the cookware?"
+    choices: ["About 35%", "About 55%", "About 85%", "100%"]
+    answer: "About 85%"
+    explanation: "ENERGY STAR gives about 85% for induction. The Department of Energy says induction is up to three times more efficient than gas stoves."
+  - id: q11
+    kind: multiple_choice
+    difficulty: 2
+    prompt: "A kettle converts 90,000 J in 60 seconds. What is its power?"
+    choices: ["150 W", "1,500 W", "5,400 W", "90,000 W"]
+    answer: "1,500 W"
+    explanation: "P = E ÷ t = 90,000 ÷ 60 = 1,500 W. Check: 1,500 × 60 = 90,000 J."
+  - id: q12
+    kind: multiple_choice
+    difficulty: 3
+    prompt: "A 12 V battery is rated at 20 Ah. How much energy does it store?"
+    choices: ["1.67 Wh", "32 Wh", "240 Wh", "2,400 Wh"]
+    answer: "240 Wh"
+    explanation: "Wh = V × Ah = 12 × 20 = 240 Wh. Check: 240 ÷ 12 = 20 Ah."
