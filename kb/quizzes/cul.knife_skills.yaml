@@ -1,0 +1,76 @@
+topic: cul.knife_skills
+questions:
+  - id: q1
+    kind: multiple_choice
+    difficulty: 2
+    placement: true
+    prompt: "What is the main reason a dull knife is more dangerous than a sharp one?"
+    choices: ["Dull blades carry more bacteria", "It needs more force, so it is more likely to skid off the food", "Dull knives are heavier", "Sharp knives cut more slowly"]
+    answer: "It needs more force, so it is more likely to skid off the food"
+    explanation: "A worn, rounded apex spreads force over a larger area, so you push harder. Extra force is what sends a slipping blade into a hand."
+  - id: q2
+    kind: multiple_choice
+    difficulty: 2
+    placement: true
+    prompt: "What does a honing steel do to a knife edge?"
+    choices: ["Grinds a new edge by removing steel", "Pushes a bent edge back into alignment, removing little or no metal", "Hardens the steel", "Changes the edge angle permanently"]
+    answer: "Pushes a bent edge back into alignment, removing little or no metal"
+    explanation: "Honing realigns an apex that has rolled over in use. Sharpening is what removes metal to form a new apex."
+  - id: q3
+    kind: multiple_choice
+    difficulty: 2
+    placement: true
+    prompt: "Brunoise is made by cutting which stick crosswise?"
+    choices: ["Batonnet", "Julienne", "Chiffonade", "Large dice"]
+    answer: "Julienne"
+    explanation: "Julienne is about 1/8 × 1/8 in; cut crosswise it gives 1/8 in cubes, brunoise. Batonnet (1/4 in) gives small dice."
+  - id: q4
+    kind: multiple_choice
+    difficulty: 3
+    placement: true
+    prompt: "Why do the classic cuts insist on uniform size?"
+    choices: ["Only for looks", "Cooking time depends mainly on thickness, so even pieces cook evenly", "Uniform pieces hold less salt", "It makes knives stay sharp longer"]
+    answer: "Cooking time depends mainly on thickness, so even pieces cook evenly"
+    explanation: "Heat enters through the surface and travels inward, so thicker pieces take disproportionately longer. Mixed sizes mean some burn while others stay raw."
+  - id: q5
+    kind: multiple_choice
+    difficulty: 3
+    prompt: "While sharpening on a whetstone, how do you know you've ground far enough on one side?"
+    choices: ["The stone turns dark", "A burr (a thin wire of metal) forms along the opposite side", "The knife gets warm", "The edge looks shiny"]
+    answer: "A burr (a thin wire of metal) forms along the opposite side"
+    explanation: "When the grind meets the opposite face, displaced metal folds over as a burr. That shows you've reached the apex; you then remove the burr with lighter strokes."
+  - id: q6
+    kind: multiple_choice
+    difficulty: 3
+    prompt: "A very thin edge angle on a hard steel blade is most likely to suffer which problem?"
+    choices: ["Rusting faster", "Chipping", "Becoming too heavy", "Rolling over as easily as soft steel"]
+    answer: "Chipping"
+    explanation: "Harder steel and thinner edges cut keenly and hold sharpness, but they are more brittle. Softer steel tends to roll rather than chip."
+  - id: q7
+    kind: multiple_choice
+    difficulty: 3
+    prompt: "Why does a dull knife make onions sting your eyes more than a sharp one?"
+    choices: ["It heats the onion", "It crushes more cells, letting more enzyme meet its target compounds and release irritating vapor", "It removes the onion's skin oils", "Sharp knives seal the cut with metal"]
+    answer: "It crushes more cells, letting more enzyme meet its target compounds and release irritating vapor"
+    explanation: "The reaction happens only where cells rupture. Clean slicing breaks fewer cells than crushing."
+  - id: q8
+    kind: order
+    difficulty: 2
+    prompt: "Put the steps for small dice of a carrot in order."
+    choices: ["Cut into 2½ in lengths", "Square off the rounded sides", "Slice into 1/4 in planks", "Cut planks into 1/4 in sticks", "Cut sticks crosswise into 1/4 in cubes"]
+    answer: ["Cut into 2½ in lengths", "Square off the rounded sides", "Slice into 1/4 in planks", "Cut planks into 1/4 in sticks", "Cut sticks crosswise into 1/4 in cubes"]
+    explanation: "Square, plank, stick (batonnet), cube (small dice). Every classic cut runs through the same pipeline at different widths."
+  - id: q9
+    kind: multiple_choice
+    difficulty: 1
+    prompt: "In the claw grip, what sets the width of each slice?"
+    choices: ["The tip of the thumb", "The knuckles of the guide hand against the flat of the blade", "The bolster", "A ruler"]
+    answer: "The knuckles of the guide hand against the flat of the blade"
+    explanation: "Fingertips curl under and the knuckles guide the blade, so the edge never comes near a fingertip; moving the hand back sets the next slice."
+  - id: q10
+    kind: multiple_choice
+    difficulty: 2
+    prompt: "What is a chiffonade?"
+    choices: ["1/8 in cubes", "Leaves stacked, rolled and sliced into thin ribbons", "Sticks 1/4 in square", "A rough chop"]
+    answer: "Leaves stacked, rolled and sliced into thin ribbons"
+    explanation: "Used for basil and other leafy herbs. A sharp blade just before serving limits bruising and darkening."

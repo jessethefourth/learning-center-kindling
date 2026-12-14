@@ -1,0 +1,83 @@
+topic: cul.emulsions_sauces
+questions:
+  - id: q1
+    kind: multiple_choice
+    difficulty: 2
+    placement: true
+    prompt: "Which of these is a water-in-oil emulsion?"
+    choices: ["Mayonnaise", "Milk", "Butter", "Hollandaise"]
+    answer: "Butter"
+    explanation: "Butter is water droplets dispersed in fat. Mayonnaise, milk and hollandaise are oil-in-water."
+  - id: q2
+    kind: multiple_choice
+    difficulty: 2
+    placement: true
+    prompt: "What makes egg yolk such a good emulsifier?"
+    choices: ["Its high sugar content", "Molecules like lecithin with one water-loving and one fat-loving end coat the oil droplets", "It raises the boiling point of water", "It is mostly fat"]
+    answer: "Molecules like lecithin with one water-loving and one fat-loving end coat the oil droplets"
+    explanation: "Emulsifiers sit at each droplet's surface, one end in oil and one in water, keeping droplets from merging."
+  - id: q3
+    kind: multiple_choice
+    difficulty: 3
+    placement: true
+    prompt: "A hollandaise over a double boiler turns grainy and greasy. What is the most likely cause?"
+    choices: ["Too little butter", "It overheated and the yolk proteins coagulated", "The lemon juice was cold", "It was whisked too fast"]
+    answer: "It overheated and the yolk proteins coagulated"
+    explanation: "Overheated yolk proteins scramble and let go of the fat. Pull it off the heat, add a spoonful of cold water, and re-emulsify onto a new yolk if needed."
+  - id: q4
+    kind: multiple_choice
+    difficulty: 3
+    placement: true
+    prompt: "What is the reliable way to rescue a broken mayonnaise?"
+    choices: ["Add all the remaining oil at once", "Heat it gently", "Whisk the broken mix drop by drop into a fresh yolk (or water and mustard) in a clean bowl", "Chill it overnight"]
+    answer: "Whisk the broken mix drop by drop into a fresh yolk (or water and mustard) in a clean bowl"
+    explanation: "Rebuild a small, healthy emulsion first, then feed the broken sauce in slowly so the emulsifier is never overwhelmed."
+  - id: q5
+    kind: multiple_choice
+    difficulty: 2
+    prompt: "Which of the five French mother sauces is an egg-based emulsion?"
+    choices: ["Béchamel", "Velouté", "Espagnole", "Hollandaise"]
+    answer: "Hollandaise"
+    explanation: "Béchamel, velouté and espagnole are roux-thickened, and tomato sauce relies mainly on reduction. Hollandaise is butter emulsified with egg yolk."
+  - id: q6
+    kind: multiple_choice
+    difficulty: 3
+    prompt: "Why does a dark brown roux thicken less than the same amount of white roux?"
+    choices: ["Dark roux has more fat", "Browning breaks down some of the starch", "Dark roux is always cooked with less flour", "Brown color blocks gelatinization"]
+    answer: "Browning breaks down some of the starch"
+    explanation: "Longer cooking adds browning flavor but damages starch, so you need more dark roux for the same body."
+  - id: q7
+    kind: multiple_choice
+    difficulty: 3
+    prompt: "Besides an emulsifier, which two factors slow an emulsion's separation?"
+    choices: ["Large droplets and a thin base", "Small droplets and a thick continuous phase", "High heat and more oil", "Acid and salt only"]
+    answer: "Small droplets and a thick continuous phase"
+    explanation: "Small droplets rise slowly, and a viscous base slows their movement so they meet and merge less often."
+  - id: q8
+    kind: multiple_choice
+    difficulty: 3
+    prompt: "A beurre blanc held on a cold counter turns greasy and separates. What went wrong?"
+    choices: ["It got too cold, and the butterfat solidified and broke the emulsion", "It needed more vinegar", "It was oil-in-water", "It boiled"]
+    answer: "It got too cold, and the butterfat solidified and broke the emulsion"
+    explanation: "Beurre blanc holds only within a warm window: too hot and the proteins fail, too cold and the fat crystallizes. Rewarm gently while whisking."
+  - id: q9
+    kind: multiple_choice
+    difficulty: 2
+    prompt: "Mayonnaise has become very stiff after adding lots of oil. What should you whisk in?"
+    choices: ["More oil", "A little water or lemon juice", "Flour", "Another egg white"]
+    answer: "A little water or lemon juice"
+    explanation: "It's short on continuous phase. A little water restores room for the droplets and loosens it."
+  - id: q10
+    kind: multiple_choice
+    difficulty: 2
+    prompt: "Why is a fat coating important in a roux?"
+    choices: ["It adds color only", "It keeps starch granules apart so they swell evenly instead of clumping", "It stops the starch from absorbing liquid", "It prevents the Maillard reaction"]
+    answer: "It keeps starch granules apart so they swell evenly instead of clumping"
+    explanation: "Fat-coated granules disperse in the liquid, then swell and thicken it (gelatinization) without forming lumps."
+  - id: q11
+    kind: multiple_choice
+    difficulty: 4
+    prompt: "When making mayonnaise, why must the first oil go in a few drops at a time?"
+    choices: ["To keep it cold", "Early on there are few droplets and little emulsifier coverage, so a big pour overwhelms it; once a population of droplets forms, it can take a steady stream", "Oil reacts with lemon juice", "It prevents the yolk from cooking"]
+    answer: "Early on there are few droplets and little emulsifier coverage, so a big pour overwhelms it; once a population of droplets forms, it can take a steady stream"
+    explanation: "A thick base of fine droplets helps shear new oil into droplets. At the start that base doesn't exist yet."

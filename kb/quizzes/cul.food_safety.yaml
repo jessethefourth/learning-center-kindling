@@ -1,0 +1,89 @@
+topic: cul.food_safety
+questions:
+  - id: q1
+    kind: multiple_choice
+    difficulty: 2
+    placement: true
+    prompt: "Under the FDA Food Code 2026 (§3-501.14), cooked food must be cooled from 135 °F to 70 °F within how long?"
+    choices: ["1 hour", "2 hours", "4 hours", "6 hours"]
+    answer: "2 hours"
+    explanation: "Stage one is 135 °F to 70 °F in 2 hours; the food must then reach 41 °F or below within a total of 6 hours. The fast first stage gets food through the 70–125 °F band where pathogens grow fastest."
+  - id: q2
+    kind: multiple_choice
+    difficulty: 3
+    placement: true
+    prompt: "A pot of stock went from 135 °F to 70 °F in 3 hours, then reached 41 °F at hour 5. Did it meet the Food Code cooling rule?"
+    choices: ["Yes, it reached 41 °F within 6 hours", "Yes, because the second stage was fast", "No, it missed the 2-hour first stage", "No, it needed to reach 41 °F within 4 hours"]
+    answer: "No, it missed the 2-hour first stage"
+    explanation: "Both gates must be met. Annex 3 gives this exact case: reaching 41 °F in 6 hours doesn't help if the first drop to 70 °F took 3 hours."
+  - id: q3
+    kind: multiple_choice
+    difficulty: 3
+    placement: true
+    prompt: "Why does the Food Code let a restaurant serve a rare intact steak (seared on all outside surfaces) but require ground beef to reach a higher internal temperature?"
+    choices: ["Ground beef comes from older animals", "Bacteria sit on the surface of intact muscle, and grinding spreads them into the center", "Ground beef has more fat, which protects bacteria", "Steak is always irradiated"]
+    answer: "Bacteria sit on the surface of intact muscle, and grinding spreads them into the center"
+    explanation: "Searing kills surface bacteria on an intact cut. Grinding mixes the contaminated surface throughout, so the center must reach a killing temperature."
+  - id: q4
+    kind: short_answer
+    difficulty: 1
+    placement: true
+    prompt: "What minimum internal temperature, in °F, do both FDA and USDA FSIS give for poultry? (number only)"
+    answer: "165"
+    explanation: "Poultry is 165 °F, instantaneous, in Food Code §3-401.11(A)(3) and on the FSIS consumer chart."
+  - id: q5
+    kind: multiple_choice
+    difficulty: 3
+    prompt: "In the Food Code whole-roast table, a roast held at 130 °F needs 112 minutes and one at 145 °F needs 4 minutes. What principle does this show?"
+    choices: ["Higher temperatures are always required for safety", "Pathogen kill depends on both temperature and time", "Roasts can't be cooked below 145 °F", "Only the final reading matters"]
+    answer: "Pathogen kill depends on both temperature and time"
+    explanation: "Heat kills a fraction of bacteria per unit of time, and the rate rises steeply with temperature. A lower temperature held longer reaches the same log reduction: the basis of sous vide."
+  - id: q6
+    kind: multiple_choice
+    difficulty: 2
+    prompt: "What are the Food Code's hot-holding and cold-holding limits for time/temperature control for safety food?"
+    choices: ["140 °F and above / 40 °F and below", "135 °F and above / 41 °F and below", "165 °F and above / 32 °F and below", "130 °F and above / 45 °F and below"]
+    answer: "135 °F and above / 41 °F and below"
+    explanation: "§3-501.16 sets 135 °F and 41 °F. FSIS tells home cooks 140 °F and 40 °F, slightly more conservative round numbers."
+  - id: q7
+    kind: multiple_choice
+    difficulty: 2
+    prompt: "Ready-to-eat potato salad is prepared on a Wednesday and held at 41 °F. Under Food Code date marking, what is the last day to use it?"
+    choices: ["Friday", "Monday", "Tuesday", "Wednesday of the next week"]
+    answer: "Tuesday"
+    explanation: "Maximum 7 days with the day of preparation counted as Day 1: Wednesday (1), Thursday (2), Friday (3), Saturday (4), Sunday (5), Monday (6), Tuesday (7)."
+  - id: q8
+    kind: order
+    difficulty: 2
+    prompt: "Order these from the top fridge shelf to the bottom to prevent cross-contamination."
+    choices: ["Cooked leftovers", "Raw fish", "Raw ground pork", "Raw chicken"]
+    answer: ["Cooked leftovers", "Raw fish", "Raw ground pork", "Raw chicken"]
+    explanation: "Shelve by final cook temperature: ready-to-eat on top, then fish (145 °F), ground meat (155 °F), poultry (165 °F) on the bottom, so drips only land on food that gets cooked hotter."
+  - id: q9
+    kind: multiple_choice
+    difficulty: 4
+    prompt: "A big pot of beans was boiled, so it is free of live vegetative bacteria. Why is slow cooling still dangerous?"
+    choices: ["Boiling creates toxins", "Spores of Clostridium perfringens or Bacillus cereus survive cooking and germinate as the food cools", "Beans absorb bacteria from the air only when warm", "It isn't dangerous once boiled"]
+    answer: "Spores of Clostridium perfringens or Bacillus cereus survive cooking and germinate as the food cools"
+    explanation: "Annex 3 notes that adequate cooking kills all but spore-formers. Their spores sprout and multiply in the warm band, which is why the 2-hour first stage matters so much."
+  - id: q10
+    kind: multiple_choice
+    difficulty: 3
+    prompt: "Which change would most help a deep container of chili pass the cooling rule?"
+    choices: ["Cover it tightly before putting it in the fridge", "Split it into shallow pans about 2 inches deep and stir it in an ice bath first", "Leave it on the counter to reach room temperature first", "Put it in the freezer in the original pot"]
+    answer: "Split it into shallow pans about 2 inches deep and stir it in an ice bath first"
+    explanation: "§3-501.15 lists shallow pans, smaller portions, ice baths and a 2-inch maximum depth. They shorten the distance heat must travel. A tight lid traps heat, and counter cooling wastes the 2-hour window."
+  - id: q11
+    kind: multiple_choice
+    difficulty: 2
+    prompt: "USDA FSIS says perishable food should not sit in the Danger Zone (40–140 °F) for more than 2 hours. What is the limit when it's above 90 °F outside?"
+    choices: ["30 minutes", "1 hour", "3 hours", "No change"]
+    answer: "1 hour"
+    explanation: "Bacteria can double in as little as 20 minutes in the Danger Zone, and hot weather speeds this up, so FSIS halves the limit to 1 hour."
+  - id: q12
+    kind: multiple_choice
+    difficulty: 3
+    prompt: "What is the main difference between the FDA Food Code and USDA FSIS consumer guidance?"
+    choices: ["The Food Code is federal law for every home kitchen", "The Food Code is a model code for retail and food service that states adopt on their own timelines; FSIS publishes advice for consumers", "FSIS sets restaurant inspection scores", "They never differ on any number"]
+    answer: "The Food Code is a model code for retail and food service that states adopt on their own timelines; FSIS publishes advice for consumers"
+    explanation: "The Food Code becomes enforceable only when a state or locality adopts it, possibly with changes. FSIS consumer numbers (e.g. 160 °F for ground meat, 40/140 °F) are simplified for home cooks."

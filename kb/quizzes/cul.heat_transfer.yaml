@@ -1,0 +1,83 @@
+topic: cul.heat_transfer
+questions:
+  - id: q1
+    kind: multiple_choice
+    difficulty: 2
+    placement: true
+    prompt: "Which heat transfer mode does a broiler mainly use?"
+    choices: ["Conduction", "Convection", "Radiation", "Induction"]
+    answer: "Radiation"
+    explanation: "A broiler's glowing element sends infrared energy through the air to the food's surface. It heats only what faces it, and the effect drops fast with distance."
+  - id: q2
+    kind: multiple_choice
+    difficulty: 2
+    placement: true
+    prompt: "Why do crowded mushrooms in a pan turn gray and soggy instead of browning?"
+    choices: ["The pan becomes too hot", "Released water keeps the surface near 212 °F, too cool for browning", "Mushrooms contain no sugars", "Crowding adds oxygen"]
+    answer: "Released water keeps the surface near 212 °F, too cool for browning"
+    explanation: "Liquid water can't exceed its boiling point; extra energy goes into making steam. The surface only browns once it dries and climbs well above 212 °F."
+  - id: q3
+    kind: multiple_choice
+    difficulty: 3
+    placement: true
+    prompt: "Why is braising the right method for a collagen-rich cut such as beef shank?"
+    choices: ["High dry heat melts collagen in minutes", "Collagen converts to gelatin with long, moist, moderate heat", "Braising adds fat to lean meat", "It's faster than searing"]
+    answer: "Collagen converts to gelatin with long, moist, moderate heat"
+    explanation: "Connective tissue needs hours at moist heat to break down. Hot and fast cooking tightens the fibers and leaves the collagen intact, so the meat is chewy."
+  - id: q4
+    kind: multiple_choice
+    difficulty: 3
+    placement: true
+    prompt: "In the 'heat flow is like Ohm's law' model, what plays the role of voltage?"
+    choices: ["Heat flow", "Temperature difference", "Thermal mass", "Pan thickness"]
+    answer: "Temperature difference"
+    explanation: "Heat flow = ΔT ÷ thermal resistance, just as current = voltage ÷ resistance. A bigger temperature difference drives heat faster."
+  - id: q5
+    kind: multiple_choice
+    difficulty: 3
+    prompt: "A 1-inch-thick chop takes 8 minutes for its center to reach temperature. Using the square law, about how long would a 2-inch chop take under the same conditions?"
+    choices: ["About 8 minutes", "About 16 minutes", "About 32 minutes", "About 64 minutes"]
+    answer: "About 32 minutes"
+    explanation: "Diffusion time scales with thickness squared: double the thickness, about four times the time (8 × 4 = 32)."
+  - id: q6
+    kind: multiple_choice
+    difficulty: 3
+    prompt: "You will sear four cold steaks at once. Why is a heavy cast-iron pan better than a thin aluminum one?"
+    choices: ["Cast iron conducts heat faster than aluminum", "Its large thermal mass keeps the surface hot when cold food goes in", "Aluminum can't get hot enough", "Cast iron is non-stick"]
+    answer: "Its large thermal mass keeps the surface hot when cold food goes in"
+    explanation: "Aluminum actually conducts better, but a thin pan stores little heat and its temperature crashes under a cold load. Thermal mass rides through the load, like a UPS battery."
+  - id: q7
+    kind: multiple_choice
+    difficulty: 2
+    prompt: "Why can you briefly put your hand into a 212 °F oven but not into 212 °F water?"
+    choices: ["The oven air is actually cooler", "Water transfers heat to your skin far faster than air", "Air contains no heat", "Skin reflects radiation"]
+    answer: "Water transfers heat to your skin far faster than air"
+    explanation: "Water is a much better heat-transfer medium than air at the same temperature, which is also why poaching and braising cook so effectively at modest temperatures."
+  - id: q8
+    kind: multiple_choice
+    difficulty: 2
+    prompt: "What does a convection oven's fan do?"
+    choices: ["Raises the dial temperature", "Strips away the still boundary layer of cooler air around the food, speeding heat transfer", "Adds moisture", "Switches to radiant heating"]
+    answer: "Strips away the still boundary layer of cooler air around the food, speeding heat transfer"
+    explanation: "Moving air keeps replacing the cooled layer next to the food, so heat arrives faster at the same set temperature."
+  - id: q9
+    kind: multiple_choice
+    difficulty: 3
+    prompt: "Why does a roast's center temperature keep rising after you take it out of the oven?"
+    choices: ["Enzymes generate heat", "The hotter outer layers keep conducting heat inward (carryover cooking)", "The thermometer warms up", "Fat begins to burn"]
+    answer: "The hotter outer layers keep conducting heat inward (carryover cooking)"
+    explanation: "A temperature gradient remains after cooking stops, so heat keeps flowing toward the cooler center. Pull early and rest."
+  - id: q10
+    kind: multiple_choice
+    difficulty: 4
+    prompt: "What is the main benefit of a reverse sear (low oven first, hot sear last) on a thick steak?"
+    choices: ["It skips the need to rest", "The small temperature difference in the oven gives even doneness with a thinner overcooked band, and the dry, warm surface sears quickly", "It sterilizes the center", "It uses less energy than any other method"]
+    answer: "The small temperature difference in the oven gives even doneness with a thinner overcooked band, and the dry, warm surface sears quickly"
+    explanation: "Low ΔT flattens the gradient from surface to center. The final sear only needs to brown an already warm, dried surface, so the center barely moves."
+  - id: q11
+    kind: multiple_choice
+    difficulty: 2
+    prompt: "Stainless steel pans often have an aluminum or copper core. Why?"
+    choices: ["To make them magnetic", "Stainless steel conducts heat poorly, so the core spreads heat evenly", "To make them lighter than aluminum", "To stop rust"]
+    answer: "Stainless steel conducts heat poorly, so the core spreads heat evenly"
+    explanation: "Copper and aluminum conduct heat far better than stainless, so a clad pan gets an even surface with stainless's durable, non-reactive face."

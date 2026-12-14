@@ -1,0 +1,83 @@
+topic: cul.browning_chemistry
+questions:
+  - id: q1
+    kind: multiple_choice
+    difficulty: 2
+    placement: true
+    prompt: "What two kinds of molecules react in the Maillard reaction?"
+    choices: ["Fat and water", "A reducing sugar and an amino group", "Starch and salt", "Two sugar molecules"]
+    answer: "A reducing sugar and an amino group"
+    explanation: "Maillard needs a reducing sugar plus an amino group from an amino acid or protein. Caramelization needs sugar alone."
+  - id: q2
+    kind: multiple_choice
+    difficulty: 2
+    placement: true
+    prompt: "What is caramelization?"
+    choices: ["Sugar reacting with protein", "Sugar breaking down by heat alone (pyrolysis)", "An enzyme reaction with oxygen", "Fat oxidizing"]
+    answer: "Sugar breaking down by heat alone (pyrolysis)"
+    explanation: "Heat breaks sugar molecules apart and they recombine into new flavor and color compounds. No protein is involved."
+  - id: q3
+    kind: multiple_choice
+    difficulty: 3
+    placement: true
+    prompt: "Why does a pinch of baking soda make onions brown faster?"
+    choices: ["It adds sugar", "It raises the pH, which speeds the Maillard reaction", "It removes water by absorbing it", "It raises the boiling point of water"]
+    answer: "It raises the pH, which speeds the Maillard reaction"
+    explanation: "In alkaline conditions the amino groups are more reactive. The same principle gives pretzels their deep brown skin."
+  - id: q4
+    kind: multiple_choice
+    difficulty: 3
+    placement: true
+    prompt: "Which sugar starts caramelizing at the lowest temperature?"
+    choices: ["Sucrose", "Glucose", "Fructose", "Maltose"]
+    answer: "Fructose"
+    explanation: "Fructose caramelizes readily at about 221 °F (105 °C), far below sucrose (about 338 °F). That's why honey and agave glazes scorch quickly."
+  - id: q5
+    kind: multiple_choice
+    difficulty: 2
+    prompt: "Why does braised meat stay mostly gray under the liquid while the seared part is brown?"
+    choices: ["Liquid contains no sugar", "The wet surface stays near 212 °F, below where Maillard runs fast", "Braising destroys amino acids", "The pot blocks radiation"]
+    answer: "The wet surface stays near 212 °F, below where Maillard runs fast"
+    explanation: "Maillard proceeds rapidly around 280–330 °F. Water can't exceed about 212 °F at sea level, so submerged meat barely browns."
+  - id: q6
+    kind: multiple_choice
+    difficulty: 3
+    prompt: "Sucrose (table sugar) is not a reducing sugar. How can a sugar glaze still help Maillard browning?"
+    choices: ["It can't; sucrose only caramelizes", "Heat or acid splits sucrose into glucose and fructose, which are reducing sugars", "Sucrose turns into protein", "Sucrose lowers the pH to zero"]
+    answer: "Heat or acid splits sucrose into glucose and fructose, which are reducing sugars"
+    explanation: "Inversion breaks sucrose into its two halves, both of which can react with amino groups."
+  - id: q7
+    kind: multiple_choice
+    difficulty: 2
+    prompt: "A cut apple turns brown on the counter. Which type of browning is this?"
+    choices: ["Maillard", "Caramelization", "Enzymatic browning", "Pyrolysis"]
+    answer: "Enzymatic browning"
+    explanation: "An enzyme in the fruit reacts plant phenols with oxygen at room temperature. No heat is involved, so it's neither Maillard nor caramelization."
+  - id: q8
+    kind: multiple_choice
+    difficulty: 3
+    prompt: "Deep brown 'caramelized onions' get most of their color and savory depth from which reaction?"
+    choices: ["Caramelization only", "Mainly the Maillard reaction, plus some caramelization", "Enzymatic browning", "Fat oxidation"]
+    answer: "Mainly the Maillard reaction, plus some caramelization"
+    explanation: "Onions contain amino acids as well as sugars, so Maillard chemistry contributes heavily despite the name."
+  - id: q9
+    kind: multiple_choice
+    difficulty: 3
+    prompt: "Which compound can form when starchy foods like potatoes are browned hard, and which amino acid is mainly involved?"
+    choices: ["Acrylamide, from asparagine", "Histamine, from histidine", "Nitrosamine, from glycine", "Ethanol, from lysine"]
+    answer: "Acrylamide, from asparagine"
+    explanation: "Acrylamide, a possible human carcinogen, forms mostly from asparagine during Maillard browning. Cooking to golden rather than dark limits it."
+  - id: q10
+    kind: multiple_choice
+    difficulty: 2
+    prompt: "What does deglazing a pan after searing accomplish?"
+    choices: ["It cools the pan for cleaning only", "It dissolves the fond (stuck-on Maillard products) into a liquid for the sauce", "It stops caramelization by adding sugar", "It sterilizes the pan"]
+    answer: "It dissolves the fond (stuck-on Maillard products) into a liquid for the sauce"
+    explanation: "Fond is concentrated browning flavor. Wine or stock lifts it into the sauce."
+  - id: q11
+    kind: multiple_choice
+    difficulty: 4
+    prompt: "You want a darker crust on roast chicken without raising oven temperature. Which change would help most?"
+    choices: ["Brine in a lemon marinade right before roasting", "Air-dry the skin uncovered in the fridge overnight", "Cover with foil for the whole roast", "Baste with water every 10 minutes"]
+    answer: "Air-dry the skin uncovered in the fridge overnight"
+    explanation: "A dry surface escapes the 212 °F water cap sooner, so browning starts earlier. Acid, foil and water basting all slow browning."
