@@ -1,0 +1,89 @@
+topic: net.structured_cabling
+questions:
+  - id: q1
+    kind: multiple_choice
+    difficulty: 2
+    placement: true
+    prompt: "What is the only difference between the T568A and T568B wiring schemes?"
+    choices: ["Pairs 1 and 4 swap places", "Pairs 2 and 3 swap places", "T568B uses only two pairs", "T568A reverses every pair"]
+    answer: "Pairs 2 and 3 swap places"
+    explanation: "The orange pair (2) and green pair (3) trade pins 1-2 and 3-6. Blue and brown stay on 4-5 and 7-8 in both."
+  - id: q2
+    kind: multiple_choice
+    difficulty: 2
+    placement: true
+    prompt: "A link is terminated T568A at the wall jack and T568B at the patch panel. What will a wiremap tester report?"
+    choices: ["Split pair", "Crossed (transposed) pair", "Open", "Pass"]
+    answer: "Crossed (transposed) pair"
+    explanation: "Mixing schemes lands pairs 2 and 3 on each other's pins at one end. Use one scheme at both ends of every link."
+  - id: q3
+    kind: multiple_choice
+    difficulty: 3
+    placement: true
+    prompt: "Which wiremap fault passes a basic continuity tester but fails a crosstalk (NEXT) test?"
+    choices: ["Open", "Short", "Reversed pair", "Split pair"]
+    answer: "Split pair"
+    explanation: "In a split pair every pin still connects straight through, but wires from two different pairs act as one pair, so the twist no longer cancels crosstalk."
+  - id: q4
+    kind: multiple_choice
+    difficulty: 2
+    placement: true
+    prompt: "Which TIA standard covers labeling and records for cabling infrastructure?"
+    choices: ["TIA-568", "TIA-569", "TIA-606", "TIA-607"]
+    answer: "TIA-606"
+    explanation: "TIA-606 is the administration standard. TIA-568 covers the cabling, TIA-569 pathways and spaces, TIA-607 grounding and bonding."
+  - id: q5
+    kind: multiple_choice
+    difficulty: 2
+    prompt: "What is the usual maximum pulling tension for a 4-pair UTP cable?"
+    choices: ["10 lbf", "25 lbf", "50 lbf", "100 lbf"]
+    answer: "25 lbf"
+    explanation: "Pulling harder than about 25 pounds-force can stretch the cable and disturb the pair twists, which hurts performance later."
+  - id: q6
+    kind: short_answer
+    difficulty: 3
+    prompt: "Using the FOA general rule, what is the minimum bend radius in mm for a 5 mm fiber cable WHILE it is being pulled? (number only)"
+    answer: "100"
+    explanation: "Under tension the rule is 20 × the cable diameter: 20 × 5 = 100 mm. After installation it relaxes to 10 × = 50 mm. The datasheet wins if it differs."
+  - id: q7
+    kind: multiple_choice
+    difficulty: 3
+    prompt: "At a jack, how much of each pair may be untwisted, by the FOA's installation guidance?"
+    choices: ["No more than 1/2 inch (13 mm)", "No more than 2 inches (50 mm)", "No more than 6 inches", "Any amount, as long as the jacket covers it"]
+    answer: "No more than 1/2 inch (13 mm)"
+    explanation: "Untwisting more than about 1/2 inch at a termination raises crosstalk, a common cause of NEXT failures."
+  - id: q8
+    kind: multiple_choice
+    difficulty: 2
+    prompt: "A new office install must carry the cable manufacturer's warranty. Which level of testing is required?"
+    choices: ["Verification", "Qualification", "Certification", "Toning"]
+    answer: "Certification"
+    explanation: "Only certification measures the link against TIA or ISO limits and produces the pass/fail report warranties rely on. Verification checks wiring; qualification checks if it can run a given speed."
+  - id: q9
+    kind: multiple_choice
+    difficulty: 3
+    prompt: "Why does a technician put a launch cable between an OTDR and the fiber under test?"
+    choices: ["To boost the light so the trace reaches farther", "To move the first connector of the link out of the OTDR's dead zone", "To convert multimode to single-mode", "To replace the need for an OLTS loss test"]
+    answer: "To move the first connector of the link out of the OTDR's dead zone"
+    explanation: "The strong test pulse blinds the receiver near the instrument. The launch cable lets the trace settle so the link's first connector can be measured."
+  - id: q10
+    kind: multiple_choice
+    difficulty: 2
+    prompt: "A fiber patch cord has a green single-mode connector. What does the green tell you?"
+    choices: ["It is UPC polish", "It is APC (angled) polish and must not mate with UPC", "It is OM5 multimode", "It is a dust cap colour only"]
+    answer: "It is APC (angled) polish and must not mate with UPC"
+    explanation: "Single-mode UPC connectors are blue and APC are green. An angled face against a flat face leaves an air gap with high loss and risks damage."
+  - id: q11
+    kind: multiple_choice
+    difficulty: 2
+    prompt: "Under the 2023 NEC, what is the general minimum separation between communications cable and open light or power conductors?"
+    choices: ["0.5 in (13 mm)", "2 in (50 mm)", "6 in (150 mm)", "12 in (300 mm)"]
+    answer: "2 in (50 mm)"
+    explanation: "800.133 in the 2023 NEC generally requires at least 2 in (50 mm), with exceptions such as power conductors in a raceway or certain sheathed cables."
+  - id: q12
+    kind: multiple_choice
+    difficulty: 1
+    prompt: "Which statement about the BICSI Installer 1 (INST1) exam is correct?"
+    choices: ["It is written only, taken online", "It has a hands-on part and a written multiple-choice part, and both must be passed", "It requires two years of installation experience", "It must be renewed every three years"]
+    answer: "It has a hands-on part and a written multiple-choice part, and both must be passed"
+    explanation: "INST1 is BICSI's entry-level, non-renewable installer certificate. No prior experience or BICSI training is required to sit it."
