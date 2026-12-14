@@ -1,0 +1,79 @@
+topic: math.algebra
+questions:
+  - id: q1
+    kind: multiple_choice
+    difficulty: 1
+    placement: true
+    prompt: "Ohm's law is V = I × R. Which rearrangement gives current?"
+    choices: ["I = V × R", "I = V / R", "I = R / V", "I = V − R"]
+    answer: "I = V / R"
+    explanation: "I is multiplied by R, so divide both sides by R to get I alone."
+  - id: q2
+    kind: short_answer
+    difficulty: 1
+    placement: true
+    prompt: "A 24 V supply drives an 8 Ω load. How many amps flow? (number only)"
+    answer: "3"
+    explanation: "I = V / R = 24 / 8 = 3 A. Check: 3 × 8 = 24 V."
+  - id: q3
+    kind: multiple_choice
+    difficulty: 1
+    placement: true
+    prompt: "A 48 W device runs on 12 V. Using P = V × I, what current does it draw?"
+    choices: ["0.25 A", "4 A", "36 A", "576 A"]
+    answer: "4 A"
+    explanation: "I = P / V = 48 / 12 = 4 A. Check: 12 × 4 = 48 W."
+  - id: q4
+    kind: short_answer
+    difficulty: 1
+    placement: true
+    prompt: "Solve 4x − 6 = 18 for x. (number only)"
+    answer: "6"
+    explanation: "Add 6 to both sides (4x = 24), then divide by 4 (x = 6). Check: 4 × 6 − 6 = 18."
+  - id: q5
+    kind: multiple_choice
+    difficulty: 2
+    prompt: "Power can be written P = I² × R. Which expression gives R?"
+    choices: ["R = P × I²", "R = P / I²", "R = I² / P", "R = √(P / I)"]
+    answer: "R = P / I²"
+    explanation: "R is multiplied by I², so divide both sides by I²."
+  - id: q6
+    kind: multiple_choice
+    difficulty: 2
+    prompt: "You paid $63.60 including a 6% sales tax. What was the price before tax?"
+    choices: ["$57.60", "$59.78", "$60.00", "$67.42"]
+    answer: "$60.00"
+    explanation: "Price × 1.06 = 63.60, so price = 63.60 / 1.06 = $60.00. Subtracting 6% of $63.60 ($59.78) is wrong because the tax was 6% of the smaller number."
+  - id: q7
+    kind: multiple_choice
+    difficulty: 2
+    prompt: "$2,000 earns 3% a year, compounded yearly. What is the balance after 2 years?"
+    choices: ["$2,060.00", "$2,120.00", "$2,121.80", "$2,180.00"]
+    answer: "$2,121.80"
+    explanation: "2000 × 1.03² = 2000 × 1.0609 = $2,121.80. Year by year: 2000 → 2060 → 2121.80. $2,120 would be simple interest."
+  - id: q8
+    kind: short_answer
+    difficulty: 2
+    prompt: "A switch's price rises from $50 to $60. What is the percent increase? (number only)"
+    answer: "20"
+    explanation: "(60 − 50) / 50 = 10 / 50 = 0.20 = 20%."
+  - id: q9
+    kind: multiple_choice
+    difficulty: 3
+    prompt: "To find how many years n it takes money to double at 7% (solve 1.07ⁿ = 2), which tool do you need?"
+    choices: ["A square root", "A logarithm", "Dividing 2 by 1.07", "Multiplying 2 by 7"]
+    answer: "A logarithm"
+    explanation: "The unknown is the exponent, and a logarithm undoes an exponent: n = log 2 / log 1.07 ≈ 10.2 years. A root would find the base instead."
+  - id: q10
+    kind: short_answer
+    difficulty: 2
+    prompt: "How many different values can 6 bits represent? (number only)"
+    answer: "64"
+    explanation: "n bits give 2ⁿ values: 2⁶ = 64."
+  - id: q11
+    kind: multiple_choice
+    difficulty: 3
+    prompt: "Rearranging F = (9/5) × C + 32 for C, what is 212 °F in Celsius?"
+    choices: ["90 °C", "100 °C", "117.8 °C", "413.6 °C"]
+    answer: "100 °C"
+    explanation: "C = (5/9) × (F − 32) = (5/9) × 180 = 100 °C. Subtract 32 first, then multiply by 5/9: undo in reverse order."

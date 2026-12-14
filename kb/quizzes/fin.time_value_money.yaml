@@ -1,0 +1,82 @@
+topic: fin.time_value_money
+questions:
+  - id: q1
+    kind: short_answer
+    difficulty: 2
+    placement: true
+    prompt: "$1,000 earns 10% a year, compounded annually. How many dollars is it worth after 2 years? (number only)"
+    answer: "1210"
+    explanation: "$1,000 × 1.10 × 1.10 = $1,210. Simple interest would give $1,200; the extra $10 is interest on the first year's interest."
+  - id: q2
+    kind: multiple_choice
+    difficulty: 1
+    placement: true
+    prompt: "Using the rule of 72, about how long does money take to double at 9% a year?"
+    choices: ["6 years", "8 years", "9 years", "12 years"]
+    answer: "8 years"
+    explanation: "72 ÷ 9 = 8 years."
+  - id: q3
+    kind: multiple_choice
+    difficulty: 2
+    placement: true
+    prompt: "Which rate includes the effect of compounding within the year, and must be quoted for US deposit accounts under Regulation DD?"
+    choices: ["APR", "APY", "The prime rate", "The discount rate"]
+    answer: "APY"
+    explanation: "Annual percentage yield reflects the interest rate and how often it compounds over a year. Regulation DD (Truth in Savings) requires deposit returns to be stated as APY."
+  - id: q4
+    kind: multiple_choice
+    difficulty: 2
+    placement: true
+    prompt: "What is $1,000 received one year from now worth today at a 5% discount rate?"
+    choices: ["$950.00", "$952.38", "$1,000.00", "$1,050.00"]
+    answer: "$952.38"
+    explanation: "PV = $1,000 ÷ 1.05 = $952.38. ($950 is what you get by subtracting 5%, which is not the same as dividing by 1.05.)"
+  - id: q5
+    kind: multiple_choice
+    difficulty: 3
+    prompt: "What is the APY of a 6% APR compounded monthly?"
+    choices: ["6.00%", "6.09%", "6.17%", "6.50%"]
+    answer: "6.17%"
+    explanation: "(1 + 0.06 ÷ 12)^12 − 1 = 1.005^12 − 1 ≈ 0.0617, or 6.17%."
+  - id: q6
+    kind: multiple_choice
+    difficulty: 2
+    prompt: "Same loan amount and APR, but the term goes from 36 to 72 months. What happens?"
+    choices: ["Monthly payment falls and total interest rises", "Monthly payment rises and total interest falls", "Both fall", "Both rise"]
+    answer: "Monthly payment falls and total interest rises"
+    explanation: "Spreading repayment over more months lowers each payment, but the balance stays outstanding longer, so more interest accrues."
+  - id: q7
+    kind: order
+    difficulty: 3
+    prompt: "Order these from smallest to largest balance after one year: $1,000 at a 12% APR compounded..."
+    choices: ["Annually", "Quarterly", "Monthly", "Daily"]
+    answer: ["Annually", "Quarterly", "Monthly", "Daily"]
+    explanation: "More frequent compounding earns slightly more: about $1,120.00, $1,125.51, $1,126.83 and $1,127.47."
+  - id: q8
+    kind: multiple_choice
+    difficulty: 2
+    prompt: "A 5% annual rate compounds monthly for 3 years. Which r and n go into FV = PV × (1 + r)^n?"
+    choices: ["r = 0.05, n = 3", "r = 0.05, n = 36", "r = 0.05 ÷ 12, n = 36", "r = 0.05 ÷ 12, n = 3"]
+    answer: "r = 0.05 ÷ 12, n = 36"
+    explanation: "Rate and periods must use the same unit: a monthly rate (annual ÷ 12) and the number of months (3 × 12 = 36)."
+  - id: q9
+    kind: multiple_choice
+    difficulty: 3
+    prompt: "If the discount rate goes up, what happens to the present value of a fixed future payment?"
+    choices: ["It goes up", "It goes down", "It stays the same", "It becomes negative"]
+    answer: "It goes down"
+    explanation: "PV = FV ÷ (1 + r)^n. A bigger r makes the divisor bigger, so the payment is worth less today. This is also why bond prices fall when rates rise."
+  - id: q10
+    kind: multiple_choice
+    difficulty: 2
+    prompt: "$2,000 at 3% compounded annually for 2 years grows to how much?"
+    choices: ["$2,060.00", "$2,120.00", "$2,121.80", "$2,180.00"]
+    answer: "$2,121.80"
+    explanation: "$2,000 × 1.03^2 = $2,000 × 1.0609 = $2,121.80. $2,120 is simple interest."
+  - id: q11
+    kind: multiple_choice
+    difficulty: 2
+    prompt: "Your savings earn 2% a year while prices rise 3% a year. What happens to your purchasing power?"
+    choices: ["It grows by 2% a year", "It grows by 5% a year", "It shrinks by roughly 1% a year", "It stays the same"]
+    answer: "It shrinks by roughly 1% a year"
+    explanation: "The real return is about 2% − 3% = −1%: the balance grows but buys less each year."

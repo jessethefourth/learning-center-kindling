@@ -1,0 +1,82 @@
+topic: math.trigonometry
+questions:
+  - id: q1
+    kind: multiple_choice
+    difficulty: 1
+    placement: true
+    prompt: "In a right triangle, sin θ equals which ratio?"
+    choices: ["Opposite / hypotenuse", "Adjacent / hypotenuse", "Opposite / adjacent", "Hypotenuse / opposite"]
+    answer: "Opposite / hypotenuse"
+    explanation: "SOH: sine = opposite / hypotenuse. Cosine is adjacent / hypotenuse and tangent is opposite / adjacent."
+  - id: q2
+    kind: short_answer
+    difficulty: 1
+    placement: true
+    prompt: "A right triangle has legs of 6 and 8. How long is the hypotenuse? (number only)"
+    answer: "10"
+    explanation: "√(6² + 8²) = √(36 + 64) = √100 = 10."
+  - id: q3
+    kind: multiple_choice
+    difficulty: 2
+    placement: true
+    prompt: "A conduit offset uses two 30° bends to clear an 8-inch obstacle. Using distance = depth / sin θ, how far apart are the bends?"
+    choices: ["4 inches", "9.2 inches", "13.9 inches", "16 inches"]
+    answer: "16 inches"
+    explanation: "sin 30° = 0.5, so 8 / 0.5 = 16 inches (the 30° multiplier is 2)."
+  - id: q4
+    kind: multiple_choice
+    difficulty: 2
+    placement: true
+    prompt: "A cable tray rises 2 m over 2 m of horizontal run. What angle does it make with the floor?"
+    choices: ["30°", "45°", "60°", "90°"]
+    answer: "45°"
+    explanation: "tan θ = opposite / adjacent = 2 / 2 = 1, and tan⁻¹(1) = 45°."
+  - id: q5
+    kind: multiple_choice
+    difficulty: 2
+    prompt: "A 10 m cable runs at 60° above horizontal. How much horizontal distance does it cover?"
+    choices: ["5 m", "8.66 m", "10 m", "11.55 m"]
+    answer: "5 m"
+    explanation: "Horizontal is the adjacent side: 10 × cos 60° = 10 × 0.5 = 5 m. 8.66 m is the vertical rise (10 × sin 60°)."
+  - id: q6
+    kind: multiple_choice
+    difficulty: 2
+    prompt: "For a sine-wave AC load, power factor equals which of these?"
+    choices: ["sin θ", "cos θ", "tan θ", "θ in radians"]
+    answer: "cos θ"
+    explanation: "Power factor = real power / apparent power = adjacent / hypotenuse of the power triangle = cos θ."
+  - id: q7
+    kind: multiple_choice
+    difficulty: 3
+    prompt: "A network rack draws 600 W of real power at a power factor of 0.75. What apparent power must the UPS supply?"
+    choices: ["450 VA", "600 VA", "800 VA", "1,050 VA"]
+    answer: "800 VA"
+    explanation: "S = P / PF = 600 / 0.75 = 800 VA. Check: 800 × 0.75 = 600 W."
+  - id: q8
+    kind: multiple_choice
+    difficulty: 3
+    prompt: "A circuit has resistance 48 Ω and reactance 64 Ω. What is its impedance?"
+    choices: ["16 Ω", "56 Ω", "80 Ω", "112 Ω"]
+    answer: "80 Ω"
+    explanation: "Z = √(R² + X²) = √(2,304 + 4,096) = √6,400 = 80 Ω. Impedance is a hypotenuse, not a simple sum."
+  - id: q9
+    kind: multiple_choice
+    difficulty: 2
+    prompt: "In an inductive load such as a motor, how does current relate to voltage?"
+    choices: ["Current leads voltage", "Current lags voltage", "They are always exactly in phase", "They are 180° apart"]
+    answer: "Current lags voltage"
+    explanation: "Inductance resists changes in current, so current peaks after voltage. Capacitive loads make current lead."
+  - id: q10
+    kind: multiple_choice
+    difficulty: 2
+    prompt: "One full cycle of a sine wave, 360°, equals how many radians?"
+    choices: ["π / 2", "π", "2π", "360"]
+    answer: "2π"
+    explanation: "radians = degrees × π / 180, so 360 × π / 180 = 2π (about 6.283)."
+  - id: q11
+    kind: multiple_choice
+    difficulty: 3
+    prompt: "A low-voltage transformer outputs 24 V RMS as a sine wave. What is its peak voltage?"
+    choices: ["17.0 V", "24.0 V", "33.9 V", "48.0 V"]
+    answer: "33.9 V"
+    explanation: "V_peak = √2 × V_RMS ≈ 1.414 × 24 ≈ 33.9 V. 17.0 V is the mistake of dividing by √2."

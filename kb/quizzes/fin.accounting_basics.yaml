@@ -1,0 +1,88 @@
+topic: fin.accounting_basics
+questions:
+  - id: q1
+    kind: multiple_choice
+    difficulty: 1
+    placement: true
+    prompt: "Which is the basic accounting equation?"
+    choices: ["Assets = Liabilities + Equity", "Assets = Revenue − Expenses", "Equity = Assets + Liabilities", "Liabilities = Assets + Revenue"]
+    answer: "Assets = Liabilities + Equity"
+    explanation: "Everything a business has was financed by borrowing (liabilities) or by the owner (equity)."
+  - id: q2
+    kind: short_answer
+    difficulty: 2
+    placement: true
+    prompt: "A business has $80,000 of assets and $30,000 of equity. How many dollars of liabilities does it have? (number only)"
+    answer: "50000"
+    explanation: "Liabilities = Assets − Equity = $80,000 − $30,000 = $50,000."
+  - id: q3
+    kind: multiple_choice
+    difficulty: 1
+    placement: true
+    prompt: "A business sent a customer an invoice that hasn't been paid yet. On the business's books, what is it?"
+    choices: ["Accounts payable (a liability)", "Accounts receivable (an asset)", "An expense", "Owner's equity"]
+    answer: "Accounts receivable (an asset)"
+    explanation: "Money owed to the business is an asset. Accounts payable is the reverse: bills the business owes."
+  - id: q4
+    kind: multiple_choice
+    difficulty: 1
+    placement: true
+    prompt: "Which financial statement shows a snapshot on a single date?"
+    choices: ["Income statement", "Balance sheet", "Cash flow statement", "Bank statement"]
+    answer: "Balance sheet"
+    explanation: "The balance sheet is 'as of' a date. The income statement and cash flow statement cover a period."
+  - id: q5
+    kind: short_answer
+    difficulty: 1
+    prompt: "Revenue for the month is $9,000 and expenses are $6,500. What is net income in dollars? (number only)"
+    answer: "2500"
+    explanation: "Revenue − Expenses = $9,000 − $6,500 = $2,500."
+  - id: q6
+    kind: multiple_choice
+    difficulty: 2
+    prompt: "Under accrual accounting, when is revenue recorded?"
+    choices: ["When cash is received", "When it is earned", "At the end of the year", "When the invoice is paid in full"]
+    answer: "When it is earned"
+    explanation: "Accrual records revenue when the work is done or goods delivered, even if payment comes later. Cash basis waits for the cash."
+  - id: q7
+    kind: multiple_choice
+    difficulty: 2
+    prompt: "Which type of account is increased by a debit?"
+    choices: ["Liabilities", "Revenue", "Assets", "Owner's capital"]
+    answer: "Assets"
+    explanation: "Assets and expenses rise with debits; liabilities, equity and revenue rise with credits (DEA-LER)."
+  - id: q8
+    kind: multiple_choice
+    difficulty: 3
+    prompt: "A business buys $400 of supplies on credit. What is the journal entry?"
+    choices: ["Debit Cash, credit Supplies", "Debit Supplies, credit Accounts payable", "Debit Accounts payable, credit Supplies", "Debit Supplies, credit Revenue"]
+    answer: "Debit Supplies, credit Accounts payable"
+    explanation: "Supplies (an asset) increase with a debit; the amount owed (accounts payable, a liability) increases with a credit."
+  - id: q9
+    kind: multiple_choice
+    difficulty: 2
+    prompt: "A business pays $1,000 off its bank loan in cash. What happens to the equation?"
+    choices: ["Assets down, liabilities down", "Assets down, equity down", "Assets up, liabilities down", "No change to either side"]
+    answer: "Assets down, liabilities down"
+    explanation: "Cash falls $1,000 and the loan falls $1,000, so both sides drop equally. Repaying a loan is not an expense."
+  - id: q10
+    kind: multiple_choice
+    difficulty: 3
+    prompt: "Which error will a trial balance NOT reveal?"
+    choices: ["A $500 debit posted with no matching credit", "A sale that was never recorded at all", "A debit entered as $540 and its credit as $450", "A column added up wrongly"]
+    answer: "A sale that was never recorded at all"
+    explanation: "Leaving out a whole entry removes equal debits and credits, so the totals still match. The other errors make the columns unequal."
+  - id: q11
+    kind: order
+    difficulty: 2
+    prompt: "Put these bookkeeping steps in order."
+    choices: ["Record the transaction in the journal", "Post it to the accounts (ledger)", "Prepare the trial balance", "Prepare the financial statements"]
+    answer: ["Record the transaction in the journal", "Post it to the accounts (ledger)", "Prepare the trial balance", "Prepare the financial statements"]
+    explanation: "Journal first (date order), then post to each account, check that debits equal credits, then build the statements from the balances."
+  - id: q12
+    kind: multiple_choice
+    difficulty: 2
+    prompt: "The owner puts $5,000 of personal savings into the business. Which accounts change?"
+    choices: ["Cash up, revenue up", "Cash up, owner's capital up", "Cash up, loan payable up", "Cash up, accounts receivable up"]
+    answer: "Cash up, owner's capital up"
+    explanation: "An owner's investment is equity, not revenue: the business didn't earn it. Debit Cash, credit Owner's capital."

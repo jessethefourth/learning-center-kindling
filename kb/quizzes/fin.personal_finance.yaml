@@ -1,0 +1,87 @@
+topic: fin.personal_finance
+questions:
+  - id: q1
+    kind: multiple_choice
+    difficulty: 2
+    placement: true
+    prompt: "What is the FDIC's standard deposit insurance amount?"
+    choices: ["$100,000 per account", "$250,000 per depositor, per insured bank, per ownership category", "$250,000 per bank, shared by all its customers", "$500,000 per household"]
+    answer: "$250,000 per depositor, per insured bank, per ownership category"
+    explanation: "The FDIC insures $250,000 per depositor, per insured bank, for each ownership category (single, joint, certain retirement accounts and so on)."
+  - id: q2
+    kind: multiple_choice
+    difficulty: 2
+    placement: true
+    prompt: "Two cards: limits $4,000 and $6,000, reported balances $1,000 and $1,500. What is overall credit utilization?"
+    choices: ["10%", "25%", "40%", "50%"]
+    answer: "25%"
+    explanation: "Total balances $2,500 divided by total limits $10,000 = 25%. (Each card is also 25% on its own.)"
+  - id: q3
+    kind: multiple_choice
+    difficulty: 1
+    placement: true
+    prompt: "Where does the CFPB say you can get free credit reports from Equifax, Experian and TransUnion every week?"
+    choices: ["Your bank's app only", "AnnualCreditReport.com", "Any credit score website", "The IRS"]
+    answer: "AnnualCreditReport.com"
+    explanation: "AnnualCreditReport.com is the site authorized by law; the CFPB notes reports there are free weekly. Other sites may push paid products."
+  - id: q4
+    kind: multiple_choice
+    difficulty: 2
+    placement: true
+    prompt: "According to CFPB guidance, which habit has the biggest impact on a credit score?"
+    choices: ["Paying bills on time", "Having many cards", "Checking your own report often", "Keeping a large savings balance"]
+    answer: "Paying bills on time"
+    explanation: "Payment history weighs most. Checking your own report doesn't affect your score, and savings balances aren't on your credit report."
+  - id: q5
+    kind: multiple_choice
+    difficulty: 2
+    prompt: "What is the IRS's 2026 employee deferral limit for a 401(k), for someone under 50?"
+    choices: ["$7,500", "$23,500", "$24,500", "$32,500"]
+    answer: "$24,500"
+    explanation: "The IRS raised the limit to $24,500 for 2026 (from $23,500 in 2025). $32,500 is the total for someone 50+ with the $8,000 catch-up; $7,500 is the 2026 IRA limit."
+  - id: q6
+    kind: multiple_choice
+    difficulty: 3
+    prompt: "What is the most a 55-year-old can contribute to IRAs for 2026?"
+    choices: ["$7,000", "$7,500", "$8,600", "$11,250"]
+    answer: "$8,600"
+    explanation: "The 2026 IRA limit is $7,500 plus a $1,100 catch-up for age 50+: $8,600. $11,250 is the 401(k) catch-up for ages 60–63."
+  - id: q7
+    kind: short_answer
+    difficulty: 2
+    prompt: "Salary $70,000. The employer matches 50% of contributions up to 6% of salary. You contribute 6%. How many dollars is the match per year? (number only)"
+    answer: "2100"
+    explanation: "6% of $70,000 = $4,200 contributed; 50% of $4,200 = $2,100."
+  - id: q8
+    kind: multiple_choice
+    difficulty: 3
+    prompt: "If your tax rate is exactly the same when you contribute and when you withdraw, how do traditional and Roth contributions of the same pre-tax dollars compare?"
+    choices: ["Traditional always wins", "Roth always wins", "They end up the same", "It depends only on the investment chosen"]
+    answer: "They end up the same"
+    explanation: "Taxing $1,000 at 22% before or after it doubles gives $1,560 either way. The choice matters when you expect your rate to differ later."
+  - id: q9
+    kind: short_answer
+    difficulty: 3
+    prompt: "Health plan: $1,000 deductible, 20% coinsurance, $4,000 out-of-pocket maximum. How many dollars do you pay on an $8,000 covered bill? (number only)"
+    answer: "2400"
+    explanation: "$1,000 deductible + 20% of the remaining $7,000 ($1,400) = $2,400, under the $4,000 cap."
+  - id: q10
+    kind: short_answer
+    difficulty: 1
+    prompt: "A $1,800 bill comes once a year. How many dollars a month should go into its sinking fund? (number only)"
+    answer: "150"
+    explanation: "$1,800 ÷ 12 = $150 a month, so the bill is fully funded when it arrives."
+  - id: q11
+    kind: multiple_choice
+    difficulty: 2
+    prompt: "Which is the best home for an emergency fund?"
+    choices: ["A stock index fund", "An FDIC-insured savings account", "A 401(k)", "Cash kept at home in a drawer"]
+    answer: "An FDIC-insured savings account"
+    explanation: "An emergency fund must be safe and available at once. Stocks can drop when you need them, 401(k) withdrawals can bring taxes and penalties, and cash at home can be lost or stolen."
+  - id: q12
+    kind: multiple_choice
+    difficulty: 2
+    prompt: "What does placing a credit freeze at the bureaus do?"
+    choices: ["Lowers your credit score", "Closes your existing cards", "Blocks new credit from being opened in your name until you lift it", "Stops your existing lenders from reporting payments"]
+    answer: "Blocks new credit from being opened in your name until you lift it"
+    explanation: "A freeze stops most new creditors from pulling your report, which blocks identity thieves opening accounts. Existing accounts keep working and reporting."

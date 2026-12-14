@@ -1,0 +1,82 @@
+topic: math.probability
+questions:
+  - id: q1
+    kind: multiple_choice
+    difficulty: 1
+    placement: true
+    prompt: "A phone allows 3 guesses at a random 4-digit PIN before locking. What is the chance a random guesser gets in?"
+    choices: ["0.03%", "0.3%", "3%", "30%"]
+    answer: "0.03%"
+    explanation: "There are 10⁴ = 10,000 PINs, so 3 / 10,000 = 0.0003 = 0.03%."
+  - id: q2
+    kind: multiple_choice
+    difficulty: 2
+    placement: true
+    prompt: "Two independent security controls each fail 10% of the time. How often do both fail together?"
+    choices: ["1%", "5%", "19%", "20%"]
+    answer: "1%"
+    explanation: "Independent AND means multiply: 0.1 × 0.1 = 0.01 = 1%. 19% is the chance at least one fails."
+  - id: q3
+    kind: multiple_choice
+    difficulty: 2
+    placement: true
+    prompt: "Each of n independent tries succeeds with probability p. Which gives the chance of at least one success?"
+    choices: ["n × p", "pⁿ", "1 − (1 − p)ⁿ", "1 − pⁿ"]
+    answer: "1 − (1 − p)ⁿ"
+    explanation: "Take the complement of 'every try fails', which is (1 − p)ⁿ. n × p can exceed 1, so it can't be a probability."
+  - id: q4
+    kind: multiple_choice
+    difficulty: 4
+    placement: true
+    prompt: "1 in 1,000 connections is malicious. An IDS flags 99% of malicious connections and 1% of harmless ones. An alert fires. About how likely is it to be a real attack?"
+    choices: ["About 9%", "About 50%", "About 90%", "About 99%"]
+    answer: "About 9%"
+    explanation: "In 100,000 connections: 100 malicious → 99 alerts; 99,900 harmless → 999 alerts. 99 / 1,098 ≈ 9%. The low base rate makes most alerts false."
+  - id: q5
+    kind: multiple_choice
+    difficulty: 3
+    prompt: "How many possible 6-character passwords use only lowercase letters and digits (36 symbols), chosen at random?"
+    choices: ["216", "46,656", "2,176,782,336", "6.1 × 10¹⁵"]
+    answer: "2,176,782,336"
+    explanation: "Keyspace = N^L = 36⁶ = 2,176,782,336. 46,656 is 6⁶ and 216 is 6³."
+  - id: q6
+    kind: multiple_choice
+    difficulty: 3
+    prompt: "A phishing email has a 10% chance of fooling a given user. Three users get it independently. What is the chance at least one is fooled?"
+    choices: ["0.1%", "27.1%", "30%", "72.9%"]
+    answer: "27.1%"
+    explanation: "1 − 0.9³ = 1 − 0.729 = 0.271. 72.9% is the chance nobody is fooled; 30% wrongly adds the chances."
+  - id: q7
+    kind: short_answer
+    difficulty: 2
+    prompt: "A breach would cost $20,000 (SLE) and is expected once every 4 years (ARO 0.25). What is the ALE in dollars? (number only)"
+    answer: "5000"
+    explanation: "ALE = SLE × ARO = 20,000 × 0.25 = 5,000."
+  - id: q8
+    kind: multiple_choice
+    difficulty: 3
+    prompt: "A vendor says '99% of attacks trigger our alert.' Which probability is that?"
+    choices: ["P(attack | alert)", "P(alert | attack)", "P(attack and alert)", "P(no alert | no attack)"]
+    answer: "P(alert | attack)"
+    explanation: "It's the alert rate given an attack (sensitivity). What the analyst needs is P(attack | alert), which also depends on the base rate."
+  - id: q9
+    kind: multiple_choice
+    difficulty: 2
+    prompt: "A $50 extended warranty covers a device with a 20% chance of needing a $200 repair. What is the expected repair cost it covers?"
+    choices: ["$10", "$40", "$50", "$200"]
+    answer: "$40"
+    explanation: "EV = 0.2 × 200 = $40, which is $10 less than the warranty's price, so on average the warranty loses money."
+  - id: q10
+    kind: multiple_choice
+    difficulty: 4
+    prompt: "2% of transactions are fraud. A model flags 95% of fraud and 5% of legitimate transactions. What share of flagged transactions are fraud?"
+    choices: ["About 2%", "About 28%", "About 72%", "About 95%"]
+    answer: "About 28%"
+    explanation: "Per 1,000: 20 fraud → 19 flagged; 980 legit → 49 flagged. 19 / 68 ≈ 28%."
+  - id: q11
+    kind: multiple_choice
+    difficulty: 3
+    prompt: "Both chosen at random: which password has the larger keyspace?"
+    choices: ["8 characters from 94 printable symbols", "12 lowercase letters", "They are equal", "It can't be compared"]
+    answer: "12 lowercase letters"
+    explanation: "26¹² ≈ 9.5 × 10¹⁶, while 94⁸ ≈ 6.1 × 10¹⁵. Length grows keyspace faster than a bigger character set."
