@@ -1,0 +1,134 @@
+topic: sec.security_architecture
+questions:
+  - id: q1
+    kind: multiple_choice
+    difficulty: 2
+    placement: true
+    objective: "cert.comptia_security_plus:3.1"
+    prompt: "A company moves its HR app from its own servers to a SaaS provider. Which responsibility stays with the company?"
+    choices: ["Patching the application's operating system", "Physical security of the data center", "Deciding which users can access the HR data", "Maintaining the hypervisor"]
+    answer: "Deciding which users can access the HR data"
+    explanation: "In every cloud model the customer keeps responsibility for its data and for who can access it. In SaaS the provider handles the OS, hypervisor and facility."
+  - id: q2
+    kind: multiple_choice
+    difficulty: 3
+    placement: true
+    objective: "cert.comptia_security_plus:3.1"
+    prompt: "A DevOps team builds all servers from reviewed templates. An auditor's main concern is that one mistake could spread quickly. Which model are they using, and why is that the concern?"
+    choices: ["Serverless, because functions can't be monitored", "Infrastructure as code, because a flawed template is replicated to every system built from it", "Microservices, because APIs multiply", "Air-gapped networking, because updates are manual"]
+    answer: "Infrastructure as code, because a flawed template is replicated to every system built from it"
+    explanation: "IaC gives repeatable, reviewable builds and removes drift, but an insecure setting or leaked secret in a template is copied everywhere at once."
+  - id: q3
+    kind: multiple_choice
+    difficulty: 3
+    objective: "cert.comptia_security_plus:3.1"
+    prompt: "A water utility's controllers run a real-time OS and the vendor no longer ships firmware updates. Which consideration does this describe, and what should the architect rely on?"
+    choices: ["Scalability; add more controllers", "Inability to patch; compensating controls such as segmentation and monitoring", "Risk transference; buy cyber insurance and do nothing else", "Ease of deployment; move the controllers to a public cloud"]
+    answer: "Inability to patch; compensating controls such as segmentation and monitoring"
+    explanation: "RTOS, ICS and embedded devices often can't be patched, so the architecture must isolate and watch them. Insurance transfers financial risk but doesn't reduce the exposure."
+  - id: q4
+    kind: multiple_choice
+    difficulty: 3
+    objective: "cert.comptia_security_plus:3.1"
+    prompt: "Why do containers generally provide weaker isolation than virtual machines?"
+    choices: ["Containers can't use encryption", "Containers share the host operating system's kernel", "Containers always run as root", "Containers can't be scanned for vulnerabilities"]
+    answer: "Containers share the host operating system's kernel"
+    explanation: "Each VM has its own OS on a hypervisor; containers share one kernel, so a kernel vulnerability can affect every container on the host."
+  - id: q5
+    kind: multiple_choice
+    difficulty: 3
+    placement: true
+    objective: "cert.comptia_security_plus:3.2"
+    prompt: "An IPS protects a hospital's patient-monitoring network, where any interruption could endanger patients. How should it be configured to behave if it fails?"
+    choices: ["Fail-closed, blocking all traffic", "Fail-open, passing traffic uninspected", "Fail-closed, but only for outbound traffic", "It should be replaced with a WAF"]
+    answer: "Fail-open, passing traffic uninspected"
+    explanation: "When availability (here, safety) is the priority, fail-open keeps traffic flowing during a device failure. Fail-closed is chosen when traffic must never pass uninspected."
+  - id: q6
+    kind: multiple_choice
+    difficulty: 3
+    objective: "cert.comptia_security_plus:3.2"
+    prompt: "In a zero trust architecture, which component sits in the data path and allows or blocks a session based on the decision it receives?"
+    choices: ["Policy engine", "Policy administrator", "Policy enforcement point", "Implicit trust zone"]
+    answer: "Policy enforcement point"
+    explanation: "The policy engine decides and the policy administrator acts on that decision (control plane); the policy enforcement point in the data plane admits or blocks the subject's session."
+  - id: q7
+    kind: multiple_choice
+    difficulty: 3
+    objective: "cert.comptia_security_plus:3.2"
+    prompt: "A security team wants to analyse all traffic to a server farm without any risk of slowing or interrupting it. Which deployment fits?"
+    choices: ["An inline IPS", "An IDS sensor fed by a network TAP or SPAN port", "A UTM appliance at the edge", "A reverse proxy"]
+    answer: "An IDS sensor fed by a network TAP or SPAN port"
+    explanation: "A passive sensor on a copy of the traffic can't affect the live path; it can alert but not block. Inline devices can block but can also add latency or stop traffic."
+  - id: q8
+    kind: multiple_choice
+    difficulty: 4
+    objective: "cert.comptia_security_plus:3.2"
+    prompt: "A company with 40 small branches wants internet traffic inspected by cloud-delivered security near each branch, combined with policy-based routing over several links, without backhauling to headquarters. What should it deploy?"
+    choices: ["Site-to-site IPsec VPNs to headquarters", "SASE", "A jump server in each branch", "Split-tunnel remote access VPN"]
+    answer: "SASE"
+    explanation: "Secure access service edge combines SD-WAN with cloud-delivered security (secure web gateway, CASB, firewall as a service, ZTNA) at an edge close to users."
+  - id: q9
+    kind: multiple_choice
+    difficulty: 2
+    placement: true
+    objective: "cert.comptia_security_plus:3.3"
+    prompt: "An online store replaces card numbers with random values and keeps the real numbers only in a separate secured vault at its payment processor. Which method is this?"
+    choices: ["Masking", "Hashing", "Tokenization", "Encryption"]
+    answer: "Tokenization"
+    explanation: "A token has no mathematical link to the card number; only the vault maps it back. Masking hides part of a value for display, hashing is one-way and encryption is reversible with a key."
+  - id: q10
+    kind: multiple_choice
+    difficulty: 3
+    objective: "cert.comptia_security_plus:3.3"
+    prompt: "Malware on a point-of-sale terminal reads card data from RAM while the transaction is processed. Which data state is being attacked?"
+    choices: ["Data at rest", "Data in transit", "Data in use", "Data in archive"]
+    answer: "Data in use"
+    explanation: "Data must be decrypted in memory to be processed, which is why memory scrapers target the in-use state."
+  - id: q11
+    kind: multiple_choice
+    difficulty: 3
+    objective: "cert.comptia_security_plus:3.3"
+    prompt: "A retailer hires a payroll company to calculate staff salaries. Under GDPR's roles, what is the payroll company?"
+    choices: ["Data controller", "Data processor", "Data owner", "Data subject"]
+    answer: "Data processor"
+    explanation: "The retailer decides why and how the personal data is processed (controller); the payroll company processes it on the retailer's behalf (processor)."
+  - id: q12
+    kind: multiple_choice
+    difficulty: 3
+    objective: "cert.comptia_security_plus:3.3"
+    prompt: "A US company keeps EU customers' personal data in a cloud region in another country, and its lawyers raise concerns. Which concept are they worried about?"
+    choices: ["Data sovereignty", "Data masking", "Data steward", "Non-human-readable data"]
+    answer: "Data sovereignty"
+    explanation: "Data is subject to the laws of where it is stored and of the people it belongs to; GDPR restricts transfers outside the EU, so storage location is a legal decision."
+  - id: q13
+    kind: short_answer
+    difficulty: 3
+    placement: true
+    objective: "cert.comptia_security_plus:3.4"
+    prompt: "A server has six 4 TB disks in RAID 6. How many TB of usable space does it have? (number only)"
+    answer: "16"
+    explanation: "RAID 6 uses two disks' worth of space for double parity: (6 − 2) × 4 TB = 16 TB."
+  - id: q14
+    kind: multiple_choice
+    difficulty: 3
+    objective: "cert.comptia_security_plus:3.4"
+    prompt: "The business says it can lose at most one hour of transactions. Which metric is this, and what does it drive?"
+    choices: ["RTO; how quickly the system must be restored", "RPO; how often data must be backed up or replicated", "MTBF; which hardware to buy", "MTTR; how many technicians to hire"]
+    answer: "RPO; how often data must be backed up or replicated"
+    explanation: "The recovery point objective is the acceptable data loss measured in time, so backups or replication must happen at least that often. RTO is how fast the service must be running again."
+  - id: q15
+    kind: multiple_choice
+    difficulty: 3
+    objective: "cert.comptia_security_plus:3.4"
+    prompt: "Full backups run on Sunday and incremental backups every other night. The server fails on Thursday morning. What is needed to restore?"
+    choices: ["Sunday's full only", "Sunday's full and Wednesday's incremental only", "Sunday's full and the Monday, Tuesday and Wednesday incrementals, in order", "Wednesday's incremental only"]
+    answer: "Sunday's full and the Monday, Tuesday and Wednesday incrementals, in order"
+    explanation: "Each incremental holds only changes since the previous backup, so all of them are needed after the full. With differentials, only the full and the latest differential would be needed."
+  - id: q16
+    kind: multiple_choice
+    difficulty: 2
+    objective: "cert.comptia_security_plus:3.4"
+    prompt: "A company needs an alternate site it can switch to within minutes and is willing to pay the most for it. Which site type fits?"
+    choices: ["Cold site", "Warm site", "Hot site", "Tabletop site"]
+    answer: "Hot site"
+    explanation: "A hot site is fully equipped with current data and can take over almost immediately. A warm site needs data and configuration loaded; a cold site has only space, power and cooling."
