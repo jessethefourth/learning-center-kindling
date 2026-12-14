@@ -1,0 +1,90 @@
+topic: fin.payments_rails
+questions:
+  - id: q1
+    kind: multiple_choice
+    difficulty: 2
+    placement: true
+    prompt: "What's the difference between clearing and settlement?"
+    choices: ["Clearing exchanges and checks payment instructions; settlement actually moves money between banks", "They are the same thing", "Settlement happens before clearing", "Clearing is only for cards"]
+    answer: "Clearing exchanges and checks payment instructions; settlement actually moves money between banks"
+    explanation: "Banks first agree what is owed (clearing), then move the money, usually between Fed master accounts (settlement)."
+  - id: q2
+    kind: multiple_choice
+    difficulty: 2
+    placement: true
+    prompt: "A utility collects your bill each month by ACH from your checking account. What kind of payment is this?"
+    choices: ["Credit push", "Debit pull", "Wire transfer", "Instant payment"]
+    answer: "Debit pull"
+    explanation: "The payee's side originates the entry and pulls the money, so the payer's authorization is what must be protected."
+  - id: q3
+    kind: multiple_choice
+    difficulty: 3
+    placement: true
+    prompt: "For payroll direct deposit, which institution is the ODFI?"
+    choices: ["The employee's bank", "The employer's bank", "The Federal Reserve", "Nacha"]
+    answer: "The employer's bank"
+    explanation: "The originator (employer) sends entries through its bank, the originating depository financial institution. The employee's bank is the RDFI."
+  - id: q4
+    kind: multiple_choice
+    difficulty: 3
+    placement: true
+    prompt: "Which payment system does the Fed describe as real-time gross settlement where transfers are final and irrevocable once processed?"
+    choices: ["FedACH", "Fedwire Funds Service", "The card networks", "Same Day ACH"]
+    answer: "Fedwire Funds Service"
+    explanation: "Fedwire settles each payment individually and immediately, which is why business email compromise scams target wires."
+  - id: q5
+    kind: multiple_choice
+    difficulty: 3
+    placement: true
+    prompt: "What is the Same Day ACH per-payment limit now, and what will it be from September 17, 2027?"
+    choices: ["$100,000 now; $1 million later", "$1 million now; $10 million later", "$10 million now; no limit later", "$500,000 now; $1 million later"]
+    answer: "$1 million now; $10 million later"
+    explanation: "Nacha's members approved raising the Same Day ACH limit from $1 million to $10 million per payment, effective September 17, 2027."
+  - id: q6
+    kind: multiple_choice
+    difficulty: 2
+    prompt: "In the four-party card model, which party approves or declines a transaction?"
+    choices: ["The merchant", "The acquirer", "The issuer", "The card network"]
+    answer: "The issuer"
+    explanation: "The issuer is the cardholder's bank; it checks funds and fraud scores during authorization. The network routes the request."
+  - id: q7
+    kind: order
+    difficulty: 2
+    prompt: "Put the stages of a card payment in order."
+    choices: ["Authorization", "Clearing", "Settlement"]
+    answer: ["Authorization", "Clearing", "Settlement"]
+    explanation: "The issuer approves at the till, the merchant later submits final amounts, then funds move from issuers to acquirers."
+  - id: q8
+    kind: multiple_choice
+    difficulty: 3
+    prompt: "Why does EMV chip data captured from one transaction have little value to a criminal?"
+    choices: ["It is encrypted with the PIN", "Each transaction carries a one-time cryptogram, so it can't be replayed", "Chip cards have no card number", "The network deletes it after use"]
+    answer: "Each transaction carries a one-time cryptogram, so it can't be replayed"
+    explanation: "Magnetic-stripe data can be cloned and reused; the chip's per-transaction cryptogram stops simple replay."
+  - id: q9
+    kind: multiple_choice
+    difficulty: 2
+    prompt: "Which is true of both the RTP network and the FedNow Service?"
+    choices: ["They settle in batches overnight", "They run 24/7, are credit push, use ISO 20022 and allow up to $10 million per payment", "They support chargebacks like cards", "They only run on business days"]
+    answer: "They run 24/7, are credit push, use ISO 20022 and allow up to $10 million per payment"
+    explanation: "RTP (The Clearing House, 2017) and FedNow (Federal Reserve, July 20, 2023) are instant credit-push rails with ISO 20022 messages and $10 million limits."
+  - id: q10
+    kind: multiple_choice
+    difficulty: 3
+    prompt: "Which is a security benefit of ISO 20022 messages?"
+    choices: ["They are encrypted end to end by the standard", "Structured data improves sanctions screening and fraud analytics", "They remove the need for AML checks", "They make payments reversible"]
+    answer: "Structured data improves sanctions screening and fraud analytics"
+    explanation: "Tagged fields for names, addresses and purposes are machine-readable. The trade-off is more complex XML parsing to harden."
+  - id: q11
+    kind: short_answer
+    difficulty: 4
+    prompt: "Which Nacha return reason code can an RDFI use for an entry it believes is unauthorized or sent under False Pretenses? (Code only.)"
+    answer: "r17"
+    explanation: "Nacha's 2026 risk management rules let an RDFI return such an entry with R17, 'QUESTIONABLE' (or R06 at the ODFI's request)."
+  - id: q12
+    kind: multiple_choice
+    difficulty: 3
+    prompt: "A supplier's real email account asks you to send future payments to a new bank account. What is the best control?"
+    choices: ["Reply to the email to confirm", "Call the supplier back on a number already on file before changing anything", "Send a small test payment first", "Switch to a wire so it arrives faster"]
+    answer: "Call the supplier back on a number already on file before changing anything"
+    explanation: "The mailbox may be compromised, so verify out of band. This is the 'False Pretenses' vendor-impersonation scenario Nacha's 2026 rules target."

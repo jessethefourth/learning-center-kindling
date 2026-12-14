@@ -1,0 +1,89 @@
+topic: fin.markets_investing
+questions:
+  - id: q1
+    kind: multiple_choice
+    difficulty: 1
+    placement: true
+    prompt: "What does owning a share of stock mean?"
+    choices: ["You lent the company money", "You own a small part of the company", "You are insured against the company's losses", "You will be paid before the company's lenders"]
+    answer: "You own a small part of the company"
+    explanation: "A stock is equity ownership. Bonds are loans, and shareholders are paid last in a bankruptcy."
+  - id: q2
+    kind: multiple_choice
+    difficulty: 2
+    placement: true
+    prompt: "Market interest rates rise. What generally happens to the price of a fixed-rate bond you already own?"
+    choices: ["It rises", "It falls", "It stays the same", "It is converted to the new rate"]
+    answer: "It falls"
+    explanation: "Rates and fixed-rate bond prices move in opposite directions, which is interest rate risk."
+  - id: q3
+    kind: multiple_choice
+    difficulty: 2
+    placement: true
+    prompt: "What distinguishes an ETF from a traditional mutual fund?"
+    choices: ["An ETF holds only one stock", "An ETF trades on an exchange throughout the day", "An ETF is FDIC-insured", "An ETF cannot follow an index"]
+    answer: "An ETF trades on an exchange throughout the day"
+    explanation: "Mutual funds are priced once a day at NAV and bought from the fund; ETFs trade like stocks all day. Either can be an index fund."
+  - id: q4
+    kind: multiple_choice
+    difficulty: 2
+    placement: true
+    prompt: "Which statement about diversification matches the SEC's Investor.gov guidance?"
+    choices: ["It guarantees you won't lose money", "It can't guarantee against losses but can make them smaller", "It only matters for bonds", "It means holding one fund"]
+    answer: "It can't guarantee against losses but can make them smaller"
+    explanation: "Diversification improves the odds of smaller losses when markets fall; it doesn't remove risk."
+  - id: q5
+    kind: multiple_choice
+    difficulty: 3
+    placement: true
+    prompt: "Your brokerage firm is healthy but your stock fund falls 25%. Does SIPC cover the loss?"
+    choices: ["Yes, up to $500,000", "Yes, up to $250,000", "No, SIPC doesn't cover market losses", "Only if the fund is an ETF"]
+    answer: "No, SIPC doesn't cover market losses"
+    explanation: "SIPC protects customers when a member firm fails with assets missing ($500,000, including up to $250,000 cash). It never covers falling prices."
+  - id: q6
+    kind: multiple_choice
+    difficulty: 2
+    prompt: "Since May 28, 2024, when do most US securities trades settle?"
+    choices: ["The same day (T+0)", "One business day after the trade (T+1)", "Two business days after (T+2)", "Three business days after (T+3)"]
+    answer: "One business day after the trade (T+1)"
+    explanation: "The SEC shortened the standard settlement cycle from T+2 to T+1 with a compliance date of May 28, 2024."
+  - id: q7
+    kind: short_answer
+    difficulty: 2
+    prompt: "A fund's expense ratio is 0.20% and you hold $10,000. What is the yearly fee in dollars? (Number only.)"
+    answer: "20"
+    explanation: "10,000 × 0.002 = 20."
+  - id: q8
+    kind: short_answer
+    difficulty: 3
+    prompt: "A $10,000 portfolio is 50% stocks and 50% bonds. Stocks fall 20% and bonds gain 4%. What is it worth now, in dollars? (Number only.)"
+    answer: "9200"
+    explanation: "Stocks: 5,000 × 0.80 = 4,000. Bonds: 5,000 × 1.04 = 5,200. Total 9,200."
+  - id: q9
+    kind: multiple_choice
+    difficulty: 2
+    prompt: "What is the difference between a market order and a limit order?"
+    choices: ["A market order fills now at the best available price; a limit order fills only at your price or better", "A limit order always fills first", "A market order is only for bonds", "There is no difference"]
+    answer: "A market order fills now at the best available price; a limit order fills only at your price or better"
+    explanation: "A limit order protects your price but may never fill; a market order fills but the price can move."
+  - id: q10
+    kind: multiple_choice
+    difficulty: 3
+    prompt: "A stranger in a chat 'investment club' pushes a cheap, little-traded stock and asks for a screenshot of your account after you buy. What is most likely happening?"
+    choices: ["A legitimate research service", "A pump-and-dump or imposter scam", "A SIPC verification", "A required FINRA audit"]
+    answer: "A pump-and-dump or imposter scam"
+    explanation: "FINRA warns about 'investment group' imposter scams that hype thinly traded stocks; a screenshot request is a red flag. Disengage."
+  - id: q11
+    kind: multiple_choice
+    difficulty: 2
+    prompt: "Which free tool checks whether a broker is registered and has a disciplinary history?"
+    choices: ["FDIC BankFind", "FINRA BrokerCheck", "IC3", "EDGAR full-text search"]
+    answer: "FINRA BrokerCheck"
+    explanation: "BrokerCheck covers brokers; the SEC's Investment Adviser Public Disclosure site covers advisers. Call the firm on a number you find yourself."
+  - id: q12
+    kind: multiple_choice
+    difficulty: 3
+    prompt: "Holding all your money in one company's stock is most like which security weakness?"
+    choices: ["Least privilege", "A single point of failure", "Defence in depth", "Network segmentation"]
+    answer: "A single point of failure"
+    explanation: "One failure takes everything down. Diversification is the defence-in-depth answer."

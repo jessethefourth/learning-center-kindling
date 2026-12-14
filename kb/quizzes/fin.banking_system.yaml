@@ -1,0 +1,90 @@
+topic: fin.banking_system
+questions:
+  - id: q1
+    kind: multiple_choice
+    difficulty: 1
+    placement: true
+    prompt: "On a bank's balance sheet, what is your checking account balance?"
+    choices: ["An asset of the bank", "A liability of the bank", "Part of the bank's equity", "Off the balance sheet"]
+    answer: "A liability of the bank"
+    explanation: "The bank owes you that money on demand, so it's a liability. Your loan, by contrast, is the bank's asset."
+  - id: q2
+    kind: multiple_choice
+    difficulty: 2
+    placement: true
+    prompt: "A bank approves a $15,000 loan and credits it to the borrower's account. What happens to deposits at that moment?"
+    choices: ["They fall by $15,000", "They don't change", "They rise by $15,000", "They rise by $1,500"]
+    answer: "They rise by $15,000"
+    explanation: "Lending creates a new loan (asset) and a new deposit (liability) at the same time. Most money is created this way."
+  - id: q3
+    kind: multiple_choice
+    difficulty: 2
+    placement: true
+    prompt: "What is the FDIC's standard deposit insurance coverage?"
+    choices: ["$100,000 per account", "At least $250,000 per depositor, per insured bank, per ownership category", "$500,000 per customer, including $250,000 cash", "Unlimited for checking accounts"]
+    answer: "At least $250,000 per depositor, per insured bank, per ownership category"
+    explanation: "Each ownership category (single, joint, retirement and so on) is insured separately. $500,000 with $250,000 cash is SIPC, for brokerage firms."
+  - id: q4
+    kind: multiple_choice
+    difficulty: 2
+    placement: true
+    prompt: "Which of these is NOT covered by FDIC insurance, even if bought at an insured bank?"
+    choices: ["A savings account", "A certificate of deposit", "A mutual fund", "A money market deposit account"]
+    answer: "A mutual fund"
+    explanation: "Mutual funds, stocks, bonds, annuities, Treasury securities and crypto aren't deposits, so they aren't FDIC-insured."
+  - id: q5
+    kind: multiple_choice
+    difficulty: 3
+    placement: true
+    prompt: "A bank has plenty of good loans but can't meet a sudden wave of withdrawals. Which risk is this?"
+    choices: ["Credit risk", "Liquidity risk", "Interest rate risk", "Operational risk"]
+    answer: "Liquidity risk"
+    explanation: "Deposits can leave in minutes but loans can't be turned into cash quickly. A run can sink a solvent bank."
+  - id: q6
+    kind: short_answer
+    difficulty: 2
+    prompt: "A bank has $200 million in assets and $184 million in liabilities. What is its equity, in millions of dollars? (Number only.)"
+    answer: "16"
+    explanation: "Equity = assets − liabilities = 200 − 184 = 16, an 8% cushion."
+  - id: q7
+    kind: short_answer
+    difficulty: 2
+    placement: true
+    prompt: "How many voting members does the FOMC have? (Number only.)"
+    answer: "12"
+    explanation: "Seven governors, the New York Fed president, and four other Reserve Bank presidents on one-year rotations."
+  - id: q8
+    kind: multiple_choice
+    difficulty: 2
+    prompt: "What longer-run inflation rate does the FOMC aim for?"
+    choices: ["0 percent", "1 percent", "2 percent, measured by the PCE price index", "3 percent, measured by the CPI"]
+    answer: "2 percent, measured by the PCE price index"
+    explanation: "The FOMC's statement on longer-run goals names 2 percent inflation as measured by the annual change in the PCE price index."
+  - id: q9
+    kind: multiple_choice
+    difficulty: 3
+    prompt: "Which Fed tool is the emergency source of loans for a bank facing a run?"
+    choices: ["Interest on reserve balances", "The discount window", "Overnight reverse repos", "Reserve requirements"]
+    answer: "The discount window"
+    explanation: "The discount window lends to banks against collateral. IORB and ON RRP steer short-term rates; reserve requirements are 0 percent."
+  - id: q10
+    kind: multiple_choice
+    difficulty: 3
+    prompt: "What are the Fed's reserve requirement ratios today?"
+    choices: ["10 percent on checking accounts", "3 percent on all deposits", "0 percent, since March 2020", "They vary by bank size"]
+    answer: "0 percent, since March 2020"
+    explanation: "The Board cut reserve requirement ratios to zero effective March 26, 2020."
+  - id: q11
+    kind: multiple_choice
+    difficulty: 3
+    prompt: "Inflation is well above target. What would the FOMC typically do, and what happens to existing fixed-rate bonds?"
+    choices: ["Cut the target range; bond prices fall", "Raise the target range; bond prices fall", "Raise the target range; bond prices rise", "Cut the target range; bond prices are unchanged"]
+    answer: "Raise the target range; bond prices fall"
+    explanation: "Higher rates cool spending. Older bonds paying less become worth less, which is the interest rate risk banks carry."
+  - id: q12
+    kind: multiple_choice
+    difficulty: 3
+    prompt: "Why do fast mobile transfers and social media matter to a bank's liquidity?"
+    choices: ["They raise the FDIC limit", "They let depositors withdraw much faster when rumours spread", "They lower reserve requirements", "They have no effect on liquidity"]
+    answer: "They let depositors withdraw much faster when rumours spread"
+    explanation: "A run that once took days of queues can now happen in hours, so uptime, fraud controls and incident communications are part of liquidity defence."
