@@ -68,7 +68,7 @@ def test_list_endpoints(path: str):
 def test_certifications_keep_sources_and_dates():
     certs = {c["id"]: c for c in client.get("/api/certifications").json()}
     sec = certs["cert.comptia_security_plus"]
-    assert sec["verified_on"] == "2026-12-10"
+    assert sec["verified_on"] >= "2026-12-10"  # an ISO date, rechecked by /refresh-certs
     assert sec["sources"]
 
 

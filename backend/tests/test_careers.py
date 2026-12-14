@@ -163,7 +163,7 @@ def test_cert_objectives_lists_the_official_outline(client):
 @pytest.mark.parametrize(
     ("cert_id", "status"),
     [
-        ("cert.comptia_cysa_plus", 404),
+        ("cert.comptia_linux_plus", 404),  # a cert with no exam outline loaded
         ("cert.nope", 404),
         ("not-a-cert", 422),
         ("cert.x;drop", 422),

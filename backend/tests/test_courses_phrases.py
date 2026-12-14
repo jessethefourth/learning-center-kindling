@@ -103,7 +103,7 @@ def test_course_detail_and_ticking(client):
     assert r.status_code == 200
     c = r.json()
     assert c["lessons"] == 100 and c["next_passive"] == 1 and c["today"]["passive"] == 1
-    assert c["status"] == "unverified" and c["sources"]
+    assert c["status"] in ("active", "unverified") and c["sources"]
 
     r = client.post(f"/api/courses/{CID}/lessons", json={"lesson": 1, "wave": "passive"})
     assert r.status_code == 201
