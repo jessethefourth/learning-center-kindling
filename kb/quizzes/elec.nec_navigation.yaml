@@ -1,0 +1,90 @@
+topic: elec.nec_navigation
+questions:
+  - id: q1
+    kind: short_answer
+    difficulty: 1
+    placement: true
+    prompt: "The National Electrical Code is published as NFPA standard number what?"
+    answer: "70"
+    explanation: "The NEC is NFPA 70, published by the National Fire Protection Association and revised every three years."
+  - id: q2
+    kind: multiple_choice
+    difficulty: 2
+    placement: true
+    prompt: "When does a new NEC edition become enforceable in a town?"
+    choices: ["As soon as NFPA publishes it", "When the jurisdiction adopts it", "Only after Congress passes it", "Never; the NEC is only advice"]
+    answer: "When the jurisdiction adopts it"
+    explanation: "The NEC is a model code. A state or local government adopts an edition (sometimes with amendments), and the AHJ enforces it."
+  - id: q3
+    kind: multiple_choice
+    difficulty: 2
+    placement: true
+    prompt: "Who issues electrician licenses in Pennsylvania?"
+    choices: ["The Pennsylvania Department of Labor & Industry, statewide", "NFPA", "Each municipality sets its own licensing", "The IBEW"]
+    answer: "Each municipality sets its own licensing"
+    explanation: "Pennsylvania has no statewide electrician license. Cities such as Philadelphia and Pittsburgh set their own license types and exams, and licenses don't transfer between them."
+  - id: q4
+    kind: multiple_choice
+    difficulty: 2
+    placement: true
+    prompt: "Which NEC chapters apply generally to all installations?"
+    choices: ["Chapters 1-4", "Chapters 5-7", "Chapter 8 only", "Chapter 9 only"]
+    answer: "Chapters 1-4"
+    explanation: "Chapters 1-4 are the general rules. Chapters 5-7 supplement or modify them for special occupancies, equipment and conditions."
+  - id: q5
+    kind: multiple_choice
+    difficulty: 3
+    prompt: "When does a Chapter 9 table apply?"
+    choices: ["Always, to every installation", "Only where a rule in an earlier chapter refers to it", "Only in hazardous locations", "Never; it's informative"]
+    answer: "Only where a rule in an earlier chapter refers to it"
+    explanation: "Chapter 9's tables (such as conduit fill data) are used only when a preceding rule sends you there."
+  - id: q6
+    kind: multiple_choice
+    difficulty: 3
+    placement: true
+    prompt: "What is the status of an Informational Note in the NEC?"
+    choices: ["A mandatory requirement", "An exception to the rule above it", "Explanatory material that isn't enforceable", "A rule that applies only in Chapter 8"]
+    answer: "Explanatory material that isn't enforceable"
+    explanation: "Informational notes explain or point to other documents. The enforceable requirement is the rule text itself."
+  - id: q7
+    kind: multiple_choice
+    difficulty: 3
+    prompt: "An exception is printed directly after a section in Article 300. What does it change?"
+    choices: ["Every rule in Chapter 3", "Only the rule it follows", "Any rule the installer chooses", "Only rules in Chapter 9"]
+    answer: "Only the rule it follows"
+    explanation: "An exception modifies only the rule it's attached to, and only when its conditions are met."
+  - id: q8
+    kind: multiple_choice
+    difficulty: 2
+    prompt: "Which wording marks an option rather than a requirement?"
+    choices: ["shall", "shall not", "shall be permitted", "must"]
+    answer: "shall be permitted"
+    explanation: "\"Shall\" and \"shall not\" are mandatory. \"Shall be permitted\" allows something without requiring it."
+  - id: q9
+    kind: multiple_choice
+    difficulty: 3
+    prompt: "In the 2023 NEC, where are nearly all definitions collected?"
+    choices: ["Article 90", "Article 100", "Article 110", "Annex A"]
+    answer: "Article 100"
+    explanation: "The 2023 edition moved definitions into Article 100. Article 90 is the introduction; Article 110 holds general requirements."
+  - id: q10
+    kind: multiple_choice
+    difficulty: 4
+    prompt: "A 2020 study guide sends you to Article 220 for a dwelling load calculation, but you're using the 2026 NEC. Where should you look?"
+    choices: ["Article 120", "Article 210", "Article 725", "Chapter 9, Table 1"]
+    answer: "Article 120"
+    explanation: "The 2026 edition renumbered load calculations from Article 220 to Article 120, which is why you always note the edition."
+  - id: q11
+    kind: order
+    difficulty: 3
+    prompt: "Put the NEC lookup steps in order."
+    choices: ["Name the keyword", "Find the article (index or contents)", "Read the scope and the right Part", "Read the rule, its exceptions and any table", "Check Chapter 5-7 modifiers"]
+    answer: ["Name the keyword", "Find the article (index or contents)", "Read the scope and the right Part", "Read the rule, its exceptions and any table", "Check Chapter 5-7 modifiers"]
+    explanation: "Translate the question into a code keyword, locate the article, confirm scope, read the rule with everything attached, then check whether a special chapter changes it."
+  - id: q12
+    kind: multiple_choice
+    difficulty: 4
+    prompt: "In the 2023 NEC, which article covers Class 2 and Class 3 power-limited circuits such as doorbells and thermostats?"
+    choices: ["Article 680", "Article 724", "Article 725", "Article 805"]
+    answer: "Article 725"
+    explanation: "2023 split the old Article 725: Class 1 moved to 724, cables to 722, and 725 now covers Class 2 and Class 3. 680 is pools; 805 is communications circuits."

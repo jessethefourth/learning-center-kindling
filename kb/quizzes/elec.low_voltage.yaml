@@ -1,0 +1,88 @@
+topic: elec.low_voltage
+questions:
+  - id: q1
+    kind: multiple_choice
+    difficulty: 2
+    placement: true
+    prompt: "What makes a circuit Class 2?"
+    choices: ["It uses Cat6 cable", "It's fed by a listed power source that limits the energy it can deliver", "It runs at exactly 24 V", "It's installed by a BICSI technician"]
+    answer: "It's fed by a listed power source that limits the energy it can deliver"
+    explanation: "The safety comes from the source: a listed Class 2 transformer or power supply caps the energy, so faults are unlikely to cause fire or dangerous shock."
+  - id: q2
+    kind: multiple_choice
+    difficulty: 2
+    placement: true
+    prompt: "Which thermostat wire supplies constant power but doesn't call for heat, cooling or fan?"
+    choices: ["R", "W", "G", "C"]
+    answer: "C"
+    explanation: "C (common) completes the 24 V circuit so a smart thermostat has steady power. W calls for heat, Y for cooling, G for the fan; R is the supply."
+  - id: q3
+    kind: multiple_choice
+    difficulty: 3
+    placement: true
+    prompt: "Why must Class 2 wiring be kept separate from power wiring?"
+    choices: ["To reduce Wi-Fi interference", "So a fault on the power side can't put dangerous voltage onto low-voltage wiring", "Because Class 2 cable is always fiber", "Separation is only a cosmetic preference"]
+    answer: "So a fault on the power side can't put dangerous voltage onto low-voltage wiring"
+    explanation: "Class 2 wiring is lighter because its source is limited. If power conductors could contact it, that protection would be lost."
+  - id: q4
+    kind: multiple_choice
+    difficulty: 3
+    prompt: "An alarm zone triggers when its sensor wire is cut. Why?"
+    choices: ["The panel only reacts to cut wires", "The loop is supervised: any change from its normal state trips the zone", "Cutting the wire sends a radio signal", "It's a fault in the panel"]
+    answer: "The loop is supervised: any change from its normal state trips the zone"
+    explanation: "Supervised loops mean an intruder can't silently disable a sensor by cutting its wire, the same idea as tamper detection in security."
+  - id: q5
+    kind: multiple_choice
+    difficulty: 3
+    prompt: "In the 2023 NEC, which article covers fire alarm systems?"
+    choices: ["Article 725", "Article 760", "Article 800", "Article 680"]
+    answer: "Article 760"
+    explanation: "Fire alarm systems are life-safety systems with their own article (760) and standard (NFPA 72), separate from ordinary Class 2 circuits."
+  - id: q6
+    kind: short_answer
+    difficulty: 2
+    placement: true
+    prompt: "In a copper structured cabling channel, what is the maximum length in meters of the horizontal permanent link?"
+    answer: "90"
+    explanation: "Up to 90 m of installed cable plus up to 10 m of patch and equipment cords gives the 100 m channel."
+  - id: q7
+    kind: multiple_choice
+    difficulty: 2
+    prompt: "How much power is guaranteed to reach the device on an 802.3at (PoE+) port?"
+    choices: ["12.95 W", "15.4 W", "25.5 W", "30 W"]
+    answer: "25.5 W"
+    explanation: "The port (PSE) sends up to 30 W; after cable losses 25.5 W is guaranteed at the powered device. 15.4 W / 12.95 W are the 802.3af figures."
+  - id: q8
+    kind: short_answer
+    difficulty: 3
+    prompt: "A switch has a 370 W PoE budget. How many PoE+ ports can draw their full 30 W at the same time?"
+    answer: "12"
+    explanation: "370 / 30 = 12.33, so 12 ports at full power (360 W), with 10 W left."
+  - id: q9
+    kind: multiple_choice
+    difficulty: 4
+    prompt: "6 ports send 15.4 W each and 2 ports send 30 W each. Which is the smallest switch PoE budget that covers them all at maximum?"
+    choices: ["120 W", "150 W", "190 W", "92 W"]
+    answer: "190 W"
+    explanation: "6 x 15.4 = 92.4 W, plus 2 x 30 = 60 W, totals 152.4 W. 150 W is just short; 190 W fits with 37.6 W of headroom."
+  - id: q10
+    kind: multiple_choice
+    difficulty: 2
+    prompt: "Network cable will run above a drop ceiling used for return air. Which listing does it need?"
+    choices: ["CM (general purpose)", "CMR (riser)", "CMP (plenum)", "Any outdoor cable"]
+    answer: "CMP (plenum)"
+    explanation: "Air-handling spaces need plenum-rated (CMP) cable, whose jacket resists flame and makes less smoke."
+  - id: q11
+    kind: multiple_choice
+    difficulty: 3
+    prompt: "Which describes the BICSI Installer 1 (INST1) exam?"
+    choices: ["A written test only, after 2 years of experience", "Hands-on tasks plus a written multiple-choice test, both required", "An online quiz with no hands-on part", "A state license exam for Pennsylvania"]
+    answer: "Hands-on tasks plus a written multiple-choice test, both required"
+    explanation: "INST1 is an entry-level certificate with two parts that must both be passed; BICSI requires no prior experience to sit it. It is not a license."
+  - id: q12
+    kind: multiple_choice
+    difficulty: 3
+    prompt: "In a PoE link, which device is the PSE?"
+    choices: ["The IP camera", "The switch or midspan injector", "The patch panel", "The cable tester"]
+    answer: "The switch or midspan injector"
+    explanation: "PSE = power sourcing equipment (switch or injector). The camera, AP or phone is the PD (powered device)."
