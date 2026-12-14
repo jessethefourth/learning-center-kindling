@@ -1,0 +1,142 @@
+topic: sec.reporting_communication
+questions:
+  - id: q1
+    objective: "cert.comptia_cysa_plus:4.1"
+    kind: multiple_choice
+    difficulty: 3
+    placement: true
+    prompt: "Finding A is CVSS 9.8 with an EPSS of 0.01 on an isolated lab host. Finding B is CVSS 7.5, listed in CISA's KEV catalog, on an internet-facing VPN gateway. Which should the action plan fix first?"
+    choices:
+      - "Finding B: it is known to be exploited and is exposed to the internet"
+      - "Finding A: the higher CVSS score always wins"
+      - "Both at the same time, because both are rated High or above"
+      - "Neither until the next quarterly scan confirms them"
+    answer: "Finding B: it is known to be exploited and is exposed to the internet"
+    explanation: "Mature programs combine CVSS with exploitation evidence (KEV, EPSS) and asset context. A confirmed-exploited flaw on an exposed gateway outranks a severe but unlikely-to-be-exploited flaw on an isolated host."
+  - id: q2
+    objective: "cert.comptia_cysa_plus:4.1"
+    kind: multiple_choice
+    difficulty: 3
+    placement: true
+    prompt: "A manufacturer's medical imaging system has a critical vulnerability, but only the vendor may install updates and its next release is months away. Which inhibitor to remediation is this, and what is the best interim action?"
+    choices:
+      - "Proprietary system; apply compensating controls such as network segmentation and restricted access"
+      - "Degrading functionality; patch it anyway and accept the outage"
+      - "Organizational governance; wait for the change board"
+      - "Legacy system; remove it from the scan scope"
+    answer: "Proprietary system; apply compensating controls such as network segmentation and restricted access"
+    explanation: "When the vendor controls patching, the report names the inhibitor and reduces risk another way, with a documented, time-limited exception."
+  - id: q3
+    objective: "cert.comptia_cysa_plus:4.1"
+    kind: multiple_choice
+    difficulty: 2
+    prompt: "The board asks whether the vulnerability program is improving. Which report element answers this best?"
+    choices:
+      - "Trend of open critical findings and SLO compliance over the last six months"
+      - "The full list of 6,000 raw scanner findings"
+      - "The CVSS vector string of each finding"
+      - "The scanner's plugin version"
+    answer: "Trend of open critical findings and SLO compliance over the last six months"
+    explanation: "Executives need trends and decisions; raw findings and vector strings belong in technical appendices for system owners."
+  - id: q4
+    objective: "cert.comptia_cysa_plus:4.1"
+    kind: multiple_choice
+    difficulty: 2
+    prompt: "What does EPSS estimate for a CVE?"
+    choices:
+      - "The probability it will be exploited in the wild in the next 30 days"
+      - "Its technical severity from 0.0 to 10.0"
+      - "Whether CISA has confirmed exploitation"
+      - "How much it costs to remediate"
+    answer: "The probability it will be exploited in the wild in the next 30 days"
+    explanation: "FIRST's Exploit Prediction Scoring System gives a 0 to 1 probability, updated daily. Severity is CVSS; confirmed exploitation is CISA KEV."
+  - id: q5
+    objective: "cert.comptia_cysa_plus:4.1"
+    kind: multiple_choice
+    difficulty: 3
+    prompt: "A scan shows a low-severity TLS configuration issue on a server in PCI DSS scope that causes the external scan requirement to fail. How should it be reported?"
+    choices:
+      - "As a compliance finding mapped to the requirement, with its deadline"
+      - "Suppressed, because its CVSS score is low"
+      - "Only in next year's audit"
+      - "As a false positive"
+    answer: "As a compliance finding mapped to the requirement, with its deadline"
+    explanation: "Compliance findings carry audit consequences regardless of technical severity, so they're tracked against the requirement they fail."
+  - id: q6
+    objective: "cert.comptia_cysa_plus:4.1"
+    kind: multiple_choice
+    difficulty: 2
+    prompt: "A patch fixes a critical flaw but would disable a reporting feature the finance team relies on every day. Which inhibitor to remediation is this?"
+    choices: ["Degrading functionality", "Memorandum of understanding", "Legacy system", "Business process interruption"]
+    answer: "Degrading functionality"
+    explanation: "The fix breaks something the business needs. Business process interruption is about downtime (such as a reboot on a 24/7 line); MOUs and SLAs are agreements that restrict changes."
+  - id: q7
+    objective: "cert.comptia_cysa_plus:4.2"
+    kind: multiple_choice
+    difficulty: 3
+    placement: true
+    prompt: "The IR team suspects an attacker has domain admin rights and access to the corporate email tenant. How should the team coordinate the response?"
+    choices:
+      - "Out-of-band: a separate chat or phone bridge, sharing details on a need-to-know basis"
+      - "A company-wide email explaining the incident"
+      - "The usual Teams channel, but with a new name"
+      - "Post updates on the public status page"
+    answer: "Out-of-band: a separate chat or phone bridge, sharing details on a need-to-know basis"
+    explanation: "Operational security awareness: assume the attacker can read compromised channels, and limit detail to those working the incident so they aren't tipped off."
+  - id: q8
+    objective: "cert.comptia_cysa_plus:4.2"
+    kind: multiple_choice
+    difficulty: 2
+    placement: true
+    prompt: "Which sentence best opens an executive summary of an incident?"
+    choices:
+      - "An attacker used a stolen employee password to reach one file server; access is blocked and we expect to know by 18:00 whether customer files were copied."
+      - "At 09:14:07 UTC, 203.0.113.50 authenticated via SSL VPN using NTLM credentials."
+      - "The SOC followed playbook IR-07 steps 1 through 14."
+      - "Threat actor leveraged T1078 for initial access."
+    answer: "An attacker used a stolen employee password to reach one file server; access is blocked and we expect to know by 18:00 whether customer files were copied."
+    explanation: "Executive summaries lead with what happened, impact and status in plain business language. Timestamps, IPs and technique IDs belong in the technical sections."
+  - id: q9
+    objective: "cert.comptia_cysa_plus:4.2"
+    kind: multiple_choice
+    difficulty: 2
+    prompt: "An analyst ends a shift in the middle of an active incident. What must the handover include?"
+    choices:
+      - "Open incidents and status, actions taken, pending tasks with owners, and what's being watched"
+      - "Only the ticket number"
+      - "The analyst's personal opinion of who the attacker is"
+      - "A copy of the full SIEM database"
+    answer: "Open incidents and status, actions taken, pending tasks with owners, and what's being watched"
+    explanation: "A good handover prevents duplicated work and dropped threads; the ticket alone rarely captures pending actions and context."
+  - id: q10
+    objective: "cert.comptia_cysa_plus:4.2"
+    kind: multiple_choice
+    difficulty: 3
+    prompt: "Over a year, a SOC's mean time to detect (MTTD) dropped from 30 days to 4 days. What does this show?"
+    choices:
+      - "Attacks are being noticed much sooner after they begin"
+      - "Incidents are being closed faster after detection"
+      - "There are fewer incidents"
+      - "The false-positive rate dropped"
+    answer: "Attacks are being noticed much sooner after they begin"
+    explanation: "MTTD measures the gap from malicious activity to detection. Closing faster after detection is mean time to respond or recover; it says nothing about incident counts or false positives."
+  - id: q11
+    objective: "cert.comptia_cysa_plus:4.2"
+    kind: multiple_choice
+    difficulty: 3
+    prompt: "After an intrusion is closed, the SOC writes a report listing the attacker's TTPs as ATT&CK IDs, the IoC hashes and domains, and the new detection rules, for other analysts and detection engineers. What kind of report is this?"
+    choices: ["Internal threat intelligence report", "Executive summary", "Risk scorecard", "Shift handover"]
+    answer: "Internal threat intelligence report"
+    explanation: "Internal threat intel reports share TTPs, IoCs and defensive recommendations with a technical internal audience."
+  - id: q12
+    objective: "cert.comptia_cysa_plus:4.2"
+    kind: multiple_choice
+    difficulty: 3
+    prompt: "Why should the IR plan define written criteria for declaring an incident, and why record the declaration time?"
+    choices:
+      - "Declaration activates the team and playbooks, and legal notification clocks may run from when the organization became aware"
+      - "So that analysts can avoid ever escalating"
+      - "Because declared incidents must always be reported to the media"
+      - "Because only declared incidents need evidence handling"
+    answer: "Declaration activates the team and playbooks, and legal notification clocks may run from when the organization became aware"
+    explanation: "Clear criteria stop analysts hesitating, and deadlines such as GDPR's 72 hours or the SEC's four business days run from awareness or a materiality determination, so the record matters."

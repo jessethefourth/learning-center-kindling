@@ -1,8 +1,10 @@
 ---
-id: lesson.sec_incident_response
+id: lesson.sec_incident_response.part1
 topic: sec.incident_response
+part: 1
 title: "Incident response: the lifecycle and preserving evidence"
 est_minutes: 45
+objectives: [cert.comptia_security_plus:4.7, cert.comptia_cysa_plus:3.2]
 sources:
   - https://csrc.nist.gov/pubs/sp/800/61/r2/final
   - https://csrc.nist.gov/pubs/sp/800/61/r3/final

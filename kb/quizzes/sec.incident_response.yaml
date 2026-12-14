@@ -1,6 +1,7 @@
 topic: sec.incident_response
 questions:
   - id: q1
+    objective: "cert.comptia_cysa_plus:3.2"
     kind: order
     difficulty: 3
     placement: true
@@ -9,6 +10,7 @@ questions:
     answer: ["Preparation", "Detection and analysis", "Containment", "Eradication", "Recovery", "Lessons learned"]
     explanation: "Prepare before anything happens, then detect and analyze, contain, eradicate, recover, and learn."
   - id: q2
+    objective: "cert.comptia_security_plus:4.7"
     kind: multiple_choice
     difficulty: 3
     placement: true
@@ -21,6 +23,7 @@ questions:
     answer: "Memory is the most volatile evidence and would be lost"
     explanation: "Order of volatility (RFC 3227): capture memory and live state before anything that destroys them. Isolate it from the network instead."
   - id: q3
+    objective: "cert.comptia_cysa_plus:3.3"
     kind: multiple_choice
     difficulty: 3
     placement: true
@@ -29,6 +32,7 @@ questions:
     answer: "A matching hash (e.g. SHA-256) taken at collection and later"
     explanation: "Any change to the data changes the hash; dates and sizes are easy to alter."
   - id: q4
+    objective: "cert.comptia_security_plus:4.7"
     kind: multiple_choice
     difficulty: 2
     prompt: "What is a chain of custody?"
@@ -40,6 +44,7 @@ questions:
     answer: "A record of who handled the evidence, when, and what they did"
     explanation: "Without it, evidence can be challenged as possibly tampered with."
   - id: q5
+    objective: "cert.comptia_cysa_plus:3.2"
     kind: multiple_choice
     difficulty: 2
     prompt: "Which activity belongs in the Preparation phase?"
@@ -47,9 +52,97 @@ questions:
     answer: "Testing offline backups and keeping a contact list"
     explanation: "Preparation happens before an incident; the others are recovery, containment and lessons learned."
   - id: q6
+    objective: "cert.comptia_cysa_plus:3.3"
     kind: multiple_choice
     difficulty: 3
     prompt: "Ransomware is spreading from one workstation. What is the best first containment step?"
     choices: ["Reinstall the operating system", "Disconnect it from the network while leaving it powered on", "Pay the ransom", "Delete the encrypted files"]
     answer: "Disconnect it from the network while leaving it powered on"
     explanation: "Isolation stops the spread and keeps volatile evidence; eradication and recovery come later."
+  - id: q7
+    objective: "cert.comptia_cysa_plus:3.1"
+    kind: multiple_choice
+    difficulty: 3
+    placement: true
+    prompt: "An analyst takes the C2 domain from one intrusion, finds two other malware samples that used it, and from those identifies a second targeted company. Which framework names this technique?"
+    choices:
+      - "Diamond Model of Intrusion Analysis, pivoting between features"
+      - "Cyber Kill Chain, breaking the chain at delivery"
+      - "MITRE ATT&CK, mapping sub-techniques"
+      - "NIST SP 800-61, the containment strategy"
+    answer: "Diamond Model of Intrusion Analysis, pivoting between features"
+    explanation: "The Diamond Model's four features (adversary, capability, infrastructure, victim) let an analyst pivot from one known corner (the domain, infrastructure) to others (capability, then victim)."
+  - id: q8
+    objective: "cert.comptia_cysa_plus:3.1"
+    kind: multiple_choice
+    difficulty: 2
+    prompt: "Malware is installed but an egress firewall rule stops it from reaching the attacker's server for instructions. At which Cyber Kill Chain stage was the attack broken?"
+    choices: ["Weaponization", "Delivery", "Command and control", "Reconnaissance"]
+    answer: "Command and control"
+    explanation: "Installation already succeeded; blocking the call home breaks the command and control (C2) stage, so actions on objectives can't follow."
+  - id: q9
+    objective: "cert.comptia_cysa_plus:3.1"
+    kind: multiple_choice
+    difficulty: 3
+    prompt: "In MITRE ATT&CK, what is the difference between a tactic and a technique?"
+    choices:
+      - "A tactic is the adversary's goal (why); a technique is how they achieve it"
+      - "A tactic is a specific group's tool; a technique is a CVE"
+      - "Tactics are ordered stages that must happen in sequence; techniques are optional"
+      - "Tactics apply only to cloud; techniques apply only to endpoints"
+    answer: "A tactic is the adversary's goal (why); a technique is how they achieve it"
+    explanation: "Tactics such as Persistence or Credential Access are goals; techniques like T1059 Command and Scripting Interpreter are the methods. Procedures describe how a particular group used them. Unlike the Kill Chain, tactics aren't a strict sequence."
+  - id: q10
+    objective: "cert.comptia_cysa_plus:3.3"
+    kind: multiple_choice
+    difficulty: 2
+    prompt: "A SIEM alert arrives with only a source IP. A rule automatically adds the asset owner, the host's criticality and the IP's threat-intel reputation before an analyst sees it. What is this called?"
+    choices: ["Enrichment", "Eradication", "Normalization of time zones", "Chain of custody"]
+    answer: "Enrichment"
+    explanation: "Enrichment (augmentation) adds context from inventories, directories and threat intel so triage is faster and more accurate."
+  - id: q11
+    objective: "cert.comptia_cysa_plus:3.3"
+    kind: multiple_choice
+    difficulty: 3
+    placement: true
+    prompt: "Two incidents are confirmed at the same time: defacement of an internal wiki page, and exfiltration of employee Social Security numbers from the HR database. How should the analyst prioritize?"
+    choices:
+      - "HR exfiltration first: its information impact (privacy breach) is higher"
+      - "Wiki first: it was reported first"
+      - "Wiki first: defacement is visible to more employees"
+      - "Treat them equally and work them in parallel with one analyst"
+    answer: "HR exfiltration first: its information impact (privacy breach) is higher"
+    explanation: "Prioritize by impact, not arrival order. NIST SP 800-61 Rev. 2 rates functional, information and recoverability impact; a privacy breach of regulated data outranks a low-impact defacement."
+  - id: q12
+    objective: "cert.comptia_cysa_plus:3.3"
+    kind: multiple_choice
+    difficulty: 2
+    placement: true
+    prompt: "Management wants a low-cost way to check whether department heads know who is authorized to take a production server offline during an incident. Which exercise fits best?"
+    choices: ["Tabletop exercise", "Full-scale red team engagement", "Vulnerability scan", "Disaster recovery failover test"]
+    answer: "Tabletop exercise"
+    explanation: "A tabletop walks people through a scenario in discussion; it's cheap and good at exposing gaps in roles and decision authority."
+  - id: q13
+    objective: "cert.comptia_security_plus:4.7"
+    kind: multiple_choice
+    difficulty: 3
+    prompt: "A company processing EU residents' data confirms a personal data breach that poses a risk to them. Under GDPR Article 33, when should it notify the supervisory authority?"
+    choices:
+      - "Without undue delay and, where feasible, within 72 hours of becoming aware"
+      - "Within 30 days of the breach"
+      - "Only after the investigation is fully complete"
+      - "Within four business days of determining materiality"
+    answer: "Without undue delay and, where feasible, within 72 hours of becoming aware"
+    explanation: "GDPR Article 33 sets the 72-hour target. Four business days after a materiality determination is the US SEC Form 8-K rule for public companies, a different obligation."
+  - id: q14
+    objective: "cert.comptia_cysa_plus:3.3"
+    kind: multiple_choice
+    difficulty: 3
+    prompt: "A compromised server has been patched and the malware removed. What should happen before it is released from isolation?"
+    choices:
+      - "Verify the remediation (clean scans, no persistence or beaconing) and get the system owner's sign-off"
+      - "Release it immediately so the business can use it"
+      - "Hold the lessons-learned meeting"
+      - "Delete the forensic images to free storage"
+    answer: "Verify the remediation (clean scans, no persistence or beaconing) and get the system owner's sign-off"
+    explanation: "Remediation is followed by verification, then release with heightened monitoring. Lessons learned comes after recovery, and evidence must be retained per policy and any legal hold."
