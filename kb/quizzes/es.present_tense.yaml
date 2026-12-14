@@ -1,0 +1,91 @@
+topic: es.present_tense
+questions:
+  - id: q1
+    kind: multiple_choice
+    difficulty: 2
+    placement: true
+    prompt: "You're talking to two Spanish friends in Madrid. '¿De dónde ___?' (ser)"
+    choices: ["sois", "son", "soís", "eres"]
+    answer: "sois"
+    explanation: "Vosotros is the informal plural in Spain; ser gives 'sois' (no accent, it's one syllable). 'Son' would be ustedes (formal in Spain)."
+  - id: q2
+    kind: multiple_choice
+    difficulty: 2
+    placement: true
+    prompt: "Which is the correct 'yo' form of conocer?"
+    choices: ["conozco", "conoco", "conozo", "conosco"]
+    answer: "conozco"
+    explanation: "Verbs ending in -cer/-cir after a vowel take -zco in the yo form: conozco, conduzco, ofrezco."
+  - id: q3
+    kind: multiple_choice
+    difficulty: 3
+    placement: true
+    prompt: "Nosotros no ___ dormir con tanto ruido. (poder)"
+    choices: ["podemos", "puedemos", "pudemos", "puedamos"]
+    answer: "podemos"
+    explanation: "Poder is an o→ue boot verb, but nosotros and vosotros keep the original stem: podemos, podéis."
+  - id: q4
+    kind: multiple_choice
+    difficulty: 3
+    placement: true
+    prompt: "¿Dónde ___ el concierto de esta noche?"
+    choices: ["es", "está", "hay", "estás"]
+    answer: "es"
+    explanation: "The place where an event takes place uses ser. Estar is for the location of people and things (¿Dónde está el museo?)."
+  - id: q5
+    kind: multiple_choice
+    difficulty: 3
+    placement: true
+    prompt: "How would a Spaniard most naturally say 'I've been living in Valencia for two years'?"
+    choices: ["Vivo en Valencia desde hace dos años", "He estado viviendo en Valencia por dos años", "Viví en Valencia dos años", "Estoy vivido en Valencia dos años"]
+    answer: "Vivo en Valencia desde hace dos años"
+    explanation: "Spanish uses the present for an action that started in the past and is still going: vivo... desde hace, llevo dos años viviendo, hace dos años que vivo."
+  - id: q6
+    kind: multiple_choice
+    difficulty: 2
+    prompt: "A mí me ___ las aceitunas. (gustar)"
+    choices: ["gustan", "gusto", "gusta", "gustas"]
+    answer: "gustan"
+    explanation: "With gustar the thing liked is the subject. 'Las aceitunas' is plural, so 'gustan'."
+  - id: q7
+    kind: multiple_choice
+    difficulty: 2
+    prompt: "Which sentence means 'The soup is cold (right now)'?"
+    choices: ["La sopa está fría", "La sopa es fría", "La sopa hay fría", "La sopa está frío"]
+    answer: "La sopa está fría"
+    explanation: "A temporary state uses estar, and the adjective agrees with 'la sopa' (feminine): fría."
+  - id: q8
+    kind: multiple_choice
+    difficulty: 3
+    prompt: "Mi hermana ___ la cuenta. (pedir)"
+    choices: ["pide", "pede", "piede", "pida"]
+    answer: "pide"
+    explanation: "Pedir is an e→i verb: pido, pides, pide, pedimos, pedís, piden. 'Pida' is subjunctive."
+  - id: q9
+    kind: multiple_choice
+    difficulty: 3
+    prompt: "What does 'Estoy listo' mean?"
+    choices: ["I'm ready", "I'm clever", "I'm finished forever", "I'm on the list"]
+    answer: "I'm ready"
+    explanation: "Listo with estar = ready; with ser (soy listo) = clever."
+  - id: q10
+    kind: multiple_choice
+    difficulty: 2
+    prompt: "Choose the correct sentence: 'I'm going to get up early.'"
+    choices: ["Me voy a levantar temprano", "Voy a me levantar temprano", "Voy me a levantar temprano", "Voy levantarme a temprano"]
+    answer: "Me voy a levantar temprano"
+    explanation: "The pronoun goes before the conjugated verb (me voy a levantar) or attached to the infinitive (voy a levantarme), never between them."
+  - id: q11
+    kind: multiple_choice
+    difficulty: 3
+    prompt: "What is the gerund of 'leer'?"
+    choices: ["leyendo", "leiendo", "leendo", "leando"]
+    answer: "leyendo"
+    explanation: "An unstressed i between two vowels becomes y: leyendo, oyendo, cayendo, yendo (ir)."
+  - id: q12
+    kind: multiple_choice
+    difficulty: 2
+    prompt: "A waiter in a Madrid bar speaks informally to a table of three young friends. Which question fits?"
+    choices: ["¿Qué tomáis?", "¿Qué toman ustedes, señores?", "¿Qué tomas?", "¿Qué tomamos?"]
+    answer: "¿Qué tomáis?"
+    explanation: "In Spain, tú and vosotros are common in bars, especially with young customers. Ustedes is the formal plural there; tomas is singular."

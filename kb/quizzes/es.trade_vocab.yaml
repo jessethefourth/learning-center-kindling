@@ -1,0 +1,90 @@
+topic: es.trade_vocab
+questions:
+  - id: q1
+    kind: multiple_choice
+    difficulty: 2
+    placement: true
+    prompt: "In Spain, what is 'el hormigón'?"
+    choices: ["concrete", "drywall", "scaffolding", "a hammer drill"]
+    answer: "concrete"
+    explanation: "Spain says hormigón; on US job sites and in much of Latin America you'll hear concreto."
+  - id: q2
+    kind: multiple_choice
+    difficulty: 2
+    placement: true
+    prompt: "A coworker from Mexico asks for 'el desarmador'. What does a Spaniard call it?"
+    choices: ["el destornillador", "el taladro", "los alicates", "el martillo"]
+    answer: "el destornillador"
+    explanation: "Desarmador is the Mexican word for a screwdriver; Spain uses destornillador."
+  - id: q3
+    kind: multiple_choice
+    difficulty: 2
+    placement: true
+    prompt: "What does '¡Aguas!' mean when shouted on a US job site?"
+    choices: ["Watch out!", "Bring water!", "Turn the water off!", "Break time!"]
+    answer: "Watch out!"
+    explanation: "¡Aguas! is Mexican slang for 'watch out', common on US sites. In Spain you'd hear ¡Cuidado! or ¡Ojo!"
+  - id: q4
+    kind: multiple_choice
+    difficulty: 3
+    placement: true
+    prompt: "Which term does Spain use for personal protective equipment?"
+    choices: ["EPI (equipos de protección individual)", "EPP (equipo de protección personal)", "PPE", "ETP (equipo técnico personal)"]
+    answer: "EPI (equipos de protección individual)"
+    explanation: "Spain (INSST) uses EPI; OSHA's Spanish materials use EPP, equipo de protección personal."
+  - id: q5
+    kind: order
+    difficulty: 3
+    prompt: "Put Spain's five golden rules for working without voltage in order."
+    choices: ["Desconectar", "Prevenir cualquier posible realimentación", "Verificar la ausencia de tensión", "Poner a tierra y en cortocircuito", "Proteger frente a elementos próximos en tensión y señalizar la zona"]
+    answer: ["Desconectar", "Prevenir cualquier posible realimentación", "Verificar la ausencia de tensión", "Poner a tierra y en cortocircuito", "Proteger frente a elementos próximos en tensión y señalizar la zona"]
+    explanation: "Annex II of Royal Decree 614/2001 lists the steps in this order: disconnect, prevent re-energising, verify no voltage, ground and short, protect and mark off."
+  - id: q6
+    kind: multiple_choice
+    difficulty: 2
+    prompt: "In Spain, 'el interruptor' is a..."
+    choices: ["light switch", "outlet", "breaker panel", "junction box"]
+    answer: "light switch"
+    explanation: "Interruptor = switch. Many Mexican speakers say apagador. An outlet is an enchufe (Spain) or contacto (Mexico)."
+  - id: q7
+    kind: multiple_choice
+    difficulty: 3
+    prompt: "What is 'la fase' in a Spanish electrician's vocabulary?"
+    choices: ["the hot (live) conductor", "the neutral conductor", "the ground conductor", "the conduit"]
+    answer: "the hot (live) conductor"
+    explanation: "Fase = hot/live, neutro = neutral, tierra = ground. On US sites you'll also hear el vivo or el caliente."
+  - id: q8
+    kind: multiple_choice
+    difficulty: 2
+    prompt: "Which is the most natural way to ask a coworker to pass you the drill?"
+    choices: ["¿Me pasas el taladro?", "¿Tú pasar el taladro a mí?", "¿Me pasa tú el taladro?", "¿Pasas me el taladro?"]
+    answer: "¿Me pasas el taladro?"
+    explanation: "A present-tense question with the object pronoun before the verb is the everyday polite request."
+  - id: q9
+    kind: multiple_choice
+    difficulty: 3
+    prompt: "What does OSHA's Spanish material call lockout/tagout?"
+    choices: ["bloqueo y etiquetado", "cierre y marcado", "apagado y cerrado", "corte y cinta"]
+    answer: "bloqueo y etiquetado"
+    explanation: "OSHA's Spanish fact sheet covers the control of hazardous energy (bloqueo y etiquetado)."
+  - id: q10
+    kind: multiple_choice
+    difficulty: 2
+    prompt: "Spanish 'el andamio' is..."
+    choices: ["scaffolding", "a ladder", "a harness", "a guardrail"]
+    answer: "scaffolding"
+    explanation: "Andamio = scaffold. Ladder = escalera, harness = arnés, guardrail = barandilla (Spain) or barandal (Mexico)."
+  - id: q11
+    kind: multiple_choice
+    difficulty: 3
+    prompt: "You're giving a safety talk to a crew on a US site. Which sentence uses the plural form they'll expect?"
+    choices: ["Si ven algo raro, paran y me avisan.", "Si veis algo raro, paráis y me avisáis.", "Si ves algo raro, paras y me avisas.", "Si vemos algo raro, paramos y te avisamos."]
+    answer: "Si ven algo raro, paran y me avisan."
+    explanation: "Latin American Spanish uses ustedes for every group. The vosotros version is the Spain form; the others are singular or 'we'."
+  - id: q12
+    kind: multiple_choice
+    difficulty: 2
+    prompt: "In Spain, what number do you call for any emergency, including a job-site injury?"
+    choices: ["112", "911", "091", "061"]
+    answer: "112"
+    explanation: "112 is the general emergency number in Spain and across the EU. 911 is the US number."

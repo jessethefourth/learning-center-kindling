@@ -1,0 +1,90 @@
+topic: elec.residential_wiring
+questions:
+  - id: q1
+    kind: multiple_choice
+    difficulty: 2
+    placement: true
+    prompt: "What does a branch-circuit breaker primarily protect?"
+    choices: ["The appliance plugged in", "The wire (conductors) from overheating", "People from shock", "The utility meter"]
+    answer: "The wire (conductors) from overheating"
+    explanation: "Breakers are sized to the conductor. Shock protection is a GFCI's job."
+  - id: q2
+    kind: multiple_choice
+    difficulty: 2
+    placement: true
+    prompt: "Under NEC 240.4(D) (NFPA 70, 2023), what is the largest breaker allowed on 14 AWG copper branch-circuit wire?"
+    choices: ["10 A", "15 A", "20 A", "30 A"]
+    answer: "15 A"
+    explanation: "Small copper conductors are capped: 14 AWG at 15 A, 12 AWG at 20 A, 10 AWG at 30 A."
+  - id: q3
+    kind: multiple_choice
+    difficulty: 2
+    placement: true
+    prompt: "What does a GFCI compare to decide whether to trip?"
+    choices: ["Voltage against 120 V", "Current on the hot against current on the neutral", "Temperature of the wire", "The waveform against arc signatures"]
+    answer: "Current on the hot against current on the neutral"
+    explanation: "If current going out doesn't all come back (about 5 mA missing), it may be leaking through a person, so it trips."
+  - id: q4
+    kind: multiple_choice
+    difficulty: 2
+    placement: true
+    prompt: "What is an AFCI designed to protect against?"
+    choices: ["Shock in wet locations", "Fires caused by arcing faults", "Lightning surges", "Overloaded 240 V appliances"]
+    answer: "Fires caused by arcing faults"
+    explanation: "AFCIs look for the waveform signature of arcing from loose connections or damaged cables."
+  - id: q5
+    kind: multiple_choice
+    difficulty: 3
+    placement: true
+    prompt: "In a correctly wired house, where are the neutral and the equipment grounding conductors connected together?"
+    choices: ["At every receptacle", "In every subpanel", "Only at the service equipment", "Nowhere, ever"]
+    answer: "Only at the service equipment"
+    explanation: "The main bonding jumper joins them once at the service. Downstream they stay separate so neutral current doesn't flow on metal parts."
+  - id: q6
+    kind: short_answer
+    difficulty: 3
+    prompt: "Hot carries 6.000 A and neutral returns 5.992 A. How many milliamps are missing? (number only)"
+    answer: "8"
+    explanation: "6.000 - 5.992 = 0.008 A = 8 mA, above the roughly 5 mA GFCI threshold, so it trips."
+  - id: q7
+    kind: multiple_choice
+    difficulty: 3
+    prompt: "Under NFPA 70 2023, which kitchen receptacles in a dwelling need GFCI protection?"
+    choices: ["Only those within 6 ft of the sink", "Only countertop receptacles", "All kitchen receptacles", "None, if the kitchen has AFCI"]
+    answer: "All kitchen receptacles"
+    explanation: "The 2023 edition extended kitchen GFCI protection beyond countertop receptacles to all kitchen receptacles."
+  - id: q8
+    kind: multiple_choice
+    difficulty: 2
+    prompt: "Who sets electrician licensing requirements in Pennsylvania?"
+    choices: ["The Pennsylvania state licensing board", "Each municipality", "NFPA", "The utility company"]
+    answer: "Each municipality"
+    explanation: "Pennsylvania has no statewide electrician license; each municipality sets its own rules."
+  - id: q9
+    kind: multiple_choice
+    difficulty: 3
+    prompt: "Under NEC 210.52(A) (2023), receptacles along a dwelling wall are placed so that no point on the floor line is more than how far from a receptacle?"
+    choices: ["2 ft", "6 ft", "10 ft", "12 ft"]
+    answer: "6 ft"
+    explanation: "6 ft from any point means receptacles can be at most 12 ft apart along a wall."
+  - id: q10
+    kind: multiple_choice
+    difficulty: 3
+    prompt: "A light must be switched from four locations. Which switches are needed?"
+    choices: ["Four single-pole switches", "Four three-way switches", "Two three-way and two four-way switches", "One three-way and three four-way switches"]
+    answer: "Two three-way and two four-way switches"
+    explanation: "Three-ways go at the two ends; each extra location in between adds a four-way."
+  - id: q11
+    kind: multiple_choice
+    difficulty: 2
+    prompt: "What does a cable labelled \"12/2 with ground\" contain?"
+    choices: ["Two 12 AWG insulated conductors plus a bare ground", "Twelve conductors in two bundles", "Two grounds and a 12 AWG hot", "A 12 A rated cable for 2 devices"]
+    answer: "Two 12 AWG insulated conductors plus a bare ground"
+    explanation: "The first number is the gauge, the second the count of insulated conductors (black and white here), plus a grounding conductor."
+  - id: q12
+    kind: multiple_choice
+    difficulty: 4
+    prompt: "Why does a hot-to-neutral contact through a person not trip a GFCI?"
+    choices: ["The current is too small", "The current returns on the neutral, so nothing is missing", "GFCIs only work outdoors", "The breaker trips first"]
+    answer: "The current returns on the neutral, so nothing is missing"
+    explanation: "The GFCI sees hot and neutral currents still matching. OSHA notes GFCIs don't protect against line contact like this."

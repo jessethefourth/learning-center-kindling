@@ -1,0 +1,90 @@
+topic: es.it_support_vocab
+questions:
+  - id: q1
+    kind: multiple_choice
+    difficulty: 2
+    placement: true
+    prompt: "A user in Madrid says 'El ordenador no se enciende'. What's the problem?"
+    choices: ["The computer won't turn on", "The computer is running slowly", "The computer won't connect to the network", "The computer keeps restarting"]
+    answer: "The computer won't turn on"
+    explanation: "Ordenador is Spain's word for computer (computadora in Latin America); encenderse = to turn on."
+  - id: q2
+    kind: multiple_choice
+    difficulty: 2
+    placement: true
+    prompt: "Which is the polite (usted) way to say 'Restart the computer'?"
+    choices: ["Reinicie el ordenador", "Reinicia el ordenador", "Reiniciar usted el ordenador", "Reinicias el ordenador"]
+    answer: "Reinicie el ordenador"
+    explanation: "Usted commands come from the yo form with the opposite vowel: reinicio → reinicie. 'Reinicia' is the tú command."
+  - id: q3
+    kind: multiple_choice
+    difficulty: 3
+    placement: true
+    prompt: "A user says 'Me sale un mensaje de error'. What's happening?"
+    choices: ["An error message pops up", "They are leaving because of an error", "They sent an error message", "The error went away"]
+    answer: "An error message pops up"
+    explanation: "Salir (me sale...) is the everyday way to say something appears or pops up on screen."
+  - id: q4
+    kind: multiple_choice
+    difficulty: 2
+    placement: true
+    prompt: "Which diagnostic question asks when the problem started?"
+    choices: ["¿Desde cuándo le pasa?", "¿Qué le pasa exactamente?", "¿A sus compañeros también les pasa?", "¿Le pasa siempre?"]
+    answer: "¿Desde cuándo le pasa?"
+    explanation: "Desde cuándo = since when. The others ask for the symptom, the scope and how often it happens."
+  - id: q5
+    kind: multiple_choice
+    difficulty: 3
+    prompt: "What is the usted command of 'hacer' (as in '___ clic en Aceptar')?"
+    choices: ["Haga", "Hace", "Haz", "Hago"]
+    answer: "Haga"
+    explanation: "From the yo form hago: drop the -o and add -a. Haz is the tú command."
+  - id: q6
+    kind: multiple_choice
+    difficulty: 2
+    prompt: "How do you say the symbol @ in Spanish?"
+    choices: ["arroba", "punto", "barra", "guion bajo"]
+    answer: "arroba"
+    explanation: "@ = arroba, . = punto, / = barra, _ = guion bajo."
+  - id: q7
+    kind: multiple_choice
+    difficulty: 2
+    prompt: "Which word means 'mobile phone' in Spain?"
+    choices: ["el móvil", "el celular", "el portátil", "el ratón"]
+    answer: "el móvil"
+    explanation: "Spain says móvil; Latin America says celular. Portátil is a laptop and ratón a mouse."
+  - id: q8
+    kind: multiple_choice
+    difficulty: 3
+    prompt: "Make this negative: 'Ábralo.' (Open it.)"
+    choices: ["No lo abra", "No ábralo", "No abralo", "No lo abre"]
+    answer: "No lo abra"
+    explanation: "Pronouns attach to positive commands but go before negative ones: Ábralo / No lo abra."
+  - id: q9
+    kind: multiple_choice
+    difficulty: 3
+    prompt: "A user from Mexico says 'Se me traba la computadora'. How would a user in Spain usually say it?"
+    choices: ["Se me cuelga el ordenador", "Se me apaga el portátil", "No me funciona el ratón", "El ordenador va rápido"]
+    answer: "Se me cuelga el ordenador"
+    explanation: "Trabarse (Latin America) and colgarse (Spain) both mean the computer freezes or hangs."
+  - id: q10
+    kind: multiple_choice
+    difficulty: 2
+    prompt: "Which sentence tells a user you will never ask for their password?"
+    choices: ["Nunca le vamos a pedir su contraseña", "Siempre le pedimos la contraseña", "Escriba su contraseña aquí", "¿Me dice su contraseña, por favor?"]
+    answer: "Nunca le vamos a pedir su contraseña"
+    explanation: "Nunca = never; ir a + infinitive (vamos a pedir) expresses the future. The other options ask for or mention collecting the password."
+  - id: q11
+    kind: multiple_choice
+    difficulty: 3
+    prompt: "In Spain, how would a support tech say 'I'll open a ticket for you'?"
+    choices: ["Le abro una incidencia", "Le cierro una incidencia", "Le abro un incidente de usted", "Abro a usted un billete"]
+    answer: "Le abro una incidencia"
+    explanation: "Spain commonly calls a support ticket una incidencia; 'ticket' is common in Latin America. The present tense here offers an immediate action."
+  - id: q12
+    kind: multiple_choice
+    difficulty: 2
+    prompt: "In Spain, how is the letter 'w' usually named when spelling a web address?"
+    choices: ["uve doble", "doble ve", "ve chica", "i griega"]
+    answer: "uve doble"
+    explanation: "Spain says uve doble; Latin America says doble ve or doble u. I griega is y."

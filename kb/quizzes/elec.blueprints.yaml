@@ -1,0 +1,88 @@
+topic: elec.blueprints
+questions:
+  - id: q1
+    kind: multiple_choice
+    difficulty: 1
+    placement: true
+    prompt: "What should you read first on an unfamiliar electrical plan set?"
+    choices: ["The legend (symbol list) and general notes", "The panel schedule", "The largest room", "The one-line diagram"]
+    answer: "The legend (symbol list) and general notes"
+    explanation: "Symbols vary between design offices, so the sheet's own legend defines what each symbol means."
+  - id: q2
+    kind: multiple_choice
+    difficulty: 1
+    placement: true
+    prompt: "On a typical US floor plan, what does a circle with two short parallel lines through it represent?"
+    choices: ["A ceiling light", "A duplex receptacle", "A junction box", "A smoke alarm"]
+    answer: "A duplex receptacle"
+    explanation: "Two lines = two sockets. One line is a single receptacle. Always confirm against the legend."
+  - id: q3
+    kind: multiple_choice
+    difficulty: 2
+    placement: true
+    prompt: "A plan shows two switches marked S3 linked to one light. What does that mean?"
+    choices: ["Three switches control the light", "The switches are on circuit 3", "The light can be controlled from two locations", "The switches are 3 ft above the floor"]
+    answer: "The light can be controlled from two locations"
+    explanation: "S3 is a three-way switch. Three-ways work in pairs to control a load from two places."
+  - id: q4
+    kind: multiple_choice
+    difficulty: 2
+    placement: true
+    prompt: "What does a dashed curve from a switch to several lights show?"
+    choices: ["The exact cable route", "Which lights the switch controls", "A low-voltage cable", "A circuit that is not yet installed"]
+    answer: "Which lights the switch controls"
+    explanation: "It's a control relationship. The installer chooses the actual cable route."
+  - id: q5
+    kind: multiple_choice
+    difficulty: 2
+    prompt: "A home run arrow is labelled \"B-14\". What does it tell you?"
+    choices: ["14 devices are on panel B", "The circuit returns to panel B, circuit 14", "Use 14 AWG wire from panel B", "Building B, floor 14"]
+    answer: "The circuit returns to panel B, circuit 14"
+    explanation: "Home run tags name the panel and circuit number the run goes back to."
+  - id: q6
+    kind: multiple_choice
+    difficulty: 2
+    prompt: "A ceiling light symbol has the letter C inside it. Where do you find the fixture's details?"
+    choices: ["The panel schedule", "The luminaire (fixture) schedule", "The one-line diagram", "The title block"]
+    answer: "The luminaire (fixture) schedule"
+    explanation: "Fixture letters point to the luminaire schedule: type, lamp, wattage, mounting."
+  - id: q7
+    kind: multiple_choice
+    difficulty: 3
+    prompt: "In a US house panel schedule, what does a 2 in the Poles column usually mean?"
+    choices: ["The circuit has two receptacles", "The breaker spans both hot legs for a 240 V load", "The circuit is GFCI protected", "The circuit is a spare"]
+    answer: "The breaker spans both hot legs for a 240 V load"
+    explanation: "Split-phase service has two 120 V legs with 240 V between them. A two-pole breaker uses both."
+  - id: q8
+    kind: short_answer
+    difficulty: 3
+    prompt: "A 240 V two-pole dryer circuit is listed at 6000 VA. How many VA does it add to each leg? (number only)"
+    answer: "3000"
+    explanation: "A two-pole load splits evenly across both legs: 6000 / 2 = 3000 VA each."
+  - id: q9
+    kind: short_answer
+    difficulty: 3
+    prompt: "Leg A of a 120/240 V panel carries 7200 VA. What is the current on leg A in amps? (number only)"
+    answer: "60"
+    explanation: "I = P / V = 7200 / 120 = 60 A."
+  - id: q10
+    kind: multiple_choice
+    difficulty: 3
+    prompt: "A feeder that really has four wires is drawn as a single line. Which drawing is this most likely to be?"
+    choices: ["A wiring diagram", "A one-line (single-line) diagram", "A panel schedule", "A luminaire schedule"]
+    answer: "A one-line (single-line) diagram"
+    explanation: "One-line diagrams show each circuit path as one line, regardless of conductor count."
+  - id: q11
+    kind: order
+    difficulty: 2
+    prompt: "Put the equipment in the order power flows through it on a house one-line diagram."
+    choices: ["Utility transformer", "Meter", "Main disconnect", "Panelboard", "Branch circuit"]
+    answer: ["Utility transformer", "Meter", "Main disconnect", "Panelboard", "Branch circuit"]
+    explanation: "Power comes from the utility, is metered, passes the main disconnect, then the panel distributes it to branch circuits."
+  - id: q12
+    kind: multiple_choice
+    difficulty: 4
+    prompt: "Which kind of drawing would you use to see the vertical path of feeders between panels on each floor of a building?"
+    choices: ["Riser diagram", "Floor plan", "Luminaire schedule", "Ladder diagram"]
+    answer: "Riser diagram"
+    explanation: "A riser diagram is the vertical, floor-by-floor view of the distribution system."
