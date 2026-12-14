@@ -1,0 +1,102 @@
+topic: sec.fundamentals
+questions:
+  - id: q1
+    kind: multiple_choice
+    difficulty: 2
+    placement: true
+    objective: "cert.comptia_security_plus:1.1"
+    prompt: "A hospital can't install its EDR agent on an old MRI workstation because the vendor forbids it. The team isolates the workstation on its own VLAN with strict firewall rules and extra monitoring. Which control type is this?"
+    choices: ["Compensating", "Corrective", "Directive", "Deterring"]
+    answer: "Compensating"
+    explanation: "A compensating control is an alternative used when the normal control can't be applied. Isolation plus monitoring stands in for the missing endpoint agent."
+  - id: q2
+    kind: multiple_choice
+    difficulty: 3
+    placement: true
+    objective: "cert.comptia_security_plus:1.1"
+    prompt: "In a Zero Trust architecture based on NIST SP 800-207, which component decides whether a subject's request to a resource is granted?"
+    choices: ["Policy engine", "Policy enforcement point", "Implicit trust zone", "Next-generation firewall"]
+    answer: "Policy engine"
+    explanation: "The policy engine (in the control plane, with the policy administrator forming the policy decision point) makes the decision. The policy enforcement point in the data plane carries it out."
+  - id: q3
+    kind: multiple_choice
+    difficulty: 2
+    placement: true
+    objective: "cert.comptia_security_plus:1.2"
+    prompt: "An engineer applies an approved web server patch at 02:00. It breaks logins, and nobody has written steps to return to the previous version, so the outage lasts six hours. Which change-management element was missing?"
+    choices: ["Backout plan", "Stakeholder list", "Maintenance window", "Version control of diagrams"]
+    answer: "Backout plan"
+    explanation: "A backout plan gives tested steps to restore the prior state. With one, the failed patch would have been a short rollback instead of a six-hour outage."
+  - id: q4
+    kind: multiple_choice
+    difficulty: 3
+    placement: true
+    objective: "cert.comptia_security_plus:1.2"
+    prompt: "After a CAB-approved upgrade, the new version of an accounting app won't start on any workstation, though the old version ran fine. Endpoint logs show the executable was blocked. What was most likely overlooked?"
+    choices: ["Updating the application allow list", "Scheduling a maintenance window", "Notifying stakeholders", "Fail-forward planning"]
+    answer: "Updating the application allow list"
+    explanation: "An application allow list that trusts the old file hash or path blocks the new binary. Updating allow and deny lists is a technical implication that belongs inside the change."
+  - id: q5
+    kind: multiple_choice
+    difficulty: 2
+    objective: "cert.comptia_security_plus:1.1"
+    prompt: "A user claims they never approved a wire transfer, but the approval carries a valid digital signature made with their private key. Which security concept does this support?"
+    choices: ["Non-repudiation", "Availability", "Accounting", "Least privilege"]
+    answer: "Non-repudiation"
+    explanation: "A digital signature from a key only the user holds means they can't credibly deny the action. Accounting records events, but the signature is what ties the action to one person."
+  - id: q6
+    kind: multiple_choice
+    difficulty: 2
+    objective: "cert.comptia_security_plus:1.1"
+    prompt: "A company's board approves an annual risk assessment and a new information security policy. Which control category do these belong to?"
+    choices: ["Managerial", "Operational", "Technical", "Physical"]
+    answer: "Managerial"
+    explanation: "Managerial (administrative) controls are oversight and decisions by management: risk assessments and policies. Operational controls are carried out by people day to day, such as guards or log reviews."
+  - id: q7
+    kind: multiple_choice
+    difficulty: 2
+    objective: "cert.comptia_security_plus:1.1"
+    prompt: "A VPN concentrator sends a record to the RADIUS server showing that a user's session lasted 3 hours and transferred 2 GB. Which part of AAA is this?"
+    choices: ["Accounting", "Authentication", "Authorization", "Attestation"]
+    answer: "Accounting"
+    explanation: "Accounting records what an identity did and for how long. Authentication proved who the user was and authorization decided what they could reach."
+  - id: q8
+    kind: multiple_choice
+    difficulty: 3
+    objective: "cert.comptia_security_plus:1.1"
+    prompt: "Ransomware encrypts a file server's shares, and the attackers also copied the files out first and threaten to publish them. Which CIA goals are affected?"
+    choices: ["Availability and confidentiality", "Integrity only", "Availability only", "Confidentiality only"]
+    answer: "Availability and confidentiality"
+    explanation: "The encryption makes the data unavailable, and the theft before encryption (double extortion) is a confidentiality breach."
+  - id: q9
+    kind: multiple_choice
+    difficulty: 2
+    objective: "cert.comptia_security_plus:1.1"
+    prompt: "Which control is primarily deterring rather than preventive or detective?"
+    choices: ["A sign warning that the premises are under video surveillance", "A mantrap at the data center entrance", "An IDS alert on a port scan", "Restoring a server from backup"]
+    answer: "A sign warning that the premises are under video surveillance"
+    explanation: "A warning sign discourages an attempt but can't stop it. The mantrap is preventive, the IDS alert is detective and a restore is corrective."
+  - id: q10
+    kind: multiple_choice
+    difficulty: 3
+    objective: "cert.comptia_security_plus:1.2"
+    prompt: "A database migration drops a column and can't be reversed safely. During the change, reports start failing. The team writes and deploys a fix to the reporting queries instead of rolling back. What is this approach called?"
+    choices: ["Fail forward", "Backout", "Standard change", "Restricted activity"]
+    answer: "Fail forward"
+    explanation: "Failing forward means fixing the problem with a further change when rolling back is impossible or riskier. It should be planned in advance, not improvised."
+  - id: q11
+    kind: multiple_choice
+    difficulty: 2
+    objective: "cert.comptia_security_plus:1.2"
+    prompt: "While installing an approved OS patch, a technician also decides to disable a service that looks unused. The next day the backup agent fails. Which change-management principle did the technician violate?"
+    choices: ["Restricted activities (staying within the approved scope)", "Maintenance window", "Fail forward", "Legacy application support"]
+    answer: "Restricted activities (staying within the approved scope)"
+    explanation: "Work outside the approved scope is an unapproved change. The backup agent was also a dependency that no impact analysis had considered."
+  - id: q12
+    kind: multiple_choice
+    difficulty: 2
+    objective: "cert.comptia_security_plus:1.2"
+    prompt: "During an incident, responders find that the network diagram doesn't show a site-to-site VPN that was added last quarter. Which change-management step was skipped?"
+    choices: ["Updating diagrams in the documentation", "Impact analysis", "CAB approval", "Testing"]
+    answer: "Updating diagrams in the documentation"
+    explanation: "Closing a change includes updating diagrams and procedures. Outdated diagrams send incident responders working from a false map."

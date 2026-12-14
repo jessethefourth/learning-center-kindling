@@ -1,0 +1,102 @@
+topic: sec.crypto_basics
+questions:
+  - id: q1
+    kind: multiple_choice
+    difficulty: 3
+    placement: true
+    objective: "cert.comptia_security_plus:1.3"
+    prompt: "A security architect wants recorded TLS sessions to stay confidential even if the server's long-term private key is stolen next year. Which key exchange should be required?"
+    choices: ["Ephemeral elliptic-curve Diffie-Hellman (ECDHE)", "RSA key transport", "A pre-shared AES key", "SHA-256 hashing of the session"]
+    answer: "Ephemeral elliptic-curve Diffie-Hellman (ECDHE)"
+    explanation: "Ephemeral (EC)DHE creates fresh keys per session, giving perfect forward secrecy. With RSA key transport, a stolen private key decrypts recorded sessions. TLS 1.3 (RFC 8446) allows only ephemeral key exchange."
+  - id: q2
+    kind: multiple_choice
+    difficulty: 2
+    placement: true
+    objective: "cert.comptia_security_plus:1.3"
+    prompt: "Two employees chose the same password, yet their stored password hashes are different. What explains this?"
+    choices: ["Each password was salted with a unique random value", "The passwords were encrypted with AES", "The system uses key escrow", "The hashes were truncated"]
+    answer: "Each password was salted with a unique random value"
+    explanation: "A unique salt is mixed in before hashing, so identical passwords give different hashes and precomputed rainbow tables don't work."
+  - id: q3
+    kind: multiple_choice
+    difficulty: 3
+    placement: true
+    objective: "cert.comptia_security_plus:1.3"
+    prompt: "A DBA must maintain a payroll database but must not be able to read employees' bank account numbers. Which encryption level fits best?"
+    choices: ["Record (column) level encryption", "Full-disk encryption", "Transparent database encryption", "Volume encryption"]
+    answer: "Record (column) level encryption"
+    explanation: "Full-disk, volume and whole-database (TDE) encryption are transparent to anyone who can query the data. Encrypting the specific records or columns with a key the DBA doesn't hold keeps them hidden from insiders."
+  - id: q4
+    kind: multiple_choice
+    difficulty: 3
+    placement: true
+    objective: "cert.comptia_security_plus:1.3"
+    prompt: "Alice wants to send Bob a message that only Bob can read and that proves it came from Alice. Which keys does she use?"
+    choices: ["Encrypt with Bob's public key; sign with Alice's private key", "Encrypt with Alice's private key; sign with Bob's public key", "Encrypt with Bob's private key; sign with Alice's public key", "Encrypt and sign with Alice's public key"]
+    answer: "Encrypt with Bob's public key; sign with Alice's private key"
+    explanation: "Only Bob's private key can decrypt what his public key encrypted (confidentiality). Only Alice's private key can create a signature that her public key verifies (authentication and non-repudiation)."
+  - id: q5
+    kind: multiple_choice
+    difficulty: 2
+    objective: "cert.comptia_security_plus:1.3"
+    prompt: "A browser warns about an internal wiki's certificate. Its issuer and subject are identical. What is the most likely cause?"
+    choices: ["The certificate is self-signed", "The certificate was revoked through OCSP", "The certificate is a wildcard", "The certificate uses ECC instead of RSA"]
+    answer: "The certificate is self-signed"
+    explanation: "A self-signed certificate is signed by its own key, so no trusted CA vouches for it. The fix is to issue it from an internal CA whose root is deployed to company devices, or from a public CA."
+  - id: q6
+    kind: multiple_choice
+    difficulty: 2
+    objective: "cert.comptia_security_plus:1.3"
+    prompt: "A certificate for *.example.com is installed on a server. Which hostname does it NOT cover?"
+    choices: ["shop.eu.example.com", "www.example.com", "mail.example.com", "vpn.example.com"]
+    answer: "shop.eu.example.com"
+    explanation: "A wildcard covers exactly one label in place of the asterisk. shop.eu.example.com has two labels before example.com, so it needs its own name or a *.eu.example.com certificate."
+  - id: q7
+    kind: multiple_choice
+    difficulty: 3
+    objective: "cert.comptia_security_plus:1.3"
+    prompt: "A web team wants clients to get a certificate's revocation status without each browser contacting the CA, which would reveal which sites users visit. What should they enable?"
+    choices: ["OCSP stapling", "A longer CRL publishing interval", "Key escrow", "Certificate pinning on the CA"]
+    answer: "OCSP stapling"
+    explanation: "With OCSP stapling the server fetches a signed OCSP response and attaches it to the TLS handshake. Clients get fresh status without querying the CA themselves."
+  - id: q8
+    kind: multiple_choice
+    difficulty: 2
+    objective: "cert.comptia_security_plus:1.3"
+    prompt: "An administrator needs a certificate from a public CA for a new web server. What does she send to the CA?"
+    choices: ["A certificate signing request containing the public key", "The server's private key", "A copy of the root CA certificate", "A CRL listing the server's serial number"]
+    answer: "A certificate signing request containing the public key"
+    explanation: "The CSR contains the public key and requested names and is signed with the private key to prove possession. The private key never leaves the server."
+  - id: q9
+    kind: multiple_choice
+    difficulty: 3
+    objective: "cert.comptia_security_plus:1.3"
+    prompt: "Which key provides about the same security strength as AES-128, according to NIST SP 800-57?"
+    choices: ["ECC 256-bit", "RSA 2048-bit", "ECC 160-bit", "RSA 1024-bit"]
+    answer: "ECC 256-bit"
+    explanation: "NIST rates ECC 256 and RSA 3072 at 128-bit strength, like AES-128. RSA 2048 is rated at 112 bits, and the other two are weaker."
+  - id: q10
+    kind: multiple_choice
+    difficulty: 2
+    objective: "cert.comptia_security_plus:1.3"
+    prompt: "An e-commerce site wants to charge returning customers without storing their real card numbers in its own systems. Which technique fits?"
+    choices: ["Tokenization", "Steganography", "Data masking on receipts", "Hashing card numbers with MD5"]
+    answer: "Tokenization"
+    explanation: "Tokenization replaces the card number with a random token, and the real value sits in a separate vault (often at the payment processor). Masking only hides digits on screen, and steganography hides data inside other files."
+  - id: q11
+    kind: multiple_choice
+    difficulty: 3
+    objective: "cert.comptia_security_plus:1.3"
+    prompt: "A company wants to recover an employee's encrypted files if they leave, without weakening non-repudiation of their signed documents. What should it do?"
+    choices: ["Escrow encryption keys only, not signing keys", "Escrow both encryption and signing keys", "Escrow signing keys only", "Use self-signed certificates for all employees"]
+    answer: "Escrow encryption keys only, not signing keys"
+    explanation: "Key escrow of encryption keys allows data recovery. If someone else held a copy of a signing key, the employee could plausibly deny signatures, which breaks non-repudiation."
+  - id: q12
+    kind: multiple_choice
+    difficulty: 3
+    objective: "cert.comptia_security_plus:1.3"
+    prompt: "A certificate authority must generate and use its signing key inside tamper-resistant hardware that never exports the key and can handle many signing operations. Which tool fits best?"
+    choices: ["Hardware security module (HSM)", "Trusted Platform Module (TPM)", "Full-disk encryption", "A password manager"]
+    answer: "Hardware security module (HSM)"
+    explanation: "An HSM is a hardened, enterprise-scale device for generating, storing and using keys. A TPM is a per-device chip, mainly for boot measurement and protecting that device's keys."
