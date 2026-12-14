@@ -1,0 +1,82 @@
+topic: elec.circuits
+questions:
+  - id: q1
+    kind: multiple_choice
+    difficulty: 1
+    placement: true
+    prompt: "In a series circuit, what is the same through every component?"
+    choices: ["Voltage", "Current", "Resistance", "Power"]
+    answer: "Current"
+    explanation: "A series circuit has only one path, so the same current flows through every part. The voltage splits between them."
+  - id: q2
+    kind: multiple_choice
+    difficulty: 1
+    placement: true
+    prompt: "In a parallel circuit, what is the same across every branch?"
+    choices: ["Current", "Resistance", "Voltage", "Power"]
+    answer: "Voltage"
+    explanation: "Every branch connects straight across the source, so each gets the full source voltage. The branch currents add up."
+  - id: q3
+    kind: short_answer
+    difficulty: 2
+    placement: true
+    prompt: "What is the total resistance, in ohms, of 220, 330 and 470 ohm resistors in series? (number only)"
+    answer: "1020"
+    explanation: "Series resistances add: 220 + 330 + 470 = 1,020 ohms."
+  - id: q4
+    kind: short_answer
+    difficulty: 2
+    placement: true
+    prompt: "What is the total resistance, in ohms, of a 60 ohm and a 30 ohm resistor in parallel? (number only)"
+    answer: "20"
+    explanation: "Product over sum: (60 x 30) / (60 + 30) = 1,800 / 90 = 20 ohms, smaller than the smallest branch."
+  - id: q5
+    kind: multiple_choice
+    difficulty: 2
+    placement: true
+    prompt: "A 12 V battery feeds 100 ohm and 200 ohm resistors in series. What is the voltage across the 200 ohm resistor?"
+    choices: ["4 V", "6 V", "8 V", "12 V"]
+    answer: "8 V"
+    explanation: "Total 300 ohms, so I = 12 / 300 = 0.04 A. V = 0.04 x 200 = 8 V. The 100 ohm resistor drops the other 4 V."
+  - id: q6
+    kind: multiple_choice
+    difficulty: 2
+    prompt: "You add a third resistor in parallel with two others. What happens to the total resistance?"
+    choices: ["It goes up", "It goes down", "It stays the same", "It depends only on the battery"]
+    answer: "It goes down"
+    explanation: "Every extra parallel path lets more total current flow for the same voltage, so total resistance drops."
+  - id: q7
+    kind: multiple_choice
+    difficulty: 3
+    prompt: "A 15 V source feeds a 50 ohm resistor in series with two 200 ohm resistors in parallel. What is the total current?"
+    choices: ["0.05 A", "0.1 A", "0.033 A", "0.3 A"]
+    answer: "0.1 A"
+    explanation: "200 in parallel with 200 = 100 ohms; plus 50 = 150 ohms. I = 15 / 150 = 0.1 A."
+  - id: q8
+    kind: multiple_choice
+    difficulty: 3
+    prompt: "In a series string, one resistor burns open. What does a voltmeter read across the open resistor?"
+    choices: ["Zero", "Half the source voltage", "The full source voltage", "It depends on the other resistors"]
+    answer: "The full source voltage"
+    explanation: "No current flows, so the good resistors drop nothing (V = I x R = 0) and the whole source voltage appears across the break."
+  - id: q9
+    kind: multiple_choice
+    difficulty: 2
+    prompt: "How must a multimeter be connected to measure the current through a resistor?"
+    choices: ["Across the resistor, power on", "In series with the resistor, power on", "Across the resistor, power off", "Across the battery, in amps mode"]
+    answer: "In series with the resistor, power on"
+    explanation: "Current has to flow through the meter, so you break the circuit and insert the meter in series. Across a battery in amps mode it's a short."
+  - id: q10
+    kind: multiple_choice
+    difficulty: 3
+    prompt: "In a circuit of one resistor feeding two parallel branches, one branch opens. What happens to the voltage across the remaining branch?"
+    choices: ["It rises", "It falls", "It stays the same", "It drops to zero"]
+    answer: "It rises"
+    explanation: "Losing a branch raises the parallel group's resistance, so total current falls, the series resistor drops less, and more voltage is left for the remaining branch."
+  - id: q11
+    kind: order
+    difficulty: 3
+    prompt: "Put the steps for solving a combination circuit in order."
+    choices: ["Reduce series and parallel groups to one equivalent resistance", "Find the total current with I = V / R_total", "Find the voltage drops on the series parts", "Find each branch current from its voltage", "Check with Kirchhoff's voltage and current laws"]
+    answer: ["Reduce series and parallel groups to one equivalent resistance", "Find the total current with I = V / R_total", "Find the voltage drops on the series parts", "Find each branch current from its voltage", "Check with Kirchhoff's voltage and current laws"]
+    explanation: "Reduce to one resistor, get the total current, then expand back out (drops, then branch currents) and check with KVL and KCL."

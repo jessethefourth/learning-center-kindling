@@ -1,0 +1,90 @@
+topic: elec.ac_theory
+questions:
+  - id: q1
+    kind: multiple_choice
+    difficulty: 1
+    placement: true
+    prompt: "What does frequency measure for an AC sine wave?"
+    choices: ["How high the voltage peaks", "How many cycles happen per second", "How much current flows", "The time shift between two waves"]
+    answer: "How many cycles happen per second"
+    explanation: "Frequency is cycles per second, in hertz (Hz). The US grid runs at 60 Hz, Spain's at 50 Hz."
+  - id: q2
+    kind: multiple_choice
+    difficulty: 2
+    placement: true
+    prompt: "What is the period of a 50 Hz wave?"
+    choices: ["5 ms", "16.7 ms", "20 ms", "50 ms"]
+    answer: "20 ms"
+    explanation: "T = 1 / f = 1 / 50 = 0.02 s = 20 ms. (16.7 ms is the period at 60 Hz.)"
+  - id: q3
+    kind: multiple_choice
+    difficulty: 2
+    placement: true
+    prompt: "A sine wave peaks at 10 V. What is its RMS value?"
+    choices: ["5 V", "7.07 V", "14.1 V", "20 V"]
+    answer: "7.07 V"
+    explanation: "RMS = peak x 0.707 = 7.07 V. 20 V would be its peak-to-peak value."
+  - id: q4
+    kind: multiple_choice
+    difficulty: 2
+    placement: true
+    prompt: "An AC voltage is quoted as 120 V with no other label. Which value is that, normally?"
+    choices: ["Peak", "Peak-to-peak", "RMS", "Average of the positive half"]
+    answer: "RMS"
+    explanation: "Quoted AC voltages are RMS, the DC-equivalent heating value. 120 V RMS peaks at about 170 V."
+  - id: q5
+    kind: multiple_choice
+    difficulty: 3
+    placement: true
+    prompt: "In a pure inductor, how does current relate to voltage?"
+    choices: ["In phase", "Leads by 90 degrees", "Lags by 90 degrees", "Lags by 180 degrees"]
+    answer: "Lags by 90 degrees"
+    explanation: "ELI the ICE man: in an inductor (L), voltage (E) comes before current (I), so current lags by 90 degrees."
+  - id: q6
+    kind: multiple_choice
+    difficulty: 3
+    prompt: "You double the frequency applied to a capacitor. What happens to its reactance?"
+    choices: ["It doubles", "It halves", "It stays the same", "It becomes zero"]
+    answer: "It halves"
+    explanation: "X_C = 1 / (2 pi f C), so doubling f halves X_C. An inductor's X_L would double instead."
+  - id: q7
+    kind: short_answer
+    difficulty: 3
+    prompt: "A 6 ohm resistor is in series with 8 ohms of inductive reactance. What is the impedance in ohms? (number only)"
+    answer: "10"
+    explanation: "Z = square root of (6^2 + 8^2) = square root of (36 + 64) = square root of 100 = 10 ohms."
+  - id: q8
+    kind: multiple_choice
+    difficulty: 3
+    prompt: "What is the inductive reactance of a 0.5 H coil at 60 Hz, to the nearest ohm?"
+    choices: ["30 ohms", "120 ohms", "189 ohms", "377 ohms"]
+    answer: "189 ohms"
+    explanation: "X_L = 2 pi f L = 2 x 3.1416 x 60 x 0.5 = 188.5, about 189 ohms."
+  - id: q9
+    kind: multiple_choice
+    difficulty: 3
+    prompt: "A load uses 600 W of real power and 800 VAR of reactive power. What is its power factor?"
+    choices: ["0.6", "0.75", "0.8", "1.33"]
+    answer: "0.6"
+    explanation: "S = square root of (600^2 + 800^2) = 1,000 VA. PF = P / S = 600 / 1,000 = 0.6."
+  - id: q10
+    kind: multiple_choice
+    difficulty: 2
+    prompt: "Which unit measures apparent power, what the wires and source actually have to carry?"
+    choices: ["Watt (W)", "Volt-amp (VA)", "Volt-amp reactive (VAR)", "Ohm"]
+    answer: "Volt-amp (VA)"
+    explanation: "Apparent power S = V x I in VA. Real power is in watts; reactive power is in VAR."
+  - id: q11
+    kind: multiple_choice
+    difficulty: 4
+    prompt: "A UPS is rated 1,000 VA / 600 W. The equipment on it uses 700 W at a power factor of 0.95. What's the verdict?"
+    choices: ["Fine: 700 W is under 1,000 VA", "Overloaded: 700 W is over the 600 W rating", "Overloaded: about 737 VA is over 1,000 VA", "Fine: power factor 0.95 is close to 1"]
+    answer: "Overloaded: 700 W is over the 600 W rating"
+    explanation: "The VA load is 700 / 0.95, about 737 VA, which fits, but the 700 W real power exceeds the 600 W limit. A UPS must stay under both ratings."
+  - id: q12
+    kind: multiple_choice
+    difficulty: 3
+    prompt: "A building's motors give it a lagging power factor. What is added to correct it?"
+    choices: ["More resistors", "Capacitors", "More inductors", "A higher frequency"]
+    answer: "Capacitors"
+    explanation: "Capacitors draw leading reactive power that cancels the motors' lagging reactive power, so the supply carries less current for the same work."
