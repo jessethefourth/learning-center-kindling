@@ -1,0 +1,81 @@
+topic: cul.baking_science
+questions:
+  - id: q1
+    kind: multiple_choice
+    difficulty: 2
+    placement: true
+    prompt: "Which two wheat proteins link up into gluten when flour is hydrated and worked?"
+    choices: ["Glutenin and gliadin", "Casein and whey", "Albumin and globulin", "Amylose and amylopectin"]
+    answer: "Glutenin and gliadin"
+    explanation: "Glutenin gives elasticity and gliadin gives extensibility. Casein and whey are milk proteins; amylose and amylopectin are starches."
+  - id: q2
+    kind: short_answer
+    difficulty: 2
+    placement: true
+    prompt: "A dough has 800 g flour and 560 g water. What is its hydration as a baker's percentage? Answer with the number only (no % sign)."
+    answer: "70"
+    explanation: "560 ÷ 800 = 0.70, so 70%. Check: 800 × 0.70 = 560."
+  - id: q3
+    kind: multiple_choice
+    difficulty: 3
+    placement: true
+    prompt: "A recipe's only leavener is baking soda. What else must the batter contain for it to rise properly?"
+    choices: ["An acid, such as buttermilk or yogurt", "Extra salt", "Yeast", "Cornstarch"]
+    answer: "An acid, such as buttermilk or yogurt"
+    explanation: "Baking soda is a base; it releases CO2 when it reacts with an acid. Without enough acid the bake is dense and tastes soapy."
+  - id: q4
+    kind: multiple_choice
+    difficulty: 3
+    placement: true
+    prompt: "When does double-acting baking powder release gas?"
+    choices: ["Only when heated", "Only when wet", "When wet and again when heated", "Only after a long rest"]
+    answer: "When wet and again when heated"
+    explanation: "One acid reacts as soon as the batter is wet, a second only in the oven's heat."
+  - id: q5
+    kind: multiple_choice
+    difficulty: 3
+    prompt: "What does adding more fat to a dough do to its gluten?"
+    choices: ["Strengthens it, making it chewier", "Coats the proteins and shortens the strands, making it more tender", "Has no effect on gluten", "Turns the gluten into starch"]
+    answer: "Coats the proteins and shortens the strands, making it more tender"
+    explanation: "Fat keeps gluten proteins from linking up, which is why it's called shortening and why pastry with lots of fat is tender."
+  - id: q6
+    kind: short_answer
+    difficulty: 3
+    prompt: "A bread formula's baker's percentages total 165%. You want 1,650 g of dough. What is the conversion factor (grams of flour per 1%)? Answer with the number only."
+    answer: "10"
+    explanation: "Factor = target dough weight ÷ total percentage = 1,650 ÷ 165 = 10, so flour is 100 × 10 = 1,000 g. Check: 165 × 10 = 1,650."
+  - id: q7
+    kind: multiple_choice
+    difficulty: 2
+    prompt: "Puff pastry contains no yeast or baking powder. What makes it rise?"
+    choices: ["Steam", "Carbon dioxide from sugar", "Whipped egg whites", "Ethanol from fermentation"]
+    answer: "Steam"
+    explanation: "Water in the butter and dough layers turns to steam in the oven and pushes the layers apart."
+  - id: q8
+    kind: multiple_choice
+    difficulty: 3
+    prompt: "At roughly what temperature does baker's yeast die?"
+    choices: ["80–90°F (27–32°C)", "100–110°F (38–43°C)", "130–140°F (55–60°C)", "200–212°F (93–100°C)"]
+    answer: "130–140°F (55–60°C)"
+    explanation: "Yeast cells die at about 130–140°F (55–60°C), so fermentation stops early in baking, after oven spring."
+  - id: q9
+    kind: multiple_choice
+    difficulty: 4
+    prompt: "A cake rises high in the oven and then sinks in the middle as it cools. Which cause is most likely?"
+    choices: ["Too much leavening, so gas expanded before the structure could hold it", "Too little sugar", "The flour had too much protein", "The oven was preheated"]
+    answer: "Too much leavening, so gas expanded before the structure could hold it"
+    explanation: "If gas outruns the structure (too much leavening, or pulling it out before the starch and proteins have set), the cake rises and then collapses."
+  - id: q10
+    kind: order
+    difficulty: 3
+    prompt: "Put these events inside a baking loaf in the order they start as it heats."
+    choices: ["Oven spring: gas expands quickly", "Yeast dies and fermentation stops", "Starch gelatinizes and proteins set", "The dry crust browns"]
+    answer: ["Oven spring: gas expands quickly", "Yeast dies and fermentation stops", "Starch gelatinizes and proteins set", "The dry crust browns"]
+    explanation: "Gas expands first, yeast dies around 130–140°F, starch and proteins set at higher temperatures, and browning needs a dry, hot surface."
+  - id: q11
+    kind: multiple_choice
+    difficulty: 2
+    prompt: "A formula calls for 2% salt. How much salt goes with 1,250 g of flour?"
+    choices: ["2.5 g", "20 g", "25 g", "250 g"]
+    answer: "25 g"
+    explanation: "1,250 × 0.02 = 25 g. Check: 25 ÷ 1,250 = 0.02."

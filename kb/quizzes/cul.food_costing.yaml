@@ -1,0 +1,90 @@
+topic: cul.food_costing
+questions:
+  - id: q1
+    kind: multiple_choice
+    difficulty: 2
+    placement: true
+    prompt: "How do you calculate an item's food cost percentage?"
+    choices: ["Menu price ÷ plate cost × 100", "Plate cost ÷ menu price × 100", "(Menu price − plate cost) × 100", "Plate cost × menu price ÷ 100"]
+    answer: "Plate cost ÷ menu price × 100"
+    explanation: "Food cost % compares what the plate costs with what it sells for, e.g. $6 ÷ $24 × 100 = 25%."
+  - id: q2
+    kind: multiple_choice
+    difficulty: 2
+    placement: true
+    prompt: "A plate costs $3.60 and the target food cost is 30%. What menu price hits the target exactly?"
+    choices: ["$10.80", "$11.70", "$12.00", "$13.60"]
+    answer: "$12.00"
+    explanation: "Price = plate cost ÷ target = 3.60 ÷ 0.30 = $12.00. Check: 12.00 × 0.30 = 3.60."
+  - id: q3
+    kind: multiple_choice
+    difficulty: 3
+    placement: true
+    prompt: "An ingredient costs $6.00 per lb as purchased and has a 75% yield. What is its edible-portion cost per lb?"
+    choices: ["$4.50", "$6.75", "$7.50", "$8.00"]
+    answer: "$8.00"
+    explanation: "EP cost = AP price ÷ yield = 6.00 ÷ 0.75 = $8.00. Check: 8.00 × 0.75 = 6.00. Multiplying (6 × 0.75 = $4.50) is the classic mistake."
+  - id: q4
+    kind: multiple_choice
+    difficulty: 3
+    placement: true
+    prompt: "You need 15 lb of trimmed product, and it yields 60%. How many lb must you buy?"
+    choices: ["9 lb", "21 lb", "24 lb", "25 lb"]
+    answer: "25 lb"
+    explanation: "AP needed = EP needed ÷ yield = 15 ÷ 0.60 = 25 lb. Check: 25 × 0.60 = 15."
+  - id: q5
+    kind: multiple_choice
+    difficulty: 2
+    prompt: "What is an item's contribution margin?"
+    choices: ["Menu price − plate cost", "Plate cost ÷ menu price", "Menu price ÷ plate cost", "Total sales − labour"]
+    answer: "Menu price − plate cost"
+    explanation: "Contribution margin is the dollars each sale leaves over to pay labour, rent and profit."
+  - id: q6
+    kind: multiple_choice
+    difficulty: 3
+    prompt: "A dish sells for $16.00 and costs $4.80 to plate. What is its food cost %?"
+    choices: ["25%", "30%", "33.3%", "35%"]
+    answer: "30%"
+    explanation: "4.80 ÷ 16.00 = 0.30 = 30%. Check: 16.00 × 0.30 = 4.80."
+  - id: q7
+    kind: multiple_choice
+    difficulty: 4
+    prompt: "In a month: beginning inventory $12,000, purchases $30,000, ending inventory $10,000, food sales $100,000. What is the food cost %?"
+    choices: ["22%", "30%", "32%", "42%"]
+    answer: "32%"
+    explanation: "Food used = 12,000 + 30,000 − 10,000 = 32,000. 32,000 ÷ 100,000 = 32%. Check: 100,000 × 0.32 = 32,000."
+  - id: q8
+    kind: multiple_choice
+    difficulty: 3
+    prompt: "In menu engineering, what is an item that sells a lot but has a low contribution margin called?"
+    choices: ["Star", "Plowhorse", "Puzzle", "Dog"]
+    answer: "Plowhorse"
+    explanation: "Popular + high CM = star; popular + low CM = plowhorse; unpopular + high CM = puzzle; unpopular + low CM = dog."
+  - id: q9
+    kind: multiple_choice
+    difficulty: 4
+    prompt: "Dish A costs $4.00 and sells for $14.00. Dish B costs $7.50 and sells for $22.00. Which statement is true?"
+    choices: ["A has the lower food cost %, but B earns more dollars per plate", "A has the lower food cost % and earns more per plate", "B has the lower food cost % and earns more per plate", "They earn the same per plate"]
+    answer: "A has the lower food cost %, but B earns more dollars per plate"
+    explanation: "A: 4.00 ÷ 14.00 ≈ 28.6%, CM $10.00. B: 7.50 ÷ 22.00 ≈ 34.1%, CM $14.50. A lower % doesn't mean more profit per plate."
+  - id: q10
+    kind: multiple_choice
+    difficulty: 3
+    prompt: "What is a Q factor in recipe costing?"
+    choices: ["A per-plate allowance for small, hard-to-measure items such as oil, salt and garnish", "The yield percentage of the main protein", "A quality grade for produce", "The markup added for profit"]
+    answer: "A per-plate allowance for small, hard-to-measure items such as oil, salt and garnish"
+    explanation: "Costing every pinch of salt is impractical, so a small fixed amount per plate covers them."
+  - id: q11
+    kind: multiple_choice
+    difficulty: 4
+    prompt: "A cook costed 0.25 lb of broccoli at the AP price of $2.50/lb ($0.625) and ignored its 60% yield. What does that portion really cost?"
+    choices: ["$0.38", "$0.63", "$1.04", "$1.25"]
+    answer: "$1.04"
+    explanation: "EP cost = 2.50 ÷ 0.60 = $4.1667/lb; × 0.25 lb = $1.04. Or 0.625 ÷ 0.60 = 1.04. Ignoring yield undercounted by about 42¢ per plate."
+  - id: q12
+    kind: multiple_choice
+    difficulty: 3
+    prompt: "A 36 lb case of butter costs $108. What do 4 oz of that butter cost?"
+    choices: ["$0.38", "$0.75", "$1.33", "$3.00"]
+    answer: "$0.75"
+    explanation: "108 ÷ 36 = $3.00 per lb; 4 oz = 0.25 lb; 3.00 × 0.25 = $0.75. Check: 108 ÷ (36 × 16 oz) = 0.1875 per oz × 4 = 0.75."

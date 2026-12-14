@@ -1,0 +1,83 @@
+topic: cul.world_cuisines
+questions:
+  - id: q1
+    kind: multiple_choice
+    difficulty: 1
+    placement: true
+    prompt: "Which of these foods came to Europe from the Americas after 1492?"
+    choices: ["Wheat", "Rice", "Olives", "Potatoes"]
+    answer: "Potatoes"
+    explanation: "Potatoes came from the Americas through the Columbian Exchange. Wheat, rice and olives were already grown in the Old World."
+  - id: q2
+    kind: multiple_choice
+    difficulty: 2
+    placement: true
+    prompt: "What best describes gastronomy, as opposed to a cuisine?"
+    choices: ["A place's everyday cooking", "The study of food together with the culture around it", "Fine dining only", "The science of food safety"]
+    answer: "The study of food together with the culture around it"
+    explanation: "A cuisine is a place's shared cooking; gastronomy studies food and culture together: why people eat what they eat."
+  - id: q3
+    kind: multiple_choice
+    difficulty: 2
+    placement: true
+    prompt: "Cured hams, salt cod and aged cheeses are best explained by which layer of a cuisine?"
+    choices: ["Preservation", "Trade and migration", "Fuel and technology", "Religion"]
+    answer: "Preservation"
+    explanation: "Salting, drying, curing and ageing were ways to make food last until the next harvest or slaughter."
+  - id: q4
+    kind: multiple_choice
+    difficulty: 2
+    placement: true
+    prompt: "Which of these travelled from the Old World TO the Americas in the Columbian Exchange?"
+    choices: ["Tomatoes", "Cacao", "Cattle", "Maize"]
+    answer: "Cattle"
+    explanation: "Cattle, pigs, sheep, horses, wheat, sugarcane and citrus went west; tomatoes, cacao and maize came east from the Americas."
+  - id: q5
+    kind: multiple_choice
+    difficulty: 3
+    prompt: "On a Spanish food label, what does DOP stand for?"
+    choices: ["Denominación de Origen Protegida", "Dieta de Origen Popular", "Departamento de Productos", "Denominación Oficial de Precio"]
+    answer: "Denominación de Origen Protegida"
+    explanation: "Protected Designation of Origin: the name may only be used by products from a defined area made to a written specification."
+  - id: q6
+    kind: multiple_choice
+    difficulty: 3
+    prompt: "According to its DOP specification, how are the peppers for Pimentón de la Vera dried?"
+    choices: ["In the sun on rooftops", "Smoke-dried over holm oak and/or oak wood", "In electric dehydrators only", "Freeze-dried"]
+    answer: "Smoke-dried over holm oak and/or oak wood"
+    explanation: "Autumn rain in La Vera made sun-drying unreliable, so farmers developed smoke-drying, which gives the smoky flavour and stable red colour."
+  - id: q7
+    kind: multiple_choice
+    difficulty: 2
+    prompt: "Which of these is NOT one of the three types of Pimentón de la Vera?"
+    choices: ["Dulce", "Agridulce", "Picante", "Salado"]
+    answer: "Salado"
+    explanation: "The three types are dulce (sweet), agridulce (bittersweet) and picante (hot). Salado means salty."
+  - id: q8
+    kind: multiple_choice
+    difficulty: 2
+    prompt: "Spain's tourism board names which area near Valencia as the origin of paella valenciana?"
+    choices: ["L'Albufera", "La Vera", "La Mancha", "Rías Baixas"]
+    answer: "L'Albufera"
+    explanation: "Spain.info says paella valenciana originates in L'Albufera, the lagoon and rice fields south of Valencia, using rice grown there."
+  - id: q9
+    kind: multiple_choice
+    difficulty: 3
+    prompt: "Which is the fairest way to describe a country's food?"
+    choices: ["Everyone there eats paella every Sunday", "Rice dishes such as paella are associated with Valencia and the Mediterranean east", "Spanish food is all tapas", "Spanish people never eat spicy food"]
+    answer: "Rice dishes such as paella are associated with Valencia and the Mediterranean east"
+    explanation: "Cuisines are ranges, not rules: tie a dish to a region and say 'associated with' rather than claiming everyone eats it."
+  - id: q10
+    kind: multiple_choice
+    difficulty: 3
+    prompt: "Which Spanish dish could NOT exist without ingredients from the Americas?"
+    choices: ["Bread with olive oil", "Patatas bravas", "Roast lamb", "Salt cod"]
+    answer: "Patatas bravas"
+    explanation: "Both the potatoes and the peppers in the spicy sauce came from the Americas."
+  - id: q11
+    kind: multiple_choice
+    difficulty: 4
+    prompt: "Food historians often trace the spread of rice farming and of almonds, saffron and citrus in Spain partly to which period?"
+    choices: ["Al-Andalus, before 1492", "The Columbian Exchange, after 1492", "The Industrial Revolution", "The 20th-century tourism boom"]
+    answer: "Al-Andalus, before 1492"
+    explanation: "That layer predates the Atlantic crossing; the details are debated, but it sits under the later American layer of potato, tomato, peppers and cacao."

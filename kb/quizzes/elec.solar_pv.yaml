@@ -1,0 +1,89 @@
+topic: elec.solar_pv
+questions:
+  - id: q1
+    kind: multiple_choice
+    difficulty: 1
+    placement: true
+    prompt: "What kind of electricity does a solar module produce?"
+    choices: ["Direct current (DC)", "Alternating current (AC)", "Three-phase AC", "Pulsed AC at 60 Hz"]
+    answer: "Direct current (DC)"
+    explanation: "Cells push electrons one way, so modules make DC. An inverter converts it to AC for the house and grid."
+  - id: q2
+    kind: multiple_choice
+    difficulty: 2
+    placement: true
+    prompt: "Ten modules, each with Vmp 33.5 V and Imp 10.5 A, are wired in series. What are the string's Vmp and Imp?"
+    choices: ["335 V and 10.5 A", "33.5 V and 105 A", "335 V and 105 A", "33.5 V and 10.5 A"]
+    answer: "335 V and 10.5 A"
+    explanation: "In series, voltages add (10 × 33.5 = 335 V) and the current stays the same (10.5 A)."
+  - id: q3
+    kind: multiple_choice
+    difficulty: 2
+    placement: true
+    prompt: "How does a cold morning affect a module's open-circuit voltage (Voc)?"
+    choices: ["It rises", "It falls", "It doesn't change", "It drops to zero"]
+    answer: "It rises"
+    explanation: "Module voltage has a negative temperature coefficient: colder cells make higher voltage. That's why strings are checked at the coldest expected temperature."
+  - id: q4
+    kind: multiple_choice
+    difficulty: 2
+    prompt: "What does MPPT in an inverter or charge controller do?"
+    choices: ["Keeps the array operating where V × I is largest", "Limits the array to 80 V for firefighters", "Stops export when the grid fails", "Converts AC to DC for the battery"]
+    answer: "Keeps the array operating where V × I is largest"
+    explanation: "Maximum power point tracking keeps adjusting the operating voltage to get the most power as light and temperature change."
+  - id: q5
+    kind: multiple_choice
+    difficulty: 2
+    prompt: "Why does a plain grid-tied solar system stop producing during a power cut?"
+    choices: ["Anti-islanding protects line workers from a line being fed", "The panels need grid power to work", "The inverter runs on battery power only", "Net metering software turns it off to save money"]
+    answer: "Anti-islanding protects line workers from a line being fed"
+    explanation: "Grid-tied inverters must stop exporting when the grid goes down, so a line crew doesn't meet a line energized from someone's roof."
+  - id: q6
+    kind: short_answer
+    difficulty: 3
+    placement: true
+    prompt: "A home uses 24 kWh per day. With 4 peak sun hours and a 0.80 loss factor, how many kW DC should the array be? (number only)"
+    answer: "7.5"
+    explanation: "24 ÷ (4 × 0.80) = 24 ÷ 3.2 = 7.5 kW."
+  - id: q7
+    kind: multiple_choice
+    difficulty: 4
+    prompt: "A module has Voc 40 V and a Voc temperature coefficient of −0.30 %/°C. What is its Voc at −15 °C?"
+    choices: ["44.8 V", "41.8 V", "35.2 V", "46.0 V"]
+    answer: "44.8 V"
+    explanation: "−15 − 25 = −40 °C; −0.30 % × −40 = +12 %; 40 × 1.12 = 44.8 V."
+  - id: q8
+    kind: multiple_choice
+    difficulty: 3
+    prompt: "Which design gives each module its own power conversion so a shaded module doesn't drag down the others?"
+    choices: ["Microinverters", "A single string inverter", "A larger DC-to-AC ratio", "Wiring all modules in one long series string"]
+    answer: "Microinverters"
+    explanation: "Microinverters (or DC optimizers) do MPPT per module. With one string inverter, the shaded module limits the whole string."
+  - id: q9
+    kind: multiple_choice
+    difficulty: 3
+    prompt: "Under NEC rapid shutdown rules (2017 through 2023 editions), conductors outside the 1 ft array boundary must be reduced to what within 30 seconds?"
+    choices: ["30 V or less", "80 V or less", "50 V or less", "0 V exactly"]
+    answer: "30 V or less"
+    explanation: "Outside the boundary: 30 V within 30 s. Inside: 80 V within 30 s, or a UL 3741 listed PV hazard control system."
+  - id: q10
+    kind: multiple_choice
+    difficulty: 2
+    prompt: "A system costs $18,000 and saves $1,500 a year on electricity. What's the simple payback?"
+    choices: ["12 years", "8 years", "15 years", "27 years"]
+    answer: "12 years"
+    explanation: "Simple payback = cost ÷ yearly savings = 18,000 ÷ 1,500 = 12 years. It ignores the time value of money."
+  - id: q11
+    kind: multiple_choice
+    difficulty: 3
+    prompt: "As of the IRS fact sheet of August 2025, what happened to the federal residential clean energy credit (25D) for home solar?"
+    choices: ["It isn't allowed for expenditures made after December 31, 2025", "It was raised to 40% through 2032", "It now applies only to batteries", "It was extended to 2030 at 30%"]
+    answer: "It isn't allowed for expenditures made after December 31, 2025"
+    explanation: "Public Law 119-21 (July 2025) ended 25D for expenditures after December 31, 2025, per IRS FS-2025-05."
+  - id: q12
+    kind: multiple_choice
+    difficulty: 3
+    prompt: "In NABCEP's 2026 PV Associate job task analysis, which two domains carry the most weight (20% each)?"
+    choices: ["Safety and core knowledge", "Design and installation", "Sales and economics and design", "Installation and operations and maintenance"]
+    answer: "Safety and core knowledge"
+    explanation: "The 2026 JTA weights safety 20%, core knowledge 20%, design 18.3%, installation 18.3%, O&M 13.3% and sales and economics 10%."

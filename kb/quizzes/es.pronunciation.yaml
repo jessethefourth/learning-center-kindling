@@ -1,0 +1,110 @@
+topic: es.pronunciation
+questions:
+  - id: q1
+    kind: multiple_choice
+    difficulty: 1
+    placement: true
+    prompt: "In Castilian Spanish (distinción), which word contains the 'th' sound of English 'think'?"
+    choices: ["casa", "cerveza", "seis", "queso"]
+    answer: "cerveza"
+    explanation: "In most of Spain, z and c before e or i are pronounced /θ/. 'Cerveza' has two: ce and za. The s in casa and seis stays /s/; qu is /k/."
+  - id: q2
+    kind: multiple_choice
+    difficulty: 2
+    placement: true
+    prompt: "What is the difference between 'pero' and 'perro'?"
+    choices:
+      - "None, they are pronounced the same"
+      - "'pero' (but) has a single tap; 'perro' (dog) has a trill"
+      - "'pero' (dog) has a trill; 'perro' (but) has a tap"
+      - "Only the stress differs"
+    answer: "'pero' (but) has a single tap; 'perro' (dog) has a trill"
+    explanation: "A single r between vowels is a quick tap; rr is a trill. The difference changes the meaning."
+  - id: q3
+    kind: multiple_choice
+    difficulty: 2
+    placement: true
+    prompt: "Which word needs a written accent?"
+    choices: ["ciudad", "joven", "arbol", "hablan"]
+    answer: "arbol"
+    explanation: "'Árbol' ends in l, so its default stress would be on the last syllable; it is stressed on the second-to-last, so it needs a tilde. The others follow the default rule."
+  - id: q4
+    kind: multiple_choice
+    difficulty: 2
+    placement: true
+    prompt: "A Spaniard from Seville says 'gracias' with an s sound instead of 'th'. According to the RAE, this seseo is..."
+    choices:
+      - "an error that should be corrected"
+      - "fully accepted as standard"
+      - "only acceptable in writing"
+      - "the same thing as ceceo"
+    answer: "fully accepted as standard"
+    explanation: "The RAE accepts seseo (Andalusia, the Canaries, Latin America) as standard. Ceceo (s pronounced as 'th') is a different, minority feature that is not treated as standard."
+  - id: q5
+    kind: multiple_choice
+    difficulty: 1
+    prompt: "How is the 'h' in 'hotel' pronounced in Spanish?"
+    choices: ["Like English h", "Like the Spanish j", "It is silent", "Like a soft g"]
+    answer: "It is silent"
+    explanation: "Spanish h is silent: 'hotel' = o-TEL, 'hola' = O-la."
+  - id: q6
+    kind: multiple_choice
+    difficulty: 2
+    prompt: "Which sentence uses the written accents correctly?"
+    choices:
+      - "Si, se que el habla ingles."
+      - "Sí, sé que él habla inglés."
+      - "Sí, se que él hablá inglés."
+      - "Si, sé qué el habla inglés."
+    answer: "Sí, sé que él habla inglés."
+    explanation: "Sí (yes), sé (I know), él (he) take diacritic tildes; 'que' here is a conjunction, not a question word; 'inglés' is stressed on the last syllable and ends in s."
+  - id: q7
+    kind: multiple_choice
+    difficulty: 3
+    prompt: "How many syllables does 'país' have?"
+    choices: ["1", "2", "3", "4"]
+    answer: "2"
+    explanation: "The tilde on the í breaks the diphthong: pa-ís. Without it, 'ai' would be one syllable."
+  - id: q8
+    kind: multiple_choice
+    difficulty: 2
+    prompt: "In which word is the letter u silent?"
+    choices: ["guitarra", "pingüino", "cuatro", "Cuenca"]
+    answer: "guitarra"
+    explanation: "In gue/gui and que/qui the u is silent. The diaeresis in 'pingüino' makes it sound; in 'cuatro' and 'Cuenca' the u is a glide that is pronounced."
+  - id: q9
+    kind: multiple_choice
+    difficulty: 3
+    prompt: "Why does 'exámenes' have a written accent when 'examen' does not?"
+    choices:
+      - "Plurals always take a tilde"
+      - "The plural is stressed on the third-to-last syllable, and those words always take a tilde"
+      - "The tilde marks that the word is a plural"
+      - "Because it ends in s"
+    answer: "The plural is stressed on the third-to-last syllable, and those words always take a tilde"
+    explanation: "e-XA-men is llana ending in n (default, no tilde); e-XÁ-me-nes is esdrújula, which always carries a tilde."
+  - id: q10
+    kind: multiple_choice
+    difficulty: 2
+    prompt: "A common English-speaker error is pronouncing unstressed vowels as 'uh'. How should 'chocolate' sound in Spanish?"
+    choices:
+      - "CHOK-luht"
+      - "cho-co-LA-te, every vowel full"
+      - "CHO-co-luh-te"
+      - "cho-CO-late with a silent final e"
+    answer: "cho-co-LA-te, every vowel full"
+    explanation: "Spanish vowels keep their full value whether stressed or not, and a final e is always pronounced. The word ends in a vowel, so stress falls on the second-to-last syllable."
+  - id: q11
+    kind: multiple_choice
+    difficulty: 3
+    prompt: "In which pair are the two words pronounced differently in Castilian distinción but the same with seseo?"
+    choices: ["casa / caza", "vaca / baca", "hola / ola", "calle / caye"]
+    answer: "casa / caza"
+    explanation: "Distinción gives casa /s/ and caza /θ/. With seseo both are /s/. B and v sound the same everywhere, h is silent everywhere, and ll and y merge with yeísmo, which is unrelated to seseo."
+  - id: q12
+    kind: multiple_choice
+    difficulty: 2
+    prompt: "Which word has a trilled r even though it is written with a single r?"
+    choices: ["para", "caro", "Enrique", "pero"]
+    answer: "Enrique"
+    explanation: "A single r is trilled at the start of a word and after n, l or s. In para, caro and pero it sits between vowels, so it is a tap."

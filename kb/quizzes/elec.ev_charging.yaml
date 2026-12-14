@@ -1,0 +1,82 @@
+topic: elec.ev_charging
+questions:
+  - id: q1
+    kind: multiple_choice
+    difficulty: 1
+    placement: true
+    prompt: "During Level 2 charging, where is AC converted to DC for the battery?"
+    choices: ["In the car's onboard charger", "In the wall-mounted EVSE", "In the utility transformer", "In the charging cable"]
+    answer: "In the car's onboard charger"
+    explanation: "Level 1 and Level 2 EVSE pass AC to the car; the onboard charger converts it. DC fast chargers do the conversion in the station."
+  - id: q2
+    kind: multiple_choice
+    difficulty: 2
+    placement: true
+    prompt: "A Level 2 EVSE can supply 11.5 kW, but the car's onboard charger is rated 7.2 kW. At what power does the car charge?"
+    choices: ["7.2 kW", "11.5 kW", "18.7 kW", "4.3 kW"]
+    answer: "7.2 kW"
+    explanation: "AC charging runs at the smallest limit in the chain, here the onboard charger."
+  - id: q3
+    kind: multiple_choice
+    difficulty: 2
+    placement: true
+    prompt: "Which connector adds two large DC pins below the J1772 layout?"
+    choices: ["CCS1", "CHAdeMO", "SAE J3400 (NACS)", "NEMA 14-50"]
+    answer: "CCS1"
+    explanation: "The Combined Charging System Type 1 combines the J1772 AC pins with two DC pins for fast charging."
+  - id: q4
+    kind: multiple_choice
+    difficulty: 3
+    prompt: "As of its September 2024 revision, what kind of SAE document is J3400 (NACS)?"
+    choices: ["A Recommended Practice", "A federal regulation", "A UL safety standard", "A withdrawn Technical Information Report"]
+    answer: "A Recommended Practice"
+    explanation: "SAE issued J3400 in December 2023 and revised it as a Recommended Practice on 2024-09-30 (J3400_202409)."
+  - id: q5
+    kind: multiple_choice
+    difficulty: 3
+    prompt: "Under the 2023 federal minimum standards (23 CFR 680), what must every federally funded DC fast charging port have?"
+    choices: ["A permanently attached CCS1 connector", "Only a J3400 connector", "A CHAdeMO connector", "A NEMA 14-50 outlet"]
+    answer: "A permanently attached CCS1 connector"
+    explanation: "Each DC fast port needs a CCS1 connector; DOE guidance allows a J3400 connector alongside it."
+  - id: q6
+    kind: short_answer
+    difficulty: 2
+    placement: true
+    prompt: "How many hours does a 7.2 kW charge take to add 36 kWh, ignoring losses? (number only)"
+    answer: "5"
+    explanation: "36 ÷ 7.2 = 5 hours."
+  - id: q7
+    kind: short_answer
+    difficulty: 3
+    placement: true
+    prompt: "An EVSE draws 40 A continuously. What is the minimum breaker size in amps? (number only)"
+    answer: "50"
+    explanation: "EV charging is a continuous load, so overcurrent protection is at least 125% of the maximum load: 40 × 1.25 = 50 A."
+  - id: q8
+    kind: multiple_choice
+    difficulty: 2
+    prompt: "Why is EV charging treated as a continuous load?"
+    choices: ["It usually runs at full current for 3 hours or more", "It uses DC power", "It's always on a dedicated 50 A circuit", "Chargers are networked"]
+    answer: "It usually runs at full current for 3 hours or more"
+    explanation: "A continuous load is one expected to run at maximum current for 3 hours or more, which fits a typical charging session."
+  - id: q9
+    kind: multiple_choice
+    difficulty: 4
+    prompt: "Under the 2023 NEC's 220.57, how is an EVSE with a 3,840 VA nameplate counted in a dwelling load calculation?"
+    choices: ["7,200 VA", "3,840 VA", "4,800 VA", "9,600 VA"]
+    answer: "7,200 VA"
+    explanation: "220.57 counts EVSE at 7,200 VA or the nameplate rating, whichever is larger. 7,200 is larger than 3,840."
+  - id: q10
+    kind: multiple_choice
+    difficulty: 3
+    prompt: "A 100 A service's calculated load would exceed its rating once a charger is added. Which option avoids a service upgrade?"
+    choices: ["An automatic load management system", "A bigger breaker for the charger", "Using a longer charging cable", "Switching the car to a J3400 port"]
+    answer: "An automatic load management system"
+    explanation: "Load management throttles or pauses charging when other loads run; the calculation can then use the maximum the system allows."
+  - id: q11
+    kind: multiple_choice
+    difficulty: 3
+    prompt: "Who is eligible for EVITP certification?"
+    choices: ["Licensed or certified electricians, or those with 8,000 documented hours where there's no state license", "Anyone who buys an EV", "Only NABCEP PV Associates", "Anyone who completes OSHA 10"]
+    answer: "Licensed or certified electricians, or those with 8,000 documented hours where there's no state license"
+    explanation: "EVITP is for electricians only. Pennsylvania has no statewide license (it's municipal), so PA electricians should check how EVITP treats their license."

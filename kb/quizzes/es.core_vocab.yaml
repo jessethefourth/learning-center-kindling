@@ -1,0 +1,102 @@
+topic: es.core_vocab
+questions:
+  - id: q1
+    kind: multiple_choice
+    difficulty: 1
+    placement: true
+    prompt: "Which is the usual word for a mobile phone in Spain?"
+    choices: ["el celular", "el móvil", "el teléfono portátil", "el cel"]
+    answer: "el móvil"
+    explanation: "In Spain people say 'el móvil'. 'Celular' is the Latin American word."
+  - id: q2
+    kind: multiple_choice
+    difficulty: 2
+    placement: true
+    prompt: "How do you write 700 people in Spanish?"
+    choices: ["setecientos personas", "setecientas personas", "sietecientas personas", "siete cientos personas"]
+    answer: "setecientas personas"
+    explanation: "700 is irregular (setecientos, not sietecientos), and hundreds agree in gender with the noun: personas is feminine."
+  - id: q3
+    kind: multiple_choice
+    difficulty: 2
+    placement: true
+    prompt: "You tell a friend 'Estoy constipado'. What have you said?"
+    choices: ["I'm constipated", "I've got a cold", "I'm embarrassed", "I'm busy"]
+    answer: "I've got a cold"
+    explanation: "'Constipado' is a false friend: it means having a cold. Constipated is 'estreñido'."
+  - id: q4
+    kind: multiple_choice
+    difficulty: 2
+    placement: true
+    prompt: "At a market stall in Spain, what do you ask when you arrive, to find your place in the queue?"
+    choices: ["¿Quién es el último?", "¿Dónde está la cola?", "¿Quién es el primero?", "¿Qué le pongo?"]
+    answer: "¿Quién es el último?"
+    explanation: "You ask who is last, then you go after that person. '¿Qué le pongo?' is what the stallholder asks you."
+  - id: q5
+    kind: multiple_choice
+    difficulty: 2
+    prompt: "A price tag says 2,50 €. How would someone in Spain say it?"
+    choices: ["dos coma cincuenta euros", "dos euros con cincuenta", "dos punto cincuenta", "doscientos cincuenta"]
+    answer: "dos euros con cincuenta"
+    explanation: "Spain writes decimals with a comma; in speech you hear 'dos euros con cincuenta' or simply 'dos cincuenta'."
+  - id: q6
+    kind: multiple_choice
+    difficulty: 2
+    prompt: "A shop assistant asks what size shoe you take. Which word do they use?"
+    choices: ["la talla", "el número", "la medida", "el tamaño"]
+    answer: "el número"
+    explanation: "'El número' is shoe size ('¿Qué número calza?'); 'la talla' is clothing size."
+  - id: q7
+    kind: multiple_choice
+    difficulty: 3
+    prompt: "The trousers you're trying on are too long. What do you say?"
+    choices:
+      - "Los pantalones me quedan largos."
+      - "Los pantalones me queda largo."
+      - "Los pantalones son grandes para mí."
+      - "Los pantalones me están largos."
+    answer: "Los pantalones me quedan largos."
+    explanation: "'Quedar' works like 'gustar': the verb agrees with the clothes (quedan, plural) and 'largos' agrees with pantalones."
+  - id: q8
+    kind: multiple_choice
+    difficulty: 2
+    prompt: "Which ticket do you buy at a museum ticket office?"
+    choices: ["un billete", "una entrada", "un boleto", "un tique de vuelta"]
+    answer: "una entrada"
+    explanation: "In Spain 'la entrada' is for museums, shows and matches; 'el billete' is for transport."
+  - id: q9
+    kind: multiple_choice
+    difficulty: 2
+    prompt: "Which sentence about the weather is correct?"
+    choices: ["Hace muy calor.", "Está mucho calor.", "Hace mucho calor.", "Es mucho calor."]
+    answer: "Hace mucho calor."
+    explanation: "Temperature uses 'hacer' + noun. 'Calor' is a noun, so it takes 'mucho', not 'muy'."
+  - id: q10
+    kind: multiple_choice
+    difficulty: 2
+    prompt: "How do you say 'I'm hungry and tired'?"
+    choices:
+      - "Estoy hambre y cansado."
+      - "Tengo hambre y estoy cansado."
+      - "Soy hambriento y cansado."
+      - "Tengo hambre y tengo cansado."
+    answer: "Tengo hambre y estoy cansado."
+    explanation: "Hunger uses 'tener' + noun (tengo hambre); tiredness uses 'estar' + adjective (estoy cansado)."
+  - id: q11
+    kind: multiple_choice
+    difficulty: 3
+    prompt: "What is 'la droguería' in Spain?"
+    choices: ["a pharmacy", "a shop for household and cleaning products", "a place that sells drugs illegally", "a hardware shop"]
+    answer: "a shop for household and cleaning products"
+    explanation: "A droguería sells cleaning and household products. A pharmacy is 'la farmacia'; hardware is 'la ferretería'."
+  - id: q12
+    kind: multiple_choice
+    difficulty: 2
+    prompt: "Your phone has died and you've got no signal. Which sentence says this in Spain Spanish?"
+    choices:
+      - "Me he quedado sin batería y no tengo cobertura."
+      - "Mi celular no tiene pila y no tengo señal."
+      - "Me he quedado sin cargador y no tengo datos."
+      - "Mi móvil está cansado y no tengo wifi."
+    answer: "Me he quedado sin batería y no tengo cobertura."
+    explanation: "'Quedarse sin batería' = to run out of battery; 'cobertura' = mobile signal coverage. The pretérito perfecto fits something that just happened today."
