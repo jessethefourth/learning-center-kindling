@@ -1,0 +1,90 @@
+topic: hist.spanish_empire_latam
+questions:
+  - id: q1
+    kind: multiple_choice
+    difficulty: 2
+    placement: true
+    prompt: "Besides Spanish weapons, what most helped Cortés take Tenochtitlan in 1521?"
+    choices: ["A fleet of Spanish warships on the lake", "Indigenous allies such as the Tlaxcalans, plus a smallpox epidemic", "Help from the Inca Empire", "A peace treaty with the Mexica ruler"]
+    answer: "Indigenous allies such as the Tlaxcalans, plus a smallpox epidemic"
+    explanation: "Peoples the Mexica had conquered, above all the Tlaxcalans, fought alongside Cortés, and smallpox had already ravaged the city before the final siege."
+  - id: q2
+    kind: multiple_choice
+    difficulty: 2
+    placement: true
+    prompt: "Where did Francisco Pizarro capture the Inca ruler Atahualpa in November 1532?"
+    choices: ["Cuzco", "Lima", "Cajamarca", "Potosí"]
+    answer: "Cajamarca"
+    explanation: "Pizarro ambushed Atahualpa in the main square of Cajamarca on 16 November 1532. Lima was founded by the Spanish later."
+  - id: q3
+    kind: multiple_choice
+    difficulty: 3
+    placement: true
+    prompt: "In the colonial system, what was a viceroy (virrey)?"
+    choices: ["A royal judge in Seville", "The king's governor of a large American territory", "The head of the Catholic Church in the Americas", "An Indigenous noble who collected tribute"]
+    answer: "The king's governor of a large American territory"
+    explanation: "Viceroys ruled viceroyalties such as New Spain and Peru in the king's name, like branch managers who did not own the branch."
+  - id: q4
+    kind: order
+    difficulty: 3
+    prompt: "Put these viceroyalties in the order they were created, oldest first."
+    choices: ["New Spain", "Peru", "Río de la Plata"]
+    answer: ["New Spain", "Peru", "Río de la Plata"]
+    explanation: "New Spain in 1535, Peru in 1542, and Río de la Plata in 1776, split off from Peru."
+  - id: q5
+    kind: multiple_choice
+    difficulty: 3
+    prompt: "What was the Casa de Contratación, founded in Seville in 1503?"
+    choices: ["A royal palace", "The House of Trade that licensed ships and registered cargo to and from the Americas", "A university for colonial officials", "The court of the Inquisition"]
+    answer: "The House of Trade that licensed ships and registered cargo to and from the Americas"
+    explanation: "It controlled and taxed the Atlantic trade; the Council of the Indies (1524) handled laws and appointments."
+  - id: q6
+    kind: multiple_choice
+    difficulty: 3
+    prompt: "What was the mita at Potosí?"
+    choices: ["A silver coin", "A tax on imported silk", "A forced labor rotation that drafted Indigenous men to work the mines", "A ship convoy to Seville"]
+    answer: "A forced labor rotation that drafted Indigenous men to work the mines"
+    explanation: "The Spanish adapted an Inca labor system into a brutal draft for the silver mines of Cerro Rico, discovered in 1545."
+  - id: q7
+    kind: multiple_choice
+    difficulty: 2
+    prompt: "The Manila galleons (1565–1815) mainly traded what for what?"
+    choices: ["Spanish wine for Mexican cacao", "American silver for Chinese silk and porcelain", "African gold for Philippine spices", "Peruvian wool for Japanese steel"]
+    answer: "American silver for Chinese silk and porcelain"
+    explanation: "Silver went west from Acapulco to Manila; Asian luxury goods came back east to Mexico and on to Spain."
+  - id: q8
+    kind: multiple_choice
+    difficulty: 2
+    placement: true
+    prompt: "What event in 1808 set off the independence movements in Spanish America?"
+    choices: ["The Treaty of Paris", "Napoleon's takeover of Spain and the captivity of King Ferdinand VII", "The discovery of silver at Potosí", "The US Declaration of Independence"]
+    answer: "Napoleon's takeover of Spain and the captivity of King Ferdinand VII"
+    explanation: "With the king a prisoner, colonial authority lost its source, and American cities formed their own juntas."
+  - id: q9
+    kind: multiple_choice
+    difficulty: 3
+    prompt: "Why is Spain's 1812 Constitution of Cádiz nicknamed \"La Pepa\"?"
+    choices: ["It was written by a woman named Josefa", "It was proclaimed on 19 March, the feast of San José", "Pepa was the name of the ship that carried it to America", "It was the nickname of Ferdinand VII"]
+    answer: "It was proclaimed on 19 March, the feast of San José"
+    explanation: "Pepe is the usual nickname for José, so a constitution born on Saint Joseph's day became La Pepa."
+  - id: q10
+    kind: multiple_choice
+    difficulty: 2
+    prompt: "What is the Grito de Dolores?"
+    choices: ["Bolívar's speech after Boyacá", "Hidalgo's call to revolt in Dolores on 16 September 1810", "The surrender of the last royalist army in Peru", "A Spanish law ending the encomienda"]
+    answer: "Hidalgo's call to revolt in Dolores on 16 September 1810"
+    explanation: "Father Miguel Hidalgo rang his church bell and called for revolt; Mexico celebrates independence on that date."
+  - id: q11
+    kind: multiple_choice
+    difficulty: 3
+    prompt: "Which battle, won by Antonio José de Sucre on 9 December 1824, ended Spanish rule in mainland South America?"
+    choices: ["Chacabuco", "Boyacá", "Ayacucho", "Carabobo"]
+    answer: "Ayacucho"
+    explanation: "Ayacucho in the Peruvian highlands defeated the last major royalist army. Chacabuco (1817) freed Chile and Boyacá (1819) freed Colombia."
+  - id: q12
+    kind: multiple_choice
+    difficulty: 2
+    prompt: "In 1898, after its war with the United States, Spain lost which territories?"
+    choices: ["Mexico and Peru", "Cuba, Puerto Rico, Guam and the Philippines", "Argentina and Chile", "The Canary Islands"]
+    answer: "Cuba, Puerto Rico, Guam and the Philippines"
+    explanation: "The Treaty of Paris (10 December 1898) ended Spain's American empire: Cuba became independent and the other three were ceded to the US."

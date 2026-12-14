@@ -1,0 +1,75 @@
+topic: hist.history_of_computing
+questions:
+  - id: q1
+    kind: multiple_choice
+    difficulty: 2
+    placement: true
+    prompt: "Who wrote the 1843 Notes on Babbage's Analytical Engine that many historians call the first computer program?"
+    choices: ["Grace Hopper", "Ada Lovelace", "Jean Bartik", "Mary Shelley"]
+    answer: "Ada Lovelace"
+    explanation: "Lovelace's Notes, three times longer than the article she translated, included a method for the engine to compute a series of numbers."
+  - id: q2
+    kind: multiple_choice
+    difficulty: 2
+    prompt: "Herman Hollerith's punched-card tabulators first became famous by processing what?"
+    choices: ["Bank checks", "The 1890 US census", "Railway timetables", "Military payrolls in World War I"]
+    answer: "The 1890 US census"
+    explanation: "Holes in cards closed electrical circuits that advanced counters. His business later became part of IBM."
+  - id: q3
+    kind: multiple_choice
+    difficulty: 2
+    placement: true
+    prompt: "Where was ENIAC, unveiled in February 1946, built?"
+    choices: ["MIT", "Bell Labs", "The University of Pennsylvania", "IBM in New York"]
+    answer: "The University of Pennsylvania"
+    explanation: "Mauchly and Eckert built it at Penn's Moore School in Philadelphia; four of its panels are still displayed there."
+  - id: q4
+    kind: multiple_choice
+    difficulty: 2
+    prompt: "What did the transistor (Bell Labs, 1947) replace in computers?"
+    choices: ["Punched cards", "Vacuum tubes", "Hard drives", "Keyboards"]
+    answer: "Vacuum tubes"
+    explanation: "Transistors did the same switching job as hot, fragile tubes, but smaller, cooler and far more reliably."
+  - id: q5
+    kind: multiple_choice
+    difficulty: 3
+    placement: true
+    prompt: "What is packet switching?"
+    choices: ["Reserving one circuit end to end for the whole conversation", "Cutting data into small blocks that travel independently and are reassembled at the destination", "Switching between Wi-Fi and Ethernet", "Encrypting every packet with a one-time pad"]
+    answer: "Cutting data into small blocks that travel independently and are reassembled at the destination"
+    explanation: "Developed by Kleinrock, Baran and Davies, it lets many users share links instead of tying up whole circuits."
+  - id: q6
+    kind: short_answer
+    difficulty: 2
+    prompt: "The first ARPANET message (29 October 1969) was meant to be \"login\". What two letters actually arrived before the crash?"
+    answer: "lo"
+    explanation: "UCLA's system crashed after \"l\" and \"o\" reached SRI. The full login worked about an hour later."
+  - id: q7
+    kind: multiple_choice
+    difficulty: 3
+    prompt: "What happened on ARPANET on 1 January 1983?"
+    choices: ["Email was invented", "Every host switched from NCP to TCP/IP in a flag-day cutover", "The first web page went online", "ARPANET was shut down"]
+    answer: "Every host switched from NCP to TCP/IP in a flag-day cutover"
+    explanation: "TCP/IP, designed by Cerf and Kahn (published 1974), let many networks interconnect into an internet."
+  - id: q8
+    kind: multiple_choice
+    difficulty: 2
+    placement: true
+    prompt: "Where did Tim Berners-Lee propose the World Wide Web in March 1989?"
+    choices: ["CERN", "UCLA", "MIT", "Xerox PARC"]
+    answer: "CERN"
+    explanation: "Berners-Lee worked at the CERN physics lab near Geneva. CERN put the web software in the public domain on 30 April 1993."
+  - id: q9
+    kind: multiple_choice
+    difficulty: 3
+    prompt: "Which statement about the internet and the web is correct?"
+    choices: ["They are the same thing", "The web is one application that runs on top of the internet", "The internet runs on top of the web", "The web is older than the internet"]
+    answer: "The web is one application that runs on top of the internet"
+    explanation: "TCP/IP networking (1970s–1983) came first; the web (1989–1990) is one service on it, alongside email, SSH and DNS."
+  - id: q10
+    kind: order
+    difficulty: 3
+    prompt: "Put these in chronological order, earliest first."
+    choices: ["Hollerith tabulates the census", "ENIAC is unveiled", "The first ARPANET message is sent", "ARPANET switches to TCP/IP", "CERN makes the web public domain"]
+    answer: ["Hollerith tabulates the census", "ENIAC is unveiled", "The first ARPANET message is sent", "ARPANET switches to TCP/IP", "CERN makes the web public domain"]
+    explanation: "1890, 1946, 1969, 1983, 1993."

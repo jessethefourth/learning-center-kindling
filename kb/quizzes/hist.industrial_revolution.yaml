@@ -1,0 +1,76 @@
+topic: hist.industrial_revolution
+questions:
+  - id: q1
+    kind: multiple_choice
+    difficulty: 1
+    placement: true
+    prompt: "In which country did the Industrial Revolution begin?"
+    choices: ["France", "Britain", "The United States", "Germany"]
+    answer: "Britain"
+    explanation: "Britain had coal, capital, colonies and inventors, and industrialized first, from roughly the 1760s."
+  - id: q2
+    kind: multiple_choice
+    difficulty: 2
+    placement: true
+    prompt: "What was Newcomen's 1712 steam engine first used for?"
+    choices: ["Pulling trains", "Pumping water out of coal mines", "Powering ships", "Spinning cotton"]
+    answer: "Pumping water out of coal mines"
+    explanation: "Flooding mines were the problem; the first Newcomen engine worked at a coal mine near Dudley."
+  - id: q3
+    kind: multiple_choice
+    difficulty: 3
+    placement: true
+    prompt: "Why did James Watt's separate condenser (patented 1769) matter?"
+    choices: ["It let engines run on wood instead of coal", "It kept the main cylinder hot, so engines used far less fuel", "It made engines silent", "It allowed engines to generate electricity"]
+    answer: "It kept the main cylinder hot, so engines used far less fuel"
+    explanation: "Newcomen's engine cooled and reheated its cylinder every stroke. Condensing the steam elsewhere saved most of that wasted coal."
+  - id: q4
+    kind: multiple_choice
+    difficulty: 3
+    prompt: "UNESCO calls Richard Arkwright's mills at Cromford (from 1771) the origin of what?"
+    choices: ["The modern factory", "The steam locomotive", "The labor union", "The stock exchange"]
+    answer: "The modern factory"
+    explanation: "Arkwright's water frame ran at industrial scale there: one power source, many machines, workers on fixed shifts."
+  - id: q5
+    kind: multiple_choice
+    difficulty: 2
+    prompt: "What opened on 15 September 1830?"
+    choices: ["The first coal mine", "The Liverpool and Manchester Railway", "The first factory", "The London Underground"]
+    answer: "The Liverpool and Manchester Railway"
+    explanation: "It was the world's first inter-city passenger railway, linking the port of Liverpool with Manchester's cotton mills."
+  - id: q6
+    kind: multiple_choice
+    difficulty: 3
+    placement: true
+    prompt: "What were the original Luddites (1811–1812) mainly protesting?"
+    choices: ["All technology on principle", "Cheaper, unapprenticed labor and poorer goods that cut skilled workers' wages", "High taxes on bread", "The war with France"]
+    answer: "Cheaper, unapprenticed labor and poorer goods that cut skilled workers' wages"
+    explanation: "They broke specific machines as a bargaining tactic over wages and skill. 'Luddite' as 'anti-technology' is a later meaning."
+  - id: q7
+    kind: multiple_choice
+    difficulty: 3
+    prompt: "What made the 1833 Factory Act more effective than earlier child labor laws?"
+    choices: ["It banned all child labor", "It created paid factory inspectors to enforce it", "It applied only to coal mines", "It set a national minimum wage"]
+    answer: "It created paid factory inspectors to enforce it"
+    explanation: "Earlier rules had no one checking. The 1833 Act banned children under nine from textile mills and appointed inspectors."
+  - id: q8
+    kind: multiple_choice
+    difficulty: 2
+    prompt: "In a kitchen analogy, the factory system is most like what?"
+    choices: ["A home cook making one dish at a time", "A brigade where each station does one job at the pace of the line", "A food truck with one cook", "A farmers' market"]
+    answer: "A brigade where each station does one job at the pace of the line"
+    explanation: "Division of labor, one shared power source and a pace set by the machine, just like a busy line."
+  - id: q9
+    kind: multiple_choice
+    difficulty: 3
+    prompt: "What happened at Carnegie's Homestead steel works near Pittsburgh on 6 July 1892?"
+    choices: ["The first Bessemer furnace was lit", "Armed Pinkerton agents arriving by barge fought striking workers and townspeople", "Pennsylvania passed its first child labor law", "The plant converted to electric power"]
+    answer: "Armed Pinkerton agents arriving by barge fought striking workers and townspeople"
+    explanation: "A wage and union dispute became a gun battle on the Monongahela River with deaths on both sides; the militia was then sent in."
+  - id: q10
+    kind: order
+    difficulty: 3
+    prompt: "Put these in chronological order, earliest first."
+    choices: ["Newcomen's engine pumps a mine", "Watt patents the separate condenser", "Liverpool and Manchester Railway opens", "The Factory Act creates inspectors"]
+    answer: ["Newcomen's engine pumps a mine", "Watt patents the separate condenser", "Liverpool and Manchester Railway opens", "The Factory Act creates inspectors"]
+    explanation: "1712, 1769, 1830, 1833."

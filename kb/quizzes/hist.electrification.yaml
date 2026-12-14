@@ -1,0 +1,75 @@
+topic: hist.electrification
+questions:
+  - id: q1
+    kind: multiple_choice
+    difficulty: 2
+    placement: true
+    prompt: "What kind of current did Edison's Pearl Street Station (1882) supply?"
+    choices: ["Alternating current", "Direct current", "Three-phase current", "Radio-frequency current"]
+    answer: "Direct current"
+    explanation: "Pearl Street sent DC at about 110 volts to customers within roughly a square mile of lower Manhattan."
+  - id: q2
+    kind: multiple_choice
+    difficulty: 3
+    placement: true
+    prompt: "Why couldn't low-voltage DC be sent long distances economically?"
+    choices: ["DC can't flow through copper", "Low voltage needs high current, and wire losses grow with the square of the current", "DC only works at night", "DC wires were illegal outside cities"]
+    answer: "Low voltage needs high current, and wire losses grow with the square of the current"
+    explanation: "Loss = I²R. Doubling the current quadruples the heat wasted in the line."
+  - id: q3
+    kind: multiple_choice
+    difficulty: 2
+    placement: true
+    prompt: "Which device gave AC its big advantage over DC in the 1880s?"
+    choices: ["The light bulb", "The transformer", "The fuse", "The battery"]
+    answer: "The transformer"
+    explanation: "A transformer raises AC voltage for transmission and lowers it near the customer. DC couldn't easily be transformed with the technology of the time."
+  - id: q4
+    kind: multiple_choice
+    difficulty: 2
+    prompt: "In which city did George Westinghouse found his electric company in 1886?"
+    choices: ["New York", "Chicago", "Pittsburgh", "Buffalo"]
+    answer: "Pittsburgh"
+    explanation: "Westinghouse Electric was a Pittsburgh company, which makes the war of the currents partly a Pennsylvania story."
+  - id: q5
+    kind: multiple_choice
+    difficulty: 3
+    prompt: "What did Nikola Tesla's 1887–1888 patents, bought by Westinghouse, cover?"
+    choices: ["The incandescent bulb", "A polyphase AC motor and transmission system", "The electric chair", "The DC dynamo"]
+    answer: "A polyphase AC motor and transmission system"
+    explanation: "Tesla's motor let AC drive machinery, not just lights."
+  - id: q6
+    kind: multiple_choice
+    difficulty: 3
+    prompt: "How did Edison's side try to win the war of the currents?"
+    choices: ["By lowering DC prices below cost", "By a fear campaign portraying AC as deadly, including public animal electrocutions", "By buying Tesla's patents", "By lighting the 1893 Chicago fair"]
+    answer: "By a fear campaign portraying AC as deadly, including public animal electrocutions"
+    explanation: "Harold Brown staged demonstrations with Edison's help, and AC was linked to the first electric chair in 1890. Westinghouse, not Edison, lit the 1893 fair."
+  - id: q7
+    kind: multiple_choice
+    difficulty: 2
+    prompt: "Which 1896 milestone proved long-distance AC transmission?"
+    choices: ["Power from Niagara Falls reaching Buffalo", "The first power plant in Shamokin", "The Rural Electrification Act", "Pearl Street adding 500 customers"]
+    answer: "Power from Niagara Falls reaching Buffalo"
+    explanation: "On 16 November 1896 hydroelectric AC from the Westinghouse-built Niagara generators reached Buffalo, more than 20 miles away."
+  - id: q8
+    kind: short_answer
+    difficulty: 3
+    placement: true
+    prompt: "A line has 2 ohms of resistance and carries 10 A. How many watts are lost as heat in the line? (number only)"
+    answer: "200"
+    explanation: "P = I²R = 10² × 2 = 100 × 2 = 200 W."
+  - id: q9
+    kind: multiple_choice
+    difficulty: 2
+    prompt: "About what share of US farms had electricity in 1935?"
+    choices: ["About 11%", "About 50%", "About 78%", "About 95%"]
+    answer: "About 11%"
+    explanation: "Private utilities saw little profit in rural lines. 78.7% is the 1940 Census figure for all occupied homes with electric lights."
+  - id: q10
+    kind: multiple_choice
+    difficulty: 3
+    prompt: "How did the Rural Electrification Administration (created 1935) get power lines built to farms?"
+    choices: ["It nationalized private utilities", "It lent money at low interest to farmer-owned electric cooperatives", "It required every farm to buy a generator", "It paid Edison to extend DC lines"]
+    answer: "It lent money at low interest to farmer-owned electric cooperatives"
+    explanation: "Co-ops owned by their members built the lines; by 1939 there were more than 400 and about 25% of farms had power."

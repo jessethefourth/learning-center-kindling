@@ -26,6 +26,7 @@ questions:
   - id: q4
     kind: multiple_choice
     difficulty: 2
+    placement: true
     prompt: "Which animal was brought TO the Americas?"
     choices: ["Horse", "Turkey", "Llama", "Guinea pig"]
     answer: "Horse"
@@ -44,7 +45,58 @@ questions:
   - id: q6
     kind: multiple_choice
     difficulty: 1
+    placement: true
     prompt: "Who named the Columbian Exchange?"
     choices: ["Christopher Columbus", "Alfred W. Crosby", "Adam Smith", "Queen Isabella"]
     answer: "Alfred W. Crosby"
     explanation: "Crosby's 1972 book 'The Columbian Exchange' gave the process its name."
+  - id: q7
+    kind: multiple_choice
+    difficulty: 1
+    prompt: "Which of these came FROM the Americas?"
+    choices: ["Coffee", "Rice", "Cacao", "Citrus"]
+    answer: "Cacao"
+    explanation: "Cacao (chocolate) is from Mesoamerica. Coffee, rice and citrus went to the Americas."
+  - id: q8
+    kind: multiple_choice
+    difficulty: 1
+    prompt: "Which crop went TO the Americas from Europe, Africa and Asia?"
+    choices: ["Maize", "Wheat", "Tomatoes", "Peanuts"]
+    answer: "Wheat"
+    explanation: "Wheat came from the Old World; maize, tomatoes and peanuts are American."
+  - id: q9
+    kind: multiple_choice
+    difficulty: 2
+    prompt: "Why did potatoes and maize spread so widely in the Old World?"
+    choices:
+      - "They grow well in poor soil and give a lot of calories per acre"
+      - "They were cheaper to ship than spices"
+      - "European law required farmers to grow them"
+      - "They needed no water"
+    answer: "They grow well in poor soil and give a lot of calories per acre"
+    explanation: "High calories per acre made them valuable staples; Nunn and Qian (2010) link the potato to Old World population growth."
+  - id: q10
+    kind: multiple_choice
+    difficulty: 2
+    prompt: "What lesson does the Irish potato famine (1845–1852) teach about the Columbian Exchange?"
+    choices:
+      - "The risk of depending on a single crop"
+      - "That potatoes can't grow in Europe"
+      - "That trade with the Americas had stopped"
+      - "That wheat was poisonous"
+    answer: "The risk of depending on a single crop"
+    explanation: "A potato blight destroyed the crop many people relied on."
+  - id: q11
+    kind: multiple_choice
+    difficulty: 2
+    prompt: "Spanish pimentón (smoked paprika) is made from which plant?"
+    choices: ["Peppers from the Americas", "Saffron from Asia", "Olives", "Black pepper from India"]
+    answer: "Peppers from the Americas"
+    explanation: "Capsicum peppers crossed the Atlantic after 1492 and became pimentón."
+  - id: q12
+    kind: multiple_choice
+    difficulty: 3
+    prompt: "Before tomatoes arrived, earlier versions of gazpacho were based on what?"
+    choices: ["Bread, oil, garlic and vinegar", "Potatoes and eggs", "Chocolate and chili", "Rice and saffron"]
+    answer: "Bread, oil, garlic and vinegar"
+    explanation: "Tomatoes and peppers, both American, were added later."

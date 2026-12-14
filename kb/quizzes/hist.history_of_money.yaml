@@ -19,6 +19,7 @@ questions:
   - id: q3
     kind: multiple_choice
     difficulty: 2
+    placement: true
     prompt: "Where are the first stamped coins usually placed?"
     choices: ["Lydia, around the 600s BCE", "Rome, 100 CE", "China, 1500 CE", "England, 1694"]
     answer: "Lydia, around the 600s BCE"
@@ -37,6 +38,7 @@ questions:
   - id: q5
     kind: multiple_choice
     difficulty: 1
+    placement: true
     prompt: "What is fiat money?"
     choices: ["Money backed by gold", "Money valued by law and trust, not a commodity", "Cryptocurrency only", "Foreign currency"]
     answer: "Money valued by law and trust, not a commodity"
@@ -48,3 +50,53 @@ questions:
     choices: ["1694", "1913", "1944", "1971"]
     answer: "1913"
     explanation: "1694 is the Bank of England; 1944 is Bretton Woods; 1971 is the end of gold convertibility."
+  - id: q7
+    kind: multiple_choice
+    difficulty: 2
+    prompt: "Which government issued paper money from the 11th century?"
+    choices: ["Song dynasty China", "Ancient Rome", "The Kingdom of Lydia", "Tudor England"]
+    answer: "Song dynasty China"
+    explanation: "Song China used government paper notes centuries before Europe."
+  - id: q8
+    kind: multiple_choice
+    difficulty: 2
+    prompt: "When was the Bank of England founded?"
+    choices: ["1066", "1694", "1913", "1944"]
+    answer: "1694"
+    explanation: "The Bank of England dates from 1694; the Federal Reserve from 1913."
+  - id: q9
+    kind: multiple_choice
+    difficulty: 3
+    prompt: "What did the Bretton Woods agreement (1944) do?"
+    choices:
+      - "Pegged currencies to the US dollar, which was convertible to gold"
+      - "Created the euro"
+      - "Ended the gold standard everywhere"
+      - "Founded the Federal Reserve"
+    answer: "Pegged currencies to the US dollar, which was convertible to gold"
+    explanation: "The system lasted until the US ended gold convertibility in 1971."
+  - id: q10
+    kind: order
+    difficulty: 3
+    prompt: "Put these milestones in time order, oldest first."
+    choices: ["Lydian coins", "Song dynasty paper money", "Bank of England founded", "Federal Reserve founded", "Bretton Woods agreement", "US ends dollar-gold convertibility"]
+    answer: ["Lydian coins", "Song dynasty paper money", "Bank of England founded", "Federal Reserve founded", "Bretton Woods agreement", "US ends dollar-gold convertibility"]
+    explanation: "600s BCE, 11th century, 1694, 1913, 1944, 1971."
+  - id: q11
+    kind: multiple_choice
+    difficulty: 2
+    prompt: "What do many anthropologists argue early communities mostly ran on, instead of barter?"
+    choices: ["Credit: tallies of who owed whom", "Gold coins", "Paper notes", "Salt only"]
+    answer: "Credit: tallies of who owed whom"
+    explanation: "Pure barter appears mainly between strangers; within communities, debts were tracked."
+  - id: q12
+    kind: multiple_choice
+    difficulty: 2
+    prompt: "When you pay for coffee by card, what actually moves?"
+    choices:
+      - "Messages that change ledger entries at banks"
+      - "Gold from your bank's vault"
+      - "Paper notes from an armored truck"
+      - "Nothing until the end of the year"
+    answer: "Messages that change ledger entries at banks"
+    explanation: "Most money today is ledger entries, moved over payment rails like card networks. Trust and security hold it together."

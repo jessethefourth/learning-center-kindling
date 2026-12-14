@@ -1,0 +1,76 @@
+topic: hist.cold_war_tech
+questions:
+  - id: q1
+    kind: multiple_choice
+    difficulty: 1
+    placement: true
+    prompt: "Which Soviet launch on 4 October 1957 shocked the United States into a technology race?"
+    choices: ["Vostok 1", "Sputnik 1", "Mir", "Luna 9"]
+    answer: "Sputnik 1"
+    explanation: "Sputnik 1 was the first artificial satellite: a beeping metal ball that showed Soviet rockets could reach orbit."
+  - id: q2
+    kind: multiple_choice
+    difficulty: 2
+    placement: true
+    prompt: "What agency did the US Defense Department create on 7 February 1958 in response to Sputnik?"
+    choices: ["NASA", "ARPA (later DARPA)", "The NSA", "The CIA"]
+    answer: "ARPA (later DARPA)"
+    explanation: "ARPA's job was to prevent technological surprise; it later funded ARPANET. NASA opened on 1 October 1958."
+  - id: q3
+    kind: multiple_choice
+    difficulty: 3
+    prompt: "What was Paul Baran's RAND study On Distributed Communications (1964) about?"
+    choices: ["Satellite TV", "Keeping military communications working after a nuclear attack, using a distributed network", "Breaking Soviet codes", "Building the first email system"]
+    answer: "Keeping military communications working after a nuclear attack, using a distributed network"
+    explanation: "Baran proposed a mesh of nodes passing message blocks around damage, one of the roots of packet switching."
+  - id: q4
+    kind: multiple_choice
+    difficulty: 3
+    placement: true
+    prompt: "According to the Internet Society's history, why was ARPANET actually built?"
+    choices: ["To survive a nuclear war", "To let researchers share expensive computers across sites", "To spy on Soviet networks", "To sell internet access to the public"]
+    answer: "To let researchers share expensive computers across sites"
+    explanation: "The nuclear-survival story mixes ARPANET up with Baran's separate RAND study. A good reminder to check primary sources."
+  - id: q5
+    kind: multiple_choice
+    difficulty: 2
+    prompt: "What was the 1963 Washington–Moscow hotline?"
+    choices: ["A red telephone on the president's desk", "A teletype link for written messages", "A satellite video link", "A radio channel for military pilots"]
+    answer: "A teletype link for written messages"
+    explanation: "Set up after the Cuban Missile Crisis and live from 30 August 1963, it sent text, which avoids mishearing and allows careful translation."
+  - id: q6
+    kind: multiple_choice
+    difficulty: 3
+    placement: true
+    prompt: "Why could US codebreakers read some Soviet one-time-pad messages in the Venona project?"
+    choices: ["The one-time pad algorithm was mathematically flawed", "The Soviets reused some pad pages", "A spy handed over the codebooks", "The messages were sent unencrypted"]
+    answer: "The Soviets reused some pad pages"
+    explanation: "A one-time pad is unbreakable only if each key is used once. Reuse let the key cancel out, exposing the plaintexts."
+  - id: q7
+    kind: multiple_choice
+    difficulty: 4
+    prompt: "Two ciphertexts were made by XORing two messages with the SAME key. What does XORing the two ciphertexts together give an attacker?"
+    choices: ["The key", "Nothing useful", "The two plaintexts XORed together, with the key cancelled out", "The first plaintext directly"]
+    answer: "The two plaintexts XORed together, with the key cancelled out"
+    explanation: "(m1 XOR k) XOR (m2 XOR k) = m1 XOR m2. Language patterns then help separate the two messages."
+  - id: q8
+    kind: multiple_choice
+    difficulty: 3
+    prompt: "What was the main criticism Diffie and Hellman raised about DES (published as FIPS 46 in 1977)?"
+    choices: ["It was too slow", "Its 56-bit key was too short", "It used public keys", "It was patented by Bell Labs"]
+    answer: "Its 56-bit key was too short"
+    explanation: "They argued a well-funded attacker could search every key; later purpose-built hardware proved it."
+  - id: q9
+    kind: multiple_choice
+    difficulty: 2
+    prompt: "What did Diffie and Hellman's 1976 paper New Directions in Cryptography make possible?"
+    choices: ["One-time pads", "Two parties agreeing on a shared secret over a public channel", "Faster DES hardware", "Quantum encryption"]
+    answer: "Two parties agreeing on a shared secret over a public channel"
+    explanation: "Public-key cryptography now protects every HTTPS session; it earned them the 2015 Turing Award."
+  - id: q10
+    kind: multiple_choice
+    difficulty: 3
+    prompt: "In 1986 Clifford Stoll began a hunt that led to KGB-linked hackers. What first tipped him off?"
+    choices: ["A ransom note", "A 75-cent error in the computer accounting", "A crashed server", "A tip from the FBI"]
+    answer: "A 75-cent error in the computer accounting"
+    explanation: "Chasing a tiny accounting mismatch at Lawrence Berkeley Laboratory revealed an intruder. Small anomalies in logs matter."
