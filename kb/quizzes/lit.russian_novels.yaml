@@ -1,0 +1,118 @@
+topic: lit.russian_novels
+questions:
+  - id: q1
+    kind: multiple_choice
+    difficulty: 1
+    placement: true
+    prompt: "Who wrote Crime and Punishment?"
+    choices: ["Leo Tolstoy", "Fyodor Dostoevsky", "Anton Chekhov", "Nikolai Gogol"]
+    answer: "Fyodor Dostoevsky"
+    explanation: "Dostoevsky serialized it in The Russian Messenger in 1866; it came out as a book in 1867."
+  - id: q2
+    kind: multiple_choice
+    difficulty: 2
+    placement: true
+    prompt: "In the name 'Rodion Romanovich Raskolnikov', what does 'Romanovich' tell you?"
+    choices: ["His hometown", "His father's name was Roman", "His rank in the civil service", "His nickname"]
+    answer: "His father's name was Roman"
+    explanation: "It's a patronymic: father's name plus -ovich (sons) or -ovna (daughters). First name + patronymic is the polite form."
+  - id: q3
+    kind: multiple_choice
+    difficulty: 2
+    placement: true
+    prompt: "What does Raskolnikov's article claim about 'extraordinary' people?"
+    choices:
+      - "They should give all their money to the poor"
+      - "They may 'step over' the law, even by crime, for the sake of a new idea"
+      - "They are always punished more harshly"
+      - "They are born only into noble families"
+    answer: "They may 'step over' the law, even by crime, for the sake of a new idea"
+    explanation: "Ordinary people must obey; extraordinary ones (he cites Napoleon) supposedly have a right to transgress. The murder was his test of himself."
+  - id: q4
+    kind: multiple_choice
+    difficulty: 2
+    placement: true
+    prompt: "In Gogol's 'The Overcoat', what happens to Akaky Akakievich's new coat?"
+    choices:
+      - "He sells it to pay his rent"
+      - "It is stolen the first night he wears it"
+      - "His superior confiscates it"
+      - "He gives it to a beggar"
+    answer: "It is stolen the first night he wears it"
+    explanation: "A high official berates him when he asks for help; he falls ill and dies, and his ghost haunts the city."
+  - id: q5
+    kind: multiple_choice
+    difficulty: 3
+    placement: true
+    prompt: "Which unplanned event wrecks Raskolnikov's plan at the pawnbroker's flat?"
+    choices:
+      - "The police are waiting inside"
+      - "Lizaveta comes home unexpectedly, and he kills her too"
+      - "The pawnbroker has no money at all"
+      - "Razumihin follows him there"
+    answer: "Lizaveta comes home unexpectedly, and he kills her too"
+    explanation: "He had heard she'd be out at seven. He also finds the outer door was unfastened the whole time."
+  - id: q6
+    kind: multiple_choice
+    difficulty: 2
+    placement: false
+    prompt: "Who says 'it's simple arithmetic!' about killing the pawnbroker, in Part I?"
+    choices: ["Raskolnikov, to Sonia", "A student, talking to an officer in a tavern", "Porfiry, to Razumihin", "Svidrigailov, to Dunya"]
+    answer: "A student, talking to an officer in a tavern"
+    explanation: "Raskolnikov overhears the conversation and is struck that a stranger voices his own thoughts."
+  - id: q7
+    kind: multiple_choice
+    difficulty: 3
+    placement: false
+    prompt: "How does Svidrigailov learn that Raskolnikov is the murderer?"
+    choices:
+      - "He finds the stolen items under a stone"
+      - "He listens from the empty room next to Sonia's while Raskolnikov confesses to her"
+      - "Porfiry tells him"
+      - "Nikolay names Raskolnikov"
+    answer: "He listens from the empty room next to Sonia's while Raskolnikov confesses to her"
+    explanation: "The empty adjacent room is the space nobody checked: an unmonitored eavesdropping point."
+  - id: q8
+    kind: multiple_choice
+    difficulty: 3
+    placement: false
+    prompt: "What sentence does Raskolnikov receive in the Epilogue?"
+    choices: ["Death", "Eight years of penal servitude in Siberia", "Twenty years in a Petersburg prison", "Exile abroad"]
+    answer: "Eight years of penal servitude in Siberia"
+    explanation: "His confession, mental state and past good deeds softened the sentence. Sonia follows him to Siberia."
+  - id: q9
+    kind: multiple_choice
+    difficulty: 3
+    placement: false
+    prompt: "The line 'We all came out of Gogol's Overcoat' is often credited to Dostoevsky. Who is it usually traced to?"
+    choices: ["Leo Tolstoy", "Eugène-Melchior de Vogüé", "Alexander Pushkin", "Constance Garnett"]
+    answer: "Eugène-Melchior de Vogüé"
+    explanation: "A French critic. A famous name on a plausible quote is no substitute for checking the source."
+  - id: q10
+    kind: multiple_choice
+    difficulty: 2
+    placement: false
+    prompt: "In Chekhov's 'Gooseberries', what should the 'man with a hammer' do?"
+    choices:
+      - "Build the estate's fence"
+      - "Remind happy, contented people with a tap that unhappy people exist"
+      - "Punish criminals"
+      - "Wake the household each morning"
+    answer: "Remind happy, contented people with a tap that unhappy people exist"
+    explanation: "Comfort, the narrator says, depends on not seeing the suffering around you."
+  - id: q11
+    kind: order
+    difficulty: 3
+    placement: false
+    prompt: "Put these works in order of first publication, earliest first."
+    choices: ["Eugene Onegin (complete edition)", "The Overcoat", "Crime and Punishment", "Anna Karenina (book)", "The Death of Ivan Ilyich"]
+    answer: ["Eugene Onegin (complete edition)", "The Overcoat", "Crime and Punishment", "Anna Karenina (book)", "The Death of Ivan Ilyich"]
+    explanation: "1833, 1842, 1866 (serial), 1878, 1886."
+  - id: q12
+    kind: multiple_choice
+    difficulty: 2
+    placement: false
+    prompt: "Which character in The Death of Ivan Ilyich plays a role like Sonia's in Crime and Punishment?"
+    choices: ["Gerasim, the honest young servant", "Ivan's wife", "His colleague at the funeral", "His doctor"]
+    answer: "Gerasim, the honest young servant"
+    explanation: "Like Sonia, Gerasim is humble and honest and treats the dying man truthfully, pointing toward the way out."

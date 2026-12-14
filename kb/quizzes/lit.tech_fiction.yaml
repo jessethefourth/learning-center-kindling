@@ -1,0 +1,110 @@
+topic: lit.tech_fiction
+questions:
+  - id: q1
+    kind: multiple_choice
+    difficulty: 1
+    placement: true
+    prompt: "Which work gave English the word 'robot'?"
+    choices: ["Frankenstein", "R.U.R.", "Neuromancer", "Nineteen Eighty-Four"]
+    answer: "R.U.R."
+    explanation: "Karel Čapek's 1920 play R.U.R. popularized 'robot', from the Czech robota (forced labor); Čapek credited his brother Josef with the word."
+  - id: q2
+    kind: multiple_choice
+    difficulty: 2
+    placement: true
+    prompt: "William Gibson first used the word 'cyberspace' in which work?"
+    choices: ["Neuromancer (1984)", "Burning Chrome (1982)", "Snow Crash (1992)", "The Machine Stops (1909)"]
+    answer: "Burning Chrome (1982)"
+    explanation: "The short story 'Burning Chrome' (Omni, July 1982) came first; Neuromancer (1984) made the word famous."
+  - id: q3
+    kind: order
+    difficulty: 2
+    placement: true
+    prompt: "Put these works in order of first publication, earliest first."
+    choices: ["Frankenstein", "The Machine Stops", "R.U.R.", "Nineteen Eighty-Four", "Neuromancer"]
+    answer: ["Frankenstein", "The Machine Stops", "R.U.R.", "Nineteen Eighty-Four", "Neuromancer"]
+    explanation: "1818, 1909, 1920, 1949, 1984."
+  - id: q4
+    kind: multiple_choice
+    difficulty: 2
+    placement: true
+    prompt: "In Nineteen Eighty-Four, Winston's job is rewriting old newspaper articles so the record matches the Party line. Which part of the CIA triad does that attack?"
+    choices: ["Confidentiality", "Integrity", "Availability", "Non-repudiation"]
+    answer: "Integrity"
+    explanation: "Altering records and destroying the originals means no one can trust or verify the data: an integrity attack."
+  - id: q5
+    kind: multiple_choice
+    difficulty: 2
+    placement: false
+    prompt: "What is the central failure in E. M. Forster's 'The Machine Stops'?"
+    choices:
+      - "A rival nation hacks the Machine"
+      - "Everyone depends on a system nobody understands any more, and it breaks down"
+      - "The Machine becomes self-aware and declares war"
+      - "A single hacker steals the Book of the Machine"
+    answer: "Everyone depends on a system nobody understands any more, and it breaks down"
+    explanation: "Complaints go to the Committee of the Mending Apparatus, nobody can actually repair the Machine, and it stops: a single point of failure."
+  - id: q6
+    kind: multiple_choice
+    difficulty: 2
+    placement: false
+    prompt: "In Neuromancer, what does 'ICE' (intrusion countermeasures electronics) most closely correspond to today?"
+    choices: ["Encrypted email", "Firewalls and intrusion prevention", "Cloud backups", "Password managers"]
+    answer: "Firewalls and intrusion prevention"
+    explanation: "ICE is the defensive layer hackers must cut through to reach protected data."
+  - id: q7
+    kind: multiple_choice
+    difficulty: 3
+    placement: false
+    prompt: "In Martha Wells's All Systems Red, the SecUnit has secretly hacked its own governor module. Which security lesson fits best?"
+    choices:
+      - "Physical security doesn't matter"
+      - "A control nobody monitors can be silently bypassed, so verify controls"
+      - "Encryption makes systems unhackable"
+      - "Robots should never be used for security"
+    answer: "A control nobody monitors can be silently bypassed, so verify controls"
+    explanation: "Its clients assume the governor works; nothing tells them it doesn't. Safety rests on the unit's own choices, not on the control."
+  - id: q8
+    kind: multiple_choice
+    difficulty: 2
+    placement: false
+    prompt: "Which novel coined the word 'metaverse'?"
+    choices: ["Neuromancer", "Snow Crash", "Klara and the Sun", "We"]
+    answer: "Snow Crash"
+    explanation: "Neal Stephenson's Snow Crash (1992) named the metaverse, a virtual world entered through avatars."
+  - id: q9
+    kind: multiple_choice
+    difficulty: 3
+    placement: false
+    prompt: "In Ted Chiang's The Lifecycle of Software Objects, what problem do the digital beings face when their company fails?"
+    choices:
+      - "They are deleted overnight by law"
+      - "They are stranded on an outdated platform and moving them costs money"
+      - "They take over the company"
+      - "They are copied into human brains"
+    answer: "They are stranded on an outdated platform and moving them costs money"
+    explanation: "Chiang turns end-of-life software and data portability into an ethical question about minds that took years to raise."
+  - id: q10
+    kind: multiple_choice
+    difficulty: 3
+    placement: false
+    prompt: "Why are the apartments in Zamyatin's We made of glass?"
+    choices:
+      - "Glass was cheap after the revolution"
+      - "So every citizen can be watched at all times"
+      - "To let in sunlight for solar power"
+      - "As a symbol of fragility the citizens admire"
+    answer: "So every citizen can be watched at all times"
+    explanation: "Total transparency is the One State's means of control, a theme Orwell later developed with telescreens."
+  - id: q11
+    kind: multiple_choice
+    difficulty: 2
+    placement: false
+    prompt: "What is Frankenstein (1818) mainly about, read as a story about technology?"
+    choices:
+      - "The danger of electricity"
+      - "A creator who abandons his creation and refuses responsibility for it"
+      - "A robot uprising"
+      - "Government surveillance"
+    answer: "A creator who abandons his creation and refuses responsibility for it"
+    explanation: "Victor flees the moment the creature wakes; the book is about a maker's duty after launch."
