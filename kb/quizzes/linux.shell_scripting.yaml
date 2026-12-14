@@ -1,0 +1,89 @@
+topic: linux.shell_scripting
+questions:
+  - id: q1
+    kind: multiple_choice
+    difficulty: 1
+    placement: true
+    prompt: "Which first line works for a bash script on NixOS as well as other distros?"
+    choices: ["#!/bin/bash", "#!/usr/bin/env bash", "# bash", "#!bash"]
+    answer: "#!/usr/bin/env bash"
+    explanation: "NixOS has no /bin/bash; /usr/bin/env finds bash on the PATH."
+  - id: q2
+    kind: multiple_choice
+    difficulty: 2
+    placement: true
+    prompt: "Which line correctly stores the text hello in a variable?"
+    choices: ["greeting = hello", "greeting=hello", "$greeting=hello", "set greeting hello"]
+    answer: "greeting=hello"
+    explanation: "No spaces around =; with spaces, bash tries to run a command called greeting."
+  - id: q3
+    kind: multiple_choice
+    difficulty: 2
+    placement: true
+    prompt: "f=\"My File.txt\". Which command removes exactly that one file?"
+    choices: ["rm $f", "rm '$f'", "rm \"$f\"", "rm ${f}*"]
+    answer: "rm \"$f\""
+    explanation: "Double quotes substitute the value and keep it as one word. Unquoted, it splits on the space; single quotes are literal."
+  - id: q4
+    kind: short_answer
+    difficulty: 2
+    placement: true
+    prompt: "What exit code means success?"
+    answer: "0"
+    explanation: "0 is success; any non-zero code (1-255) signals some kind of failure."
+  - id: q5
+    kind: multiple_choice
+    difficulty: 2
+    prompt: "A script is run as ./s.sh alpha beta gamma. What is $#?"
+    choices: ["0", "2", "3", "gamma"]
+    answer: "3"
+    explanation: "$# counts the arguments: alpha, beta and gamma."
+  - id: q6
+    kind: multiple_choice
+    difficulty: 2
+    prompt: "What does `mkdir backup && echo ok` do if mkdir fails?"
+    choices: ["Prints ok", "Prints nothing from echo", "Retries mkdir", "Prints ok twice"]
+    answer: "Prints nothing from echo"
+    explanation: "&& runs the right side only when the left side exits 0."
+  - id: q7
+    kind: multiple_choice
+    difficulty: 3
+    prompt: "a=10 and b=9. Which statement is true?"
+    choices: ["[[ \"$a\" -gt \"$b\" ]] is true, because -gt compares numbers", "[[ \"$a\" > \"$b\" ]] is true, because > compares numbers", "[[ \"$a\" -gt \"$b\" ]] is false, because -gt compares text", "Both tests always give the same answer"]
+    answer: "[[ \"$a\" -gt \"$b\" ]] is true, because -gt compares numbers"
+    explanation: "Inside [[ ]], > compares text, and \"10\" sorts before \"9\", so that test is false. -gt compares numbers: 10 > 9."
+  - id: q8
+    kind: multiple_choice
+    difficulty: 3
+    prompt: "What does `set -euo pipefail` add to a script?"
+    choices: ["Faster execution", "Stop on failed commands, error on unset variables, fail a pipeline if any part fails", "Automatic logging to the journal", "Runs the script as root"]
+    answer: "Stop on failed commands, error on unset variables, fail a pipeline if any part fails"
+    explanation: "-e exits on failure, -u treats unset variables as errors, pipefail makes a pipeline's status reflect any failed stage."
+  - id: q9
+    kind: multiple_choice
+    difficulty: 3
+    prompt: "Which loop processes servers.txt one line at a time?"
+    choices: ["for line in servers.txt; do ...; done", "while read -r line; do ...; done < servers.txt", "if read servers.txt; then ...; fi", "cat servers.txt && read line"]
+    answer: "while read -r line; do ...; done < servers.txt"
+    explanation: "The redirect feeds the file to the loop and read -r takes one line per pass. The for version loops once over the literal word servers.txt."
+  - id: q10
+    kind: multiple_choice
+    difficulty: 3
+    prompt: "Which pipeline lists the five most frequent lines in ips.txt with counts?"
+    choices: ["uniq -c ips.txt | head -5", "sort ips.txt | uniq -c | sort -rn | head -5", "sort -rn ips.txt | head -5", "grep -c ips.txt | sort"]
+    answer: "sort ips.txt | uniq -c | sort -rn | head -5"
+    explanation: "uniq -c only counts neighbouring duplicates, so sort first, count, sort by count descending, keep five."
+  - id: q11
+    kind: multiple_choice
+    difficulty: 3
+    prompt: "Which crontab line runs a script at 02:30 every day?"
+    choices: ["2 30 * * * /path/job.sh", "30 2 * * * /path/job.sh", "* * 2 30 * /path/job.sh", "30 2 1 * * /path/job.sh"]
+    answer: "30 2 * * * /path/job.sh"
+    explanation: "The fields are minute, hour, day of month, month, day of week. 30 2 1 * * would run only on the 1st."
+  - id: q12
+    kind: multiple_choice
+    difficulty: 4
+    prompt: "On a default NixOS install, what's the idiomatic way to run a script every weekday at 07:30?"
+    choices: ["crontab -e with 30 7 * * 1-5", "systemd.services.<name>.startAt = \"Mon..Fri 07:30\";", "Add it to ~/.bashrc", "An at job"]
+    answer: "systemd.services.<name>.startAt = \"Mon..Fri 07:30\";"
+    explanation: "services.cron.enable defaults to false on NixOS, so crontab entries don't run; startAt generates a systemd timer."

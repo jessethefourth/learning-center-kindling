@@ -1,0 +1,90 @@
+topic: linux.ssh_hardening
+questions:
+  - id: q1
+    kind: multiple_choice
+    difficulty: 2
+    placement: true
+    prompt: "In SSH key authentication, which part is copied to the server?"
+    choices: ["The private key", "The public key", "Both keys", "The passphrase"]
+    answer: "The public key"
+    explanation: "The public key goes into the server's authorized_keys; the private key never leaves your machine."
+  - id: q2
+    kind: multiple_choice
+    difficulty: 2
+    placement: true
+    prompt: "Which sshd_config setting stops password logins over SSH?"
+    choices: ["PermitRootLogin no", "PasswordAuthentication no", "PubkeyAuthentication no", "X11Forwarding no"]
+    answer: "PasswordAuthentication no"
+    explanation: "Also set KbdInteractiveAuthentication no, which is another prompt-based route that can ask for a password."
+  - id: q3
+    kind: multiple_choice
+    difficulty: 3
+    placement: true
+    prompt: "A NixOS host has only `services.openssh.enable = true;`. What's true?"
+    choices: ["Only key logins are allowed and port 22 is closed", "Password logins are allowed and port 22 is open in the firewall", "SSH listens on localhost only", "Root can log in with a password"]
+    answer: "Password logins are allowed and port 22 is open in the firewall"
+    explanation: "The module defaults PasswordAuthentication to true and openFirewall to true; PermitRootLogin defaults to prohibit-password, so root needs a key."
+  - id: q4
+    kind: multiple_choice
+    difficulty: 3
+    placement: true
+    prompt: "`ss -tulpn` shows `0.0.0.0:5432`. What does that mean?"
+    choices: ["The service listens on every IPv4 interface", "The service is disabled", "Only this machine can connect", "The port is blocked by the firewall"]
+    answer: "The service listens on every IPv4 interface"
+    explanation: "0.0.0.0 means all IPv4 addresses; 127.0.0.1 would mean loopback only. Whether the network can reach it then depends on the firewall."
+  - id: q5
+    kind: multiple_choice
+    difficulty: 3
+    prompt: "ssh warns REMOTE HOST IDENTIFICATION HAS CHANGED. What should you do?"
+    choices: ["Delete known_hosts and reconnect", "Verify the server's new host key fingerprint by another channel before connecting", "Switch to password login", "Ignore it; it's a cosmetic warning"]
+    answer: "Verify the server's new host key fingerprint by another channel before connecting"
+    explanation: "A changed host key means a rebuilt server or someone intercepting the connection. Confirm which before trusting it."
+  - id: q6
+    kind: multiple_choice
+    difficulty: 3
+    prompt: "Which NixOS option lists the public keys allowed to log in as user alice?"
+    choices: ["services.openssh.authorizedKeys", "users.users.alice.openssh.authorizedKeys.keys", "programs.ssh.knownHosts.alice", "security.pam.sshKeys.alice"]
+    answer: "users.users.alice.openssh.authorizedKeys.keys"
+    explanation: "Those keys go into a file sshd reads in addition to ~/.ssh/authorized_keys."
+  - id: q7
+    kind: multiple_choice
+    difficulty: 2
+    prompt: "What does `PermitRootLogin prohibit-password` allow?"
+    choices: ["No root login at all", "Root login with a key, but not with a password", "Root login with a password only", "Root login only from localhost"]
+    answer: "Root login with a key, but not with a password"
+    explanation: "It's the OpenSSH default. Hardened hosts usually set no and use sudo from a named account."
+  - id: q8
+    kind: multiple_choice
+    difficulty: 3
+    prompt: "Why does a stateful host firewall include a rule accepting `ct state established,related`?"
+    choices: ["To allow all inbound SSH", "So replies to connections this host started get back in", "To log dropped packets", "To block ICMP"]
+    answer: "So replies to connections this host started get back in"
+    explanation: "With a default-drop inbound policy, this rule lets return traffic through without opening ports for every website you visit."
+  - id: q9
+    kind: multiple_choice
+    difficulty: 3
+    prompt: "On NixOS, how do you open TCP 8080 on interface wg0 only?"
+    choices: ["networking.firewall.allowedTCPPorts = [ 8080 ];", "networking.firewall.interfaces.wg0.allowedTCPPorts = [ 8080 ];", "services.openssh.ports = [ 8080 ];", "networking.wg0.open = 8080;"]
+    answer: "networking.firewall.interfaces.wg0.allowedTCPPorts = [ 8080 ];"
+    explanation: "allowedTCPPorts opens the port on every interface; the interfaces.<name> form limits it to one."
+  - id: q10
+    kind: multiple_choice
+    difficulty: 3
+    prompt: "What does fail2ban do?"
+    choices: ["Encrypts SSH traffic", "Bans addresses that fail authentication too often, using firewall rules", "Replaces passwords with keys", "Scans for open ports"]
+    answer: "Bans addresses that fail authentication too often, using firewall rules"
+    explanation: "It watches logs and adds temporary bans. On NixOS, services.fail2ban.enable turns it on with a default sshd jail."
+  - id: q11
+    kind: multiple_choice
+    difficulty: 4
+    prompt: "Which command prints the settings sshd will actually use, after defaults and includes?"
+    choices: ["sudo sshd -T", "sudo sshd -t", "ssh -V", "systemctl cat sshd"]
+    answer: "sudo sshd -T"
+    explanation: "sshd -T (extended test mode) dumps the effective configuration; sshd -t only checks syntax. ssh -G is the client-side equivalent."
+  - id: q12
+    kind: order
+    difficulty: 3
+    prompt: "Put these steps for switching a server to key-only SSH in a safe order."
+    choices: ["Generate a key pair and copy the public key to the server", "Confirm you can log in with the key", "Disable password authentication while keeping a session open", "Test from a second terminal that password login now fails"]
+    answer: ["Generate a key pair and copy the public key to the server", "Confirm you can log in with the key", "Disable password authentication while keeping a session open", "Test from a second terminal that password login now fails"]
+    explanation: "Prove the key works before removing passwords, and keep a session open so a mistake can't lock you out."

@@ -1,0 +1,89 @@
+topic: linux.systemd_services
+questions:
+  - id: q1
+    kind: multiple_choice
+    difficulty: 2
+    placement: true
+    prompt: "You ran `systemctl start nginx`, then rebooted, and nginx isn't running. What's the most likely reason?"
+    choices: ["The unit is masked", "It was started but never enabled", "journald was full", "start only works for timers"]
+    answer: "It was started but never enabled"
+    explanation: "start changes what runs now; enable (or wantedBy on NixOS) decides what starts at boot."
+  - id: q2
+    kind: multiple_choice
+    difficulty: 2
+    placement: true
+    prompt: "Which command shows only messages of priority err or worse from the current boot?"
+    choices: ["journalctl -b -p err", "journalctl -k err", "journalctl -f -u err", "systemctl status --err"]
+    answer: "journalctl -b -p err"
+    explanation: "-b limits to this boot and -p err keeps err, crit, alert and emerg."
+  - id: q3
+    kind: multiple_choice
+    difficulty: 3
+    placement: true
+    prompt: "On NixOS, which option makes a service you declared start at boot?"
+    choices: ["serviceConfig.Enable = true;", "wantedBy = [ \"multi-user.target\" ];", "after = [ \"boot.target\" ];", "startAt = \"boot\";"]
+    answer: "wantedBy = [ \"multi-user.target\" ];"
+    explanation: "NixOS creates the .wants link from wantedBy, replacing the stateful systemctl enable step."
+  - id: q4
+    kind: multiple_choice
+    difficulty: 3
+    placement: true
+    prompt: "What does `systemctl mask foo` do?"
+    choices: ["Hides foo from systemctl list-units", "Links foo to /dev/null so it can't be started, even by hand", "Stops foo and deletes its logs", "Runs foo in a sandbox"]
+    answer: "Links foo to /dev/null so it can't be started, even by hand"
+    explanation: "Masking is stronger than disable: disable only removes the boot link, mask blocks starting at all."
+  - id: q5
+    kind: short_answer
+    difficulty: 2
+    prompt: "Which journalctl option follows new log lines live, like tail -f? (give the short option, e.g. -x)"
+    answer: "-f"
+    explanation: "journalctl -f follows the journal; combine with -u to follow one unit."
+  - id: q6
+    kind: multiple_choice
+    difficulty: 3
+    prompt: "A timer has `OnCalendar=daily` and `Persistent=true`. The laptop was off at midnight. What happens?"
+    choices: ["The run is skipped until the next midnight", "The service runs soon after the next boot", "The timer is marked failed", "It runs every hour to catch up"]
+    answer: "The service runs soon after the next boot"
+    explanation: "Persistent=true stores the last run time and triggers a missed run when the timer is next activated."
+  - id: q7
+    kind: multiple_choice
+    difficulty: 2
+    prompt: "Which command prints the unit file systemd is actually using for a service?"
+    choices: ["systemctl show-file foo", "systemctl cat foo", "journalctl -u foo", "systemd-analyze cat foo"]
+    answer: "systemctl cat foo"
+    explanation: "systemctl cat prints the unit file plus any drop-in overrides, which on NixOS is the generated file."
+  - id: q8
+    kind: multiple_choice
+    difficulty: 3
+    prompt: "A backup unit has `ConditionPathIsMountPoint=/mnt/backup` and the drive is unplugged. What does systemd do when the timer fires?"
+    choices: ["Marks the service failed", "Mounts the drive automatically", "Skips the run without marking the unit failed", "Retries every minute"]
+    answer: "Skips the run without marking the unit failed"
+    explanation: "An unmet Condition= skips the start cleanly; an Assert= would mark it failed instead."
+  - id: q9
+    kind: multiple_choice
+    difficulty: 2
+    prompt: "Which command lists every timer with its next and last run?"
+    choices: ["systemctl list-timers", "journalctl --timers", "crontab -l", "systemd-analyze timers"]
+    answer: "systemctl list-timers"
+    explanation: "list-timers shows NEXT, LEFT, LAST, PASSED, the timer unit and the unit it activates."
+  - id: q10
+    kind: multiple_choice
+    difficulty: 4
+    prompt: "In a NixOS `systemd.services.foo` block, what does `startAt = \"Mon..Fri 07:30\";` do?"
+    choices: ["Delays boot until 07:30", "Creates a matching timer with that OnCalendar value", "Restarts foo if it crashes on weekdays", "Nothing unless cron is enabled"]
+    answer: "Creates a matching timer with that OnCalendar value"
+    explanation: "The NixOS option is equivalent to adding a timer unit with OnCalendar set to the value; no cron daemon is involved."
+  - id: q11
+    kind: multiple_choice
+    difficulty: 3
+    prompt: "Which command checks a calendar expression and shows when it will next fire?"
+    choices: ["systemd-analyze calendar", "systemctl validate", "date --calendar", "journalctl --since"]
+    answer: "systemd-analyze calendar"
+    explanation: "systemd-analyze calendar prints the normalized form and the next elapse time."
+  - id: q12
+    kind: order
+    difficulty: 3
+    prompt: "Put these steps for adding a service on NixOS in order."
+    choices: ["Declare systemd.services.<name> in your config", "Run nixos-rebuild switch", "Check it with systemctl status <name>", "Read its logs with journalctl -u <name>"]
+    answer: ["Declare systemd.services.<name> in your config", "Run nixos-rebuild switch", "Check it with systemctl status <name>", "Read its logs with journalctl -u <name>"]
+    explanation: "Declare, build and activate, then verify with status and the journal."
