@@ -1,0 +1,119 @@
+topic: sec.threats_attacks
+questions:
+  - id: q1
+    kind: multiple_choice
+    difficulty: 3
+    placement: true
+    objective: "cert.comptia_security_plus:2.1"
+    prompt: "Your scanner reports three findings: a CVSS-B 9.1 flaw on an isolated internal reporting server, a CVSS-B 7.5 flaw on the internet-facing VPN that is listed in CISA's KEV catalog, and a CVSS-B 5.3 flaw on a test laptop. Which should be remediated first?"
+    choices: ["The 9.1 internal reporting server, because it has the highest score", "The 7.5 VPN flaw, because it is exposed and known to be exploited", "The 5.3 test laptop, because it is the quickest fix", "All three at once, in alphabetical order of hostname"]
+    answer: "The 7.5 VPN flaw, because it is exposed and known to be exploited"
+    explanation: "Prioritization weighs likelihood and impact, not the raw base score. A KEV listing means confirmed exploitation in the wild, and an internet-facing VPN is highly exposed. The isolated 9.1 has lower real likelihood."
+  - id: q2
+    kind: multiple_choice
+    difficulty: 2
+    objective: "cert.comptia_security_plus:2.1"
+    prompt: "Under the CVSS v4.0 qualitative severity scale, a score of 6.9 is rated as what?"
+    choices: ["Low", "Medium", "High", "Critical"]
+    answer: "Medium"
+    explanation: "CVSS v4.0: None 0.0, Low 0.1-3.9, Medium 4.0-6.9, High 7.0-8.9, Critical 9.0-10.0. 6.9 is the top of Medium."
+  - id: q3
+    kind: multiple_choice
+    difficulty: 3
+    objective: "cert.comptia_security_plus:2.1"
+    prompt: "A manager asks why a vulnerability has an ID like CVE-2024-3094 and also a separate number like 10.0. What is the best explanation?"
+    choices: ["The CVE ID names the vulnerability in a public catalog; the CVSS score rates its severity", "The CVE ID is the severity and the 10.0 is the patch version", "Both are severity scores from different vendors", "The CVE ID is the EPSS probability expressed as a year"]
+    answer: "The CVE ID names the vulnerability in a public catalog; the CVSS score rates its severity"
+    explanation: "CVE (Common Vulnerabilities and Exposures) identifies and catalogs publicly disclosed vulnerabilities. CVSS (Common Vulnerability Scoring System) gives a 0-10 severity score."
+  - id: q4
+    kind: multiple_choice
+    difficulty: 2
+    placement: true
+    objective: "cert.comptia_security_plus:2.2"
+    prompt: "After a bank funds a controversial pipeline, its website is knocked offline and defaced with a protest message. Which threat actor is most likely?"
+    choices: ["State-sponsored", "Hacktivist", "Organized crime", "Competitor"]
+    answer: "Hacktivist"
+    explanation: "The motivation is ideological/political and the goal is visibility (defacement, DDoS), which fits a hacktivist. Organized crime wants money; a state actor usually wants quiet espionage."
+  - id: q5
+    kind: multiple_choice
+    difficulty: 3
+    objective: "cert.comptia_security_plus:2.2"
+    prompt: "An investigation finds that an attacker kept quiet access to an engineering network for 18 months using a custom implant and an unpublished exploit, and exfiltrated design files. Which attribute best explains why this was likely a nation-state rather than an unskilled attacker?"
+    choices: ["Internal access", "Resources/funding and sophistication", "General curiosity", "Accidental action"]
+    answer: "Resources/funding and sophistication"
+    explanation: "Custom tooling, an unpublished (zero-day) exploit and long-term persistence require significant resources and capability, typical of state-sponsored APTs."
+  - id: q6
+    kind: multiple_choice
+    difficulty: 2
+    objective: "cert.comptia_security_plus:2.2"
+    prompt: "A system administrator who was passed over for promotion deletes the backup jobs before resigning. Which actor and motivation best fit?"
+    choices: ["Insider, revenge", "Unskilled attacker, notoriety", "Hacktivist, ethical", "Competitor, intellectual property"]
+    answer: "Insider, revenge"
+    explanation: "An internal actor with legitimate access, acting out of a grievance, is an insider motivated by revenge."
+  - id: q7
+    kind: multiple_choice
+    difficulty: 3
+    placement: true
+    objective: "cert.comptia_security_plus:2.3"
+    prompt: "An attacker compromises a managed service provider's remote-management console and uses it to deploy ransomware to dozens of the MSP's customers. Which threat vector is this?"
+    choices: ["Watering hole", "Supply chain-based", "Signal-based", "External media-based"]
+    answer: "Supply chain-based"
+    explanation: "Managed service providers are a supply chain vector: customers inherit the provider's security, and one compromise reaches all of them."
+  - id: q8
+    kind: multiple_choice
+    difficulty: 3
+    objective: "cert.comptia_security_plus:2.3"
+    prompt: "During an intrusion, the EDR shows no new executables, but certutil and PowerShell on a workstation are downloading and running scripts. Which term best describes the technique?"
+    choices: ["Living off the land", "Logic bomb", "Watering hole", "Protocol downgrade"]
+    answer: "Living off the land"
+    explanation: "Living-off-the-land attacks use built-in, trusted system tools instead of dropping new malware, so signature-based tools have little to catch and the activity resembles admin work."
+  - id: q9
+    kind: multiple_choice
+    difficulty: 2
+    objective: "cert.comptia_security_plus:2.3"
+    prompt: "Attackers compromise a website that members of a regional banking association visit regularly, then wait for bank staff to load it. What is this called?"
+    choices: ["Whaling", "Watering hole", "Typosquatting", "Tailgating"]
+    answer: "Watering hole"
+    explanation: "A watering hole attack infects a site the target group already trusts and visits, instead of attacking the targets directly."
+  - id: q10
+    kind: multiple_choice
+    difficulty: 2
+    placement: true
+    objective: "cert.comptia_security_plus:2.5"
+    prompt: "Logs show one failed login for each of 800 different accounts from the same IP over three hours, all using the same common password. No accounts locked out. What attack is this?"
+    choices: ["Brute force", "Password spraying", "Credential replay", "Directory traversal"]
+    answer: "Password spraying"
+    explanation: "Spraying tries one or two common passwords across many accounts, slowly, to stay under per-account lockout thresholds. Brute force hammers one account with many passwords."
+  - id: q11
+    kind: multiple_choice
+    difficulty: 3
+    placement: true
+    objective: "cert.comptia_security_plus:2.5"
+    prompt: "A user received 20 push notifications in two minutes and finally tapped Approve. Ten minutes later the account logs in from another country while the user's own session is still active. Which indicators are present?"
+    choices: ["Impossible travel and concurrent sessions, following MFA fatigue", "Account lockout and log manipulation", "Excessive resource consumption and plaintext strings", "Hash match and file system artifacts"]
+    answer: "Impossible travel and concurrent sessions, following MFA fatigue"
+    explanation: "Push-bombing until the user approves is MFA fatigue, an MFA bypass. The foreign login minutes later is impossible travel, and both sessions active at once is a concurrent-session indicator."
+  - id: q12
+    kind: multiple_choice
+    difficulty: 2
+    objective: "cert.comptia_security_plus:2.5"
+    prompt: "A web server log contains GET /report?file=../../../../etc/passwd. Which attack is being attempted?"
+    choices: ["SQL injection", "Directory traversal", "Buffer overflow", "Cross-site request forgery"]
+    answer: "Directory traversal"
+    explanation: "The ../ sequences try to climb out of the web root to read files elsewhere on the server, which is directory (path) traversal."
+  - id: q13
+    kind: multiple_choice
+    difficulty: 3
+    objective: "cert.comptia_security_plus:2.5"
+    prompt: "A file server's disk I/O spikes overnight, thousands of files get a new extension, a text file appears in every folder, and the volume shadow copies are deleted. What is most likely happening?"
+    choices: ["Ransomware", "Adware", "Spyware", "A worm scanning the network"]
+    answer: "Ransomware"
+    explanation: "Mass renaming and encryption, ransom notes in each folder and deleted shadow copies (to block easy recovery) are classic ransomware indicators."
+  - id: q14
+    kind: multiple_choice
+    difficulty: 2
+    objective: "cert.comptia_security_plus:2.5"
+    prompt: "An employee scans a QR code on a flyer in the break room titled 'New benefits enrollment' and lands on a fake login page. Which social engineering attack is this?"
+    choices: ["Vishing", "Smishing", "Quishing", "Whaling"]
+    answer: "Quishing"
+    explanation: "Quishing is phishing delivered through a QR code, which hides the destination URL from the user and from email link scanners."
