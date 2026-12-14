@@ -1,0 +1,88 @@
+topic: mkt.consumer_psychology
+questions:
+  - id: q1
+    kind: multiple_choice
+    difficulty: 2
+    placement: true
+    prompt: "A cinema sells popcorn: small $5, medium $8.50, large $9. What is the medium mainly for?"
+    choices: ["It's a decoy that makes the large look like a bargain", "It's the most profitable size", "It's required by law", "It anchors the small as expensive"]
+    answer: "It's a decoy that makes the large look like a bargain"
+    explanation: "The decoy effect: an option few people want makes a nearby option look like much better value."
+  - id: q2
+    kind: multiple_choice
+    difficulty: 2
+    placement: true
+    prompt: "A menu lists a $95 seafood tower at the top so $28 mains feel modest. Which bias is this?"
+    choices: ["Anchoring", "Reciprocity", "Social proof", "Commitment"]
+    answer: "Anchoring"
+    explanation: "The first number seen becomes the reference point that later prices are judged against."
+  - id: q3
+    kind: multiple_choice
+    difficulty: 2
+    placement: true
+    prompt: "Why do many prices end in .99?"
+    choices:
+      - "People read the left digit first, so $9.99 feels much cheaper than $10.00"
+      - "Card networks require it"
+      - "It reduces sales tax"
+      - "It makes the price easier to calculate"
+    answer: "People read the left digit first, so $9.99 feels much cheaper than $10.00"
+    explanation: "Charm pricing works on the fast, automatic mode of thinking, which weighs the first digit heavily."
+  - id: q4
+    kind: multiple_choice
+    difficulty: 3
+    placement: true
+    prompt: "A subscription takes one click to start but a phone call during office hours to cancel. In the FTC's 2022 dark patterns report, which kind of tactic is this?"
+    choices: ["Hard-to-cancel subscription", "Social proof", "Charm pricing", "A loyalty program"]
+    answer: "Hard-to-cancel subscription"
+    explanation: "The FTC report names difficult cancellation paths as one of the main dark-pattern tactics."
+  - id: q5
+    kind: multiple_choice
+    difficulty: 2
+    prompt: "A text says: 'Your parcel is held. Pay $1.99 within 2 hours or it will be returned.' Which two levers does it pull?"
+    choices: ["Urgency and loss aversion", "Reciprocity and liking", "Decoy and bundling", "Social proof and anchoring"]
+    answer: "Urgency and loss aversion"
+    explanation: "A short deadline plus the fear of losing your parcel push you to act fast. It's a classic smishing scam."
+  - id: q6
+    kind: multiple_choice
+    difficulty: 2
+    prompt: "A bakery hands out free tasting spoons. Which principle makes people more likely to buy afterwards?"
+    choices: ["Reciprocity", "Anchoring", "Scarcity", "Authority"]
+    answer: "Reciprocity"
+    explanation: "People feel a pull to return a favour. Honest use: a genuine free sample with no strings attached."
+  - id: q7
+    kind: multiple_choice
+    difficulty: 3
+    prompt: "Which is the best simple test of whether a persuasion tactic is honest or a dark pattern?"
+    choices:
+      - "Would the customer still agree if they saw clearly what was happening?"
+      - "Does it increase sales?"
+      - "Do competitors use it too?"
+      - "Is it shown on a mobile device?"
+    answer: "Would the customer still agree if they saw clearly what was happening?"
+    explanation: "Honest persuasion survives full disclosure; dark patterns depend on the customer not noticing."
+  - id: q8
+    kind: multiple_choice
+    difficulty: 2
+    prompt: "A shop tag reads 'was $300, now $120', but the item was never sold at $300. What's wrong?"
+    choices: ["It's a fake anchor (a made-up reference price)", "It's a decoy effect", "It's reciprocity", "Nothing; all sales work this way"]
+    answer: "It's a fake anchor (a made-up reference price)"
+    explanation: "Anchoring is normal, but inventing a reference price misleads the customer."
+  - id: q9
+    kind: multiple_choice
+    difficulty: 3
+    prompt: "A phishing email signed 'IT Security Team' says your colleagues have already reset their passwords. Which two levers is it using?"
+    choices: ["Authority and social proof", "Scarcity and reciprocity", "Anchoring and decoy", "Commitment and charm pricing"]
+    answer: "Authority and social proof"
+    explanation: "An official-sounding sender borrows authority, and 'everyone else did it' is social proof."
+  - id: q10
+    kind: multiple_choice
+    difficulty: 3
+    prompt: "Why do shops and restaurants encourage tap-to-pay and stored balances?"
+    choices:
+      - "Paying by card or balance feels less painful than handing over cash, so people tend to spend more freely"
+      - "Cash is illegal in most US shops"
+      - "Card payments have no fees for the merchant"
+      - "It's required by PCI DSS"
+    answer: "Paying by card or balance feels less painful than handing over cash, so people tend to spend more freely"
+    explanation: "This is the 'pain of paying': the less a payment feels like money leaving your hand, the less it restrains spending."

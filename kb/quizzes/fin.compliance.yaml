@@ -49,3 +49,52 @@ questions:
     choices: ["FinCEN", "The SEC", "The PCI Security Standards Council", "The FDA"]
     answer: "FinCEN"
     explanation: "FinCEN, part of the Treasury, administers the BSA and receives CTRs and SARs."
+  - id: q7
+    kind: multiple_choice
+    difficulty: 2
+    placement: true
+    prompt: "A customer deposits $12,000 in cash in one day. Which report does the bank file?"
+    choices: ["A Suspicious Activity Report (SAR)", "A Currency Transaction Report (CTR)", "A PCI DSS Attestation of Compliance", "No report is needed"]
+    answer: "A Currency Transaction Report (CTR)"
+    explanation: "Cash transactions over $10,000 in a day trigger a CTR, whether or not anything looks suspicious."
+  - id: q8
+    kind: multiple_choice
+    difficulty: 3
+    placement: true
+    prompt: "A company is owned 40% by Ana, 35% by Ben and 25% by Carla, and is run by a CEO who owns nothing. Under FinCEN's CDD rule, who are its beneficial owners?"
+    choices: ["Only Ana", "Ana and Ben", "Ana, Ben and Carla", "Ana, Ben, Carla and the CEO"]
+    answer: "Ana, Ben, Carla and the CEO"
+    explanation: "The ownership prong covers everyone with 25% or more (all three), and the control prong adds one individual who manages the company, here the CEO."
+  - id: q9
+    kind: multiple_choice
+    difficulty: 3
+    prompt: "A bank first detects facts that may justify a SAR on 1 June and has already identified the suspect. What is the latest date it may file?"
+    choices: ["11 June", "1 July", "31 July", "1 August"]
+    answer: "1 July"
+    explanation: "Banks must file within 30 calendar days of initial detection. The extra 30 days (60 in total) applies only when no suspect has been identified."
+  - id: q10
+    kind: multiple_choice
+    difficulty: 2
+    prompt: "Which of these is NOT one of the minimum pieces of a bank's AML program under FinCEN's rule?"
+    choices: ["Independent testing", "A designated BSA compliance person", "Annual PCI DSS ASV scans", "Customer due diligence"]
+    answer: "Annual PCI DSS ASV scans"
+    explanation: "The five pieces are internal controls, independent testing, a designated person, training and CDD. ASV scans belong to PCI DSS, and are required at least every three months, not annually."
+  - id: q11
+    kind: multiple_choice
+    difficulty: 3
+    prompt: "Your sanctions screening flags hundreds of near-matches a day, almost all false positives. What is the risk of simply raising the minimum match score?"
+    choices: ["None: higher scores are always better", "You may miss a real sanctioned party whose name is spelled differently", "It breaks PCI DSS requirement 3", "It forces you to file more CTRs"]
+    answer: "You may miss a real sanctioned party whose name is spelled differently"
+    explanation: "Fuzzy matching trades false positives for missed matches. OFAC leaves the threshold to each institution's own risk assessment, so it must be tuned and justified, like an IDS rule."
+  - id: q12
+    kind: multiple_choice
+    difficulty: 3
+    placement: true
+    prompt: "Under PCI DSS, what is the difference between an SAQ and a ROC?"
+    choices:
+      - "An SAQ is a self-assessment; a ROC is a detailed assessment report, usually written by a QSA"
+      - "An SAQ is for banks; a ROC is for merchants"
+      - "An SAQ covers KYC; a ROC covers AML"
+      - "There is no difference; they're two names for one form"
+    answer: "An SAQ is a self-assessment; a ROC is a detailed assessment report, usually written by a QSA"
+    explanation: "Smaller merchants usually self-assess with an SAQ; larger ones get a Report on Compliance from a Qualified Security Assessor. The payment brands and acquirer decide which applies."

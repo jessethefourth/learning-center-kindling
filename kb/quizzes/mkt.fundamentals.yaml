@@ -1,0 +1,88 @@
+topic: mkt.fundamentals
+questions:
+  - id: q1
+    kind: multiple_choice
+    difficulty: 1
+    placement: true
+    prompt: "Which list is the classic marketing mix (the 4 Ps)?"
+    choices: ["Product, price, place, promotion", "People, process, profit, planning", "Price, packaging, publicity, profit", "Product, people, placement, pricing tiers"]
+    answer: "Product, price, place, promotion"
+    explanation: "The 4 Ps are the four decisions every offer needs: what it is, what it costs, where people get it and how they hear about it."
+  - id: q2
+    kind: multiple_choice
+    difficulty: 1
+    placement: true
+    prompt: "A bakery decides to focus on busy parents who want quick breakfasts. What has it just done?"
+    choices: ["Chosen a target segment", "Set its price", "Built its logo", "Launched a promotion"]
+    answer: "Chosen a target segment"
+    explanation: "Splitting the market into groups is segmentation; choosing which group to serve is targeting."
+  - id: q3
+    kind: multiple_choice
+    difficulty: 2
+    placement: true
+    prompt: "What is positioning?"
+    choices:
+      - "The place you want to hold in customers' minds compared with the alternatives"
+      - "Where products sit on a store shelf"
+      - "The order of ads on a web page"
+      - "A company's rank in its industry by revenue"
+    answer: "The place you want to hold in customers' minds compared with the alternatives"
+    explanation: "Positioning is about perception relative to competitors, such as 'the fast, cheap lunch' or 'the special-occasion dinner'."
+  - id: q4
+    kind: multiple_choice
+    difficulty: 2
+    placement: true
+    prompt: "A luxury chocolatier starts selling its boxes in a dollar-store bin. Which P clashes most with its positioning?"
+    choices: ["Place", "Product", "Persona", "Packaging size"]
+    answer: "Place"
+    explanation: "Where a product is sold sends a signal. A discount outlet contradicts a premium position, even if the product is unchanged."
+  - id: q5
+    kind: order
+    difficulty: 1
+    prompt: "Put the simple customer journey stages in order."
+    choices: ["Awareness", "Consideration", "Purchase", "Loyalty"]
+    answer: ["Awareness", "Consideration", "Purchase", "Loyalty"]
+    explanation: "People first learn you exist, then compare you, then buy, then (ideally) come back and recommend you."
+  - id: q6
+    kind: multiple_choice
+    difficulty: 2
+    prompt: "What is a persona?"
+    choices:
+      - "A short, made-up profile of a typical customer in your target segment"
+      - "The celebrity who appears in your ads"
+      - "A legal name registered for a business"
+      - "A list of every customer's personal data"
+    answer: "A short, made-up profile of a typical customer in your target segment"
+    explanation: "Personas keep decisions grounded in a specific kind of customer instead of 'everyone'."
+  - id: q7
+    kind: order
+    difficulty: 2
+    prompt: "Put the STP planning steps in the order a marketer does them."
+    choices: ["Segment the market", "Choose target segments", "Position the offer"]
+    answer: ["Segment the market", "Choose target segments", "Position the offer"]
+    explanation: "You can't choose a target until you've split the market, and you can't position until you know who you're positioning for."
+  - id: q8
+    kind: multiple_choice
+    difficulty: 2
+    prompt: "A food truck wants office workers at lunch. Which decision is a Place decision?"
+    choices: ["Parking near office parks on weekdays around midday", "Charging $12 for a combo", "Adding a vegetarian bowl", "Posting the daily menu on social media"]
+    answer: "Parking near office parks on weekdays around midday"
+    explanation: "Place is where and when customers can get the product. The others are price, product and promotion."
+  - id: q9
+    kind: multiple_choice
+    difficulty: 2
+    prompt: "Why is 'everyone' a weak answer to 'who is your target customer?'"
+    choices:
+      - "You can't tailor product, price, place and message to everyone, so nothing fits anyone well"
+      - "It's illegal to market to everyone"
+      - "Marketing only works on young people"
+      - "Bigger audiences always cost less to reach"
+    answer: "You can't tailor product, price, place and message to everyone, so nothing fits anyone well"
+    explanation: "Focusing on a segment lets every choice, from menu to signage, fit real needs."
+  - id: q10
+    kind: multiple_choice
+    difficulty: 3
+    prompt: "A restaurant gives regulars a punch card and remembers their usual order. Which journey stage is it working on?"
+    choices: ["Awareness", "Consideration", "Purchase", "Loyalty"]
+    answer: "Loyalty"
+    explanation: "These tactics give existing customers a reason to come back and recommend the place."

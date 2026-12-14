@@ -1,8 +1,9 @@
 ---
-id: lesson.fin_compliance
+id: lesson.fin_compliance.part1
 topic: fin.compliance
+part: 1
 title: "Financial compliance: KYC, AML and PCI DSS"
-est_minutes: 45
+est_minutes: 40
 sources:
   - https://www.fincen.gov/
   - https://www.ecfr.gov/current/title-31/subtitle-B/chapter-X

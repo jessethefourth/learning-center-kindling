@@ -1,0 +1,88 @@
+topic: fin.fraud_risk
+questions:
+  - id: q1
+    kind: multiple_choice
+    difficulty: 2
+    placement: true
+    prompt: "A customer signs for a delivered TV, then tells the issuer it never arrived. Which fraud type is this?"
+    choices: ["Account takeover", "First-party (friendly) fraud", "Synthetic identity", "Card-present skimming"]
+    answer: "First-party (friendly) fraud"
+    explanation: "The real cardholder is lying to get a refund, so login and identity controls don't help."
+  - id: q2
+    kind: multiple_choice
+    difficulty: 2
+    placement: true
+    prompt: "Why doesn't MFA stop an authorized push payment (APP) scam?"
+    choices: ["MFA is only for cards", "The real customer is tricked into approving the payment and passes MFA", "APP scams use stolen cards", "MFA is disabled for transfers"]
+    answer: "The real customer is tricked into approving the payment and passes MFA"
+    explanation: "Every technical check passes because the genuine user is acting, which is why APP scams need behavioural signals and customer warnings."
+  - id: q3
+    kind: multiple_choice
+    difficulty: 3
+    placement: true
+    prompt: "A credit file is built from a real SSN with a made-up name, grown for months, then maxed out. What is it called?"
+    choices: ["Synthetic identity fraud with a bust-out", "Friendly fraud", "Card testing", "Money muling"]
+    answer: "Synthetic identity fraud with a bust-out"
+    explanation: "The fake identity passes onboarding, builds good history, then borrows as much as possible and disappears."
+  - id: q4
+    kind: multiple_choice
+    difficulty: 3
+    placement: true
+    prompt: "Under Regulation Z, what is a cardholder's maximum liability for unauthorized use of a credit card?"
+    choices: ["$0 by law", "The lesser of $50 or the amount obtained before notice", "$500", "Unlimited after 60 days"]
+    answer: "The lesser of $50 or the amount obtained before notice"
+    explanation: "12 CFR 1026.12(b). Many card agreements promise $0, but the regulation's cap is $50."
+  - id: q5
+    kind: multiple_choice
+    difficulty: 3
+    prompt: "Under Regulation E, a debit card owner reports a lost card within two business days of learning of it. What is their maximum liability?"
+    choices: ["$0", "The lesser of $50 or the transfers before notice", "$500", "Everything taken"]
+    answer: "The lesser of $50 or the transfers before notice"
+    explanation: "12 CFR 1005.6. Reporting later raises the cap to $500, and missing the 60-day statement window can make later losses the customer's."
+  - id: q6
+    kind: multiple_choice
+    difficulty: 2
+    prompt: "In a card dispute, what is it called when the merchant sends evidence to fight the chargeback?"
+    choices: ["Representment", "Reversal", "Recall", "Remittance"]
+    answer: "Representment"
+    explanation: "The merchant re-presents the transaction with proof such as delivery confirmation or 3-D Secure records."
+  - id: q7
+    kind: multiple_choice
+    difficulty: 3
+    prompt: "In the account takeover example, which control most directly stops a SIM swap from giving the attacker the reset code?"
+    choices: ["A longer bank password", "Using an authenticator app or hardware key instead of SMS, and a carrier port-out PIN", "Chip cards", "Daily statements"]
+    answer: "Using an authenticator app or hardware key instead of SMS, and a carrier port-out PIN"
+    explanation: "SMS codes follow the phone number. Moving MFA off SMS and locking the number at the carrier breaks the chain."
+  - id: q8
+    kind: short_answer
+    difficulty: 3
+    prompt: "A fraud rule flagged 400 transactions; 100 were fraud. What is its precision, as a percentage? (number only)"
+    answer: "25"
+    explanation: "Precision = true fraud flagged / all flagged = 100 / 400 = 25%."
+  - id: q9
+    kind: short_answer
+    difficulty: 3
+    prompt: "That same rule caught 100 fraud cases, and there were 125 fraud cases in total. What is its recall, as a percentage? (number only)"
+    answer: "80"
+    explanation: "Recall = fraud flagged / all fraud = 100 / 125 = 80%."
+  - id: q10
+    kind: multiple_choice
+    difficulty: 2
+    prompt: "Twelve different card numbers are tried from one device in five minutes. Which signal type catches this?"
+    choices: ["Velocity", "Geography", "Merchant category", "Typing speed"]
+    answer: "Velocity"
+    explanation: "Velocity counts events per device, card or account over a time window; card testing shows up as a burst."
+  - id: q11
+    kind: order
+    difficulty: 2
+    prompt: "Put the four fraud control layers in order."
+    choices: ["Prevent", "Detect", "Respond", "Recover"]
+    answer: ["Prevent", "Detect", "Respond", "Recover"]
+    explanation: "Make stolen data useless, score events for risk, act in proportion (step up, hold, decline), then recover funds and tune."
+  - id: q12
+    kind: multiple_choice
+    difficulty: 3
+    prompt: "According to the FTC's data on 2024 fraud reports (released March 10, 2025), which category had the largest reported losses?"
+    choices: ["Imposter scams", "Investment scams", "Online shopping", "Prize and lottery scams"]
+    answer: "Investment scams"
+    explanation: "Investment scams led with $5.7 billion of more than $12.5 billion reported; imposter scams were second."

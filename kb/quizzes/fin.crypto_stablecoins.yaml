@@ -1,0 +1,89 @@
+topic: fin.crypto_stablecoins
+questions:
+  - id: q1
+    kind: multiple_choice
+    difficulty: 2
+    placement: true
+    prompt: "What links each block in a blockchain to the block before it?"
+    choices: ["A timestamp only", "The hash of the previous block", "The miner's IP address", "A shared password"]
+    answer: "The hash of the previous block"
+    explanation: "Changing an old block changes its hash, breaking the link stored in every later block."
+  - id: q2
+    kind: multiple_choice
+    difficulty: 2
+    placement: true
+    prompt: "In a public blockchain, what actually controls the ability to move coins from an address?"
+    choices: ["The exchange's customer support", "The matching private key", "The block explorer", "The address's username"]
+    answer: "The matching private key"
+    explanation: "Whoever can sign with the private key controls the funds. There is no password reset."
+  - id: q3
+    kind: multiple_choice
+    difficulty: 3
+    placement: true
+    prompt: "Which stablecoin design relies mostly on code and incentives, with little or no real reserve?"
+    choices: ["Fiat-backed", "Crypto-collateralized", "Algorithmic", "Asset-referenced"]
+    answer: "Algorithmic"
+    explanation: "Algorithmic stablecoins depend on confidence and incentives, so a loss of confidence can cause a depeg with nothing to redeem against."
+  - id: q4
+    kind: multiple_choice
+    difficulty: 3
+    placement: true
+    prompt: "Under the EU's MiCA regulation, a token that references the value of one official currency is called what?"
+    choices: ["An e-money token", "An asset-referenced token", "A utility token", "A security token"]
+    answer: "An e-money token"
+    explanation: "E-money tokens reference a single official currency. Asset-referenced tokens reference something else, such as a basket or a commodity."
+  - id: q5
+    kind: multiple_choice
+    difficulty: 3
+    prompt: "What does the US GENIUS Act (Public Law 119-27) require payment stablecoin issuers to hold?"
+    choices: ["At least one dollar of permitted reserves per coin", "Reserves of 50% in any assets", "Bitcoin equal to coins issued", "No reserves, only insurance"]
+    answer: "At least one dollar of permitted reserves per coin"
+    explanation: "Permitted reserves are safe, liquid assets such as cash, insured deposits, short-dated Treasury bills and government money market funds."
+  - id: q6
+    kind: multiple_choice
+    difficulty: 2
+    prompt: "Are payment stablecoins under the GENIUS Act federally insured?"
+    choices: ["Yes, up to the FDIC limit", "Yes, fully", "No", "Only those issued by banks"]
+    answer: "No"
+    explanation: "The Act says payment stablecoins are not federally insured. Holders get priority in an issuer's bankruptcy instead."
+  - id: q7
+    kind: multiple_choice
+    difficulty: 3
+    prompt: "Which GENIUS Act requirement most directly supports law enforcement and sanctions?"
+    choices: ["Issuers must pay yield", "Issuers must be able to seize, freeze, burn or block transfers under a lawful order", "Coins must run on one blockchain", "Holders must self-custody"]
+    answer: "Issuers must be able to seize, freeze, burn or block transfers under a lawful order"
+    explanation: "Issuers must have the technical capability to comply with lawful orders, and are covered by the Bank Secrecy Act."
+  - id: q8
+    kind: short_answer
+    difficulty: 3
+    prompt: "An issuer has 400 million coins outstanding and 300 million in cash and Treasury bills, plus 150 million lent to its parent company. Counting only cash and Treasury bills, what is the coverage percentage? (number only)"
+    answer: "75"
+    explanation: "300 / 400 = 0.75 = 75%. The loan to the parent is not a safe, liquid reserve, so the headline 450 million overstates coverage."
+  - id: q9
+    kind: multiple_choice
+    difficulty: 3
+    prompt: "Which control stops a single stolen signing key from emptying an exchange's hot wallet?"
+    choices: ["Longer seed phrases", "Multisig or MPC, so several independent parties must approve", "Publishing the wallet address", "Switching to proof of stake"]
+    answer: "Multisig or MPC, so several independent parties must approve"
+    explanation: "Requiring several keys (multisig) or splitting one key across parties (MPC) removes the single point of failure."
+  - id: q10
+    kind: multiple_choice
+    difficulty: 2
+    prompt: "In February 2025 the FBI attributed the theft of about $1.5 billion from the exchange Bybit to which actor?"
+    choices: ["A ransomware affiliate", "North Korea (TraderTraitor)", "An insider at a card network", "A failed algorithmic stablecoin"]
+    answer: "North Korea (TraderTraitor)"
+    explanation: "FBI PSA I-022625-PSA (February 26, 2025) attributed it to North Korea. The lesson: most large crypto losses are key and operational failures, not broken cryptography."
+  - id: q11
+    kind: multiple_choice
+    difficulty: 2
+    prompt: "A scammer sends a tiny transaction from an address that matches the first and last characters of one you use. What is the attack?"
+    choices: ["Address poisoning", "SIM swap", "Double spend", "51% attack"]
+    answer: "Address poisoning"
+    explanation: "The look-alike address sits in your history hoping you copy it next time. Always verify the full address."
+  - id: q12
+    kind: multiple_choice
+    difficulty: 3
+    prompt: "Why is rewriting old blocks on a proof-of-work chain so hard?"
+    choices: ["Blocks are encrypted", "The attacker must redo the work for that block and every later one faster than the rest of the network", "Old blocks are deleted", "Nodes require a password"]
+    answer: "The attacker must redo the work for that block and every later one faster than the rest of the network"
+    explanation: "Each block's hash feeds the next, so changing one block means recomputing the whole chain after it while honest miners keep extending it."

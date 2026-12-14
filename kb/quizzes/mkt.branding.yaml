@@ -1,0 +1,92 @@
+topic: mkt.branding
+questions:
+  - id: q1
+    kind: multiple_choice
+    difficulty: 1
+    placement: true
+    prompt: "Which best describes a brand?"
+    choices: ["The reputation and expectations people hold about you", "The company logo", "The company's legal name", "The advertising budget"]
+    answer: "The reputation and expectations people hold about you"
+    explanation: "The logo, name and colors are tools; the brand is what people expect when they deal with you."
+  - id: q2
+    kind: multiple_choice
+    difficulty: 2
+    placement: true
+    prompt: "Which line turns a feature into a benefit?"
+    choices:
+      - "Open 24 hours, so you can get breakfast whenever your shift ends"
+      - "Open 24 hours"
+      - "We have the best hours in town!"
+      - "Hours: 00:00–23:59"
+    answer: "Open 24 hours, so you can get breakfast whenever your shift ends"
+    explanation: "A benefit says what the customer gets from the feature, in their own terms."
+  - id: q3
+    kind: multiple_choice
+    difficulty: 2
+    placement: true
+    prompt: "A café's website is playful and jokey, but its menu reads like a legal contract. What is the main branding problem?"
+    choices: ["Inconsistent voice", "The wrong logo", "Prices are too high", "Missing trademark symbol"]
+    answer: "Inconsistent voice"
+    explanation: "Every touchpoint should sound like the same personality; mixed voices make the brand feel like two different places."
+  - id: q4
+    kind: multiple_choice
+    difficulty: 3
+    placement: true
+    prompt: "In the US, a business has applied to register its trademark, but the USPTO hasn't registered it yet. Which symbol may it use?"
+    choices: ["™", "®", "©", "Both ™ and ®"]
+    answer: "™"
+    explanation: "™ (or ℠ for services) can be used without filing anything. ® is only for marks the USPTO has registered, not pending applications."
+  - id: q5
+    kind: order
+    difficulty: 2
+    prompt: "Put a messaging hierarchy in order, from most to least important."
+    choices: ["Core message", "Supporting points", "Proof"]
+    answer: ["Core message", "Supporting points", "Proof"]
+    explanation: "One core sentence first, then a few reasons to believe it, then evidence behind each reason."
+  - id: q6
+    kind: multiple_choice
+    difficulty: 2
+    prompt: "Which piece of copy is clearest?"
+    choices:
+      - "Ready in 10 minutes. Order ahead."
+      - "Fast, excellent, innovative service solutions"
+      - "We are passionate about delivering quality"
+      - "Best in town!"
+    answer: "Ready in 10 minutes. Order ahead."
+    explanation: "Specific beats vague, and it ends with one clear call to action."
+  - id: q7
+    kind: multiple_choice
+    difficulty: 2
+    prompt: "What is a call to action?"
+    choices:
+      - "A short instruction telling the reader what to do next, such as 'Book a table'"
+      - "A phone number for complaints"
+      - "A legal notice at the bottom of an ad"
+      - "A manager's daily task list"
+    answer: "A short instruction telling the reader what to do next, such as 'Book a table'"
+    explanation: "Good copy ends with one clear next step for the customer."
+  - id: q8
+    kind: multiple_choice
+    difficulty: 3
+    prompt: "Kindling stores its colors as named tokens and a test fails the build if a screen uses a one-off color. In branding terms, what does this do?"
+    choices: ["Enforces a consistent visual identity, like a brand guide", "Registers a trademark", "Improves search engine ranking", "Sets the price of the app"]
+    answer: "Enforces a consistent visual identity, like a brand guide"
+    explanation: "Design tokens are a brand guide written in code: every screen uses the same approved colors."
+  - id: q9
+    kind: multiple_choice
+    difficulty: 2
+    prompt: "A diner has a beautiful new logo, but service is slow and the eggs arrive cold. What will mostly shape its brand?"
+    choices: ["The experience: slow service and cold eggs", "The new logo", "The font on the menu", "The color of the sign"]
+    answer: "The experience: slow service and cold eggs"
+    explanation: "Reputation comes from what customers actually experience; identity design can't make up for a bad experience."
+  - id: q10
+    kind: multiple_choice
+    difficulty: 3
+    prompt: "Why does brand consistency help customers avoid phishing?"
+    choices:
+      - "When a brand always looks and sounds the same, a fake that gets details wrong is easier to spot"
+      - "Consistent brands can't be copied"
+      - "Phishing only targets inconsistent brands"
+      - "It encrypts the brand's emails"
+    answer: "When a brand always looks and sounds the same, a fake that gets details wrong is easier to spot"
+    explanation: "Phishers copy trusted brands. Predictable look, voice and channels make an odd message stand out."

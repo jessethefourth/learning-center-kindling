@@ -1,0 +1,83 @@
+topic: fin.fintech_landscape
+questions:
+  - id: q1
+    kind: multiple_choice
+    difficulty: 2
+    placement: true
+    prompt: "A neobank's app says its accounts are provided by a partner bank that is an FDIC member. Who holds the customers' deposits?"
+    choices: ["The neobank itself", "The partner bank", "The card network", "The customer's phone wallet"]
+    answer: "The partner bank"
+    explanation: "In banking-as-a-service, the chartered partner bank holds deposits and the FinTech runs the app and customer experience."
+  - id: q2
+    kind: multiple_choice
+    difficulty: 2
+    placement: true
+    prompt: "Why does a phone wallet send a token instead of the real card number when you tap to pay?"
+    choices: ["Tokens are faster to type", "A stolen token is useless elsewhere and the merchant never stores the real number", "Tokens avoid card network fees", "Tokens let the merchant see your balance"]
+    answer: "A stolen token is useless elsewhere and the merchant never stores the real number"
+    explanation: "Tokenization replaces the card number with a stand-in tied to one device or merchant, which shrinks what a breach can expose."
+  - id: q3
+    kind: multiple_choice
+    difficulty: 3
+    placement: true
+    prompt: "What is the main security problem with screen scraping to connect a budgeting app to a bank?"
+    choices: ["It uses too much bandwidth", "The app must hold the customer's real bank username and password", "It only works on mobile", "It requires a bank charter"]
+    answer: "The app must hold the customer's real bank username and password"
+    explanation: "Scraping logs in as the customer, so a breach of the app exposes bank credentials, and access can't be scoped or revoked without a password change."
+  - id: q4
+    kind: multiple_choice
+    difficulty: 3
+    placement: true
+    prompt: "In an OAuth 2.0 open banking connection, what does the third-party app receive after the customer consents?"
+    choices: ["The customer's bank password", "A scoped, expiring access token", "A copy of the customer's ID", "The bank's private key"]
+    answer: "A scoped, expiring access token"
+    explanation: "OAuth delegates limited access: the token works only for the approved scope and time, and the customer can revoke it."
+  - id: q5
+    kind: multiple_choice
+    difficulty: 3
+    prompt: "A tester changes /accounts/1001 to /accounts/1002 in an API call and sees another customer's data. Which OWASP API Security Top 10 (2023) flaw is this?"
+    choices: ["Broken object level authorization", "Server side request forgery", "Security misconfiguration", "Improper inventory management"]
+    answer: "Broken object level authorization"
+    explanation: "The server checked that the token was valid but not that its user owned object 1002. It is item API1 in the 2023 list."
+  - id: q6
+    kind: multiple_choice
+    difficulty: 2
+    prompt: "Which EU directive opened bank account access to licensed third parties and requires strong customer authentication?"
+    choices: ["GDPR", "PSD2 (Directive (EU) 2015/2366)", "MiCA", "NIS2"]
+    answer: "PSD2 (Directive (EU) 2015/2366)"
+    explanation: "PSD2 created rights for licensed third parties to access accounts and requires strong customer authentication for most electronic payments."
+  - id: q7
+    kind: multiple_choice
+    difficulty: 3
+    prompt: "Strong customer authentication requires two or more factors from which categories?"
+    choices: ["Something you know, have or are", "Username, password and email", "Location, time and device", "Card number, expiry and CVV"]
+    answer: "Something you know, have or are"
+    explanation: "Knowledge, possession and inherence. A card number, expiry and CVV are all just data printed on one card."
+  - id: q8
+    kind: multiple_choice
+    difficulty: 3
+    prompt: "In August 2025, what did the CFPB do with its Section 1033 Personal Financial Data Rights rule?"
+    choices: ["Repealed it by statute", "Released an advance notice to reconsider it", "Extended it to crypto exchanges", "Made screen scraping mandatory"]
+    answer: "Released an advance notice to reconsider it"
+    explanation: "The CFPB issued the final rule on October 22, 2024 and released an advance notice of proposed rulemaking to reconsider it on August 22, 2025."
+  - id: q9
+    kind: multiple_choice
+    difficulty: 3
+    prompt: "A neobank uses a middleware company between its app and its partner bank. Which risk grows most?"
+    choices: ["Card-present skimming", "Ledgers disagreeing about who owns what, and another vendor to be breached", "Higher interest rates", "Slower chip reads"]
+    answer: "Ledgers disagreeing about who owns what, and another vendor to be breached"
+    explanation: "Each extra layer is a third-party risk and another record of balances that must stay in sync with the bank's."
+  - id: q10
+    kind: multiple_choice
+    difficulty: 2
+    prompt: "Why are automated online lending platforms a favourite target for synthetic identity fraud?"
+    choices: ["They never check identity", "Fast automated decisions can be gamed by feeding the model exactly what it trusts", "They only lend in cash", "They are not allowed to use credit reports"]
+    answer: "Fast automated decisions can be gamed by feeding the model exactly what it trusts"
+    explanation: "Speed is the product and the attack surface: fraudsters learn what the underwriting model rewards and build fake profiles to match."
+  - id: q11
+    kind: multiple_choice
+    difficulty: 3
+    prompt: "Why should an API return 404 rather than 403 when a user requests an account they don't own?"
+    choices: ["404 is faster", "So attackers can't tell which account IDs exist", "403 is not a valid HTTP code", "404 logs the user out"]
+    answer: "So attackers can't tell which account IDs exist"
+    explanation: "A 403 confirms the object exists, which helps an attacker enumerate valid IDs."
