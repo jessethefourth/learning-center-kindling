@@ -4,7 +4,10 @@ topic: ai.ai_security
 part: 1
 title: "Attacking and defending LLM apps: injection, poisoning and the OWASP LLM Top 10"
 est_minutes: 40
+objectives: [cert.comptia_security_plus:2.6, cert.comptia_cysa_plus:1.6]
 sources:
+  - https://lecbyo.files.cmp.optimizely.com/download/77f3bd3223ac11f180820e495f189928
+  - https://lecbyo.files.cmp.optimizely.com/download/68b1eae88e5011f08868a275d699e612
   - https://genai.owasp.org/top-10-for-llm-applications-2026/
   - https://genai.owasp.org/2026/09/01/owasp-genai-security-project-unveils-2026-top-10-for-llm-applications-new-agent-control-standard-and-sponsors-as-community-tops-30000-members/
   - https://genai.owasp.org/llm2026/llm012026-prompt-injection/
@@ -76,6 +79,22 @@ calendar"), **excessive permissions** (the tool's account can read every user's 
 autonomy** (high-impact actions with no human approval). The prompt-injection entry adds a design check
 known as the **Rule of Two**: treat any agent that combines all three of *untrusted input*, *access to sensitive
 data* and *the ability to communicate externally or change things* as high risk, and remove one leg.
+
+### What the exams call this (Security+ 2.6, CySA+ 1.6)
+Security+ SY0-801 objective 2.6 asks you to summarize the threats and vulnerabilities of AI use: model
+manipulation, poisoning, prompt injection, data loss, bias, explainability, hallucinations, jailbreaking, evasion,
+privacy, session hijacking and code execution. Everything above maps onto that list. Jailbreaking is direct
+prompt injection aimed at the model's safety rules; evasion is crafting input that a model (for example a malware
+classifier) gets wrong on purpose.
+
+CySA+ CS0-004 objective 1.6 looks at AI from the SOC's side, in three parts:
+- **Risks:** hallucinations, data exposure, model poisoning and malicious prompts. An analyst who pastes raw logs
+  into a public chatbot may expose customer data; an AI summary of an incident can invent an IP address that was
+  never in the logs.
+- **Governance:** an approved-tools list, rules on what data may go into which tool, human review before any
+  AI-suggested action runs, and logging of what the assistant was asked and did.
+- **Use cases:** summarizing and enriching alerts, drafting queries and detection rules, explaining an unfamiliar
+  script or command line, and drafting reports. Treat every output as a lead to verify, never as evidence.
 
 ### Controls you already know
 | Classic control | LLM version |

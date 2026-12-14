@@ -1,6 +1,7 @@
 topic: ai.ai_security
 questions:
   - id: q1
+    objective: "cert.comptia_security_plus:2.6"
     kind: multiple_choice
     difficulty: 2
     placement: true
@@ -9,6 +10,7 @@ questions:
     answer: "Indirect prompt injection"
     explanation: "The instructions arrive inside content the model reads, not from the user, so it is indirect."
   - id: q2
+    objective: "cert.comptia_security_plus:2.6"
     kind: multiple_choice
     difficulty: 3
     placement: true
@@ -17,6 +19,7 @@ questions:
     answer: "LLMs receive instructions and data in the same text stream with no separate data channel"
     explanation: "OWASP notes LLMs don't separate instructions from data architecturally, so design must assume injection can succeed and limit its impact."
   - id: q3
+    objective: "cert.comptia_security_plus:2.6"
     kind: multiple_choice
     difficulty: 2
     placement: true
@@ -25,6 +28,7 @@ questions:
     answer: "Prompt Injection"
     explanation: "Prompt Injection stays at the top of the 2026 list."
   - id: q4
+    objective: "cert.comptia_security_plus:2.6"
     kind: multiple_choice
     difficulty: 3
     placement: true
@@ -33,6 +37,7 @@ questions:
     answer: "Data and Model Poisoning"
     explanation: "Poisoning manipulates what the model learns (LLM05), unlike injection, which manipulates it at run time."
   - id: q5
+    objective: "cert.comptia_security_plus:2.6"
     kind: multiple_choice
     difficulty: 3
     prompt: "A model behaves normally except when a rare trigger phrase appears, then it follows hidden attacker behaviour. What is this called?"
@@ -40,6 +45,7 @@ questions:
     answer: "A backdoor"
     explanation: "Poisoning can plant a backdoor that stays dormant until its trigger, like a sleeper agent."
   - id: q6
+    objective: "cert.comptia_security_plus:2.6"
     kind: multiple_choice
     difficulty: 3
     prompt: "A developer stores an API key in the system prompt and tells the model never to reveal it. What does OWASP recommend instead?"
@@ -47,6 +53,7 @@ questions:
     answer: "Keep secrets outside the model and enforce access in application code"
     explanation: "Hidden Context Exposure (LLM08): assume anything in the context can reach the user. Prompt instructions are not a security control."
   - id: q7
+    objective: "cert.comptia_security_plus:2.6"
     kind: multiple_choice
     difficulty: 3
     prompt: "Which is NOT one of OWASP's three root causes of Excessive Agency?"
@@ -54,6 +61,7 @@ questions:
     answer: "Excessive token length"
     explanation: "The three root causes are too many tools or functions, too many permissions and too little human approval."
   - id: q8
+    objective: "cert.comptia_security_plus:2.6"
     kind: multiple_choice
     difficulty: 4
     prompt: "Under the Rule of Two, which agent design is highest risk?"
@@ -61,6 +69,7 @@ questions:
     answer: "Reads incoming email, can search the company drive, and can send email"
     explanation: "It combines all three legs: untrusted input, sensitive data and the ability to communicate externally. Remove one leg or add human approval."
   - id: q9
+    objective: "cert.comptia_security_plus:2.6"
     kind: multiple_choice
     difficulty: 2
     prompt: "A chat app inserts model output into a web page without encoding, and a crafted reply runs JavaScript in users' browsers. Which OWASP LLM 2026 item?"
@@ -68,6 +77,7 @@ questions:
     answer: "Improper Output Handling"
     explanation: "LLM10: model output must be validated and encoded like any untrusted input before it reaches a browser, shell or database."
   - id: q10
+    objective: "cert.comptia_security_plus:2.6"
     kind: multiple_choice
     difficulty: 3
     prompt: "Why is downloading a model file in Python pickle format from a public hub a supply-chain risk?"
@@ -75,9 +85,27 @@ questions:
     answer: "Loading a pickle file can run arbitrary code"
     explanation: "Unsafe serialization formats execute code on load, so a malicious model file can compromise the host. Verify, pin and prefer safe formats."
   - id: q11
+    objective: "cert.comptia_security_plus:2.6"
     kind: multiple_choice
     difficulty: 2
     prompt: "An attacker sends huge numbers of long requests to a company's LLM app to run up its bill. Which risk is this?"
     choices: ["Unbounded Consumption", "Prompt Injection", "Sensitive Information Disclosure", "Excessive Agency"]
     answer: "Unbounded Consumption"
     explanation: "LLM06: without limits on requests, tokens and cost, attackers can cause denial of service or financial damage. Rate limits and quotas help."
+  - id: q12
+    objective: "cert.comptia_cysa_plus:1.6"
+    kind: multiple_choice
+    difficulty: 2
+    placement: true
+    prompt: "A SOC analyst asks an AI assistant to summarize an incident, and the summary names an attacker IP address that appears nowhere in the logs. Which AI risk is this, and what should the analyst do?"
+    choices: ["A hallucination; verify every detail against the source logs before using it", "Model poisoning; retrain the model", "Data exposure; delete the logs", "A malicious prompt; block the analyst's account"]
+    answer: "A hallucination; verify every detail against the source logs before using it"
+    explanation: "Models produce plausible text, not checked facts. In security operations an AI output is a lead to verify, never evidence."
+  - id: q13
+    objective: "cert.comptia_cysa_plus:1.6"
+    kind: multiple_choice
+    difficulty: 2
+    prompt: "Analysts have started pasting raw customer logs into a public chatbot to speed up triage. Which governance control addresses this best?"
+    choices: ["An AI use policy with an approved-tools list and rules on which data may go into which tool", "Raising the chatbot's temperature", "Letting the chatbot close tickets automatically", "Banning all log analysis"]
+    answer: "An AI use policy with an approved-tools list and rules on which data may go into which tool"
+    explanation: "Data exposure is a core AI risk in the SOC; governance sets which tools are approved and what data they may receive."
