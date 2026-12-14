@@ -1,0 +1,89 @@
+topic: math.electromagnetism
+questions:
+  - id: q1
+    kind: multiple_choice
+    difficulty: 1
+    placement: true
+    prompt: "What does a current flowing through a wire create around it?"
+    choices: ["A magnetic field", "A static charge only", "Nothing unless the wire is coiled", "Radioactivity"]
+    answer: "A magnetic field"
+    explanation: "Any current makes a circular magnetic field around the wire. Coiling the wire just concentrates it."
+  - id: q2
+    kind: multiple_choice
+    difficulty: 1
+    placement: true
+    prompt: "Which change would NOT make an electromagnet stronger?"
+    choices: ["More current", "More turns of wire", "Adding an iron core", "Replacing the iron core with a plastic one"]
+    answer: "Replacing the iron core with a plastic one"
+    explanation: "Iron becomes magnetized and multiplies the field; plastic does nothing. More current and more turns both strengthen it."
+  - id: q3
+    kind: multiple_choice
+    difficulty: 2
+    placement: true
+    prompt: "A wire 0.1 m long in a 0.5 T field carries 2 A at right angles to the field. What force does it feel?"
+    choices: ["0.1 N", "1 N", "10 N", "0.01 N"]
+    answer: "0.1 N"
+    explanation: "F = B × I × L = 0.5 × 2 × 0.1 = 0.1 N."
+  - id: q4
+    kind: multiple_choice
+    difficulty: 2
+    placement: true
+    prompt: "A magnet rests motionless inside a coil connected to a meter. What does the meter read?"
+    choices: ["Zero, because induction needs a changing flux", "A steady voltage", "An alternating voltage", "It depends on the magnet's colour"]
+    answer: "Zero, because induction needs a changing flux"
+    explanation: "Faraday's law: the induced voltage depends on how fast the flux changes. No motion, no change, no voltage."
+  - id: q5
+    kind: multiple_choice
+    difficulty: 2
+    prompt: "What does the commutator do in a simple DC motor?"
+    choices: ["Reverses the current in the loop every half turn so it keeps spinning one way", "Stores energy like a battery", "Steps the voltage down", "Measures the motor's speed"]
+    answer: "Reverses the current in the loop every half turn so it keeps spinning one way"
+    explanation: "Without the flip, the force would push the loop back the moment it passed halfway, and it would just rock in place."
+  - id: q6
+    kind: short_answer
+    difficulty: 3
+    prompt: "A transformer has 100 primary turns and 500 secondary turns, with 12 V AC applied to the primary. What is the secondary voltage, in volts?"
+    answer: "60"
+    explanation: "Vs = Vp × Ns ÷ Np = 12 × 500 ÷ 100 = 60 V. It's a step-up transformer."
+  - id: q7
+    kind: multiple_choice
+    difficulty: 3
+    prompt: "A step-down transformer turns 120 V into 12 V and supplies 1 A to the load. About how much current flows in the primary?"
+    choices: ["0.1 A", "1 A", "10 A", "12 A"]
+    answer: "0.1 A"
+    explanation: "Power out = 12 V × 1 A = 12 W. Power in ≈ power out, so primary current ≈ 12 W ÷ 120 V = 0.1 A. Voltage down 10×, current up 10×."
+  - id: q8
+    kind: multiple_choice
+    difficulty: 2
+    prompt: "Why won't a transformer work on steady DC from a battery?"
+    choices: ["Steady DC makes a constant flux, and a constant flux induces no voltage", "DC is too low a voltage", "Transformers only work with three-phase power", "DC damages copper windings instantly"]
+    answer: "Steady DC makes a constant flux, and a constant flux induces no voltage"
+    explanation: "Induction needs change. AC keeps the flux changing all the time, which is why the grid uses AC with transformers."
+  - id: q9
+    kind: multiple_choice
+    difficulty: 2
+    prompt: "Which pan will heat on a standard induction cooktop?"
+    choices: ["Cast iron", "Plain aluminium", "Copper", "Glass"]
+    answer: "Cast iron"
+    explanation: "The cooktop's changing field induces eddy currents in a ferromagnetic base. If a magnet sticks firmly to the base, the pan generally works."
+  - id: q10
+    kind: multiple_choice
+    difficulty: 3
+    prompt: "Why does a motor draw much more current when it starts than when running at full speed?"
+    choices: ["There's no back EMF yet to oppose the supply", "The wires are cold and have zero resistance", "The commutator is disconnected at start-up", "Motors run on DC at start-up and AC afterwards"]
+    answer: "There's no back EMF yet to oppose the supply"
+    explanation: "A spinning motor also acts as a generator, producing a back EMF against the supply. At standstill there is none, so the current is limited only by the winding resistance."
+  - id: q11
+    kind: multiple_choice
+    difficulty: 4
+    prompt: "A coil of 100 turns has its magnetic flux change by 0.02 Wb in 0.1 s. What average voltage is induced?"
+    choices: ["20 V", "2 V", "0.2 V", "200 V"]
+    answer: "20 V"
+    explanation: "V = N × ΔΦ ÷ Δt = 100 × 0.02 ÷ 0.1 = 100 × 0.2 = 20 V."
+  - id: q12
+    kind: order
+    difficulty: 3
+    prompt: "Put the steps of an induction cooktop heating a pan in order."
+    choices: ["AC flows through the coil under the glass", "The coil makes a rapidly changing magnetic field", "The changing field induces eddy currents in the pan's base", "The pan's resistance turns those currents into heat"]
+    answer: ["AC flows through the coil under the glass", "The coil makes a rapidly changing magnetic field", "The changing field induces eddy currents in the pan's base", "The pan's resistance turns those currents into heat"]
+    explanation: "Current makes a field (part 1), a changing field induces current (part 2), and current through resistance makes heat."

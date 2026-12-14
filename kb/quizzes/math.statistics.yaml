@@ -1,0 +1,81 @@
+topic: math.statistics
+questions:
+  - id: q1
+    kind: short_answer
+    difficulty: 1
+    placement: true
+    prompt: "Five incidents took 12, 15, 18, 20 and 95 hours to contain. What is the median, in hours?"
+    answer: "18"
+    explanation: "Sorted, the middle (third) value is 18. The mean is 32 because the 95-hour outlier pulls it up."
+  - id: q2
+    kind: multiple_choice
+    difficulty: 1
+    placement: true
+    prompt: "Which average best describes a typical salary at a company where the CEO earns ten times anyone else?"
+    choices: ["Mean", "Median", "Range", "Standard deviation"]
+    answer: "Median"
+    explanation: "One extreme value drags the mean up but barely moves the median. Range and SD measure spread, not a typical value."
+  - id: q3
+    kind: multiple_choice
+    difficulty: 2
+    placement: true
+    prompt: "Two funds both averaged 7% a year. Fund A's yearly returns have an SD of 2%; Fund B's have an SD of 15%. What does this tell you?"
+    choices: ["Fund B earned more money", "Fund B's returns swing much more from year to year, so it's riskier", "Fund A is guaranteed to return 7% next year", "The funds are equally risky because the averages match"]
+    answer: "Fund B's returns swing much more from year to year, so it's riskier"
+    explanation: "Standard deviation measures spread around the mean. The same average with a bigger SD means less predictable years, which is what investors call volatility."
+  - id: q4
+    kind: multiple_choice
+    difficulty: 2
+    placement: true
+    prompt: "A user normally logs in 50 times a day with an SD of 10. Today it's 85. What is the z-score?"
+    choices: ["0.35", "1.7", "3.5", "35"]
+    answer: "3.5"
+    explanation: "z = (85 − 50) ÷ 10 = 35 ÷ 10 = 3.5. That's more than three SDs from normal, which is rare and worth investigating."
+  - id: q5
+    kind: multiple_choice
+    difficulty: 2
+    prompt: "A dashboard reports \"p95 latency: 300 ms\". What does it mean?"
+    choices: ["The average request took 300 ms", "95% of requests took 300 ms or less", "95 requests took 300 ms", "The slowest request took 300 ms"]
+    answer: "95% of requests took 300 ms or less"
+    explanation: "The 95th percentile is the value that 95% of observations fall at or below. It describes the slow tail that users notice."
+  - id: q6
+    kind: short_answer
+    difficulty: 2
+    prompt: "Daily failed logins over six days were 2, 3, 3, 5, 7, 10. What is the mean?"
+    answer: "5"
+    explanation: "2 + 3 + 3 + 5 + 7 + 10 = 30, and 30 ÷ 6 = 5. The median is 4 (the average of 3 and 5) and the mode is 3."
+  - id: q7
+    kind: multiple_choice
+    difficulty: 3
+    placement: true
+    prompt: "A poll of 1,600 randomly chosen people gives 48%. Using the 1 ÷ √n rule of thumb, what is the approximate 95% margin of error?"
+    choices: ["±1.6 points", "±2.5 points", "±4 points", "±16 points"]
+    answer: "±2.5 points"
+    explanation: "√1,600 = 40, and 1 ÷ 40 = 0.025, or 2.5 percentage points. Quadrupling the sample halves the margin of error."
+  - id: q8
+    kind: multiple_choice
+    difficulty: 3
+    prompt: "An IDS sees 100,000 logins; 100 are malicious. It catches 99% of attacks and flags 1% of normal logins. About what share of its alerts are real attacks?"
+    choices: ["About 99%", "About 50%", "About 9%", "About 1%"]
+    answer: "About 9%"
+    explanation: "True alerts: 99. False alarms: 1% of 99,900 = 999. 99 ÷ 1,098 ≈ 9%. When attacks are rare, false alarms dominate: the base-rate effect."
+  - id: q9
+    kind: short_answer
+    difficulty: 2
+    prompt: "A report says phishing incidents rose 200%, from 3 last year. How many were there this year?"
+    answer: "9"
+    explanation: "A 200% increase adds twice the original: 3 + (2 × 3) = 9. Always ask for the absolute numbers behind a percentage."
+  - id: q10
+    kind: multiple_choice
+    difficulty: 2
+    prompt: "A newsletter lists only investment funds still open after 10 years and says active funds beat the market. Which bias is this?"
+    choices: ["Survivorship bias", "Non-response bias", "Confirmation of the base rate", "Margin of error"]
+    answer: "Survivorship bias"
+    explanation: "Funds that did badly were closed or merged and so are missing from the list, which makes the survivors look typical."
+  - id: q11
+    kind: multiple_choice
+    difficulty: 3
+    prompt: "Machines with more antivirus alerts also have more helpdesk tickets. What is the most careful conclusion?"
+    choices: ["Antivirus alerts cause helpdesk tickets", "Helpdesk tickets cause antivirus alerts", "They're correlated; a confounder such as heavier use could explain both", "The data must be wrong"]
+    answer: "They're correlated; a confounder such as heavier use could explain both"
+    explanation: "Correlation doesn't prove cause. Machines used more heavily generate more of everything, alerts and tickets included."
