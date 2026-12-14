@@ -1,0 +1,96 @@
+topic: elec.plc_basics
+questions:
+  - id: q1
+    kind: order
+    difficulty: 2
+    placement: true
+    prompt: "Put the steps of a PLC scan cycle in order."
+    choices:
+      - "Read inputs"
+      - "Execute the program"
+      - "Update outputs"
+      - "Housekeeping and communications"
+    answer:
+      - "Read inputs"
+      - "Execute the program"
+      - "Update outputs"
+      - "Housekeeping and communications"
+    explanation: "The PLC copies its inputs, solves the logic using that copy, writes all the outputs, handles communications, then repeats."
+  - id: q2
+    kind: multiple_choice
+    difficulty: 1
+    placement: true
+    prompt: "Which of these is a PLC output device?"
+    choices: ["A limit switch", "A proximity sensor", "A contactor coil", "A push button"]
+    answer: "A contactor coil"
+    explanation: "Outputs are things the PLC drives (coils, valves, lamps). Switches, sensors and buttons are inputs."
+  - id: q3
+    kind: short_answer
+    difficulty: 3
+    placement: true
+    prompt: "A 4–20 mA level sensor covers 0–10 m. The PLC reads 16 mA. What is the level in metres? (number only)"
+    answer: "7.5"
+    explanation: "(16 − 4) ÷ 16 × 10 = 12 ÷ 16 × 10 = 0.75 × 10 = 7.5 m."
+  - id: q4
+    kind: multiple_choice
+    difficulty: 3
+    placement: true
+    prompt: "A Stop button is wired normally closed to a PLC input. Which instruction should the program use so the motor runs while Stop is not pressed?"
+    choices: ["A normally open contact (XIC)", "A normally closed contact (XIO)", "A latch coil", "A TOF timer"]
+    answer: "A normally open contact (XIC)"
+    explanation: "The healthy NC circuit makes the input bit 1, and an XIC is true when the bit is 1. Using an XIO would double-negate it."
+  - id: q5
+    kind: multiple_choice
+    difficulty: 2
+    prompt: "In ladder logic, two contacts in parallel represent which Boolean operation?"
+    choices: ["AND", "OR", "NOT", "XOR"]
+    answer: "OR"
+    explanation: "Either path completes the rung, so either condition is enough: OR. Series is AND, an NC contact is NOT."
+  - id: q6
+    kind: multiple_choice
+    difficulty: 3
+    prompt: "Why does a 4–20 mA signal use 4 mA rather than 0 mA for the bottom of the range?"
+    choices: ["To save power", "So a broken wire (0 mA) can be told apart from a real zero", "Because PLCs can't read 0 mA", "It's required by the NEC"]
+    answer: "So a broken wire (0 mA) can be told apart from a real zero"
+    explanation: "This live zero is fail-safe design: 0 mA means a fault, not an empty tank."
+  - id: q7
+    kind: multiple_choice
+    difficulty: 3
+    prompt: "Evaluate Motor := Stop_OK AND (Start OR Motor) AND OL_OK with Stop_OK = 1, Start = 0, Motor = 1, OL_OK = 1."
+    choices: ["0, the motor stops", "1, the motor keeps running (sealed in)", "The rung errors", "It depends on the scan time"]
+    answer: "1, the motor keeps running (sealed in)"
+    explanation: "1 AND (0 OR 1) AND 1 = 1 AND 1 AND 1 = 1. The Motor bit holds itself on: the seal-in."
+  - id: q8
+    kind: multiple_choice
+    difficulty: 3
+    prompt: "Which timer keeps a cooling fan running for 2 minutes after the motor it cools has stopped?"
+    choices: ["TON (on-delay)", "TOF (off-delay)", "TP (pulse)", "CTU"]
+    answer: "TOF (off-delay)"
+    explanation: "A TOF's output turns on with its input and stays on for the preset after the input goes false."
+  - id: q9
+    kind: multiple_choice
+    difficulty: 4
+    prompt: "A CTU counter has PV = 20 and CV = 19. Its input turns on and stays on for a full minute. What is CV afterwards?"
+    choices: ["19", "20", "It keeps counting every scan", "0"]
+    answer: "20"
+    explanation: "Counters count rising edges (0 to 1), not time. One rising edge adds 1, so CV = 20 and the done bit Q turns on."
+  - id: q10
+    kind: short_answer
+    difficulty: 2
+    prompt: "A timer uses a 0.01 s time base. What preset value gives a 5-second delay? (number only)"
+    answer: "500"
+    explanation: "5 ÷ 0.01 = 500. Check: 500 × 0.01 = 5 s."
+  - id: q11
+    kind: multiple_choice
+    difficulty: 3
+    prompt: "CISA advisories on attacks against PLCs repeatedly point to which root cause?"
+    choices: ["PLCs reachable from the internet with default or weak passwords", "Overloads set too high", "Using ladder instead of structured text", "Scan times that are too short"]
+    answer: "PLCs reachable from the internet with default or weak passwords"
+    explanation: "AA23-335A and AA26-097A both describe attackers reaching internet-exposed PLCs. Key defences: remove internet exposure, segment OT, change default passwords, use MFA and keep offline backups."
+  - id: q12
+    kind: multiple_choice
+    difficulty: 2
+    prompt: "Which IEC 61131-3 language is a high-level text language, good for calculations?"
+    choices: ["Ladder Diagram", "Function Block Diagram", "Structured Text", "Sequential Function Chart"]
+    answer: "Structured Text"
+    explanation: "ST reads like Pascal or Python. Ladder and FBD are graphical; SFC organizes steps and transitions."

@@ -1,0 +1,89 @@
+topic: elec.motors_controls
+questions:
+  - id: q1
+    kind: short_answer
+    difficulty: 2
+    placement: true
+    prompt: "What is the synchronous speed, in RPM, of a 4-pole motor on a 60 Hz supply? (number only)"
+    answer: "1800"
+    explanation: "Ns = 120 × f ÷ P = 120 × 60 ÷ 4 = 7200 ÷ 4 = 1800 RPM."
+  - id: q2
+    kind: multiple_choice
+    difficulty: 3
+    placement: true
+    prompt: "A 60 Hz induction motor's nameplate says 1140 RPM. How many poles does it have, and what is its slip?"
+    choices: ["4 poles, 5%", "6 poles, 5%", "6 poles, 2.8%", "8 poles, 26.7%"]
+    answer: "6 poles, 5%"
+    explanation: "1140 sits just under 1200 RPM, the 6-pole speed (7200 ÷ 6). Slip = (1200 − 1140) ÷ 1200 = 60 ÷ 1200 = 5%."
+  - id: q3
+    kind: multiple_choice
+    difficulty: 2
+    placement: true
+    prompt: "How do you reverse the direction of a three-phase induction motor?"
+    choices: ["Swap any two of the three supply leads", "Swap all three supply leads", "Reverse the ground wire", "Add a capacitor"]
+    answer: "Swap any two of the three supply leads"
+    explanation: "Swapping two phases reverses the direction the stator's magnetic field rotates, so the rotor follows the other way."
+  - id: q4
+    kind: multiple_choice
+    difficulty: 2
+    placement: true
+    prompt: "What does a magnetic motor starter consist of?"
+    choices: ["A fuse and a switch", "A contactor and an overload relay", "A relay and a capacitor", "A PLC and a VFD"]
+    answer: "A contactor and an overload relay"
+    explanation: "The contactor switches the motor's power under control of its coil; the overload relay drops the coil out if the motor current stays too high."
+  - id: q5
+    kind: multiple_choice
+    difficulty: 3
+    prompt: "A motor jams and draws a sustained current well above its FLA, but nowhere near short-circuit levels. Which device is meant to stop it?"
+    choices: ["The overload relay", "The circuit breaker's instantaneous trip", "The seal-in contact", "The start button"]
+    answer: "The overload relay"
+    explanation: "Overloads protect against slow overheating on a time curve. Fuses and breakers ahead of the starter handle short circuits and ground faults."
+  - id: q6
+    kind: short_answer
+    difficulty: 3
+    prompt: "An overload relay is set to 12 A. What current, in amps, is 600% of that setting? (number only)"
+    answer: "72"
+    explanation: "600% is six times: 6 × 12 = 72 A. Trip classes are defined at this point: Class 10 trips within 10 s, Class 20 within 20 s, Class 30 within 30 s."
+  - id: q7
+    kind: multiple_choice
+    difficulty: 2
+    prompt: "In a three-wire start/stop circuit, what keeps the motor running after the Start button is released?"
+    choices: ["The overload contact", "An auxiliary contact of the contactor wired in parallel with Start (the seal-in)", "The Stop button", "A timer"]
+    answer: "An auxiliary contact of the contactor wired in parallel with Start (the seal-in)"
+    explanation: "When the coil energizes, its own NO auxiliary contact closes around the Start button and holds the rung complete."
+  - id: q8
+    kind: multiple_choice
+    difficulty: 3
+    prompt: "Power fails for a second and returns. Which type of control will restart the motor by itself?"
+    choices: ["Three-wire control with a seal-in", "Two-wire control from a maintained switch", "Both", "Neither"]
+    answer: "Two-wire control from a maintained switch"
+    explanation: "Two-wire control gives low-voltage release: the maintained switch is still closed. In three-wire control the seal-in opens on power loss (low-voltage protection), so someone must press Start."
+  - id: q9
+    kind: multiple_choice
+    difficulty: 3
+    prompt: "Why are stop buttons wired normally closed?"
+    choices: ["They are cheaper", "So a broken wire or loose terminal stops the machine (fail-safe)", "So the motor runs faster", "The NEC requires all buttons to be NC"]
+    answer: "So a broken wire or loose terminal stops the machine (fail-safe)"
+    explanation: "An open stop circuit drops the coil, so any wiring failure leaves the machine in its safe, stopped state."
+  - id: q10
+    kind: multiple_choice
+    difficulty: 4
+    prompt: "In a forward/reverse starter, what does putting an NC contact of R in the F rung (and vice versa) do?"
+    choices: ["Makes the motor reverse automatically", "Stops both contactors from ever being energized at once", "Bypasses the overload", "Acts as the seal-in contact"]
+    answer: "Stops both contactors from ever being energized at once"
+    explanation: "That's the electrical interlock. Both contactors closed together would short two phases, so a mechanical interlock usually backs it up."
+  - id: q11
+    kind: order
+    difficulty: 3
+    prompt: "Put the events in order when an overload stops a running motor."
+    choices:
+      - "Motor current stays above the overload setting"
+      - "The overload relay trips and its NC contact opens"
+      - "The contactor coil loses power"
+      - "The contactor's main contacts open and the motor stops"
+    answer:
+      - "Motor current stays above the overload setting"
+      - "The overload relay trips and its NC contact opens"
+      - "The contactor coil loses power"
+      - "The contactor's main contacts open and the motor stops"
+    explanation: "The overload works through the control circuit: its NC contact drops the coil, and the contactor opens the power circuit."
