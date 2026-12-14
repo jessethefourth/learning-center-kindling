@@ -49,7 +49,62 @@ questions:
   - id: q6
     kind: multiple_choice
     difficulty: 2
+    placement: true
     prompt: "Why does wet skin make a shock more dangerous?"
     choices: ["Water adds voltage", "It lowers the body's resistance, so more current flows", "It doesn't", "Water blocks current"]
     answer: "It lowers the body's resistance, so more current flows"
     explanation: "Ohm's law: same voltage, lower resistance, more current."
+  - id: q7
+    kind: multiple_choice
+    difficulty: 2
+    prompt: "Which OSHA standard covers electrical safety-related work practices?"
+    choices: ["29 CFR 1910.333", "29 CFR 1910.147", "NFPA 70E", "NEC Article 100"]
+    answer: "29 CFR 1910.333"
+    explanation: "1910.333 covers electrical safe work practices; 1910.147 covers lockout/tagout. NFPA 70E is a consensus standard, not an OSHA regulation."
+  - id: q8
+    kind: multiple_choice
+    difficulty: 2
+    prompt: "What is NFPA 70E?"
+    choices:
+      - "The Standard for Electrical Safety in the Workplace"
+      - "A Pennsylvania state electrician license"
+      - "The OSHA lockout/tagout regulation"
+      - "A rating for extension cords"
+    answer: "The Standard for Electrical Safety in the Workplace"
+    explanation: "70E is the consensus standard on approach boundaries, risk assessment and PPE. (Pennsylvania has no statewide electrician license; municipalities set licensing.)"
+  - id: q9
+    kind: multiple_choice
+    difficulty: 2
+    prompt: "What is an arc flash?"
+    choices:
+      - "A short through the air that releases extreme heat, light and pressure in a split second"
+      - "A spark from static electricity on a carpet"
+      - "A blinking warning light on a panel"
+      - "The glow of an LED"
+    answer: "A short through the air that releases extreme heat, light and pressure in a split second"
+    explanation: "Arc flash and blast cause severe burns, blindness and hearing damage, which is why qualified workers wear arc-rated PPE."
+  - id: q10
+    kind: order
+    difficulty: 3
+    prompt: "Put the lockout/tagout steps in order."
+    choices: ["Prepare", "Notify", "Shut down", "Isolate", "Lock and tag", "Release stored energy", "Verify zero energy"]
+    answer: ["Prepare", "Notify", "Shut down", "Isolate", "Lock and tag", "Release stored energy", "Verify zero energy"]
+    explanation: "Know the energy sources, tell people, stop the equipment, open the disconnect, apply locks and tags, release stored energy, then verify (live-dead-live)."
+  - id: q11
+    kind: multiple_choice
+    difficulty: 2
+    prompt: "Why is a tag alone not enough in lockout/tagout?"
+    choices:
+      - "A tag is only a warning; a lock physically stops the isolation point being turned back on"
+      - "Tags fade in sunlight"
+      - "Tags are only for IT equipment"
+      - "OSHA bans tags"
+    answer: "A tag is only a warning; a lock physically stops the isolation point being turned back on"
+    explanation: "The tag says who, when and why. The lock is the barrier."
+  - id: q12
+    kind: multiple_choice
+    difficulty: 2
+    prompt: "Roughly what current through the body can make muscles lock so a person can't let go?"
+    choices: ["About 1 mA", "About 10–20 mA", "About 1 A", "About 10 A"]
+    answer: "About 10–20 mA"
+    explanation: "About 1 mA is barely felt; around 10–20 mA muscles can lock; around 100 mA or more across the heart can cause fibrillation."

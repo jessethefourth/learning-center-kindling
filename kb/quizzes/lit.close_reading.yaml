@@ -27,6 +27,7 @@ questions:
   - id: q4
     kind: multiple_choice
     difficulty: 2
+    placement: true
     prompt: "'En un lugar de la Mancha, de cuyo nombre no quiero acordarme...' What does 'no quiero acordarme' suggest about the narrator?"
     choices:
       - "They've forgotten everything"
@@ -42,3 +43,64 @@ questions:
     choices: ["Summarizing the plot", "Quoting as much as possible", "Analysis: explaining how the words create the effect", "Giving your opinion of the book"]
     answer: "Analysis: explaining how the words create the effect"
     explanation: "Evidence alone just quotes; analysis shows how the language makes the meaning."
+  - id: q6
+    kind: order
+    difficulty: 1
+    prompt: "Put the three readings of a close reading in order."
+    choices: ["For sense", "With a pencil", "For meaning"]
+    answer: ["For sense", "With a pencil", "For meaning"]
+    explanation: "First understand what happens, then mark what stands out, then connect your marks to a claim."
+  - id: q7
+    kind: multiple_choice
+    difficulty: 1
+    prompt: "In close reading, what is 'imagery'?"
+    choices: ["What you can see, hear, taste or feel in the words", "The book's cover art", "How long the sentences are", "The author's life story"]
+    answer: "What you can see, hear, taste or feel in the words"
+    explanation: "Imagery is language that appeals to the senses."
+  - id: q8
+    kind: multiple_choice
+    difficulty: 2
+    prompt: "In close reading, what does 'syntax' refer to?"
+    choices: ["Sentence shape: length, structure and repetition", "Word choice", "The setting", "The number of characters"]
+    answer: "Sentence shape: length, structure and repetition"
+    explanation: "Syntax is how sentences are built; diction is the words chosen."
+  - id: q9
+    kind: multiple_choice
+    difficulty: 3
+    prompt: "In the opening of Don Quijote, 'vivía un hidalgo' uses the imperfect tense. What does that suggest?"
+    choices:
+      - "An ongoing, everyday background before the story's events begin"
+      - "A single sudden event"
+      - "Something that will happen in the future"
+      - "A command to the reader"
+    answer: "An ongoing, everyday background before the story's events begin"
+    explanation: "The imperfect describes ongoing or habitual past states: the backdrop, not the action."
+  - id: q10
+    kind: multiple_choice
+    difficulty: 2
+    prompt: "'Happy families are all alike; every unhappy family is unhappy in its own way.' What structure does the sentence use?"
+    choices: ["A balanced contrast split by a semicolon", "A list of three items", "A rhetorical question", "A flashback"]
+    answer: "A balanced contrast split by a semicolon"
+    explanation: "Two halves set against each other: alike versus each in its own way."
+  - id: q11
+    kind: multiple_choice
+    difficulty: 3
+    prompt: "In that same Tolstoy sentence, why does 'unhappy' repeat?"
+    choices:
+      - "To stress that unhappiness is the varied, interesting subject of the novel"
+      - "Because the translator made a mistake"
+      - "To make the sentence rhyme"
+      - "To show the narrator is unhappy"
+    answer: "To stress that unhappiness is the varied, interesting subject of the novel"
+    explanation: "The repetition puts the weight on the unhappy half, promising a novel about how families go wrong."
+  - id: q12
+    kind: multiple_choice
+    difficulty: 2
+    prompt: "Which question belongs to examining a passage's 'voice'?"
+    choices:
+      - "Who is the narrator, are they reliable, and what is their tone?"
+      - "How many pages long is the chapter?"
+      - "When was the author born?"
+      - "What does the book cost?"
+    answer: "Who is the narrator, are they reliable, and what is their tone?"
+    explanation: "Voice is about who is speaking and how: reliability and tone (ironic, warm, cold)."

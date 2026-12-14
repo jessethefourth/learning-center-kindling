@@ -1,6 +1,7 @@
 ---
-id: lesson.math_chemistry_basics
+id: lesson.math_chemistry_basics.part1
 topic: math.chemistry_basics
+part: 1
 title: "Chemistry basics: atoms, reactions, acids and bases"
 est_minutes: 40
 sources:

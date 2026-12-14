@@ -25,6 +25,7 @@ questions:
   - id: q4
     kind: multiple_choice
     difficulty: 2
+    placement: true
     prompt: "Two 100 ohm resistors are wired in series. What is the total resistance?"
     choices: ["50 ohms", "100 ohms", "200 ohms", "10,000 ohms"]
     answer: "200 ohms"
@@ -43,3 +44,47 @@ questions:
     choices: ["0.05 A", "0.5 A", "5 A", "1,250 A"]
     answer: "0.5 A"
     explanation: "I = P / V = 25 / 50 = 0.5 A."
+  - id: q7
+    kind: short_answer
+    difficulty: 2
+    prompt: "A 60 W bulb runs on 120 V. How many amps does it draw? (number only)"
+    answer: "0.5"
+    explanation: "I = P / V = 60 / 120 = 0.5 A."
+  - id: q8
+    kind: multiple_choice
+    difficulty: 2
+    prompt: "That same 60 W bulb draws 0.5 A at 120 V. What is its resistance when lit?"
+    choices: ["60 ohms", "120 ohms", "240 ohms", "7,200 ohms"]
+    answer: "240 ohms"
+    explanation: "R = V / I = 120 / 0.5 = 240 ohms."
+  - id: q9
+    kind: multiple_choice
+    difficulty: 2
+    prompt: "A 9 V battery pushes 9 mA (0.009 A) through a resistor. About how much power does the resistor turn into heat?"
+    choices: ["0.08 W", "0.8 W", "8 W", "81 W"]
+    answer: "0.08 W"
+    explanation: "P = V x I = 9 x 0.009 = 0.081 W, which is why the resistor stays cool."
+  - id: q10
+    kind: multiple_choice
+    difficulty: 2
+    prompt: "In a parallel circuit, what is true of each branch?"
+    choices:
+      - "Each branch gets the full voltage, and the branch currents add up"
+      - "The voltage is split evenly between branches"
+      - "The same current flows through every branch"
+      - "Resistances simply add"
+    answer: "Each branch gets the full voltage, and the branch currents add up"
+    explanation: "Parallel branches share the voltage; total current is the sum of the branch currents. Resistances adding is series."
+  - id: q11
+    kind: short_answer
+    difficulty: 3
+    prompt: "Using the 80% rule for continuous loads from the lesson, what is the most current a continuous load should use on a 15 A circuit? (amps, number only)"
+    answer: "12"
+    explanation: "15 x 0.8 = 12 A."
+  - id: q12
+    kind: multiple_choice
+    difficulty: 3
+    prompt: "A current of 2 A flows through a 10 ohm resistor. How much power does it use?"
+    choices: ["5 W", "20 W", "40 W", "400 W"]
+    answer: "40 W"
+    explanation: "P = I squared x R = 2 x 2 x 10 = 40 W. Check: V = I x R = 20 V, and P = V x I = 20 x 2 = 40 W."

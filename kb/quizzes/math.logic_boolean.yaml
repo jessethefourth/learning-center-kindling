@@ -25,6 +25,7 @@ questions:
   - id: q4
     kind: multiple_choice
     difficulty: 2
+    placement: true
     prompt: "Two switches wired in series to one lamp behave like which logic gate?"
     choices: ["AND", "OR", "NOT", "XOR"]
     answer: "AND"
@@ -42,3 +43,42 @@ questions:
     choices: ["2", "4", "8", "16"]
     answer: "4"
     explanation: "Four bits have 16 combinations (0-15), exactly the digits 0-9 and A-F."
+  - id: q7
+    kind: short_answer
+    difficulty: 1
+    prompt: "What is binary 00011111 in decimal?"
+    answer: "31"
+    explanation: "16 + 8 + 4 + 2 + 1 = 31."
+  - id: q8
+    kind: multiple_choice
+    difficulty: 2
+    prompt: "What is hex C0 in decimal?"
+    choices: ["12", "120", "192", "208"]
+    answer: "192"
+    explanation: "C = 12, so C0 = 12 x 16 + 0 = 192, the same as binary 11000000."
+  - id: q9
+    kind: multiple_choice
+    difficulty: 1
+    prompt: "Two switches wired in parallel to one lamp behave like which logic gate?"
+    choices: ["AND", "OR", "NOT", "NAND"]
+    answer: "OR"
+    explanation: "Closing either switch completes a path, so the lamp lights if either input is 1."
+  - id: q10
+    kind: short_answer
+    difficulty: 2
+    prompt: "Write 224 as 8 binary digits."
+    answer: "11100000"
+    explanation: "128 + 64 + 32 = 224, so the top three bits are on."
+  - id: q11
+    kind: multiple_choice
+    difficulty: 3
+    prompt: "A computer has address 10.0.0.200 with mask 255.255.255.192. What is its network address?"
+    choices: ["10.0.0.0", "10.0.0.128", "10.0.0.192", "10.0.0.200"]
+    answer: "10.0.0.192"
+    explanation: "200 = 11001000 and 192 = 11000000. ANDed: 11000000 = 192, so the network is 10.0.0.192."
+  - id: q12
+    kind: short_answer
+    difficulty: 2
+    prompt: "AND 10110110 with 11110000. Write the result as 8 binary digits."
+    answer: "10110000"
+    explanation: "Where the mask has 1s the bits pass through (1011); where it has 0s the result is 0 (0000)."

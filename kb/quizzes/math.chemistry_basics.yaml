@@ -49,3 +49,54 @@ questions:
     choices: ["It makes a mess", "They release toxic gases", "They cancel out and stop cleaning", "It's only a myth"]
     answer: "They release toxic gases"
     explanation: "Bleach with ammonia (or with acids) produces dangerous gases. Never mix cleaners."
+  - id: q7
+    kind: multiple_choice
+    difficulty: 2
+    placement: true
+    prompt: "In a redox reaction, what happens to the substance that is oxidized?"
+    choices: ["It gains electrons", "It loses electrons", "It gains protons", "It loses neutrons"]
+    answer: "It loses electrons"
+    explanation: "OIL RIG: Oxidation Is Loss (of electrons), Reduction Is Gain."
+  - id: q8
+    kind: multiple_choice
+    difficulty: 2
+    prompt: "Which browning reaction needs amino acids from protein as well as sugar?"
+    choices: ["Caramelization", "The Maillard reaction", "Neutralization", "Fermentation"]
+    answer: "The Maillard reaction"
+    explanation: "Maillard browning is sugars reacting with amino acids; caramelization is sugar alone."
+  - id: q9
+    kind: multiple_choice
+    difficulty: 2
+    prompt: "Why won't a wet steak brown until its surface dries?"
+    choices:
+      - "Water is acidic and stops the reaction"
+      - "Boiling water holds the surface near 100 °C, too cool for browning"
+      - "Water removes the sugars from the meat"
+      - "Steam is a catalyst that slows browning"
+    answer: "Boiling water holds the surface near 100 °C, too cool for browning"
+    explanation: "Browning needs temperatures well above water's boiling point; the surface can't get that hot while water is still evaporating."
+  - id: q10
+    kind: multiple_choice
+    difficulty: 3
+    prompt: "In a lemon battery made with a galvanized (zinc) nail and a copper strip, which metal is the negative terminal (anode)?"
+    choices: ["The copper strip", "The zinc nail", "Both equally", "Neither: the lemon is the anode"]
+    answer: "The zinc nail"
+    explanation: "Zinc is the more reactive metal, so it is oxidized and gives up electrons, making it the anode (negative terminal)."
+  - id: q11
+    kind: multiple_choice
+    difficulty: 3
+    prompt: "Why do two different metals touching in a damp place corrode faster than either alone?"
+    choices:
+      - "They form a small galvanic cell, and the more reactive metal acts as the anode and corrodes"
+      - "The metals melt into each other"
+      - "Moisture turns into acid when it touches any metal"
+      - "Electricity from nearby wiring is attracted to the joint"
+    answer: "They form a small galvanic cell, and the more reactive metal acts as the anode and corrodes"
+    explanation: "Dissimilar metals plus an electrolyte make an accidental battery (galvanic corrosion)."
+  - id: q12
+    kind: multiple_choice
+    difficulty: 2
+    prompt: "A chemical cold pack gets cold when activated. What kind of reaction is it?"
+    choices: ["Exothermic", "Endothermic", "Oxidation", "Neutralization"]
+    answer: "Endothermic"
+    explanation: "Endothermic reactions absorb heat from their surroundings, so the pack feels cold."
