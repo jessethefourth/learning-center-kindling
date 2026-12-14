@@ -1,0 +1,88 @@
+topic: mkt.merchandising
+questions:
+  - id: q1
+    kind: multiple_choice
+    difficulty: 1
+    placement: true
+    prompt: "A store carries only coffee, but 40 different beans. How would you describe its assortment?"
+    choices: ["Broad and shallow", "Narrow and deep", "Broad and deep", "Narrow and shallow"]
+    answer: "Narrow and deep"
+    explanation: "Breadth is the number of categories (one: coffee, so narrow). Depth is choices within a category (40, so deep)."
+  - id: q2
+    kind: short_answer
+    difficulty: 1
+    placement: true
+    prompt: "A hoodie comes in 2 colours and 5 sizes. How many SKUs is that? (number only)"
+    answer: "10"
+    explanation: "Each colour-and-size combination is its own SKU: 2 × 5 = 10."
+  - id: q3
+    kind: multiple_choice
+    difficulty: 2
+    placement: true
+    prompt: "An item costs $6 and sells for $10. What is its gross margin?"
+    choices: ["40%", "60%", "66.7%", "4%"]
+    answer: "40%"
+    explanation: "Margin = profit ÷ price = (10 − 6) ÷ 10 = 40%. 66.7% is the markup (profit ÷ cost)."
+  - id: q4
+    kind: multiple_choice
+    difficulty: 2
+    placement: true
+    prompt: "An item costs $12. What price gives a 40% gross margin?"
+    choices: ["$16.80", "$20.00", "$17.00", "$30.00"]
+    answer: "$20.00"
+    explanation: "Price = cost ÷ (1 − margin) = 12 ÷ 0.60 = $20. Check: (20 − 12) ÷ 20 = 40%. $16.80 is a 40% markup, not margin."
+  - id: q5
+    kind: multiple_choice
+    difficulty: 2
+    prompt: "A supplier quotes a 100% markup. What gross margin does that give?"
+    choices: ["100%", "50%", "200%", "25%"]
+    answer: "50%"
+    explanation: "A 100% markup doubles the cost, so profit equals cost and is half the price: 50% margin."
+  - id: q6
+    kind: multiple_choice
+    difficulty: 2
+    prompt: "Milk is kept at the back of a supermarket and priced close to competitors. What role is it playing?"
+    choices: ["Image item", "Profit maker", "Traffic driver", "Markdown item"]
+    answer: "Traffic driver"
+    explanation: "People come in for it, so it's priced competitively and placed so shoppers walk past other goods."
+  - id: q7
+    kind: multiple_choice
+    difficulty: 2
+    prompt: "What is a planogram?"
+    choices: ["A forecast of next year's sales", "A diagram showing which product goes where on a shelf and how many facings it gets", "A list of supplier prices", "A loyalty-card report"]
+    answer: "A diagram showing which product goes where on a shelf and how many facings it gets"
+    explanation: "Planograms set shelf layout so every store in a chain merchandises the same way."
+  - id: q8
+    kind: multiple_choice
+    difficulty: 2
+    prompt: "Placing tortilla chips right next to the salsa is an example of what?"
+    choices: ["Markdown", "Cross-merchandising", "Shrink control", "Cost-plus pricing"]
+    answer: "Cross-merchandising"
+    explanation: "Putting items used together side by side encourages a bigger basket."
+  - id: q9
+    kind: short_answer
+    difficulty: 3
+    prompt: "Cost of goods sold is $150,000 and average inventory at cost is $50,000. How many inventory turns is that? (number only)"
+    answer: "3"
+    explanation: "Turns = COGS ÷ average inventory = 150,000 ÷ 50,000 = 3."
+  - id: q10
+    kind: multiple_choice
+    difficulty: 3
+    prompt: "You sell 8 units a day, the supplier takes 6 days to deliver, and you keep 12 units of safety stock. What is the reorder point?"
+    choices: ["48 units", "60 units", "26 units", "72 units"]
+    answer: "60 units"
+    explanation: "Reorder point = daily sales × lead time + safety stock = 8 × 6 + 12 = 60."
+  - id: q11
+    kind: multiple_choice
+    difficulty: 3
+    prompt: "A department has a GMROI of 0.8. What does that mean?"
+    choices: ["It earns $0.80 of gross margin for each $1 of inventory held, so the stock isn't earning its keep", "80% of its stock sold this season", "It turns its stock 0.8 times a month", "Its markup is 80%"]
+    answer: "It earns $0.80 of gross margin for each $1 of inventory held, so the stock isn't earning its keep"
+    explanation: "GMROI = gross margin $ ÷ average inventory at cost. Below 1, the stock earns less margin than it costs to hold."
+  - id: q12
+    kind: multiple_choice
+    difficulty: 2
+    prompt: "Received 120 units of a seasonal item, sold 90. What is the sell-through?"
+    choices: ["75%", "90%", "133%", "25%"]
+    answer: "75%"
+    explanation: "Sell-through = units sold ÷ units received = 90 ÷ 120 = 75%."

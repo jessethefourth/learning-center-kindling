@@ -1,0 +1,102 @@
+topic: sec.ot_ics
+questions:
+  - id: q1
+    kind: multiple_choice
+    difficulty: 2
+    placement: true
+    objective: "cert.comptia_cysa_plus:1.1"
+    prompt: "According to NIST SP 800-82r3, what has the highest priority in OT risk management?"
+    choices: ["Data confidentiality", "Human safety", "Throughput", "Regulatory reporting"]
+    answer: "Human safety"
+    explanation: "NIST's IT-vs-OT comparison says human safety is paramount in OT, followed by protection of the process. In IT, data confidentiality and integrity usually lead."
+  - id: q2
+    kind: multiple_choice
+    difficulty: 2
+    placement: true
+    objective: "cert.comptia_cysa_plus:1.1"
+    prompt: "A water utility monitors and controls dozens of pump stations spread across a county from one control center. Which kind of system is this?"
+    choices: ["DCS", "SCADA", "SIS", "BMS"]
+    answer: "SCADA"
+    explanation: "SCADA supervises geographically dispersed assets over long-distance links. A DCS controls a process within a single site."
+  - id: q3
+    kind: multiple_choice
+    difficulty: 3
+    placement: true
+    objective: "cert.comptia_cysa_plus:1.1"
+    prompt: "A new analyst wants to run an aggressive active vulnerability scan against a production PLC network during operating hours. What is the best advice?"
+    choices: ["Go ahead; PLCs are designed to handle scans", "Use passive monitoring instead, and schedule any active scanning for a planned outage", "Scan only at night while the process is running", "Install an endpoint agent on each PLC first"]
+    answer: "Use passive monitoring instead, and schedule any active scanning for a planned outage"
+    explanation: "NIST SP 800-82r3 warns that active scans can make OT devices unstable or disturb the process. Passive scanning adds no traffic; active scans belong in planned outages."
+  - id: q4
+    kind: multiple_choice
+    difficulty: 3
+    placement: true
+    objective: "cert.comptia_cysa_plus:1.1"
+    prompt: "In ISA/IEC 62443, what is a conduit?"
+    choices: ["A group of assets with common security requirements", "A logical grouping of communication channels connecting two or more zones", "A physical cable tray for control wiring", "A certificate issued to an approved product"]
+    answer: "A logical grouping of communication channels connecting two or more zones"
+    explanation: "Zones group assets; conduits are the controlled channels between zones, with their own security requirements."
+  - id: q5
+    kind: multiple_choice
+    difficulty: 3
+    objective: "cert.comptia_cysa_plus:1.1"
+    prompt: "A risk assessment sets a zone's target security level at SL 3, but the chosen controller is rated SL 2 capable. In 62443 terms, what is being compared and what follows?"
+    choices: ["SL-A vs SL-T; the zone has already been breached", "SL-T vs SL-C; compensating countermeasures are needed to reach the target", "SL-C vs SL-A; the vendor must recertify", "Maturity level vs security level; nothing is needed"]
+    answer: "SL-T vs SL-C; compensating countermeasures are needed to reach the target"
+    explanation: "SL-T is the target from the risk assessment; SL-C is what a product can provide natively. When SL-C falls short, extra countermeasures close the gap so the achieved level (SL-A) meets the target."
+  - id: q6
+    kind: multiple_choice
+    difficulty: 3
+    objective: "cert.comptia_cysa_plus:1.1"
+    prompt: "Under Purdue-model segmentation as described in NIST SP 800-82r3, which connection should a firewall block?"
+    choices: ["Level 3 historian to the DMZ", "Level 2 HMI to Level 1 PLCs", "A Level 4 business PC directly to a Level 1 PLC", "Level 1 PLC to Level 0 sensors"]
+    answer: "A Level 4 business PC directly to a Level 1 PLC"
+    explanation: "NIST recommends permitting connections only between adjacent levels, so enterprise devices never reach Levels 2, 1 or 0 directly."
+  - id: q7
+    kind: multiple_choice
+    difficulty: 3
+    objective: "cert.comptia_cysa_plus:1.1"
+    prompt: "A plant wants historian data to reach the business network while making it physically impossible for anything to flow back into the control network. Which control fits best?"
+    choices: ["A VPN concentrator", "A unidirectional gateway (data diode)", "A layer 2 switch with VLANs", "Port address translation"]
+    answer: "A unidirectional gateway (data diode)"
+    explanation: "A data diode permits communication in only one direction by design, so a compromise on the IT side can't send traffic back into OT."
+  - id: q8
+    kind: multiple_choice
+    difficulty: 4
+    objective: "cert.comptia_cysa_plus:1.1"
+    prompt: "The SOC sees DNP3 Operate commands sent to a remote pump RTU at 2 a.m. from the engineering workstation, with no maintenance ticket. What should the analyst do first?"
+    choices: ["Power off the engineering workstation immediately", "Contact the control room to confirm process state and coordinate containment", "Reimage the RTU", "Close the ticket as normal polling"]
+    answer: "Contact the control room to confirm process state and coordinate containment"
+    explanation: "OT response is safety-first and done with operators. Shutting down systems alone can cause loss of view or control; boundary containment and evidence preservation follow coordination."
+  - id: q9
+    kind: multiple_choice
+    difficulty: 3
+    objective: "cert.comptia_cysa_plus:1.1"
+    prompt: "Which ATT&CK for ICS tactic describes an adversary suppressing alarms or stopping safety functions?"
+    choices: ["Impair Process Control", "Inhibit Response Function", "Collection", "Evasion"]
+    answer: "Inhibit Response Function"
+    explanation: "Inhibit Response Function covers stopping safety, protection and operator responses (for example Alarm Suppression). Impair Process Control covers manipulating the process itself."
+  - id: q10
+    kind: multiple_choice
+    difficulty: 3
+    objective: "cert.comptia_cysa_plus:1.1"
+    prompt: "Why do many OT devices make spoofing and replay attacks easier than typical IT systems?"
+    choices: ["They always use weak TLS ciphers", "Many field devices and legacy protocols such as Modbus cannot authenticate messages", "They run only Windows", "They are always connected directly to the internet"]
+    answer: "Many field devices and legacy protocols such as Modbus cannot authenticate messages"
+    explanation: "NIST SP 800-82r3 notes that many Level 0 devices and protocols lack authentication, so anyone who can reach them on the network may replay, modify or spoof data."
+  - id: q11
+    kind: multiple_choice
+    difficulty: 4
+    objective: "cert.comptia_cysa_plus:1.1"
+    prompt: "The 2017 TRITON/TRISIS attack on a petrochemical plant is notable mainly because it targeted which component?"
+    choices: ["The corporate email server", "The safety instrumented system", "The data historian", "The badge access system"]
+    answer: "The safety instrumented system"
+    explanation: "The SIS brings a process to a safe state when limits are exceeded. Attacking it removes the last line of defense against physical harm."
+  - id: q12
+    kind: multiple_choice
+    difficulty: 2
+    objective: "cert.comptia_cysa_plus:1.1"
+    prompt: "Compared with typical IT components, what is the usual lifetime of OT components according to NIST SP 800-82r3?"
+    choices: ["About 1 to 2 years", "About 3 to 5 years", "About 10 to 15 years", "Over 40 years"]
+    answer: "About 10 to 15 years"
+    explanation: "NIST gives about 3 to 5 years for IT and about 10 to 15 years for OT, which is one reason unsupported operating systems linger in plants."

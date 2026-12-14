@@ -1,0 +1,119 @@
+topic: sec.appsec_owasp
+questions:
+  - id: q1
+    kind: multiple_choice
+    difficulty: 2
+    placement: true
+    objective: "cert.comptia_security_plus:2.5"
+    prompt: "A web app builds its login query by pasting the username into the SQL string. A tester enters admin' -- and logs in without a password. Which attack is this?"
+    choices: ["Cross-site scripting", "SQL injection", "Directory traversal", "Replay attack"]
+    answer: "SQL injection"
+    explanation: "The quote closes the string and -- comments out the password check, so the input changed the query's structure. That is SQL injection."
+  - id: q2
+    kind: multiple_choice
+    difficulty: 3
+    placement: true
+    objective: "cert.comptia_security_plus:4.1"
+    prompt: "A developer must fix the SQL injection flaw in a search feature with the most reliable control. What should they use?"
+    choices: ["A block list that strips single quotes", "A web application firewall rule", "Parameterized queries (prepared statements)", "Client-side JavaScript validation"]
+    answer: "Parameterized queries (prepared statements)"
+    explanation: "Parameterized queries send the SQL and the values separately, so input can never change the query structure. Block lists and WAF rules can be bypassed, and client-side checks are skipped by attackers."
+  - id: q3
+    kind: multiple_choice
+    difficulty: 3
+    placement: true
+    objective: "cert.comptia_security_plus:2.5"
+    prompt: "An analyst sees requests like GET /download?file=../../../../etc/passwd in a web server log, and some returned HTTP 200. Which attack was attempted?"
+    choices: ["Directory traversal", "Buffer overflow", "Cross-site request forgery", "Privilege escalation through IDOR"]
+    answer: "Directory traversal"
+    explanation: "The ../ sequences walk up out of the intended folder to read system files. 200 responses suggest it worked."
+  - id: q4
+    kind: multiple_choice
+    difficulty: 3
+    placement: true
+    objective: "cert.comptia_security_plus:4.1"
+    prompt: "Which cookie attribute prevents a cross-site scripting payload from reading the session cookie with JavaScript?"
+    choices: ["Secure", "HttpOnly", "SameSite", "Path"]
+    answer: "HttpOnly"
+    explanation: "HttpOnly hides the cookie from document.cookie. Secure limits it to HTTPS, and SameSite limits cross-site sending (a CSRF defense)."
+  - id: q5
+    kind: multiple_choice
+    difficulty: 2
+    placement: true
+    objective: "cert.comptia_security_plus:2.5"
+    prompt: "A logged-in banking customer visits a malicious page, which silently submits a hidden form to the bank's transfer endpoint. The browser includes the customer's session cookie. What is this attack?"
+    choices: ["Server-side request forgery", "Cross-site request forgery", "Session fixation", "Stored cross-site scripting"]
+    answer: "Cross-site request forgery"
+    explanation: "CSRF makes the victim's browser send an authenticated request it didn't intend. Anti-CSRF tokens, SameSite cookies and Origin checks defend against it."
+  - id: q6
+    kind: multiple_choice
+    difficulty: 3
+    objective: "cert.comptia_security_plus:2.5"
+    prompt: "An app's 'import image from URL' feature is used to fetch http://169.254.169.254/ and returns cloud credentials. Which attack is this, and where does the OWASP Top 10:2025 place it?"
+    choices: ["CSRF, under A05 Injection", "SSRF, under A01 Broken Access Control", "SSRF, under A10 Mishandling of Exceptional Conditions", "XSS, under A05 Injection"]
+    answer: "SSRF, under A01 Broken Access Control"
+    explanation: "The server was tricked into requesting an internal address: server-side request forgery. The 2025 list folded SSRF, a separate category in 2021, into A01 Broken Access Control."
+  - id: q7
+    kind: multiple_choice
+    difficulty: 3
+    objective: "cert.comptia_security_plus:2.5"
+    prompt: "A user changes /api/orders/7741 to /api/orders/7742 and sees another customer's order. Which description fits best?"
+    choices: ["Horizontal privilege escalation through an insecure direct object reference", "Vertical privilege escalation through a buffer overflow", "A replay attack", "Forgery of a session token"]
+    answer: "Horizontal privilege escalation through an insecure direct object reference"
+    explanation: "The user reached data of another user at the same privilege level by changing an ID the server didn't authorize. The fix is a server-side ownership check on every object."
+  - id: q8
+    kind: multiple_choice
+    difficulty: 2
+    objective: "cert.comptia_security_plus:4.1"
+    prompt: "Which approach to input validation is generally stronger?"
+    choices: ["A block list of known-bad characters", "An allow list of the expected format, enforced server-side", "Validation in the browser only", "Encoding output instead of validating anything"]
+    answer: "An allow list of the expected format, enforced server-side"
+    explanation: "Allow lists accept only what is expected, while block lists miss new tricks and encodings. Browser checks are easily bypassed. Output encoding is still needed, but it does a different job."
+  - id: q9
+    kind: multiple_choice
+    difficulty: 3
+    objective: "cert.comptia_security_plus:4.1"
+    prompt: "A security administrator wants to catch risky code patterns, like SQL built from strings, before the code is ever run. Which control fits?"
+    choices: ["Dynamic application security testing", "Static code analysis", "A honeypot", "Code signing"]
+    answer: "Static code analysis"
+    explanation: "Static analysis (SAST) reads source code without executing it. DAST tests the running app, and code signing proves origin and integrity rather than finding bugs."
+  - id: q10
+    kind: multiple_choice
+    difficulty: 4
+    objective: "cert.comptia_security_plus:4.1"
+    prompt: "A vendor's correctly signed update installs a backdoor that was inserted on the vendor's compromised build server. What does this show about code signing?"
+    choices: ["The signing certificate must have expired", "Code signing proves publisher and integrity after signing, not that the code is safe", "Signed code is always safe, so the signature must be forged", "Code signing only works for scripts, not installers"]
+    answer: "Code signing proves publisher and integrity after signing, not that the code is safe"
+    explanation: "The build server signed whatever it built, including the malicious code. This is a software supply chain failure (A03:2025); defenses include build hardening, provenance and staged rollouts."
+  - id: q11
+    kind: multiple_choice
+    difficulty: 3
+    objective: "cert.comptia_security_plus:2.4"
+    prompt: "A developer finds a database password in a Python file and deletes it in a new commit. What is still required?"
+    choices: ["Nothing; the secret is gone", "Rotate the password, because it remains in the repository history", "Encrypt the Python file", "Make the repository's branch protected"]
+    answer: "Rotate the password, because it remains in the repository history"
+    explanation: "A hardcoded secret stays in git history and any clone. Treat it as leaked: revoke and replace it, then add secrets scanning to stop it happening again."
+  - id: q12
+    kind: multiple_choice
+    difficulty: 4
+    objective: "cert.comptia_security_plus:2.4"
+    prompt: "Two withdrawal requests arrive at the same instant. Both check that the balance covers the amount, then both debit it, overdrawing the account. Which weakness is this?"
+    choices: ["Time-of-check to time-of-use race condition", "Integer overflow", "Unsafe exception handling", "Malicious update"]
+    answer: "Time-of-check to time-of-use race condition"
+    explanation: "The check and the use are separate steps, and the state changed in between. Make them one atomic operation, for example a database transaction with a lock."
+  - id: q13
+    kind: multiple_choice
+    difficulty: 3
+    objective: "cert.comptia_security_plus:2.4"
+    prompt: "When an authorization service times out, the application's error handler lets the request through so users aren't blocked. Which OWASP Top 10:2025 category best describes this design flaw?"
+    choices: ["A04 Cryptographic Failures", "A09 Security Logging and Alerting Failures", "A10 Mishandling of Exceptional Conditions", "A03 Software Supply Chain Failures"]
+    answer: "A10 Mishandling of Exceptional Conditions"
+    explanation: "The error path fails open. A10, new in 2025, covers failing open, leaking error details and corrupting state; the fix is to fail closed, log and alert."
+  - id: q14
+    kind: multiple_choice
+    difficulty: 2
+    objective: "cert.comptia_security_plus:4.1"
+    prompt: "A login API is being hit by thousands of password attempts per minute from many IP addresses. Which control at the firewall or WAF layer most directly slows this down?"
+    choices: ["Rate-limiting requests", "Code signing", "Secure cookies", "Static code analysis"]
+    answer: "Rate-limiting requests"
+    explanation: "Rate limiting caps how many requests a client or endpoint accepts in a time window, which slows credential stuffing and brute force. MFA and breached-password checks complement it."

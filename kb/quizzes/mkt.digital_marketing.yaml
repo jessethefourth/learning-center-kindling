@@ -1,0 +1,89 @@
+topic: mkt.digital_marketing
+questions:
+  - id: q1
+    kind: multiple_choice
+    difficulty: 1
+    placement: true
+    prompt: "Your business's own email newsletter is which kind of media?"
+    choices: ["Owned", "Earned", "Paid", "Shared"]
+    answer: "Owned"
+    explanation: "You control the list and the channel, so it is owned media."
+  - id: q2
+    kind: multiple_choice
+    difficulty: 1
+    placement: true
+    prompt: "A customer leaves an unprompted five-star review. Which kind of media is that?"
+    choices: ["Owned", "Earned", "Paid", "Programmatic"]
+    answer: "Earned"
+    explanation: "Attention others give you without payment is earned media."
+  - id: q3
+    kind: order
+    difficulty: 2
+    placement: true
+    prompt: "Put the marketing funnel stages in order, from first contact onward."
+    choices: ["Awareness", "Consideration", "Conversion", "Retention"]
+    answer: ["Awareness", "Consideration", "Conversion", "Retention"]
+    explanation: "Someone learns you exist, compares options, acts, and then (ideally) comes back."
+  - id: q4
+    kind: multiple_choice
+    difficulty: 2
+    placement: true
+    prompt: "Under the FTC's CAN-SPAM guide, how long do you have to honour an opt-out request?"
+    choices: ["24 hours", "10 business days", "30 days", "There is no deadline"]
+    answer: "10 business days"
+    explanation: "The FTC's compliance guide says opt-out requests must be honoured within 10 business days."
+  - id: q5
+    kind: multiple_choice
+    difficulty: 2
+    prompt: "Which of these is NOT a CAN-SPAM requirement for commercial email?"
+    choices: ["A valid physical postal address", "A non-deceptive subject line", "A way to opt out", "Sending only to people who opted in first"]
+    answer: "Sending only to people who opted in first"
+    explanation: "CAN-SPAM is an opt-out law: it requires honest headers and subjects, an ad disclosure, a postal address and a working opt-out, but not prior opt-in. Opt-in is still good practice."
+  - id: q6
+    kind: multiple_choice
+    difficulty: 3
+    prompt: "Per Google's sender guidelines, what must someone sending more than 5,000 marketing emails a day to Gmail add on top of SPF and DKIM?"
+    choices: ["DMARC and one-click unsubscribe", "A paid Google Ads account", "S/MIME signatures", "A double opt-in record"]
+    answer: "DMARC and one-click unsubscribe"
+    explanation: "Bulk senders need SPF, DKIM and DMARC, and marketing messages must support one-click unsubscribe."
+  - id: q7
+    kind: multiple_choice
+    difficulty: 2
+    prompt: "An ad got 20,000 impressions and 300 clicks. What is the CTR?"
+    choices: ["0.15%", "1.5%", "15%", "6.7%"]
+    answer: "1.5%"
+    explanation: "CTR = clicks ÷ impressions = 300 ÷ 20,000 = 0.015 = 1.5%."
+  - id: q8
+    kind: multiple_choice
+    difficulty: 2
+    prompt: "You spent $400 on ads and got 20 sales. What is the cost per acquisition (CPA)?"
+    choices: ["$8", "$20", "$40", "$0.05"]
+    answer: "$20"
+    explanation: "CPA = spend ÷ conversions = 400 ÷ 20 = $20."
+  - id: q9
+    kind: multiple_choice
+    difficulty: 3
+    prompt: "Ads cost $500 and brought in $1,000 of sales. Your gross margin is 40%. What happened?"
+    choices: ["ROAS 2, and the ads made $500 profit", "ROAS 2, but gross profit of $400 didn't cover the $500 spend", "ROAS 0.5, a loss", "ROAS 2, and you broke even exactly"]
+    answer: "ROAS 2, but gross profit of $400 didn't cover the $500 spend"
+    explanation: "ROAS = 1,000 ÷ 500 = 2. Gross profit = 40% × 1,000 = $400, which is $100 short of the ad cost. Revenue isn't profit."
+  - id: q10
+    kind: multiple_choice
+    difficulty: 2
+    prompt: "A creator got free product from a brand and wants to post about it. Which label fits the FTC's influencer guidance?"
+    choices: ["#spon", "#collab", "#ad", "No label: free products don't count"]
+    answer: "#ad"
+    explanation: "The FTC lists 'ad', 'advertisement' and 'sponsored' as clear labels, says free products count as a material connection, and warns that vague tags like 'spon' or 'collab' aren't clear."
+  - id: q11
+    kind: multiple_choice
+    difficulty: 2
+    prompt: "Which ad type best reaches people who are already looking for what you sell?"
+    choices: ["Display banner ads", "Search ads", "Billboards", "Organic social posts"]
+    answer: "Search ads"
+    explanation: "Search ads appear in response to a query, so they meet people with intent, close to conversion."
+  - id: q12
+    kind: short_answer
+    difficulty: 3
+    prompt: "An ad cost $600 for 150,000 impressions. What is the CPM in dollars? (number only)"
+    answer: "4"
+    explanation: "CPM = spend ÷ impressions × 1,000 = 600 ÷ 150,000 × 1,000 = $4."

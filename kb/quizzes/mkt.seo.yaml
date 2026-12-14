@@ -1,0 +1,90 @@
+topic: mkt.seo
+questions:
+  - id: q1
+    kind: order
+    difficulty: 1
+    placement: true
+    prompt: "Put Google Search's three stages in order."
+    choices: ["Crawling", "Indexing", "Serving search results"]
+    answer: ["Crawling", "Indexing", "Serving search results"]
+    explanation: "Google's 'How Search works' describes crawling (fetching pages), indexing (analysing and storing them) and serving (returning results for a query)."
+  - id: q2
+    kind: multiple_choice
+    difficulty: 1
+    placement: true
+    prompt: "According to Google, can you pay Google to rank higher in its free (organic) results?"
+    choices: ["Yes, through Google Ads", "Yes, with a Search Console subscription", "No, Google says it doesn't accept payment to crawl more often or rank higher", "Only for local businesses"]
+    answer: "No, Google says it doesn't accept payment to crawl more often or rank higher"
+    explanation: "Ads are a separate, labelled product. Organic ranking can't be bought, per Google's 'How Search works'."
+  - id: q3
+    kind: multiple_choice
+    difficulty: 2
+    placement: true
+    prompt: "What does Google's SEO Starter Guide say about the keywords meta tag?"
+    choices: ["It is the most important on-page signal", "Google Search doesn't use it", "It should list at least 10 keywords", "It replaces the title element"]
+    answer: "Google Search doesn't use it"
+    explanation: "Google states plainly that Google Search doesn't use the keywords meta tag."
+  - id: q4
+    kind: multiple_choice
+    difficulty: 2
+    placement: true
+    prompt: "What is Google's stated position on word count?"
+    choices: ["Pages under 1,000 words rarely rank", "2,000 words is ideal", "There is no preferred word count", "Shorter is always better"]
+    answer: "There is no preferred word count"
+    explanation: "Google's starter guide says there's no magical word count target, and its helpful-content guidance lists writing to a length as a warning sign."
+  - id: q5
+    kind: multiple_choice
+    difficulty: 3
+    prompt: "Is E-E-A-T a specific ranking factor, according to Google?"
+    choices: ["Yes, it's the main ranking factor", "No; Google uses a mix of signals that line up with E-E-A-T", "Only for news sites", "Yes, measured by quality raters"]
+    answer: "No; Google uses a mix of signals that line up with E-E-A-T"
+    explanation: "Google says E-E-A-T itself isn't a specific ranking factor, and quality raters' ratings don't directly affect rankings."
+  - id: q6
+    kind: multiple_choice
+    difficulty: 2
+    prompt: "Showing Googlebot one version of a page and human visitors a different one is which spam policy?"
+    choices: ["Keyword stuffing", "Cloaking", "Scraping", "Thin affiliation"]
+    answer: "Cloaking"
+    explanation: "Cloaking means presenting different content to search engines and to users, to manipulate rankings and mislead people."
+  - id: q7
+    kind: multiple_choice
+    difficulty: 3
+    prompt: "You want a page kept out of Google's results. Which approach does Google say works?"
+    choices: ["Disallow it in robots.txt", "Add a noindex rule and let Google crawl the page", "Leave it out of the sitemap", "Give it a long URL"]
+    answer: "Add a noindex rule and let Google crawl the page"
+    explanation: "robots.txt only controls crawling and isn't a way to keep pages out of Google. noindex works once Google crawls the page, so the page must not be blocked by robots.txt. A password also works."
+  - id: q8
+    kind: multiple_choice
+    difficulty: 2
+    prompt: "Which link text best follows Google's guidance?"
+    choices: ["Click here", "Read more", "our gluten-free bread recipe", "https://example.com/p?id=42"]
+    answer: "our gluten-free bread recipe"
+    explanation: "Google's starter guide says link text tells users and Google about the page you link to, so it should describe the destination."
+  - id: q9
+    kind: multiple_choice
+    difficulty: 2
+    prompt: "Does Google always use a page's meta description as its search snippet?"
+    choices: ["Yes, always", "No; it builds snippets mostly from page content and uses the meta description sometimes", "Only if it's under 50 characters", "Only for the home page"]
+    answer: "No; it builds snippets mostly from page content and uses the meta description sometimes"
+    explanation: "Google uses the meta description when it might describe the page more accurately than on-page text."
+  - id: q10
+    kind: multiple_choice
+    difficulty: 3
+    prompt: "A security review finds /admin/ listed in robots.txt 'to hide it from Google'. What's the best fix?"
+    choices: ["Add more paths to robots.txt", "Put /admin/ behind a login and stop advertising it in robots.txt", "Rename it to /admin2/", "Remove it from the sitemap only"]
+    answer: "Put /admin/ behind a login and stop advertising it in robots.txt"
+    explanation: "robots.txt is public and only asks polite crawlers not to fetch; it's a hint to attackers. Authentication actually protects the page."
+  - id: q11
+    kind: multiple_choice
+    difficulty: 2
+    prompt: "The same product page is reachable at three URLs. What does Google say?"
+    choices: ["It's a spam violation that causes a manual action", "It's not a spam violation, but redirect to one version or use rel=\"canonical\"", "Delete two of the pages' content", "Nothing can be done"]
+    answer: "It's not a spam violation, but redirect to one version or use rel=\"canonical\""
+    explanation: "Google says duplicate content is inefficient but not a spam violation; redirects or a canonical link point it to the preferred URL."
+  - id: q12
+    kind: multiple_choice
+    difficulty: 2
+    prompt: "What does Google say a sitemap does?"
+    choices: ["Guarantees every listed page is indexed", "Helps Google crawl a site more efficiently, without guaranteeing crawling or indexing", "Boosts rankings directly", "Blocks pages from being crawled"]
+    answer: "Helps Google crawl a site more efficiently, without guaranteeing crawling or indexing"
+    explanation: "Google says a sitemap helps discovery but doesn't guarantee all items will be crawled and indexed; small, well-linked sites may not need one."
