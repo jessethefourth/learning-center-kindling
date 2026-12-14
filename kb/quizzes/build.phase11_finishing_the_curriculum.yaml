@@ -1,0 +1,67 @@
+topic: build.phase11_finishing_the_curriculum
+questions:
+  - id: q1
+    kind: multiple_choice
+    difficulty: 2
+    placement: true
+    prompt: "A lesson has Learn, Example, Practice, Apply it and Summary sections, but no Bridges. What does make kb-check do?"
+    choices:
+      - "Reports an error naming the required order and the sections it found"
+      - "Adds an empty Bridges section automatically"
+      - "Ignores it, because Bridges is optional"
+      - "Deletes the lesson"
+    answer: "Reports an error naming the required order and the sections it found"
+    explanation: "The structure check compares each lesson's headings to Learn, Example, Practice, Apply it, Bridges, Summary and refuses anything else."
+  - id: q2
+    kind: multiple_choice
+    difficulty: 2
+    placement: true
+    prompt: "Why is 'Lessons: 122/123 topics' printed as a report rather than treated as an error?"
+    choices:
+      - "So a new topic can be added before its lesson is written"
+      - "Because Python can't count lessons exactly"
+      - "Because missing lessons don't matter"
+      - "To make kb-check run faster"
+    answer: "So a new topic can be added before its lesson is written"
+    explanation: "Completeness is a goal, not a rule: refusing to start would block adding topics."
+  - id: q3
+    kind: multiple_choice
+    difficulty: 3
+    placement: true
+    prompt: "An electrical lesson's Apply it says 'Open the breaker panel and test a circuit.' What happens?"
+    choices:
+      - "kb-check refuses it: electrical Apply-it tasks must be low-voltage, battery or simulator work"
+      - "It's accepted, because the Learn section describes safety"
+      - "A warning is printed but the lesson loads"
+      - "The app hides the Apply it section"
+    answer: "kb-check refuses it: electrical Apply-it tasks must be low-voltage, battery or simulator work"
+    explanation: "CLAUDE.md's rule (describe mains work, never assign it) is enforced by a word check on elec.* Apply-it sections."
+  - id: q4
+    kind: multiple_choice
+    difficulty: 3
+    placement: true
+    prompt: "A helper's summary says an exam has 28 objectives, but its own list has 27. What is the right move?"
+    choices:
+      - "Check the count against the official document before loading it"
+      - "Average the two and use 27.5"
+      - "Trust the summary, since it was written last"
+      - "Load 28 and leave one blank"
+    answer: "Check the count against the official document before loading it"
+    explanation: "Facts about certifications must come from primary sources; the CompTIA PDF had 27."
+  - id: q5
+    kind: short_answer
+    difficulty: 2
+    prompt: "How many Enterprise tactics does MITRE ATT&CK v20.1 list? (number only)"
+    answer: "15"
+    explanation: "Defense Evasion was split into Stealth (TA0005) and Defense Impairment (TA0112), giving 15."
+  - id: q6
+    kind: multiple_choice
+    difficulty: 3
+    prompt: "A secret scanner flags `const KEY='kindling-placement-v1'` in an old commit. What should a reviewer do?"
+    choices:
+      - "Look at it, decide whether it is really a secret, and record the decision"
+      - "Ignore all scanner findings"
+      - "Rewrite the whole git history immediately"
+      - "Delete the scanner"
+    answer: "Look at it, decide whether it is really a secret, and record the decision"
+    explanation: "It's a browser storage key name, not a credential: a false positive, recorded in the security review."

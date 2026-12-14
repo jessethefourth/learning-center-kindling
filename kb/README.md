@@ -35,6 +35,11 @@ Optional: `baseline: aplus` (covered by the owner's A+), `barrier_tier` (default
 See the comments at the top of each file. Every factual record needs `sources:` and `verified_on:`, or `status: unverified`.
 
 ## kb/lessons/<topic-id>.md (or <topic-id>.part<N>.md)
+Every topic lesson must use these `## ` sections in this order (kb-check enforces it): Learn, Example (a
+subtitle such as "Example: a travel day" is fine, and it may repeat), Practice, Apply it, Bridges, Summary.
+For `elec.*` topics, the Apply it section may not assign mains work (kb-check refuses words such as
+"breaker panel", "120 V", "replace an outlet").
+
 Frontmatter: `id`, `topic`, `title`, `est_minutes`, `sources` (optional), `objectives` (optional, e.g.
 `[cert.comptia_network_plus:1.7]`). Body sections: Learn, Example, Practice, Apply it, Bridges, Summary.
 A long topic is split into parts: name the files `<topic-id>.part1.md`, `.part2.md`, ... and add `part: N`.

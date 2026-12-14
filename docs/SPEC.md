@@ -120,7 +120,22 @@ Each phase ends with tests passing, a build lesson and a security review.
   (including backups from before Phase 10) all tested; the Assimil record is `status: unverified` until the owner
   checks the lesson count against their copy.
 
+### Phase 11: Every subject finished (done 2026-12-14)
+- **Security+ SY0-801 and CySA+ CS0-004** official outlines loaded from CompTIA's objectives documents (version
+  2.0, not marked draft; titles checked against the PDF text). Four new topics: `sec.security_architecture`,
+  `sec.security_operations`, `sec.governance_risk`, `sec.reporting_communication`. Coverage: Security+ 27/27,
+  CySA+ 15/15, Network+ 25/25.
+- **Every topic has a lesson and a quiz** (123 topics): about one 30–40 minute part per 3 hours of `est_hours`
+  (1–4 parts; certification topics deeper). Older single-file lessons were split into parts where longer, and
+  short quizzes were extended to 10–12 questions.
+- **Checks:** `make kb-check` refuses topic lessons without Learn, Example, Practice, Apply it, Bridges and
+  Summary in order, and electrical Apply-it tasks that mention mains work; it reports
+  "Lessons: N/N topics · Quizzes: N/N".
+- Content written by helper agents from a written brief; every quiz answer recomputed and checked before commit.
+- **Accept:** kb-check shows 123/123 lessons and quizzes and full coverage of all three exam outlines; tests pass.
+
 ### Phase 8 (optional, needs explicit approval): Private access from a phone
+- **Owner decision 2026-12-14:** not until the app is fully finalized.
 - Only after Phase 7. Options to compare with the owner: a private overlay network (for example Tailscale or WireGuard) versus a reverse proxy with authentication. This becomes a lesson in its own right.
 
 ## Out of scope for now
