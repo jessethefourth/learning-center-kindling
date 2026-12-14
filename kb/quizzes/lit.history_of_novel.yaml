@@ -1,0 +1,90 @@
+topic: lit.history_of_novel
+questions:
+  - id: q1
+    kind: multiple_choice
+    difficulty: 1
+    placement: true
+    prompt: "Who wrote Don Quijote?"
+    choices: ["Lope de Vega", "Miguel de Cervantes", "Daniel Defoe", "Gustave Flaubert"]
+    answer: "Miguel de Cervantes"
+    explanation: "Cervantes published Part I in 1605 and Part II in 1615."
+  - id: q2
+    kind: multiple_choice
+    difficulty: 2
+    placement: true
+    prompt: "What is an epistolary novel?"
+    choices: ["A novel in verse", "A novel told through letters", "A novel published in monthly parts", "A novel about a rogue's adventures"]
+    answer: "A novel told through letters"
+    explanation: "Richardson's Pamela (1740) is the classic example."
+  - id: q3
+    kind: order
+    difficulty: 2
+    placement: true
+    prompt: "Put these in order of publication, earliest first."
+    choices: ["The Tale of Genji", "Lazarillo de Tormes", "Don Quijote, Part I", "Robinson Crusoe", "Pride and Prejudice"]
+    answer: ["The Tale of Genji", "Lazarillo de Tormes", "Don Quijote, Part I", "Robinson Crusoe", "Pride and Prejudice"]
+    explanation: "Early 1000s, 1554, 1605, 1719, 1813."
+  - id: q4
+    kind: multiple_choice
+    difficulty: 2
+    placement: true
+    prompt: "What is free indirect discourse?"
+    choices: ["Dialogue in quotation marks", "Third-person narration that slips into a character's own thoughts and voice", "A narrator who speaks directly to the reader", "A story told in letters"]
+    answer: "Third-person narration that slips into a character's own thoughts and voice"
+    explanation: "Austen perfected it: the narrator borrows a character's voice without 'she thought'."
+  - id: q5
+    kind: multiple_choice
+    difficulty: 2
+    prompt: "A picaresque novel is best described as:"
+    choices: ["A knight's quest for love", "A poor rogue's first-person account of surviving by his wits", "A story told entirely in letters", "A novel about a single day"]
+    answer: "A poor rogue's first-person account of surviving by his wits"
+    explanation: "Lazarillo de Tormes (1554) set the pattern."
+  - id: q6
+    kind: multiple_choice
+    difficulty: 3
+    prompt: "Which feature of Don Quijote is an example of metafiction?"
+    choices: ["Sancho Panza rides a donkey", "Characters in Part II have read Part I", "The story is set in La Mancha", "It uses the imperfect tense"]
+    answer: "Characters in Part II have read Part I"
+    explanation: "Fiction that is aware of itself as fiction is metafiction."
+  - id: q7
+    kind: multiple_choice
+    difficulty: 2
+    prompt: "Why did Dickens's Pickwick Papers (1836–37) matter for how novels were sold?"
+    choices: ["It was the first novel printed in color", "Its cheap monthly parts made novels affordable to many more readers", "It was only sold to subscribers of a library", "It was published as letters"]
+    answer: "Its cheap monthly parts made novels affordable to many more readers"
+    explanation: "Monthly parts at a shilling each established serial publication as a viable format."
+  - id: q8
+    kind: multiple_choice
+    difficulty: 3
+    prompt: "At Flaubert's 1857 trial over Madame Bovary, what did the prosecution attack beyond specific scenes?"
+    choices: ["Its use of letters", "Realism itself, as an offence against art and decency", "Its length", "Its translation from Spanish"]
+    answer: "Realism itself, as an offence against art and decency"
+    explanation: "The prosecutor treated realism as the offence; Flaubert was acquitted."
+  - id: q9
+    kind: multiple_choice
+    difficulty: 2
+    prompt: "Stream of consciousness is a technique that:"
+    choices: ["Imitates the flow of a mind's thoughts", "Tells a story in letters", "Releases a novel in installments", "Uses a narrator who knows everything"]
+    answer: "Imitates the flow of a mind's thoughts"
+    explanation: "Modernists like Joyce and Woolf used it to make the mind the subject."
+  - id: q10
+    kind: multiple_choice
+    difficulty: 3
+    prompt: "Which pair are modernist novels that each take place over a single day?"
+    choices: ["Robinson Crusoe and Pamela", "Ulysses and Mrs Dalloway", "Pride and Prejudice and Middlemarch", "Don Quijote and La Galatea"]
+    answer: "Ulysses and Mrs Dalloway"
+    explanation: "Joyce's Ulysses (1922) and Woolf's Mrs Dalloway (1925) each follow one day."
+  - id: q11
+    kind: multiple_choice
+    difficulty: 2
+    prompt: "Cien años de soledad (1967) is the best-known example of which style?"
+    choices: ["Picaresque", "Epistolary", "Magic realism", "Stream of consciousness"]
+    answer: "Magic realism"
+    explanation: "García Márquez tells marvelous events in a matter-of-fact voice."
+  - id: q12
+    kind: multiple_choice
+    difficulty: 3
+    prompt: "Why do early novels like Robinson Crusoe include exact dates and places?"
+    choices: ["Publishers required them by law", "Concrete detail makes invented lives read like real records", "To fill space in serial installments", "Because they were true stories"]
+    answer: "Concrete detail makes invented lives read like real records"
+    explanation: "Early novels borrowed the form of memoirs and documents to seem true."

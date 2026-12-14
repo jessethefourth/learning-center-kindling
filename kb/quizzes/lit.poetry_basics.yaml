@@ -1,0 +1,82 @@
+topic: lit.poetry_basics
+questions:
+  - id: q1
+    kind: multiple_choice
+    difficulty: 1
+    placement: true
+    prompt: "How many lines does a sonnet have?"
+    choices: ["10", "12", "14", "16"]
+    answer: "14"
+    explanation: "Both the Petrarchan and the Shakespearean sonnet have 14 lines."
+  - id: q2
+    kind: multiple_choice
+    difficulty: 2
+    placement: true
+    prompt: "Which pattern is an iamb?"
+    choices: ["Stressed then unstressed (DUM-da)", "Unstressed then stressed (da-DUM)", "Two unstressed then stressed (da-da-DUM)", "Stressed then two unstressed (DUM-da-da)"]
+    answer: "Unstressed then stressed (da-DUM)"
+    explanation: "An iamb is da-DUM, as in 'be-LOW'. DUM-da is a trochee."
+  - id: q3
+    kind: short_answer
+    difficulty: 2
+    placement: true
+    prompt: "How many feet are in a line of iambic pentameter? (Answer with a number.)"
+    answer: "5"
+    explanation: "Penta- means five: five iambs, about ten syllables."
+  - id: q4
+    kind: multiple_choice
+    difficulty: 2
+    placement: true
+    prompt: "What is the usual rhyme scheme of a Shakespearean sonnet?"
+    choices: ["ABBA ABBA CDE CDE", "ABAB CDCD EFEF GG", "AABB CCDD EEFF GG", "ABAB BCBC CDCD EE"]
+    answer: "ABAB CDCD EFEF GG"
+    explanation: "Three quatrains and a closing couplet. ABBA ABBA is the Petrarchan octave."
+  - id: q5
+    kind: multiple_choice
+    difficulty: 2
+    prompt: "What is the volta in a sonnet?"
+    choices: ["The final rhyming couplet only", "The turn where the thought or argument shifts", "A pause in the middle of a line", "The title line"]
+    answer: "The turn where the thought or argument shifts"
+    explanation: "The volta is the turn: after line 8 in a Petrarchan sonnet, usually at the couplet in a Shakespearean one."
+  - id: q6
+    kind: multiple_choice
+    difficulty: 2
+    prompt: "A sentence runs on from one line into the next with no pause. What is this called?"
+    choices: ["Caesura", "Enjambment", "Meter", "Rhyme"]
+    answer: "Enjambment"
+    explanation: "Enjambment carries the sense over the line break; a caesura is a pause inside a line."
+  - id: q7
+    kind: multiple_choice
+    difficulty: 2
+    prompt: "'I wandered lonely as a cloud' uses which figure?"
+    choices: ["Metaphor", "Simile", "Personification", "Alliteration only"]
+    answer: "Simile"
+    explanation: "It compares with 'as', which makes it a simile."
+  - id: q8
+    kind: multiple_choice
+    difficulty: 3
+    prompt: "'TY-ger TY-ger BURN-ing BRIGHT' (Blake) is built mainly on which foot?"
+    choices: ["Iamb", "Trochee", "Anapest", "Dactyl"]
+    answer: "Trochee"
+    explanation: "Each pair starts on the stress: DUM-da. The last foot is cut to a single stressed syllable."
+  - id: q9
+    kind: multiple_choice
+    difficulty: 3
+    prompt: "Dickinson's lines alternate eight and six syllables in quatrains. Which form is that?"
+    choices: ["Free verse", "Common meter (ballad/hymn meter)", "Iambic pentameter", "Petrarchan sonnet"]
+    answer: "Common meter (ballad/hymn meter)"
+    explanation: "Common meter alternates 8 and 6 syllables, as in many hymns and ballads."
+  - id: q10
+    kind: multiple_choice
+    difficulty: 2
+    prompt: "What does free verse lack?"
+    choices: ["Line breaks", "Imagery", "A regular meter and rhyme scheme", "Rhythm of any kind"]
+    answer: "A regular meter and rhyme scheme"
+    explanation: "Free verse still has lines and rhythm (often from repetition), but no regular meter or rhyme."
+  - id: q11
+    kind: multiple_choice
+    difficulty: 3
+    prompt: "How does Spanish verse measure a line, compared with English?"
+    choices: ["It counts stressed feet, like English", "It counts syllables", "It counts words", "It counts rhymes per stanza"]
+    answer: "It counts syllables"
+    explanation: "Spanish meter counts syllables (with rules like sinalefa); English counts stresses in feet."

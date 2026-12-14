@@ -1,0 +1,89 @@
+topic: lit.spanish_golden_age
+questions:
+  - id: q1
+    kind: multiple_choice
+    difficulty: 1
+    placement: true
+    prompt: "What is the Siglo de Oro?"
+    choices: ["Spain's great age of literature and art, roughly the 1500s and 1600s", "The Spanish gold rush in California", "A 19th-century realist movement", "The reign of Ferdinand and Isabella only"]
+    answer: "Spain's great age of literature and art, roughly the 1500s and 1600s"
+    explanation: "It's usually dated from Garcilaso's poetry in the early 1500s to Calderón's death in 1681."
+  - id: q2
+    kind: multiple_choice
+    difficulty: 2
+    placement: true
+    prompt: "In which year was Don Quijote, Part I published?"
+    choices: ["1554", "1588", "1605", "1615"]
+    answer: "1605"
+    explanation: "Part I appeared in 1605 and Part II in 1615."
+  - id: q3
+    kind: multiple_choice
+    difficulty: 2
+    placement: true
+    prompt: "Which poets brought the Italian sonnet and the eleven-syllable line into Spanish?"
+    choices: ["Góngora and Quevedo", "Garcilaso de la Vega and Juan Boscán", "Lope de Vega and Calderón", "Cervantes and Avellaneda"]
+    answer: "Garcilaso de la Vega and Juan Boscán"
+    explanation: "Their poems were published together in 1543."
+  - id: q4
+    kind: multiple_choice
+    difficulty: 3
+    placement: true
+    prompt: "Which style is Quevedo's: compressed wit, wordplay and double meanings?"
+    choices: ["Culteranismo", "Conceptismo", "Realismo", "Modernismo"]
+    answer: "Conceptismo"
+    explanation: "Góngora led the rival culteranismo, with ornate vocabulary and dense metaphor."
+  - id: q5
+    kind: short_answer
+    difficulty: 2
+    prompt: "How many syllables are in a Spanish endecasílabo? (Answer with a number.)"
+    answer: "11"
+    explanation: "Endeca- means eleven: the line of the Golden Age sonnet."
+  - id: q6
+    kind: multiple_choice
+    difficulty: 2
+    prompt: "What happened to Cervantes at the battle of Lepanto (1571)?"
+    choices: ["He was captured and taken to Algiers", "He was wounded and lost the use of his left hand", "He wrote La Galatea on board", "He commanded the fleet"]
+    answer: "He was wounded and lost the use of his left hand"
+    explanation: "His capture by corsairs came later, in 1575; he was ransomed in 1580."
+  - id: q7
+    kind: multiple_choice
+    difficulty: 3
+    prompt: "What was the 'Avellaneda' Quijote of 1614?"
+    choices: ["Cervantes's first draft", "An unauthorized sequel published under a pseudonym", "A Lope de Vega play", "An English translation"]
+    answer: "An unauthorized sequel published under a pseudonym"
+    explanation: "Cervantes answered it inside his own Part II (1615)."
+  - id: q8
+    kind: multiple_choice
+    difficulty: 2
+    prompt: "In the windmill episode, what does Sancho Panza tell Don Quijote the 'giants' really are?"
+    choices: ["Castles", "Windmills", "Enchanters", "Sheep"]
+    answer: "Windmills"
+    explanation: "'No son gigantes, sino molinos de viento' (Part I, chapter 8)."
+  - id: q9
+    kind: multiple_choice
+    difficulty: 3
+    prompt: "Which is a feature of Lope de Vega's comedia nueva, as defended in Arte nuevo de hacer comedias (1609)?"
+    choices: ["Five acts following classical rules", "Three acts mixing comic and tragic elements", "Prose only, no verse", "Plays written for the royal court alone"]
+    answer: "Three acts mixing comic and tragic elements"
+    explanation: "Lope wrote to please the paying public, in three acts with varied verse forms."
+  - id: q10
+    kind: multiple_choice
+    difficulty: 2
+    prompt: "In Fuenteovejuna, when asked who killed the Comendador, what do the villagers answer?"
+    choices: ["The king", "Nobody", "Fuenteovejuna", "The Comendador himself"]
+    answer: "Fuenteovejuna"
+    explanation: "Answering as one village means no single person can be blamed."
+  - id: q11
+    kind: multiple_choice
+    difficulty: 3
+    prompt: "Calderón: 'que toda la vida es sueño, y los sueños, sueños son.' Which Baroque idea does this express?"
+    choices: ["Carpe diem", "Desengaño (seeing through appearances)", "Picaresque realism", "Courtly love"]
+    answer: "Desengaño (seeing through appearances)"
+    explanation: "La vida es sueño doubts that appearances, even life itself, are real."
+  - id: q12
+    kind: multiple_choice
+    difficulty: 2
+    prompt: "What is a corral de comedias?"
+    choices: ["A cattle market", "An open-air courtyard playhouse of the 1500s–1600s", "A royal library", "A printing house"]
+    answer: "An open-air courtyard playhouse of the 1500s–1600s"
+    explanation: "The one at Almagro, built in 1628, is the best preserved and still stages plays."
