@@ -1,0 +1,110 @@
+topic: lit.food_writing
+questions:
+  - id: q1
+    kind: multiple_choice
+    difficulty: 1
+    placement: true
+    prompt: "What does food writing add that a plain recipe usually doesn't?"
+    choices:
+      - "Exact quantities and oven temperatures"
+      - "Why the food matters: people, places, memory and meaning"
+      - "Nutritional labels"
+      - "A shopping list"
+    answer: "Why the food matters: people, places, memory and meaning"
+    explanation: "A recipe tells you how; food writing tells you why it matters and what it was like."
+  - id: q2
+    kind: multiple_choice
+    difficulty: 2
+    placement: true
+    prompt: "'Dis-moi ce que tu manges, je te dirai ce que tu es' comes from which book?"
+    choices:
+      - "Brillat-Savarin, Physiologie du goût"
+      - "Zola, Germinal"
+      - "Elizabeth David, A Book of Mediterranean Food"
+      - "M. F. K. Fisher, How to Cook a Wolf"
+    answer: "Brillat-Savarin, Physiologie du goût"
+    explanation: "It is the fourth aphorism of The Physiology of Taste, published in December 1825."
+  - id: q3
+    kind: multiple_choice
+    difficulty: 2
+    placement: true
+    prompt: "In Charles Lamb's 'A Dissertation upon Roast Pig', how is roast pork discovered?"
+    choices:
+      - "A chef in Paris experiments with an oven"
+      - "A boy accidentally burns down a cottage with pigs inside and tastes the crackling"
+      - "Monks roast a pig for a feast day"
+      - "A traveller brings the recipe from Spain"
+    answer: "A boy accidentally burns down a cottage with pigs inside and tastes the crackling"
+    explanation: "Bo-bo burns his fingers on a scorched pig, licks them and discovers crackling; the family keeps 'accidentally' burning houses after that."
+  - id: q4
+    kind: multiple_choice
+    difficulty: 2
+    placement: true
+    prompt: "Which kind of food writing tells a life through a series of meals and kitchens?"
+    choices: ["Gastronomic essay", "Food memoir", "Restaurant review", "Technical manual"]
+    answer: "Food memoir"
+    explanation: "Fisher's The Gastronomical Me and Bourdain's Kitchen Confidential are food memoirs."
+  - id: q5
+    kind: multiple_choice
+    difficulty: 3
+    prompt: "Why did Elizabeth David's A Book of Mediterranean Food (1950) feel so striking in Britain?"
+    choices:
+      - "It was the first cookbook ever printed in English"
+      - "Food rationing was still in force, and the ingredients and sunny places it described were out of reach"
+      - "It contained only British recipes"
+      - "It was written in French"
+    answer: "Food rationing was still in force, and the ingredients and sunny places it described were out of reach"
+    explanation: "Olive oil, aubergines and saffron were scarce in post-war Britain; the book offered a vivid picture as well as recipes."
+  - id: q6
+    kind: multiple_choice
+    difficulty: 3
+    prompt: "Anthony Bourdain's Kitchen Confidential (2000) grew out of what?"
+    choices:
+      - "A television series"
+      - "A 1999 New Yorker essay, 'Don't Eat Before Reading This'"
+      - "His restaurant's menu notes"
+      - "A cookbook he co-wrote with M. F. K. Fisher"
+    answer: "A 1999 New Yorker essay, 'Don't Eat Before Reading This'"
+    explanation: "The essay became the foundation of the book."
+  - id: q7
+    kind: multiple_choice
+    difficulty: 3
+    prompt: "Kitchen slang, line procedure and 'what really happens behind the pass' are examples of which technique?"
+    choices: ["The insider voice", "The meal as a frame", "The recipe as story", "Rhyme"]
+    answer: "The insider voice"
+    explanation: "The insider voice lets the reader feel taken into the kitchen; it's Bourdain's main tool."
+  - id: q8
+    kind: multiple_choice
+    difficulty: 3
+    prompt: "Which novelist also published La cocina española antigua (1913)?"
+    choices: ["Miguel de Unamuno", "Emilia Pardo Bazán", "Benito Pérez Galdós", "Antonio Machado"]
+    answer: "Emilia Pardo Bazán"
+    explanation: "The author of La Tribuna also collected traditional Spanish recipes as part of the country's culture."
+  - id: q9
+    kind: order
+    difficulty: 4
+    prompt: "Put these in order of first publication, earliest first."
+    choices:
+      - "Lamb, 'A Dissertation upon Roast Pig'"
+      - "Brillat-Savarin, Physiologie du goût"
+      - "Fisher, The Gastronomical Me"
+      - "David, A Book of Mediterranean Food"
+      - "Bourdain, Kitchen Confidential"
+    answer:
+      - "Lamb, 'A Dissertation upon Roast Pig'"
+      - "Brillat-Savarin, Physiologie du goût"
+      - "Fisher, The Gastronomical Me"
+      - "David, A Book of Mediterranean Food"
+      - "Bourdain, Kitchen Confidential"
+    explanation: "1822, 1825, 1943, 1950, 2000."
+  - id: q10
+    kind: multiple_choice
+    difficulty: 4
+    prompt: "The 1854 English version renders the aphorism as 'Tell me what kind of food you eat, and I will tell you what kind of man you are.' What does this translation gain and lose?"
+    choices:
+      - "It gains rhythm and loses meaning"
+      - "It gains clarity and loses the short, balanced snap of the French"
+      - "It changes the meaning completely"
+      - "It gains nothing; it is word-for-word"
+    answer: "It gains clarity and loses the short, balanced snap of the French"
+    explanation: "Adding 'what kind of' explains the idea, but the French's two quick halves lose their punch."

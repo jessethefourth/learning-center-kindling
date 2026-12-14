@@ -1,0 +1,108 @@
+topic: lit.spanish_reading
+questions:
+  - id: q1
+    kind: multiple_choice
+    difficulty: 1
+    placement: true
+    prompt: "You stop for the dictionary in almost every line of a novel. What should you do?"
+    choices:
+      - "Keep reading it for the story anyway"
+      - "Use it for slow, intensive study of short passages, or drop to an easier text for extensive reading"
+      - "Translate every page into English first"
+      - "Give up reading Spanish literature"
+    answer: "Use it for slow, intensive study of short passages, or drop to an easier text for extensive reading"
+    explanation: "Extensive reading needs a text where you can guess most unknown words; a hard text is still useful for intensive study."
+  - id: q2
+    kind: multiple_choice
+    difficulty: 2
+    placement: true
+    prompt: "What is the old literary form 'quedóse' in modern word order?"
+    choices: ["se quedó", "quedó sé", "se queda", "quedase"]
+    answer: "se quedó"
+    explanation: "Older texts attach the pronoun after the verb: quedóse = se quedó (he stayed)."
+  - id: q3
+    kind: multiple_choice
+    difficulty: 2
+    placement: true
+    prompt: "In a story, which tense usually moves the plot forward with completed events?"
+    choices: ["Pretérito indefinido", "Imperfecto", "Futuro", "Presente de subjuntivo"]
+    answer: "Pretérito indefinido"
+    explanation: "The indefinido narrates events (extendió, frunció); the imperfecto paints background (llovía, estaba)."
+  - id: q4
+    kind: multiple_choice
+    difficulty: 2
+    prompt: "Which poet wrote the Rimas, published by his friends in 1871, the year after his death?"
+    choices: ["Antonio Machado", "Gustavo Adolfo Bécquer", "Federico García Lorca", "Miguel de Unamuno"]
+    answer: "Gustavo Adolfo Bécquer"
+    explanation: "Bécquer died in Madrid in 1870; friends published the Rimas in his Obras in 1871."
+  - id: q5
+    kind: short_answer
+    difficulty: 3
+    placement: true
+    prompt: "How many metrical syllables does the line 'El barco sobre la mar' have?"
+    answer: "8"
+    explanation: "El-bar-co-so-bre-la-mar is 7, and it ends on a stressed syllable (mar, aguda), so add one: 8."
+  - id: q6
+    kind: multiple_choice
+    difficulty: 3
+    prompt: "'Ramas', 'montaña' and 'plata' share only the vowels á-a. What kind of rhyme is this?"
+    choices: ["Rima consonante", "Rima asonante", "Verso libre", "Sinalefa"]
+    answer: "Rima asonante"
+    explanation: "Assonance matches only vowels from the stressed vowel on; consonant rhyme matches all sounds (rayo/mayo)."
+  - id: q7
+    kind: multiple_choice
+    difficulty: 3
+    prompt: "A traditional Spanish romance (ballad), like those in Lorca's Romancero gitano, is usually written in:"
+    choices:
+      - "Eleven-syllable lines rhyming in couplets"
+      - "Eight-syllable lines with assonance in the even lines"
+      - "Free verse with no syllable count"
+      - "Fourteen-line sonnets"
+    answer: "Eight-syllable lines with assonance in the even lines"
+    explanation: "Octosílabos with assonance in the even lines is the classic romance form."
+  - id: q8
+    kind: multiple_choice
+    difficulty: 2
+    prompt: "In which Castilian town did Antonio Machado teach and write Campos de Castilla?"
+    choices: ["Salamanca", "Soria", "Segovia", "Toledo"]
+    answer: "Soria"
+    explanation: "He arrived in Soria in 1907 to teach French; Campos de Castilla came out in 1912."
+  - id: q9
+    kind: multiple_choice
+    difficulty: 3
+    prompt: "Which pairing of poet and literary generation is correct?"
+    choices:
+      - "Machado: Generation of '27; Lorca: Generation of '98"
+      - "Machado: Generation of '98; Lorca: Generation of '27"
+      - "Both belong to the Generation of '98"
+      - "Both belong to the Generation of '27"
+    answer: "Machado: Generation of '98; Lorca: Generation of '27"
+    explanation: "Machado was the youngest major poet of the '98 generation; Lorca is the best known of the '27 group."
+  - id: q10
+    kind: short_answer
+    difficulty: 3
+    prompt: "What word did Unamuno invent to describe Niebla, to set it apart from the conventional novel?"
+    answer: "nivola"
+    explanation: "Unamuno called Niebla (1914) a 'nivola'."
+  - id: q11
+    kind: multiple_choice
+    difficulty: 4
+    prompt: "What happens in Chapter XXXI of Niebla?"
+    choices:
+      - "Augusto marries Eugenia in Madrid"
+      - "Augusto visits his author, Unamuno, in Salamanca and argues about his own existence"
+      - "Augusto travels to Soria to hear a legend"
+      - "The narrator explains the novel's sources in a footnote"
+    answer: "Augusto visits his author, Unamuno, in Salamanca and argues about his own existence"
+    explanation: "The character confronts his creator, a famous early example of fiction that talks about itself."
+  - id: q12
+    kind: multiple_choice
+    difficulty: 4
+    prompt: "As of 2026, which of these may Kindling quote, given Spain's and the U.S.'s public-domain rules?"
+    choices:
+      - "Lorca's Romancero gitano (1928)"
+      - "Lorca's La casa de Bernarda Alba (finished 1936)"
+      - "Any work by a writer who died before 1950"
+      - "Nothing by Lorca, since he died in 1936"
+    answer: "Lorca's Romancero gitano (1928)"
+    explanation: "Lorca's works are public domain in Spain (since 2017), and in the U.S. works published in 1930 or earlier are public domain as of 2026. Later-published works may still be protected in the U.S."

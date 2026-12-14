@@ -1,0 +1,106 @@
+topic: lit.industrial_novel
+questions:
+  - id: q1
+    kind: multiple_choice
+    difficulty: 1
+    placement: true
+    prompt: "What is the main subject of the 'industrial' or 'Condition-of-England' novel?"
+    choices:
+      - "Aristocratic courtship in country houses"
+      - "Factory towns, class conflict and working-class poverty"
+      - "Sea voyages and exploration"
+      - "Crime and detection in London"
+    answer: "Factory towns, class conflict and working-class poverty"
+    explanation: "Writers such as Gaskell, Dickens and Disraeli made mill towns, strikes and hunger the centre of fiction in the 1840s and 1850s."
+  - id: q2
+    kind: multiple_choice
+    difficulty: 2
+    placement: true
+    prompt: "Who first raised 'the Condition-of-England question', in his essay Chartism (1839)?"
+    choices: ["Charles Dickens", "Thomas Carlyle", "Friedrich Engels", "Benjamin Disraeli"]
+    answer: "Thomas Carlyle"
+    explanation: "Carlyle raised the question in Chartism (1839), and the phrase gave the Condition-of-England novel its name."
+  - id: q3
+    kind: order
+    difficulty: 3
+    placement: true
+    prompt: "Put these novels in order of first publication, earliest first."
+    choices: ["Sybil (Disraeli)", "Mary Barton (Gaskell)", "Hard Times (Dickens)", "Germinal (Zola)"]
+    answer: ["Sybil (Disraeli)", "Mary Barton (Gaskell)", "Hard Times (Dickens)", "Germinal (Zola)"]
+    explanation: "Sybil 1845, Mary Barton 1848, Hard Times 1854, Germinal 1885."
+  - id: q4
+    kind: multiple_choice
+    difficulty: 2
+    prompt: "What is the name of the fictional mill town in Dickens's Hard Times?"
+    choices: ["Milton", "Coketown", "Montsou", "Marineda"]
+    answer: "Coketown"
+    explanation: "Coketown is Dickens's town. Milton is Gaskell's (North and South), Montsou is Zola's (Germinal) and Marineda is Pardo Bazán's (La Tribuna)."
+  - id: q5
+    kind: multiple_choice
+    difficulty: 2
+    prompt: "Gaskell's 'Milton' in North and South is modelled on which city?"
+    choices: ["Leeds", "Birmingham", "Manchester", "Liverpool"]
+    answer: "Manchester"
+    explanation: "Gaskell lived in Manchester, and Milton is her fictional version of it."
+  - id: q6
+    kind: multiple_choice
+    difficulty: 3
+    prompt: "In Hard Times, Gradgrind calls Sissy Jupe 'Girl number twenty'. What does this detail mainly show?"
+    choices:
+      - "That the school is very large"
+      - "That a system run on Facts turns people into numbers"
+      - "That Sissy is the best pupil"
+      - "That Dickens disliked circuses"
+    answer: "That a system run on Facts turns people into numbers"
+    explanation: "Replacing a name with a number is the novel's image of utilitarian schooling that ignores the individual."
+  - id: q7
+    kind: multiple_choice
+    difficulty: 3
+    prompt: "In Disraeli's Sybil, the 'Two Nations' are:"
+    choices: ["England and France", "The North and the South", "The rich and the poor", "Catholics and Protestants"]
+    answer: "The rich and the poor"
+    explanation: "A character describes two nations with no contact or sympathy between them, and names them: the rich and the poor."
+  - id: q8
+    kind: multiple_choice
+    difficulty: 3
+    placement: true
+    prompt: "Which magazine, edited by Dickens, serialised both Hard Times and North and South?"
+    choices: ["Household Words", "Punch", "Blackwood's Magazine", "The London Magazine"]
+    answer: "Household Words"
+    explanation: "Hard Times ran there from April to August 1854, and North and South from September 1854 to January 1855."
+  - id: q9
+    kind: multiple_choice
+    difficulty: 4
+    prompt: "Which feature best marks a novel as naturalist rather than realist?"
+    choices:
+      - "A happy marriage at the end"
+      - "A narrator who comments warmly on the characters"
+      - "A detached study of how environment, heredity and money drive characters' choices"
+      - "A setting in the countryside"
+    answer: "A detached study of how environment, heredity and money drive characters' choices"
+    explanation: "Naturalism, led by Zola, treats characters almost as a scientific case study of the forces acting on them."
+  - id: q10
+    kind: multiple_choice
+    difficulty: 3
+    prompt: "Germinal is set among which workers?"
+    choices: ["Cotton-mill hands in Lancashire", "Coal miners in northern France", "Tobacco workers in A Coruña", "Meatpackers in Chicago"]
+    answer: "Coal miners in northern France"
+    explanation: "Zola set Germinal in the fictional coal town of Montsou. The other options are North and South/Mary Barton, La Tribuna and The Jungle."
+  - id: q11
+    kind: multiple_choice
+    difficulty: 4
+    prompt: "Upton Sinclair said of The Jungle, 'I aimed at the public's heart, and by accident I hit it in the stomach.' What did he mean?"
+    choices:
+      - "The book made readers physically ill and sales fell"
+      - "Readers cared less about the workers than about contaminated meat, so the result was food-safety law"
+      - "He meant to write a cookbook"
+      - "Critics disliked the romantic plot"
+    answer: "Readers cared less about the workers than about contaminated meat, so the result was food-safety law"
+    explanation: "In 1906 Congress passed the Meat Inspection Act and the Pure Food and Drug Act; the labour conditions he wanted to expose drew less reaction."
+  - id: q12
+    kind: multiple_choice
+    difficulty: 4
+    prompt: "Which Spanish novel (1883) is set in a tobacco factory and is often called Spain's first social novel?"
+    choices: ["Niebla", "La Tribuna", "Los pazos de Ulloa", "Fortunata y Jacinta"]
+    answer: "La Tribuna"
+    explanation: "Emilia Pardo Bazán's La Tribuna follows Amparo among the cigar makers of 'Marineda' (A Coruña)."
